@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="t">
+  <title id="t">Monograma de Endurance &amp; Co (propuesta 05 · Oficio)</title>
+  <path d="M14 4h92l10 10v92l-10 10H14L4 106V14z" fill="#2B2622"/>
+  <path d="M18 12h84l6 6v84l-6 6H18l-6-6V18z" fill="none" stroke="#A8823A" stroke-width="1.5"/>
+  <text x="60" y="76" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="44" fill="#FAF8F4">E<tspan font-style="italic" fill="#C9A45F">&amp;</tspan>C</text>
+  <line x1="40" y1="90" x2="80" y2="90" stroke="#A8823A" stroke-width="1"/>
+</svg>

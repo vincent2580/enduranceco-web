@@ -1,0 +1,99 @@
+/* Proposal chrome — styles live inside the bar's Shadow DOM (loaded by chrome.js), so they never leak into the
+   proposal and the proposal's CSS never leaks in. Custom properties DO inherit through the shadow boundary, so the
+   bar follows the client brand automatically when the page loads tokens.css (--color-primary, --color-accent,
+   --font-body). Override per site with --proposal-chrome-bg / -bg-deep / -fg / -focus / -font on :root. */
+:host {
+  all: initial;
+  --pc-bg: var(--proposal-chrome-bg, var(--color-primary, #1F3A5F));
+  --pc-fg: var(--proposal-chrome-fg, #FFFFFF);
+  --pc-focus: var(--proposal-chrome-focus, var(--color-accent, #46BBD4));
+  --pc-font: var(--proposal-chrome-font, var(--font-body, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+}
+*, *::before, *::after { box-sizing: border-box; }
+.pc { font: 500 13px/1.2 var(--pc-font); color: var(--pc-fg); -webkit-font-smoothing: antialiased; }
+a, button { font: inherit; color: inherit; }
+svg { display: block; flex: none; }
+
+/* ---------- Desktop strip ---------- */
+.pc-strip {
+  position: fixed; inset: 0 0 auto 0; z-index: 2147483000;
+  display: none; align-items: center; gap: 14px;
+  min-height: 36px; padding: 0 8px 0 16px;
+  background: var(--pc-bg); color: var(--pc-fg);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 2px 8px rgba(20, 30, 45, 0.18);
+}
+:host([data-layout="strip"]) .pc-strip { display: flex; }
+.pc-draft {
+  flex: none; padding: 3px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap;
+}
+.pc-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 6px;
+  text-decoration: none; white-space: nowrap; opacity: 0.95;
+}
+.pc-link:hover { background: rgba(255, 255, 255, 0.12); opacity: 1; }
+.pc-current { flex: 1 1 auto; min-width: 0; display: inline-flex; gap: 6px; align-items: baseline; justify-content: center; white-space: nowrap; overflow: hidden; }
+.pc-num { opacity: 0.8; }
+.pc-sep { opacity: 0.5; }
+.pc-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.pc-pn { display: inline-flex; gap: 2px; flex: none; }
+.pc-pn-t { max-width: 15ch; overflow: hidden; text-overflow: ellipsis; }
+.pc-btn {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px;
+  border: 0; background: transparent; cursor: pointer; flex: none;
+}
+.pc-btn:hover { background: rgba(255, 255, 255, 0.14); }
+@media (max-width: 1100px) { .pc-pn-t { display: none; } }
+@media (max-width: 900px) { .pc-draft { display: none; } }
+
+/* ---------- Pill (narrow screens + overlay mode) ---------- */
+.pc-pill {
+  position: fixed; z-index: 2147483000;
+  left: calc(var(--proposal-chrome-left, 12px) + env(safe-area-inset-left, 0px));
+  bottom: calc(var(--proposal-chrome-bottom, 12px) + env(safe-area-inset-bottom, 0px));
+  display: none; align-items: center; gap: 2px; padding: 4px;
+  border-radius: 999px; background: var(--pc-bg); color: var(--pc-fg);
+  box-shadow: 0 6px 20px rgba(20, 30, 45, 0.28), 0 1px 3px rgba(20, 30, 45, 0.2);
+}
+:host([data-layout="pill"]) .pc-pill { display: inline-flex; }
+.pc-pbtn {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
+  border: 0; background: transparent; cursor: pointer; text-decoration: none;
+}
+.pc-pbtn:hover { background: rgba(255, 255, 255, 0.14); }
+.pc-pnum { display: inline-flex; flex-direction: column; align-items: center; padding: 0 6px; line-height: 1.05; }
+.pc-pnum b { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.pc-pdraft { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.8; }
+
+/* ---------- Restore button (after dismissal) ---------- */
+.pc-restore {
+  position: fixed; z-index: 2147483000;
+  left: calc(var(--proposal-chrome-left, 12px) + env(safe-area-inset-left, 0px));
+  bottom: calc(var(--proposal-chrome-bottom, 12px) + env(safe-area-inset-bottom, 0px));
+  display: none; place-items: center; width: 30px; height: 30px; border-radius: 999px;
+  border: 0; cursor: pointer; background: var(--pc-bg); color: var(--pc-fg); opacity: 0.55;
+  box-shadow: 0 3px 10px rgba(20, 30, 45, 0.25);
+}
+.pc-restore:hover, .pc-restore:focus-visible { opacity: 1; }
+:host([data-layout="restore"]) .pc-restore { display: inline-grid; }
+
+/* ---------- Focus ---------- */
+a:focus-visible, button:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 1px; box-shadow: 0 0 0 4px var(--pc-focus); }
+.pc-restore:focus-visible { outline-offset: 2px; }
+
+@media print { .pc { display: none !important; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pc-link, .pc-btn, .pc-pbtn, .pc-restore { transition: background-color 120ms ease, opacity 120ms ease; }
+  .pc-pill { transition: padding 0.18s ease, opacity 0.18s ease; }
+}
+
+/* ---------- Pill: collapsed + typing states ---------- */
+:host([data-collapsed]) .pc-pill > :not(:first-child) { display: none; }
+:host([data-collapsed]) .pc-pill { padding: 3px; opacity: 0.86; }
+:host([data-collapsed]) .pc-pill:hover, :host([data-collapsed]) .pc-pill:focus-within { opacity: 1; }
+:host([data-layout="pill"][data-typing]) .pc-pill { display: none; }
+
+/* ---------- Pill: steps aside at the end of a page (data-at-end) ---------- */
+:host([data-layout="pill"][data-at-end]) .pc-pill { opacity: 0; pointer-events: none; transform: translateY(12px); }
+@media (prefers-reduced-motion: no-preference) { :host([data-layout="pill"]) .pc-pill { transition: padding 0.18s ease, opacity 0.18s ease, transform 0.18s ease; } }

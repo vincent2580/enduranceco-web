@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" width="520" height="120" role="img" aria-labelledby="t">
+  <title id="t">Endurance &amp; Co · Formación comercial (propuesta 05 · Oficio)</title>
+  <rect width="520" height="120" fill="#FAF8F4"/>
+  <g fill="none" stroke="#A8823A" stroke-width="2">
+    <path d="M24 16h64l8 8v72l-8 8H24l-8-8V24z"/>
+    <path d="M28 22h56l6 6v64l-6 6H28l-6-6V28z" stroke-width="0.8"/>
+  </g>
+  <text x="56" y="70" text-anchor="middle" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="30" fill="#2B2622">E<tspan font-style="italic" fill="#7A5E26">&amp;</tspan>C</text>
+  <text x="120" y="66" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="44" fill="#2B2622">Endurance <tspan font-style="italic" fill="#7A5E26">&amp;</tspan> Co</text>
+  <line x1="122" y1="84" x2="150" y2="84" stroke="#A8823A" stroke-width="1"/>
+  <text x="160" y="89" font-family="'Work Sans', 'Helvetica Neue', Arial, sans-serif" font-size="13" letter-spacing="3.2" fill="#5F574F">FORMACIÓN COMERCIAL</text>
+</svg>

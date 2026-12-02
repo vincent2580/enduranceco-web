@@ -1,0 +1,18 @@
+{
+  "chrome": {
+    "notice": "Prototipo para comentar · contenido en borrador",
+    "item": "Propuesta",
+    "all": "Todas las propuestas",
+    "pill_notice": "Prototipo",
+    "nav_label": "Propuestas de web",
+    "of": "de"
+  },
+  "proposals": [
+    { "n": 1, "slug": "p01-firma", "title": "Firma", "concept": "Oscura y precisa: una sola línea de energía recorre la página.", "tech": "HTML + CSS + JS", "look": "Oscuro · un color de señal · etiquetas mono", "nav": "Barra fija + índice de secciones", "inspired_by": "Estilo web corporativa oscura" },
+    { "n": 2, "slug": "p02-plataforma", "title": "Plataforma", "concept": "Clara e institucional: empieza preguntando quién eres.", "tech": "HTML + CSS + JS", "look": "Claro · tarjetas · bloques de color", "nav": "Menú superior con «Servicios» desplegable", "inspired_by": "Estilo institucional tipo revista" },
+    { "n": 3, "slug": "p03-sello", "title": "Sello", "concept": "Un emblema propio y capítulos sobre papel washi.", "tech": "HTML + CSS + JS", "look": "Papel washi · tinta · un acento rojo", "nav": "Raíl vertical con emblema y capítulos", "inspired_by": "Estilo emblema + editorial" },
+    { "n": 4, "slug": "p04-constancia", "title": "Constancia", "concept": "Energía y tipografía grande, con los colores del dossier.", "tech": "HTML + CSS + JS", "look": "Azul marino + naranja · tipografía enorme", "nav": "Barra superior + botón fijo «Pide un taller»", "inspired_by": "Continuidad con el dossier impreso" },
+    { "n": 5, "slug": "p05-oficio", "title": "Oficio", "concept": "Consultoría tranquila y cuidada, con todo el detalle.", "tech": "HTML + CSS + JS", "look": "Piedra · tinta · latón · serif", "nav": "Cabecera mínima + menú a pantalla completa", "inspired_by": "Consultoría premium" },
+    { "n": 6, "slug": "p06-de-0-a-100", "title": "De 0 a 100", "concept": "Un recorrido: el contador sube de 0 a 100 mientras bajas.", "tech": "HTML + CSS + JS", "look": "Grafito + coral · números grandes", "nav": "Raíl de progreso 0→100 como menú", "inspired_by": "Recorrido de 0 a 100" }
+  ]
+}

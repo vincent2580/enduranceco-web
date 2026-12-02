@@ -76,6 +76,28 @@
     }
     .contact:hover, .contact:focus-visible { background: #2C3B5E; }
     .contact:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .topbar {
+      position: absolute;
+      top: 0; right: 0;
+      padding: 18px 20px;
+    }
+    .access {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      min-height: 44px;
+      border: 1.5px solid var(--navy);
+      border-radius: 999px;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: transparent;
+    }
+    .access svg { width: 18px; height: 18px; }
+    .access:hover, .access:focus-visible { background: var(--navy); color: #fff; }
+    .access:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
     footer {
       padding: 24px;
       text-align: center;
@@ -85,6 +107,12 @@
   </style>
 </head>
 <body>
+  <div class="topbar">
+    <a class="access" href="/propuestas/" aria-label="Acceso: zona privada">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="m16 7 3 3"/><path d="m19 4 2 2"/></svg>
+      <span>Acceso</span>
+    </a>
+  </div>
   <main>
     <div class="card">
       <svg class="mark" viewBox="0 0 72 72" role="img" aria-label="Endurance &amp; Co">

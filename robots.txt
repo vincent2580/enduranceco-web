@@ -1,2 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /propuestas/
+Disallow: /landing/
+Disallow: /shared/
+Disallow: /p01-firma/
+Disallow: /p02-plataforma/
+Disallow: /p03-sello/
+Disallow: /p04-constancia/
+Disallow: /p05-oficio/
+Disallow: /p06-de-0-a-100/

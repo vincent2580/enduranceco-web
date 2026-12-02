@@ -1,0 +1,1244 @@
+{
+ "title": "Dibujos, iconos y fuentes compartidos — Endurance & Co",
+ "generated": "2026-12-02T21:03:59Z",
+ "base": "paths are relative to this folder (shared/); from a page use /shared/<path>",
+ "sections": {
+  "brand": [],
+  "fonts": {
+   "css": [
+    {
+     "path": "fonts/fonts.css",
+     "bytes": 25209
+    }
+   ],
+   "families": [
+    {
+     "family": "DM Sans",
+     "files": [
+      {
+       "path": "fonts/dm-sans-latin-100-normal.woff2",
+       "bytes": 14220
+      },
+      {
+       "path": "fonts/dm-sans-latin-200-normal.woff2",
+       "bytes": 14476
+      },
+      {
+       "path": "fonts/dm-sans-latin-300-normal.woff2",
+       "bytes": 13708
+      },
+      {
+       "path": "fonts/dm-sans-latin-400-italic.woff2",
+       "bytes": 15140
+      },
+      {
+       "path": "fonts/dm-sans-latin-400-normal.woff2",
+       "bytes": 14200
+      },
+      {
+       "path": "fonts/dm-sans-latin-500-normal.woff2",
+       "bytes": 14304
+      },
+      {
+       "path": "fonts/dm-sans-latin-600-normal.woff2",
+       "bytes": 14144
+      },
+      {
+       "path": "fonts/dm-sans-latin-700-normal.woff2",
+       "bytes": 14348
+      },
+      {
+       "path": "fonts/dm-sans-latin-800-normal.woff2",
+       "bytes": 14404
+      },
+      {
+       "path": "fonts/dm-sans-latin-900-normal.woff2",
+       "bytes": 14232
+      }
+     ]
+    },
+    {
+     "family": "Figtree",
+     "files": [
+      {
+       "path": "fonts/figtree-latin-300-normal.woff2",
+       "bytes": 10696
+      },
+      {
+       "path": "fonts/figtree-latin-400-italic.woff2",
+       "bytes": 11872
+      },
+      {
+       "path": "fonts/figtree-latin-400-normal.woff2",
+       "bytes": 11384
+      },
+      {
+       "path": "fonts/figtree-latin-500-normal.woff2",
+       "bytes": 11432
+      },
+      {
+       "path": "fonts/figtree-latin-600-normal.woff2",
+       "bytes": 11544
+      },
+      {
+       "path": "fonts/figtree-latin-700-normal.woff2",
+       "bytes": 11376
+      },
+      {
+       "path": "fonts/figtree-latin-800-normal.woff2",
+       "bytes": 11392
+      },
+      {
+       "path": "fonts/figtree-latin-900-normal.woff2",
+       "bytes": 11024
+      }
+     ]
+    },
+    {
+     "family": "Fraunces",
+     "files": [
+      {
+       "path": "fonts/fraunces-latin-100-normal.woff2",
+       "bytes": 17316
+      },
+      {
+       "path": "fonts/fraunces-latin-200-normal.woff2",
+       "bytes": 17672
+      },
+      {
+       "path": "fonts/fraunces-latin-300-normal.woff2",
+       "bytes": 17928
+      },
+      {
+       "path": "fonts/fraunces-latin-400-italic.woff2",
+       "bytes": 22852
+      },
+      {
+       "path": "fonts/fraunces-latin-400-normal.woff2",
+       "bytes": 17968
+      },
+      {
+       "path": "fonts/fraunces-latin-500-normal.woff2",
+       "bytes": 18000
+      },
+      {
+       "path": "fonts/fraunces-latin-600-normal.woff2",
+       "bytes": 18096
+      },
+      {
+       "path": "fonts/fraunces-latin-700-normal.woff2",
+       "bytes": 18212
+      },
+      {
+       "path": "fonts/fraunces-latin-800-normal.woff2",
+       "bytes": 18224
+      },
+      {
+       "path": "fonts/fraunces-latin-900-normal.woff2",
+       "bytes": 18004
+      }
+     ]
+    },
+    {
+     "family": "Geist",
+     "files": [
+      {
+       "path": "fonts/Geist-Variable.woff2",
+       "bytes": 69652
+      }
+     ]
+    },
+    {
+     "family": "Geist Mono",
+     "files": [
+      {
+       "path": "fonts/GeistMono-Variable.woff2",
+       "bytes": 71368
+      }
+     ]
+    },
+    {
+     "family": "IBM Plex Mono",
+     "files": [
+      {
+       "path": "fonts/ibm-plex-mono-latin-100-normal.woff2",
+       "bytes": 14848
+      },
+      {
+       "path": "fonts/ibm-plex-mono-latin-200-normal.woff2",
+       "bytes": 14940
+      },
+      {
+       "path": "fonts/ibm-plex-mono-latin-300-normal.woff2",
+       "bytes": 14748
+      },
+      {
+       "path": "fonts/ibm-plex-mono-latin-400-italic.woff2",
+       "bytes": 16448
+      },
+      {
+       "path": "fonts/ibm-plex-mono-latin-400-normal.woff2",
+       "bytes": 14708
+      },
+      {
+       "path": "fonts/ibm-plex-mono-latin-500-normal.woff2",
+       "bytes": 14888
+      },
+      {
+       "path": "fonts/ibm-plex-mono-latin-600-normal.woff2",
+       "bytes": 15620
+      },
+      {
+       "path": "fonts/ibm-plex-mono-latin-700-normal.woff2",
+       "bytes": 14908
+      }
+     ]
+    },
+    {
+     "family": "IBM Plex Sans",
+     "files": [
+      {
+       "path": "fonts/ibm-plex-sans-latin-100-normal.woff2",
+       "bytes": 22568
+      },
+      {
+       "path": "fonts/ibm-plex-sans-latin-200-normal.woff2",
+       "bytes": 24536
+      },
+      {
+       "path": "fonts/ibm-plex-sans-latin-300-normal.woff2",
+       "bytes": 24288
+      },
+      {
+       "path": "fonts/ibm-plex-sans-latin-400-italic.woff2",
+       "bytes": 24356
+      },
+      {
+       "path": "fonts/ibm-plex-sans-latin-400-normal.woff2",
+       "bytes": 22588
+      },
+      {
+       "path": "fonts/ibm-plex-sans-latin-500-normal.woff2",
+       "bytes": 24184
+      },
+      {
+       "path": "fonts/ibm-plex-sans-latin-600-normal.woff2",
+       "bytes": 24252
+      },
+      {
+       "path": "fonts/ibm-plex-sans-latin-700-normal.woff2",
+       "bytes": 22832
+      }
+     ]
+    },
+    {
+     "family": "Instrument Sans",
+     "files": [
+      {
+       "path": "fonts/instrument-sans-latin-400-italic.woff2",
+       "bytes": 17748
+      },
+      {
+       "path": "fonts/instrument-sans-latin-400-normal.woff2",
+       "bytes": 16860
+      },
+      {
+       "path": "fonts/instrument-sans-latin-500-normal.woff2",
+       "bytes": 17232
+      },
+      {
+       "path": "fonts/instrument-sans-latin-600-normal.woff2",
+       "bytes": 17408
+      },
+      {
+       "path": "fonts/instrument-sans-latin-700-normal.woff2",
+       "bytes": 17012
+      }
+     ]
+    },
+    {
+     "family": "Instrument Serif",
+     "files": [
+      {
+       "path": "fonts/instrument-serif-latin-400-italic.woff2",
+       "bytes": 22128
+      },
+      {
+       "path": "fonts/instrument-serif-latin-400-normal.woff2",
+       "bytes": 21032
+      }
+     ]
+    },
+    {
+     "family": "Inter",
+     "files": [
+      {
+       "path": "fonts/inter-latin-100-normal.woff2",
+       "bytes": 23392
+      },
+      {
+       "path": "fonts/inter-latin-200-normal.woff2",
+       "bytes": 23920
+      },
+      {
+       "path": "fonts/inter-latin-300-normal.woff2",
+       "bytes": 23916
+      },
+      {
+       "path": "fonts/inter-latin-400-italic.woff2",
+       "bytes": 25040
+      },
+      {
+       "path": "fonts/inter-latin-400-normal.woff2",
+       "bytes": 23664
+      },
+      {
+       "path": "fonts/inter-latin-500-normal.woff2",
+       "bytes": 24272
+      },
+      {
+       "path": "fonts/inter-latin-600-normal.woff2",
+       "bytes": 24452
+      },
+      {
+       "path": "fonts/inter-latin-700-normal.woff2",
+       "bytes": 24356
+      },
+      {
+       "path": "fonts/inter-latin-800-normal.woff2",
+       "bytes": 24400
+      },
+      {
+       "path": "fonts/inter-latin-900-normal.woff2",
+       "bytes": 23900
+      }
+     ]
+    },
+    {
+     "family": "JetBrains Mono",
+     "files": [
+      {
+       "path": "fonts/jetbrains-mono-latin-100-normal.woff2",
+       "bytes": 21276
+      },
+      {
+       "path": "fonts/jetbrains-mono-latin-200-normal.woff2",
+       "bytes": 21888
+      },
+      {
+       "path": "fonts/jetbrains-mono-latin-300-normal.woff2",
+       "bytes": 21956
+      },
+      {
+       "path": "fonts/jetbrains-mono-latin-400-italic.woff2",
+       "bytes": 22228
+      },
+      {
+       "path": "fonts/jetbrains-mono-latin-400-normal.woff2",
+       "bytes": 21168
+      },
+      {
+       "path": "fonts/jetbrains-mono-latin-500-normal.woff2",
+       "bytes": 21832
+      },
+      {
+       "path": "fonts/jetbrains-mono-latin-600-normal.woff2",
+       "bytes": 21860
+      },
+      {
+       "path": "fonts/jetbrains-mono-latin-700-normal.woff2",
+       "bytes": 21908
+      },
+      {
+       "path": "fonts/jetbrains-mono-latin-800-normal.woff2",
+       "bytes": 21236
+      }
+     ]
+    },
+    {
+     "family": "Literata",
+     "files": [
+      {
+       "path": "fonts/literata-latin-200-normal.woff2",
+       "bytes": 20340
+      },
+      {
+       "path": "fonts/literata-latin-300-normal.woff2",
+       "bytes": 21344
+      },
+      {
+       "path": "fonts/literata-latin-400-italic.woff2",
+       "bytes": 21148
+      },
+      {
+       "path": "fonts/literata-latin-400-normal.woff2",
+       "bytes": 20420
+      },
+      {
+       "path": "fonts/literata-latin-500-normal.woff2",
+       "bytes": 21712
+      },
+      {
+       "path": "fonts/literata-latin-600-normal.woff2",
+       "bytes": 21860
+      },
+      {
+       "path": "fonts/literata-latin-700-normal.woff2",
+       "bytes": 22004
+      },
+      {
+       "path": "fonts/literata-latin-800-normal.woff2",
+       "bytes": 22256
+      },
+      {
+       "path": "fonts/literata-latin-900-normal.woff2",
+       "bytes": 21124
+      }
+     ]
+    },
+    {
+     "family": "Manrope",
+     "files": [
+      {
+       "path": "fonts/manrope-latin-200-normal.woff2",
+       "bytes": 13528
+      },
+      {
+       "path": "fonts/manrope-latin-300-normal.woff2",
+       "bytes": 14160
+      },
+      {
+       "path": "fonts/manrope-latin-400-normal.woff2",
+       "bytes": 14108
+      },
+      {
+       "path": "fonts/manrope-latin-500-normal.woff2",
+       "bytes": 14044
+      },
+      {
+       "path": "fonts/manrope-latin-600-normal.woff2",
+       "bytes": 14172
+      },
+      {
+       "path": "fonts/manrope-latin-700-normal.woff2",
+       "bytes": 14212
+      },
+      {
+       "path": "fonts/manrope-latin-800-normal.woff2",
+       "bytes": 13648
+      }
+     ]
+    },
+    {
+     "family": "Newsreader",
+     "files": [
+      {
+       "path": "fonts/newsreader-latin-200-normal.woff2",
+       "bytes": 22400
+      },
+      {
+       "path": "fonts/newsreader-latin-300-normal.woff2",
+       "bytes": 22976
+      },
+      {
+       "path": "fonts/newsreader-latin-400-italic.woff2",
+       "bytes": 24340
+      },
+      {
+       "path": "fonts/newsreader-latin-400-normal.woff2",
+       "bytes": 22480
+      },
+      {
+       "path": "fonts/newsreader-latin-500-normal.woff2",
+       "bytes": 23624
+      },
+      {
+       "path": "fonts/newsreader-latin-600-normal.woff2",
+       "bytes": 23876
+      },
+      {
+       "path": "fonts/newsreader-latin-700-normal.woff2",
+       "bytes": 23796
+      },
+      {
+       "path": "fonts/newsreader-latin-800-normal.woff2",
+       "bytes": 23504
+      }
+     ]
+    },
+    {
+     "family": "Onest",
+     "files": [
+      {
+       "path": "fonts/onest-latin-100-normal.woff2",
+       "bytes": 14660
+      },
+      {
+       "path": "fonts/onest-latin-200-normal.woff2",
+       "bytes": 15104
+      },
+      {
+       "path": "fonts/onest-latin-300-normal.woff2",
+       "bytes": 15152
+      },
+      {
+       "path": "fonts/onest-latin-400-normal.woff2",
+       "bytes": 14748
+      },
+      {
+       "path": "fonts/onest-latin-500-normal.woff2",
+       "bytes": 15348
+      },
+      {
+       "path": "fonts/onest-latin-600-normal.woff2",
+       "bytes": 15412
+      },
+      {
+       "path": "fonts/onest-latin-700-normal.woff2",
+       "bytes": 15488
+      },
+      {
+       "path": "fonts/onest-latin-800-normal.woff2",
+       "bytes": 15316
+      },
+      {
+       "path": "fonts/onest-latin-900-normal.woff2",
+       "bytes": 14788
+      }
+     ]
+    },
+    {
+     "family": "Outfit",
+     "files": [
+      {
+       "path": "fonts/outfit-latin-100-normal.woff2",
+       "bytes": 13184
+      },
+      {
+       "path": "fonts/outfit-latin-200-normal.woff2",
+       "bytes": 13956
+      },
+      {
+       "path": "fonts/outfit-latin-300-normal.woff2",
+       "bytes": 13956
+      },
+      {
+       "path": "fonts/outfit-latin-400-normal.woff2",
+       "bytes": 14032
+      },
+      {
+       "path": "fonts/outfit-latin-500-normal.woff2",
+       "bytes": 13528
+      },
+      {
+       "path": "fonts/outfit-latin-600-normal.woff2",
+       "bytes": 14140
+      },
+      {
+       "path": "fonts/outfit-latin-700-normal.woff2",
+       "bytes": 14060
+      },
+      {
+       "path": "fonts/outfit-latin-800-normal.woff2",
+       "bytes": 14048
+      },
+      {
+       "path": "fonts/outfit-latin-900-normal.woff2",
+       "bytes": 13500
+      }
+     ]
+    },
+    {
+     "family": "Playfair Display",
+     "files": [
+      {
+       "path": "fonts/playfair-display-latin-400-italic.woff2",
+       "bytes": 21884
+      },
+      {
+       "path": "fonts/playfair-display-latin-400-normal.woff2",
+       "bytes": 21856
+      },
+      {
+       "path": "fonts/playfair-display-latin-500-normal.woff2",
+       "bytes": 23048
+      },
+      {
+       "path": "fonts/playfair-display-latin-600-normal.woff2",
+       "bytes": 23228
+      },
+      {
+       "path": "fonts/playfair-display-latin-700-normal.woff2",
+       "bytes": 23224
+      },
+      {
+       "path": "fonts/playfair-display-latin-800-normal.woff2",
+       "bytes": 23272
+      },
+      {
+       "path": "fonts/playfair-display-latin-900-normal.woff2",
+       "bytes": 22372
+      }
+     ]
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "files": [
+      {
+       "path": "fonts/plus-jakarta-sans-latin-200-normal.woff2",
+       "bytes": 11836
+      },
+      {
+       "path": "fonts/plus-jakarta-sans-latin-300-normal.woff2",
+       "bytes": 12200
+      },
+      {
+       "path": "fonts/plus-jakarta-sans-latin-400-italic.woff2",
+       "bytes": 12592
+      },
+      {
+       "path": "fonts/plus-jakarta-sans-latin-400-normal.woff2",
+       "bytes": 11816
+      },
+      {
+       "path": "fonts/plus-jakarta-sans-latin-500-normal.woff2",
+       "bytes": 12312
+      },
+      {
+       "path": "fonts/plus-jakarta-sans-latin-600-normal.woff2",
+       "bytes": 12188
+      },
+      {
+       "path": "fonts/plus-jakarta-sans-latin-700-normal.woff2",
+       "bytes": 12244
+      },
+      {
+       "path": "fonts/plus-jakarta-sans-latin-800-normal.woff2",
+       "bytes": 11896
+      }
+     ]
+    },
+    {
+     "family": "Source Serif 4",
+     "files": [
+      {
+       "path": "fonts/source-serif-4-latin-200-normal.woff2",
+       "bytes": 19696
+      },
+      {
+       "path": "fonts/source-serif-4-latin-300-normal.woff2",
+       "bytes": 21068
+      },
+      {
+       "path": "fonts/source-serif-4-latin-400-italic.woff2",
+       "bytes": 20092
+      },
+      {
+       "path": "fonts/source-serif-4-latin-400-normal.woff2",
+       "bytes": 20088
+      },
+      {
+       "path": "fonts/source-serif-4-latin-500-normal.woff2",
+       "bytes": 21528
+      },
+      {
+       "path": "fonts/source-serif-4-latin-600-normal.woff2",
+       "bytes": 21532
+      },
+      {
+       "path": "fonts/source-serif-4-latin-700-normal.woff2",
+       "bytes": 21716
+      },
+      {
+       "path": "fonts/source-serif-4-latin-800-normal.woff2",
+       "bytes": 21572
+      },
+      {
+       "path": "fonts/source-serif-4-latin-900-normal.woff2",
+       "bytes": 20704
+      }
+     ]
+    },
+    {
+     "family": "Space Grotesk",
+     "files": [
+      {
+       "path": "fonts/space-grotesk-latin-300-normal.woff2",
+       "bytes": 12908
+      },
+      {
+       "path": "fonts/space-grotesk-latin-400-normal.woff2",
+       "bytes": 13388
+      },
+      {
+       "path": "fonts/space-grotesk-latin-500-normal.woff2",
+       "bytes": 13312
+      },
+      {
+       "path": "fonts/space-grotesk-latin-600-normal.woff2",
+       "bytes": 13284
+      },
+      {
+       "path": "fonts/space-grotesk-latin-700-normal.woff2",
+       "bytes": 12840
+      }
+     ]
+    },
+    {
+     "family": "Work Sans",
+     "files": [
+      {
+       "path": "fonts/work-sans-latin-100-normal.woff2",
+       "bytes": 19872
+      },
+      {
+       "path": "fonts/work-sans-latin-200-normal.woff2",
+       "bytes": 20692
+      },
+      {
+       "path": "fonts/work-sans-latin-300-normal.woff2",
+       "bytes": 20616
+      },
+      {
+       "path": "fonts/work-sans-latin-400-italic.woff2",
+       "bytes": 18996
+      },
+      {
+       "path": "fonts/work-sans-latin-400-normal.woff2",
+       "bytes": 19900
+      },
+      {
+       "path": "fonts/work-sans-latin-500-normal.woff2",
+       "bytes": 20840
+      },
+      {
+       "path": "fonts/work-sans-latin-600-normal.woff2",
+       "bytes": 20984
+      },
+      {
+       "path": "fonts/work-sans-latin-700-normal.woff2",
+       "bytes": 20840
+      },
+      {
+       "path": "fonts/work-sans-latin-800-normal.woff2",
+       "bytes": 21196
+      },
+      {
+       "path": "fonts/work-sans-latin-900-normal.woff2",
+       "bytes": 19588
+      }
+     ]
+    }
+   ],
+   "other": [
+    {
+     "path": "fonts/OFL.txt",
+     "bytes": 6643
+    }
+   ]
+  },
+  "icons": [
+   {
+    "name": "icons",
+    "folder": "icons",
+    "items": [
+     {
+      "name": "bolsa-empleo",
+      "glyph": {
+       "path": "icons/bolsa-empleo.svg",
+       "bytes": 7348
+      },
+      "badge_svg": {
+       "path": "icons/bolsa-empleo-badge.svg",
+       "bytes": 7430
+      },
+      "badge_png": {
+       "path": "icons/bolsa-empleo-badge.png",
+       "bytes": 9803,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "buena-racha",
+      "glyph": {
+       "path": "icons/buena-racha.svg",
+       "bytes": 16940
+      },
+      "badge_svg": {
+       "path": "icons/buena-racha-badge.svg",
+       "bytes": 17022
+      },
+      "badge_png": {
+       "path": "icons/buena-racha-badge.png",
+       "bytes": 12475,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "charla",
+      "glyph": {
+       "path": "icons/charla.svg",
+       "bytes": 12240
+      },
+      "badge_svg": {
+       "path": "icons/charla-badge.svg",
+       "bytes": 12322
+      },
+      "badge_png": {
+       "path": "icons/charla-badge.png",
+       "bytes": 11443,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "cierre",
+      "glyph": {
+       "path": "icons/cierre.svg",
+       "bytes": 28554
+      },
+      "badge_svg": {
+       "path": "icons/cierre-badge.svg",
+       "bytes": 28636
+      },
+      "badge_png": {
+       "path": "icons/cierre-badge.png",
+       "bytes": 14574,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "consultoria",
+      "glyph": {
+       "path": "icons/consultoria.svg",
+       "bytes": 12917
+      },
+      "badge_svg": {
+       "path": "icons/consultoria-badge.svg",
+       "bytes": 12999
+      },
+      "badge_png": {
+       "path": "icons/consultoria-badge.png",
+       "bytes": 12537,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "curso",
+      "glyph": {
+       "path": "icons/curso.svg",
+       "bytes": 7464
+      },
+      "badge_svg": {
+       "path": "icons/curso-badge.svg",
+       "bytes": 7546
+      },
+      "badge_png": {
+       "path": "icons/curso-badge.png",
+       "bytes": 9484,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "ebook",
+      "glyph": {
+       "path": "icons/ebook.svg",
+       "bytes": 11664
+      },
+      "badge_svg": {
+       "path": "icons/ebook-badge.svg",
+       "bytes": 11746
+      },
+      "badge_png": {
+       "path": "icons/ebook-badge.png",
+       "bytes": 10660,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "mala-racha",
+      "glyph": {
+       "path": "icons/mala-racha.svg",
+       "bytes": 12643
+      },
+      "badge_svg": {
+       "path": "icons/mala-racha-badge.svg",
+       "bytes": 12725
+      },
+      "badge_png": {
+       "path": "icons/mala-racha-badge.png",
+       "bytes": 11437,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "manager",
+      "glyph": {
+       "path": "icons/manager.svg",
+       "bytes": 24494
+      },
+      "badge_svg": {
+       "path": "icons/manager-badge.svg",
+       "bytes": 24576
+      },
+      "badge_png": {
+       "path": "icons/manager-badge.png",
+       "bytes": 13963,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "objeciones",
+      "glyph": {
+       "path": "icons/objeciones.svg",
+       "bytes": 19613
+      },
+      "badge_svg": {
+       "path": "icons/objeciones-badge.svg",
+       "bytes": 19695
+      },
+      "badge_png": {
+       "path": "icons/objeciones-badge.png",
+       "bytes": 12957,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "personalizado",
+      "glyph": {
+       "path": "icons/personalizado.svg",
+       "bytes": 23235
+      },
+      "badge_svg": {
+       "path": "icons/personalizado-badge.svg",
+       "bytes": 23317
+      },
+      "badge_png": {
+       "path": "icons/personalizado-badge.png",
+       "bytes": 15185,
+       "width": 256,
+       "height": 256
+      }
+     },
+     {
+      "name": "taller",
+      "glyph": {
+       "path": "icons/taller.svg",
+       "bytes": 16376
+      },
+      "badge_svg": {
+       "path": "icons/taller-badge.svg",
+       "bytes": 16458
+      },
+      "badge_png": {
+       "path": "icons/taller-badge.png",
+       "bytes": 11821,
+       "width": 256,
+       "height": 256
+      }
+     }
+    ]
+   }
+  ],
+  "images": [
+   {
+    "name": "consultoria",
+    "files": [
+     {
+      "path": "img/consultoria-1024.webp",
+      "bytes": 54842,
+      "width": 1024,
+      "height": 1024
+     },
+     {
+      "path": "img/consultoria.webp",
+      "bytes": 54842,
+      "width": 1024,
+      "height": 1024
+     },
+     {
+      "path": "img/consultoria-640.webp",
+      "bytes": 28834,
+      "width": 640,
+      "height": 640
+     }
+    ],
+    "size": "1024×1024"
+   },
+   {
+    "name": "consultoria-line",
+    "files": [
+     {
+      "path": "img/consultoria-line.png",
+      "bytes": 97624,
+      "width": 1024,
+      "height": 1024
+     }
+    ],
+    "size": "1024×1024"
+   },
+   {
+    "name": "ebook",
+    "files": [
+     {
+      "path": "img/ebook-1024.webp",
+      "bytes": 54630,
+      "width": 1024,
+      "height": 1024
+     },
+     {
+      "path": "img/ebook.webp",
+      "bytes": 54630,
+      "width": 1024,
+      "height": 1024
+     },
+     {
+      "path": "img/ebook-640.webp",
+      "bytes": 28590,
+      "width": 640,
+      "height": 640
+     }
+    ],
+    "size": "1024×1024"
+   },
+   {
+    "name": "ebook-line",
+    "files": [
+     {
+      "path": "img/ebook-line.png",
+      "bytes": 85923,
+      "width": 1024,
+      "height": 1024
+     }
+    ],
+    "size": "1024×1024"
+   },
+   {
+    "name": "escalera",
+    "files": [
+     {
+      "path": "img/escalera-1024.webp",
+      "bytes": 26442,
+      "width": 1024,
+      "height": 1024
+     },
+     {
+      "path": "img/escalera.webp",
+      "bytes": 26442,
+      "width": 1024,
+      "height": 1024
+     },
+     {
+      "path": "img/escalera-640.webp",
+      "bytes": 14408,
+      "width": 640,
+      "height": 640
+     }
+    ],
+    "size": "1024×1024"
+   },
+   {
+    "name": "escalera-line",
+    "files": [
+     {
+      "path": "img/escalera-line.png",
+      "bytes": 43993,
+      "width": 1024,
+      "height": 1024
+     }
+    ],
+    "size": "1024×1024"
+   },
+   {
+    "name": "hero-taller",
+    "files": [
+     {
+      "path": "img/hero-taller.webp",
+      "bytes": 85574,
+      "width": 1536,
+      "height": 1024
+     },
+     {
+      "path": "img/hero-taller-1024.webp",
+      "bytes": 48414,
+      "width": 1024,
+      "height": 683
+     },
+     {
+      "path": "img/hero-taller-640.webp",
+      "bytes": 23412,
+      "width": 640,
+      "height": 427
+     }
+    ],
+    "size": "1536×1024"
+   },
+   {
+    "name": "hero-taller-line",
+    "files": [
+     {
+      "path": "img/hero-taller-line.png",
+      "bytes": 146106,
+      "width": 1536,
+      "height": 1024
+     }
+    ],
+    "size": "1536×1024"
+   },
+   {
+    "name": "hero-taller-portrait",
+    "files": [
+     {
+      "path": "img/hero-taller-portrait-1024.webp",
+      "bytes": 79024,
+      "width": 1024,
+      "height": 1536
+     },
+     {
+      "path": "img/hero-taller-portrait.webp",
+      "bytes": 79024,
+      "width": 1024,
+      "height": 1536
+     },
+     {
+      "path": "img/hero-taller-portrait-640.webp",
+      "bytes": 42098,
+      "width": 640,
+      "height": 960
+     }
+    ],
+    "size": "1024×1536"
+   },
+   {
+    "name": "hero-taller-portrait-line",
+    "files": [
+     {
+      "path": "img/hero-taller-portrait-line.png",
+      "bytes": 125988,
+      "width": 1024,
+      "height": 1536
+     }
+    ],
+    "size": "1024×1536"
+   },
+   {
+    "name": "roleplay",
+    "files": [
+     {
+      "path": "img/roleplay-1024.webp",
+      "bytes": 56098,
+      "width": 1024,
+      "height": 1024
+     },
+     {
+      "path": "img/roleplay.webp",
+      "bytes": 56098,
+      "width": 1024,
+      "height": 1024
+     },
+     {
+      "path": "img/roleplay-640.webp",
+      "bytes": 30036,
+      "width": 640,
+      "height": 640
+     }
+    ],
+    "size": "1024×1024"
+   },
+   {
+    "name": "roleplay-line",
+    "files": [
+     {
+      "path": "img/roleplay-line.png",
+      "bytes": 100273,
+      "width": 1024,
+      "height": 1024
+     }
+    ],
+    "size": "1024×1024"
+   },
+   {
+    "name": "seminario",
+    "files": [
+     {
+      "path": "img/seminario.webp",
+      "bytes": 96478,
+      "width": 1536,
+      "height": 1024
+     },
+     {
+      "path": "img/seminario-1024.webp",
+      "bytes": 54218,
+      "width": 1024,
+      "height": 683
+     },
+     {
+      "path": "img/seminario-640.webp",
+      "bytes": 26244,
+      "width": 640,
+      "height": 427
+     }
+    ],
+    "size": "1536×1024"
+   },
+   {
+    "name": "seminario-line",
+    "files": [
+     {
+      "path": "img/seminario-line.png",
+      "bytes": 170286,
+      "width": 1536,
+      "height": 1024
+     }
+    ],
+    "size": "1536×1024"
+   }
+  ],
+  "chrome": [
+   {
+    "path": "chrome/chrome.css",
+    "bytes": 5632
+   },
+   {
+    "path": "chrome/chrome.js",
+    "bytes": 19673
+   },
+   {
+    "path": "chrome/origen.js",
+    "bytes": 2078
+   }
+  ],
+  "data": [
+   {
+    "path": "data/content.js",
+    "bytes": 41509
+   },
+   {
+    "path": "data/content.json",
+    "bytes": 41348
+   },
+   {
+    "path": "data/proposals.json",
+    "bytes": 2081
+   }
+  ]
+ },
+ "counts": {
+  "brand": 0,
+  "fonts": 153,
+  "icons": 1,
+  "images": 14,
+  "chrome": 3,
+  "data": 3
+ },
+ "missing": []
+}

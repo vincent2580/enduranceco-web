@@ -1,0 +1,12 @@
+/* Endurance & Co review page — small overrides on top of the skill's landing.css (kept by --keep-assets). */
+/* Copy-only shortlist: no e-mail button (the owners paste the list into the chat). */
+#email-list { display: none !important; }
+/* Identidades links (added by the snippet at the end of landing.js). */
+.hero .cta { flex-wrap: wrap; }
+.btn.ident-cta { background: var(--color-accent); color: var(--color-accent-on, #fff); border-color: var(--color-accent); }
+.btn.ident-cta:hover { background: var(--color-accent-700); border-color: var(--color-accent-700); }
+.ident-note { margin: 1.25rem 0 0; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-md); background: var(--sand); color: var(--ink); max-width: 46rem; }
+.ident-note a { font-weight: 700; color: var(--color-accent-text, #9C5427); }
+.top-nav a.ident-nav { color: var(--color-accent-text, #9C5427); }
+.compare td, .compare th { vertical-align: top; }
