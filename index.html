@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endurance &amp; Co · Próximamente</title>
+  <meta name="description" content="Endurance &amp; Co. Estamos preparando nuestra web. Contacto: info@enduranceco.es">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1F2A44">
+  <meta property="og:title" content="Endurance &amp; Co">
+  <meta property="og:description" content="Estamos preparando nuestra web. Contacto: info@enduranceco.es">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --navy: #1F2A44;
+      --orange: #F28C28;
+      --cream: #F7F4EE;
+      --ink: #1A1A1A;
+      --grey: #5B6170;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+    .card { max-width: 560px; width: 100%; text-align: center; }
+    .mark { width: 72px; height: 72px; margin: 0 auto 32px; display: block; }
+    h1 {
+      color: var(--navy);
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .rule {
+      width: 56px; height: 4px; border-radius: 2px;
+      background: var(--orange);
+      margin: 24px auto;
+    }
+    .soon {
+      color: var(--navy);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    p.lead {
+      margin-top: 16px;
+      color: var(--grey);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    .contact {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .contact:hover, .contact:focus-visible { background: #2C3B5E; }
+    .contact:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    footer {
+      padding: 24px;
+      text-align: center;
+      color: var(--grey);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <svg class="mark" viewBox="0 0 72 72" role="img" aria-label="Endurance &amp; Co">
+        <rect width="72" height="72" rx="16" fill="#1F2A44"/>
+        <text x="36" y="45" text-anchor="middle" fill="#F7F4EE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800">E&amp;</text>
+        <rect x="22" y="53" width="28" height="3" rx="1.5" fill="#F28C28"/>
+      </svg>
+      <h1>Endurance &amp; Co</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="soon">Próximamente</div>
+      <p class="lead">Estamos preparando nuestra web.</p>
+      <a class="contact" href="mailto:info@enduranceco.es">info@enduranceco.es</a>
+    </div>
+  </main>
+  <footer>© 2026 Endurance &amp; Co</footer>
+</body>
+</html>
