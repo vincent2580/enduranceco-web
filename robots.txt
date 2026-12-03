@@ -9,3 +9,9 @@ Disallow: /p03-sello/
 Disallow: /p04-constancia/
 Disallow: /p05-oficio/
 Disallow: /p06-de-0-a-100/
+Disallow: /ronda-2/
+Disallow: /logos/
+Disallow: /r2-1-constancia-claro/
+Disallow: /r2-2-constancia-oscuro/
+Disallow: /r2-3-recorrido-claro/
+Disallow: /r2-4-recorrido-oscuro/

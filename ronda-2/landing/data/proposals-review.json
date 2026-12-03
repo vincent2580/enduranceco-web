@@ -1,0 +1,64 @@
+{
+  "chrome": {
+    "notice": "Prototipo para comentar · contenido en borrador",
+    "item": "Variante",
+    "all": "Ronda 2",
+    "pill_notice": "Prototipo",
+    "nav_label": "Ronda 2 de la web",
+    "of": "de"
+  },
+  "proposals": [
+    {
+      "n": 1,
+      "slug": "r2-1-constancia-claro",
+      "title": "Constancia · claro",
+      "concept": "Distribución de Constancia sobre fondo blanco, con franjas oscuras.",
+      "tech": "Blanco + franjas medianoche · acento cian",
+      "look": "Blanco + franjas medianoche · acento cian",
+      "nav": "Barra superior + línea de pulso numerada a la derecha",
+      "distribucion": "Constancia: titulares grandes, bloques con energía y botón «Pide un taller» siempre a mano",
+      "fondo": "Blanco, con franjas medianoche intercaladas",
+      "navegacion": "Barra superior + línea de pulso a la derecha con paradas 01–10 (clic para saltar); en el móvil, una línea fina de progreso",
+      "detalle": "El pulso late en cada sección y acaba en un círculo en Contacto; el interruptor «mala / buena racha» pasa a Talleres"
+    },
+    {
+      "n": 2,
+      "slug": "r2-2-constancia-oscuro",
+      "title": "Constancia · oscuro",
+      "concept": "Distribución de Constancia sobre fondo medianoche, con franjas claras.",
+      "tech": "Medianoche + franjas blancas · acento cian",
+      "look": "Medianoche + franjas blancas · acento cian",
+      "nav": "Barra superior + línea de pulso numerada a la derecha",
+      "distribucion": "Constancia: titulares grandes, bloques con energía y botón «Pide un taller» siempre a mano",
+      "fondo": "Medianoche, con franjas blancas y gris niebla intercaladas",
+      "navegacion": "Barra superior + línea de pulso a la derecha con paradas 01–10 (clic para saltar); en el móvil, una línea fina de progreso",
+      "detalle": "El pulso late en cada sección y acaba en un círculo en Contacto; el interruptor «mala / buena racha» pasa a Talleres"
+    },
+    {
+      "n": 3,
+      "slug": "r2-3-recorrido-claro",
+      "title": "De 0 a 100 · claro",
+      "concept": "El recorrido de 0 a 100 sobre fondo blanco, con franjas oscuras.",
+      "tech": "Blanco + franjas medianoche · contador cian",
+      "look": "Blanco + franjas medianoche · contador cian",
+      "nav": "Raíl de pulso 0→100 a la derecha",
+      "distribucion": "De 0 a 100: la página se recorre por etapas, como un viaje de 0 a 100",
+      "fondo": "Blanco, con franjas medianoche intercaladas",
+      "navegacion": "Raíl de pulso 0→100 a la derecha con contador (clic para saltar); en el móvil, barra inferior de progreso",
+      "detalle": "Un contador sube de 0 a 100 mientras bajas; cada etapa late al llegar y Contacto es la meta"
+    },
+    {
+      "n": 4,
+      "slug": "r2-4-recorrido-oscuro",
+      "title": "De 0 a 100 · oscuro",
+      "concept": "El recorrido de 0 a 100 sobre fondo medianoche, con franjas claras.",
+      "tech": "Medianoche + franjas blancas · contador cian",
+      "look": "Medianoche + franjas blancas · contador cian",
+      "nav": "Raíl de pulso 0→100 a la derecha",
+      "distribucion": "De 0 a 100: la página se recorre por etapas, como un viaje de 0 a 100",
+      "fondo": "Medianoche, con franjas blancas y gris niebla intercaladas",
+      "navegacion": "Raíl de pulso 0→100 a la derecha con contador (clic para saltar); en el móvil, barra inferior de progreso",
+      "detalle": "Un contador sube de 0 a 100 mientras bajas; cada etapa late al llegar y Contacto es la meta"
+    }
+  ]
+}
