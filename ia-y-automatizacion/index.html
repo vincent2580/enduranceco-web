@@ -32,13 +32,13 @@
   <a class="btn btn-primary btn-sm" href="/contacto/">¿Hablamos 15 minutos?</a>
   <details class="mnav"><summary class="menu-btn" aria-label="Menú"><span></span></summary><nav aria-label="Menú móvil"><a href="/talleres/">Formación</a><a href="/crm-a-medida/">CRM</a><a href="/ia-y-automatizacion/">IA y automatización</a><a href="/#quienes">Quiénes somos</a><a href="/contacto/">Contacto</a></nav></details>
 </div></header>
-<div class="ruler" aria-label="Regleta IA"><div class="ruler-in">
-  <p class="ruler-k"><b>0<em>/100</em></b><span>IA</span></p>
-  <div class="ruler-track" style="--fill:3%"><i class="ruler-fill"></i><ol><li class="on now"><span>0</span><em class="t" style="font-style:normal">Qué hace</em></li><li class=""><span>25</span><em class="t" style="font-style:normal">Qué hace por tu equipo</em></li><li class=""><span>50</span><em class="t" style="font-style:normal">En el CRM</em></li><li class=""><span>75</span><em class="t" style="font-style:normal">Qué es real</em></li><li class=""><span>100</span><em class="t" style="font-style:normal">Hablamos</em></li></ol></div>
-</div></div>
+<nav class="ruler" aria-label="Recorrido de la página: IA" data-ruler><div class="ruler-in">
+  <p class="ruler-k"><b><span data-rnum>0</span><em>/100</em></b><span class="ruler-now" data-rnow aria-live="polite">IA y automatización</span></p>
+  <div class="ruler-track"><i class="ruler-line" aria-hidden="true"></i><i class="ruler-fill" aria-hidden="true"></i><span class="ruler-prow" aria-hidden="true"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z"/><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z"/><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z"/></svg></span><ol><li class="first on" style="--p:0"><a href="#inicio" data-target="inicio" data-p="0" data-sub="IA y automatización" aria-current="step"><span class="rn">0</span><span class="rl">Qué hace</span></a></li><li class="" style="--p:25"><a href="#como" data-target="como" data-p="25" data-sub="Qué hace por tu equipo"><span class="rn">25</span><span class="rl">Para tu equipo</span></a></li><li class="" style="--p:50"><a href="#en-el-crm" data-target="en-el-crm" data-p="50" data-sub="Cuatro ayudas"><span class="rn">50</span><span class="rl">En el CRM</span></a></li><li class="" style="--p:75"><a href="#real" data-target="real" data-p="75" data-sub="Sin humo"><span class="rn">75</span><span class="rl">Qué es real</span></a></li><li class="last" style="--p:100"><a href="#hablamos" data-target="hablamos" data-p="100" data-sub="¿Lo vemos con tu equipo?"><span class="rn">100</span><span class="rl">Hablamos</span></a></li></ol></div>
+</div></nav>
 <main id="main">
 <!-- ============================================================ 0 · Qué hace (franja oscura: alterna claro/oscuro) -->
-<section class="phero dark ai-hero" aria-labelledby="a-h">
+<section class="phero dark ai-hero" id="inicio" aria-labelledby="a-h">
   <div class="wrap phero-in wide">
     <div>
       <p class="crumb"><a href="/">Inicio</a> / IA y automatización</p>
@@ -49,56 +49,65 @@
       <ul class="chips"><li class="chip"><i></i>Nada sale sin tu clic</li><li class="chip"><i></i>Con «Deshacer»</li><li class="chip"><i></i>Tú decides</li></ul>
     </div>
     <div>
-      <div class="stage-box">
-        <svg class="j-svg" viewBox="0 0 1000 640" role="img" aria-label="Esquema: los contactos entran por los canales, se identifican, se automatizan, se optimizan, el sistema escala y todo queda bajo control.">
-          <defs>
-            <linearGradient id="g-best" gradientUnits="userSpaceOnUse" x1="680" y1="0" x2="820" y2="0"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#3FD0FF" /></linearGradient>
-            <pattern id="p-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dot" /></pattern>
-            <g id="core-shape"><rect x="520" y="172" width="160" height="56" rx="12" /><rect x="520" y="292" width="160" height="56" rx="12" /><rect x="520" y="412" width="160" height="56" rx="12" /><rect x="820" y="280" width="150" height="80" rx="14" /></g>
-          </defs>
-          <rect x="0" y="0" width="1000" height="640" fill="url(#p-dots)" opacity=".6" />
-          <g><use href="#core-shape" class="ghost" transform="translate(44 -40)" /><use href="#core-shape" class="ghost" transform="translate(22 -20)" /><text x="872" y="226" class="lbl lbl-ghost">+ equipos · canales · mercados</text></g>
-          <g>
-            <g class="ch" transform="translate(30 150)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">WhatsApp</text></g>
-            <g class="ch" transform="translate(30 250)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Correo</text></g>
-            <g class="ch" transform="translate(30 350)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Web</text></g>
-            <g class="ch" transform="translate(30 450)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Llamada</text></g>
-            <text x="100" y="128" class="cap" text-anchor="middle">Entran contactos</text>
-          </g>
-          <g>
-            <rect x="380" y="150" width="20" height="340" rx="6" class="gate" />
-            <path d="M372 150 h-10 v18 M372 490 h-10 v-18 M408 150 h10 v18 M408 490 h10 v-18" class="gate-br" />
-            <text x="390" y="128" class="cap cap-data" text-anchor="middle">Identificar</text>
-            <g class="tag" transform="translate(406 160)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Empresa · urgente</text></g>
-            <g class="tag" transform="translate(406 280)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Particular · precio</text></g>
-            <g class="tag" transform="translate(406 400)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Renovación</text></g>
-          </g>
-          <g>
-            <path d="M400 200 H520 M400 320 H520 M400 440 H520" class="lane" />
-            <g class="node" transform="translate(520 172)"><rect width="160" height="56" rx="12" /><path d="M18 22 h16 v10 h-9 l-5 4 v-4 h-2 z" class="ico" /><text x="44" y="33" class="lbl">Respuesta sugerida</text></g>
-            <g class="node" transform="translate(520 292)"><rect width="160" height="56" rx="12" /><path d="M18 20 h16 v16 h-16 z M22 28 l3 3 l6 -7" class="ico" /><text x="44" y="33" class="lbl">Próxima tarea</text></g>
-            <g class="node" transform="translate(520 412)"><rect width="160" height="56" rx="12" /><path d="M26 18 c-5 0 -7 4 -7 9 v5 l-2 3 h18 l-2 -3 v-5 c0 -5 -2 -9 -7 -9 z M24 38 h4" class="ico" /><text x="44" y="33" class="lbl">Aviso al equipo</text></g>
-            <g transform="translate(600 120)"><g class="gear-r"><circle r="12" class="gear-c" /><path d="M0 -18 V-13 M0 13 V18 M-18 0 H-13 M13 0 H18 M-12.7 -12.7 L-9.2 -9.2 M9.2 9.2 L12.7 12.7 M-12.7 12.7 L-9.2 9.2 M9.2 -9.2 L12.7 -12.7" class="gear-t" /></g></g>
-            <text x="600" y="92" class="cap cap-data" text-anchor="middle">Automatizar</text>
-          </g>
-          <g>
-            <path d="M680 200 C 750 200, 760 300, 820 312" class="edge e-top" />
-            <path d="M680 320 C 740 320, 770 320, 820 320" class="edge e-best" />
-            <path d="M680 440 C 750 440, 760 340, 820 328" class="edge e-bot" />
-            <g class="close" transform="translate(820 280)"><rect width="150" height="80" rx="14" /><text x="75" y="35" text-anchor="middle" class="lbl lbl-strong">Cierre</text><text x="75" y="58" text-anchor="middle" class="tg tg-muted">y siguiente paso</text></g>
-            <g transform="translate(830 400)"><path d="M0 60 L26 52 L52 56 L78 36 L104 30 L130 10" class="spark-l" /><text x="0" y="84" class="tg tg-muted">Optimizar · ejemplo</text></g>
-          </g>
-          <g>
-            <rect x="12" y="20" width="976" height="600" rx="20" class="frame" />
-            <text x="40" y="58" class="lbl lbl-strong">Panel de control</text>
-            <g class="st" transform="translate(440 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Identificado</text></g>
-            <g class="st" transform="translate(576 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Automatizado</text></g>
-            <g class="st" transform="translate(712 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Optimizado</text></g>
-            <g class="st" transform="translate(848 38)"><rect width="120" height="28" rx="14" /><text x="60" y="19" text-anchor="middle" class="tg">✓ Escalable</text></g>
-            <text x="500" y="600" text-anchor="middle" class="cap">Controlar todo: cada contacto, cada tarea y cada resultado en un mismo sitio</text>
-          </g>
-        </svg>
-      </div>
+      <div class="stage-box j-stage ia-echo" data-stage="0" data-echo><svg class="j-svg" viewBox="0 0 1000 640" role="img" aria-labelledby="ia-svg-t">
+              <title id="ia-svg-t">Esquema: los contactos entran por los canales, se identifican, se automatizan, se optimizan, el sistema escala y todo queda bajo control.</title>
+              <defs>
+                <linearGradient id="g-best" gradientUnits="userSpaceOnUse" x1="680" y1="0" x2="820" y2="0"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#3FD0FF" /></linearGradient>
+                <pattern id="p-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dot" /></pattern>
+                <g id="core-shape">
+                  <rect x="520" y="172" width="160" height="56" rx="12" /><rect x="520" y="292" width="160" height="56" rx="12" /><rect x="520" y="412" width="160" height="56" rx="12" /><rect x="820" y="280" width="150" height="80" rx="14" />
+                </g>
+              </defs>
+              <rect x="0" y="0" width="1000" height="640" fill="url(#p-dots)" class="j-dots" />
+              <g class="l-scale">
+                <use href="#core-shape" class="ghost g2" transform="translate(44 -40)" />
+                <use href="#core-shape" class="ghost g1" transform="translate(22 -20)" />
+                <text x="872" y="226" class="lbl lbl-ghost" data-short="+ equipos">+ equipos · canales · mercados</text>
+              </g>
+              <g class="l-channels">
+                <g class="ch" transform="translate(30 150)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">WhatsApp</text></g>
+                <g class="ch" transform="translate(30 250)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Correo</text></g>
+                <g class="ch" transform="translate(30 350)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Web</text></g>
+                <g class="ch" transform="translate(30 450)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Llamada</text></g>
+                <text x="100" y="128" class="cap" text-anchor="middle">Entran contactos</text>
+              </g>
+              <g class="l-ident">
+                <rect x="380" y="150" width="20" height="340" rx="6" class="gate" />
+                <path d="M372 150 h-10 v18 M372 490 h-10 v-18 M408 150 h10 v18 M408 490 h10 v-18" class="gate-br" />
+                <text x="390" y="128" class="cap cap-data" text-anchor="middle">Identificar</text>
+                <g class="tag" transform="translate(406 160)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Empresa · urgente</text></g>
+                <g class="tag" transform="translate(406 280)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Particular · precio</text></g>
+                <g class="tag" transform="translate(406 400)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Renovación</text></g>
+              </g>
+              <g class="l-auto">
+                <path d="M400 200 H520 M400 320 H520 M400 440 H520" class="lane" />
+                <g class="node" transform="translate(520 172)"><rect width="160" height="56" rx="12" /><path d="M18 22 h16 v10 h-9 l-5 4 v-4 h-2 z" class="ico" /><text x="44" y="33" class="lbl" data-short="Respuesta">Respuesta sugerida</text></g>
+                <g class="node" transform="translate(520 292)"><rect width="160" height="56" rx="12" /><path d="M18 20 h16 v16 h-16 z M22 28 l3 3 l6 -7" class="ico" /><text x="44" y="33" class="lbl" data-short="Tarea">Próxima tarea</text></g>
+                <g class="node" transform="translate(520 412)"><rect width="160" height="56" rx="12" /><path d="M26 18 c-5 0 -7 4 -7 9 v5 l-2 3 h18 l-2 -3 v-5 c0 -5 -2 -9 -7 -9 z M24 38 h4" class="ico" /><text x="44" y="33" class="lbl" data-short="Aviso">Aviso al equipo</text></g>
+                <g class="gear" transform="translate(600 120)"><g class="gear-r"><circle r="12" class="gear-c" /><path d="M0 -18 V-13 M0 13 V18 M-18 0 H-13 M13 0 H18 M-12.7 -12.7 L-9.2 -9.2 M9.2 9.2 L12.7 12.7 M-12.7 12.7 L-9.2 9.2 M9.2 -9.2 L12.7 -12.7" class="gear-t" /></g></g>
+                <text x="600" y="92" class="cap cap-data" text-anchor="middle">Automatizar</text>
+              </g>
+              <g class="l-opt">
+                <path d="M680 200 C 750 200, 760 300, 820 312" class="edge e-top" />
+                <path d="M680 320 C 740 320, 770 320, 820 320" class="edge e-best" />
+                <path d="M680 440 C 750 440, 760 340, 820 328" class="edge e-bot" />
+                <g class="close" transform="translate(820 280)"><rect width="150" height="80" rx="14" /><text x="75" y="35" text-anchor="middle" class="lbl lbl-strong">Cierre</text><text x="75" y="58" text-anchor="middle" class="tg tg-muted">y siguiente paso</text></g>
+                <g class="spark" transform="translate(830 400)">
+                  <path d="M0 60 L26 52 L52 56 L78 36 L104 30 L130 10" class="spark-l" />
+                  <text x="0" y="84" class="tg tg-muted">Optimizar · ejemplo</text>
+                </g>
+              </g>
+              <g class="l-ctrl">
+                <rect x="12" y="20" width="976" height="600" rx="20" class="frame" />
+                <text x="40" y="58" class="lbl lbl-strong">Panel de control</text>
+                <text x="210" y="58" class="tg tg-muted">ejemplo</text>
+                <g class="st" transform="translate(440 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Identificado</text></g>
+                <g class="st" transform="translate(576 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Automatizado</text></g>
+                <g class="st" transform="translate(712 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Optimizado</text></g>
+                <g class="st" transform="translate(848 38)"><rect width="120" height="28" rx="14" /><text x="60" y="19" text-anchor="middle" class="tg">✓ Escalable</text></g>
+                <text x="500" y="600" text-anchor="middle" class="cap">Controlar todo: cada contacto, cada tarea y cada resultado en un mismo sitio</text>
+              </g>
+            </svg></div>
       <p class="shot-cap" style="color:var(--mid-muted);margin-top:10px"><span>Identificar · automatizar · optimizar · escalar · controlar</span><span>esquema</span></p>
     </div>
   </div>
@@ -128,20 +137,7 @@
       <div><p class="eyebrow"><span class="num">50</span>· En el CRM</p><h2 class="h2" id="ec-h">Cuatro ayudas. Ninguna decide por ti.</h2></div>
       <p class="lead">La IA prepara; el comercial decide. Lo verás con tu propio proceso en la demo.</p>
     </div>
-    <div class="aihelp">
-      <article class="card ah">
-        <div class="teaser"><svg viewBox="0 0 400 180" aria-hidden="true"><rect x="40" y="30" width="200" height="40" rx="14" fill="#1A2439" /><rect x="56" y="46" width="140" height="8" rx="4" fill="#3A4862" /><rect x="150" y="84" width="210" height="58" rx="14" fill="rgba(107,79,216,.28)" stroke="rgba(170,150,255,.6)" stroke-dasharray="5 5" /><rect x="168" y="100" width="150" height="8" rx="4" fill="rgba(200,190,255,.55)" /><rect x="168" y="116" width="100" height="8" rx="4" fill="rgba(200,190,255,.35)" /><circle cx="360" cy="84" r="9" fill="#3FD0FF" /></svg><span class="lbl">respuesta sugerida</span></div>
-        <span class="chip chip-ai">01 · Sugerencias</span><h3>Contestar antes y mejor.</h3><p>Cuando un cliente pregunta, el comercial tiene una respuesta propuesta a mano. La revisa, la ajusta si quiere y la envía él.</p></article>
-      <article class="card ah">
-        <div class="teaser"><svg viewBox="0 0 400 180" aria-hidden="true"><g fill="#1A2439"><rect x="40" y="40" width="70" height="26" rx="6" /><rect x="118" y="40" width="70" height="26" rx="6" /><rect x="196" y="40" width="70" height="26" rx="6" /></g><rect x="274" y="40" width="86" height="26" rx="6" fill="#3FD0FF" /><rect x="40" y="92" width="320" height="46" rx="12" fill="#131C2E" stroke="#3FD0FF" stroke-width="1.5" /><rect x="58" y="110" width="180" height="9" rx="4" fill="#3A4862" /><rect x="268" y="104" width="76" height="22" rx="11" fill="#3FD0FF" /></svg><span class="lbl">próxima tarea</span></div>
-        <span class="chip chip-ai">02 · Automatizaciones</span><h3>Lo repetitivo, preparado.</h3><p>Tareas, recordatorios y avisos al equipo, listos para confirmar. Cada comercial sabe qué toca ahora y qué viene después.</p></article>
-      <article class="card ah">
-        <div class="teaser"><svg viewBox="0 0 400 180" aria-hidden="true"><g fill="none" stroke="#3FD0FF" stroke-width="2" stroke-linecap="round"><path d="M60 60 C 130 60, 150 92, 210 92" /><path d="M60 92 H 210" /><path d="M60 124 C 130 124, 150 92, 210 92" /></g><g fill="#0B1220" stroke="#3FD0FF" stroke-width="2"><circle cx="60" cy="60" r="7" /><circle cx="60" cy="92" r="7" /><circle cx="60" cy="124" r="7" /></g><rect x="222" y="70" width="140" height="44" rx="12" fill="#fff" /><rect x="238" y="86" width="80" height="10" rx="5" fill="#C9D3DF" /><circle cx="346" cy="92" r="7" fill="#22A06B" /></svg><span class="lbl">cambios con tu «sí»</span></div>
-        <span class="chip chip-ai">03 · Dirección</span><h3>Pedir cambios sin esperar a nadie.</h3><p>Dirección pide mejoras en el CRM como se las pediría a una persona. Nada cambia sin su «sí», y todo se puede deshacer.</p></article>
-      <article class="card ah">
-        <div class="teaser"><svg viewBox="0 0 400 180" aria-hidden="true"><path d="M40 140 H 360" stroke="#2B3852" stroke-width="2" /><path d="M40 120 L 100 110 L 150 116 L 200 92" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" /><path d="M200 92 L 250 70 L 300 62 L 360 40" fill="none" stroke="#3FD0FF" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" /><path d="M200 92 L 250 52 L 300 36 L 360 18 L 360 62 L 300 88 L 250 92 Z" fill="rgba(63,208,255,.14)" /><circle cx="200" cy="92" r="6" fill="#3FD0FF" /></svg><span class="lbl">¿y si…?</span></div>
-        <span class="chip chip-ai">04 · Simulaciones</span><h3>Ver el efecto antes de prometer.</h3><p>Escenarios orientativos para decidir con datos: qué opción encaja mejor a cada cliente y hacia dónde va el trimestre.</p></article>
-    </div>
+    <div class="explorer" data-explorer><div class="ex-tabs" role="tablist" aria-label="Cuatro ayudas" aria-orientation="vertical" data-tabs><button class="ex-tab" type="button" role="tab" id="ayuda-t-sugerencias" aria-controls="ayuda-p-sugerencias" aria-selected="true" tabindex="0"><span class="ex-ico" aria-hidden="true"><b>01</b></span><span class="ex-t">Sugerencias</span><span class="ex-s">Contestar antes y mejor.</span></button><button class="ex-tab" type="button" role="tab" id="ayuda-t-automatizaciones" aria-controls="ayuda-p-automatizaciones" aria-selected="false" tabindex="-1"><span class="ex-ico" aria-hidden="true"><b>02</b></span><span class="ex-t">Automatizaciones</span><span class="ex-s">Lo repetitivo, preparado.</span></button><button class="ex-tab" type="button" role="tab" id="ayuda-t-direccion" aria-controls="ayuda-p-direccion" aria-selected="false" tabindex="-1"><span class="ex-ico" aria-hidden="true"><b>03</b></span><span class="ex-t">Dirección</span><span class="ex-s">Pedir cambios sin esperar a nadie.</span></button><button class="ex-tab" type="button" role="tab" id="ayuda-t-simulaciones" aria-controls="ayuda-p-simulaciones" aria-selected="false" tabindex="-1"><span class="ex-ico" aria-hidden="true"><b>04</b></span><span class="ex-t">Simulaciones</span><span class="ex-s">Ver el efecto antes de prometer.</span></button></div><div class="ex-panels"><div class="ex-panel" role="tabpanel" id="ayuda-p-sugerencias" aria-labelledby="ayuda-t-sugerencias"><div class="ex-vis"><div class="teaser" style="aspect-ratio:400/222;min-height:0"><svg viewBox="0 0 400 180" aria-hidden="true"><rect x="40" y="30" width="200" height="40" rx="14" fill="#1A2439" /><rect x="56" y="46" width="140" height="8" rx="4" fill="#3A4862" /><rect x="150" y="84" width="210" height="58" rx="14" fill="rgba(107,79,216,.28)" stroke="rgba(170,150,255,.6)" stroke-dasharray="5 5" /><rect x="168" y="100" width="150" height="8" rx="4" fill="rgba(200,190,255,.55)" /><rect x="168" y="116" width="100" height="8" rx="4" fill="rgba(200,190,255,.35)" /><circle cx="360" cy="84" r="9" fill="#3FD0FF" /></svg><span class="lbl">respuesta sugerida</span></div></div><p class="ex-k">01 · Sugerencias</p><h3>Contestar antes y mejor.</h3><p class="ex-lead">Cuando un cliente pregunta, el comercial tiene una respuesta propuesta a mano. La revisa, la ajusta si quiere y la envía él.</p><ul class="ticks"><li>Una respuesta propuesta en cada conversación.</li><li>Se distingue del chat: no tapa lo que escribes.</li><li>El comercial la revisa y la envía él.</li></ul></div><div class="ex-panel" role="tabpanel" id="ayuda-p-automatizaciones" aria-labelledby="ayuda-t-automatizaciones" hidden><div class="ex-vis"><div class="teaser" style="aspect-ratio:400/222;min-height:0"><svg viewBox="0 0 400 180" aria-hidden="true"><g fill="#1A2439"><rect x="40" y="40" width="70" height="26" rx="6" /><rect x="118" y="40" width="70" height="26" rx="6" /><rect x="196" y="40" width="70" height="26" rx="6" /></g><rect x="274" y="40" width="86" height="26" rx="6" fill="#3FD0FF" /><rect x="40" y="92" width="320" height="46" rx="12" fill="#131C2E" stroke="#3FD0FF" stroke-width="1.5" /><rect x="58" y="110" width="180" height="9" rx="4" fill="#3A4862" /><rect x="268" y="104" width="76" height="22" rx="11" fill="#3FD0FF" /></svg><span class="lbl">próxima tarea</span></div></div><p class="ex-k">02 · Automatizaciones</p><h3>Lo repetitivo, preparado.</h3><p class="ex-lead">Tareas, recordatorios y avisos al equipo, listos para confirmar. Cada comercial sabe qué toca ahora y qué viene después.</p><ul class="ticks"><li>Tareas y recordatorios, preparados.</li><li>Avisos al equipo cuando algo se para.</li><li>Todo se confirma con un clic.</li></ul></div><div class="ex-panel" role="tabpanel" id="ayuda-p-direccion" aria-labelledby="ayuda-t-direccion" hidden><div class="ex-vis"><div class="teaser" style="aspect-ratio:400/222;min-height:0"><svg viewBox="0 0 400 180" aria-hidden="true"><g fill="none" stroke="#3FD0FF" stroke-width="2" stroke-linecap="round"><path d="M60 60 C 130 60, 150 92, 210 92" /><path d="M60 92 H 210" /><path d="M60 124 C 130 124, 150 92, 210 92" /></g><g fill="#0B1220" stroke="#3FD0FF" stroke-width="2"><circle cx="60" cy="60" r="7" /><circle cx="60" cy="92" r="7" /><circle cx="60" cy="124" r="7" /></g><rect x="222" y="70" width="140" height="44" rx="12" fill="#fff" /><rect x="238" y="86" width="80" height="10" rx="5" fill="#C9D3DF" /><circle cx="346" cy="92" r="7" fill="#22A06B" /></svg><span class="lbl">cambios con tu «sí»</span></div></div><p class="ex-k">03 · Dirección</p><h3>Pedir cambios sin esperar a nadie.</h3><p class="ex-lead">Dirección pide mejoras en el CRM como se las pediría a una persona. Nada cambia sin su «sí», y todo se puede deshacer.</p><ul class="ticks"><li>Mejoras pedidas con tus palabras.</li><li>Nada cambia sin tu «sí».</li><li>Cada cambio se puede deshacer.</li></ul></div><div class="ex-panel" role="tabpanel" id="ayuda-p-simulaciones" aria-labelledby="ayuda-t-simulaciones" hidden><div class="ex-vis"><div class="teaser" style="aspect-ratio:400/222;min-height:0"><svg viewBox="0 0 400 180" aria-hidden="true"><path d="M40 140 H 360" stroke="#2B3852" stroke-width="2" /><path d="M40 120 L 100 110 L 150 116 L 200 92" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" /><path d="M200 92 L 250 70 L 300 62 L 360 40" fill="none" stroke="#3FD0FF" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round" /><path d="M200 92 L 250 52 L 300 36 L 360 18 L 360 62 L 300 88 L 250 92 Z" fill="rgba(63,208,255,.14)" /><circle cx="200" cy="92" r="6" fill="#3FD0FF" /></svg><span class="lbl">¿y si…?</span></div></div><p class="ex-k">04 · Simulaciones</p><h3>Ver el efecto antes de prometer.</h3><p class="ex-lead">Escenarios orientativos para decidir con datos: qué opción encaja mejor a cada cliente y hacia dónde va el trimestre.</p><ul class="ticks"><li>Escenarios orientativos, no promesas.</li><li>Comparar opciones para cada cliente.</li><li>Ver hacia dónde va el trimestre.</li></ul></div></div></div>
   </div>
 </section>
 
@@ -161,7 +157,7 @@
 </section>
 
 <!-- ============================================================ 100 · Hablamos -->
-<section class="sec-tight dark cta-band" aria-labelledby="h-h">
+<section class="sec-tight dark cta-band" id="hablamos" aria-labelledby="h-h">
   <svg class="proa-bg" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg>
   <div class="wrap cta-in">
     <div><p class="eyebrow"><span class="num">100</span>· Built to endure.</p><h2 class="h2" id="h-h">¿Lo vemos con tu equipo?</h2><p class="lead">Una conversación con tu proceso comercial: identificar, automatizar, optimizar y escalar.</p></div>
