@@ -1,4 +1,4 @@
-Tipografías de enduranceco.es/final/ (alojadas en esta web, sin peticiones externas):
+Tipografías de enduranceco.es (alojadas en esta web, sin peticiones externas):
 - Outfit (500, 600, 800) — SIL Open Font License 1.1
 - Inter (400, 500, 600) — SIL Open Font License 1.1
 - Geist Mono (variable) — SIL Open Font License 1.1

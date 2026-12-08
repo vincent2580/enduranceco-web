@@ -1,132 +1,289 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Endurance &amp; Co · Próximamente</title>
-  <meta name="description" content="Endurance &amp; Co. Estamos preparando nuestra web. Contacto: info@enduranceco.es">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#1F2A44">
-  <meta property="og:title" content="Endurance &amp; Co">
-  <meta property="og:description" content="Estamos preparando nuestra web. Contacto: info@enduranceco.es">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <style>
-    :root {
-      --navy: #1F2A44;
-      --orange: #F28C28;
-      --cream: #F7F4EE;
-      --ink: #1A1A1A;
-      --grey: #5B6170;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--cream);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 24px;
-    }
-    .card { max-width: 560px; width: 100%; text-align: center; }
-    .mark { width: 72px; height: 72px; margin: 0 auto 32px; display: block; }
-    h1 {
-      color: var(--navy);
-      font-size: clamp(2.4rem, 7vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-    }
-    .rule {
-      width: 56px; height: 4px; border-radius: 2px;
-      background: var(--orange);
-      margin: 24px auto;
-    }
-    .soon {
-      color: var(--navy);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-    p.lead {
-      margin-top: 16px;
-      color: var(--grey);
-      font-size: 1.1rem;
-      line-height: 1.6;
-    }
-    .contact {
-      display: inline-block;
-      margin-top: 36px;
-      padding: 14px 26px;
-      border-radius: 999px;
-      background: var(--navy);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-    .contact:hover, .contact:focus-visible { background: #2C3B5E; }
-    .contact:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-    .topbar {
-      position: absolute;
-      top: 0; right: 0;
-      padding: 18px 20px;
-    }
-    .access {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      min-height: 44px;
-      border: 1.5px solid var(--navy);
-      border-radius: 999px;
-      color: var(--navy);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      background: transparent;
-    }
-    .access svg { width: 18px; height: 18px; }
-    .access:hover, .access:focus-visible { background: var(--navy); color: #fff; }
-    .access:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-    footer {
-      padding: 24px;
-      text-align: center;
-      color: var(--grey);
-      font-size: 0.85rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Endurance &amp; Co — Formación comercial · Rumbo al cierre.</title>
+<meta name="description" content="Talleres prácticos y consultoría para equipos comerciales, y un CRM a medida con IA. Madrid.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Endurance &amp; Co">
+<meta property="og:title" content="Endurance &amp; Co — Formación comercial · Rumbo al cierre.">
+<meta property="og:description" content="Talleres prácticos y consultoría para equipos comerciales, y un CRM a medida con IA. Madrid.">
+<meta property="og:url" content="https://enduranceco.es/">
+<meta property="og:image" content="https://enduranceco.es/shared/brand/og-proa.png">
+<meta property="og:locale" content="es_ES">
+<link rel="canonical" href="https://enduranceco.es/">
+<link rel="icon" href="/shared/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-  <div class="topbar">
-    <a class="access" href="/final/" aria-label="Acceso: zona privada">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="m16 7 3 3"/><path d="m19 4 2 2"/></svg>
-      <span>Acceso</span>
-    </a>
-  </div>
-  <main>
-    <div class="card">
-      <svg class="mark" viewBox="0 0 72 72" role="img" aria-label="Endurance &amp; Co">
-        <rect width="72" height="72" rx="16" fill="#1F2A44"/>
-        <text x="36" y="45" text-anchor="middle" fill="#F7F4EE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="800">E&amp;</text>
-        <rect x="22" y="53" width="28" height="3" rx="1.5" fill="#F28C28"/>
-      </svg>
-      <h1>Endurance &amp; Co</h1>
-      <div class="rule" aria-hidden="true"></div>
-      <div class="soon">Próximamente</div>
-      <p class="lead">Estamos preparando nuestra web.</p>
-      <a class="contact" href="mailto:info@enduranceco.es">info@enduranceco.es</a>
+<body class="p-index">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar"><div class="topbar-in">
+  <a class="brandlink" href="/" aria-label="Endurance &amp; Co, inicio">
+    <img class="lk-full" src="/shared/brand/proa-lockup-horizontal-light.svg" width="617" height="124" alt="Endurance &amp; Co · Formación comercial">
+    <img class="lk-mark" src="/shared/brand/proa-mark-midnight.svg" width="512" height="512" alt="Endurance &amp; Co">
+  </a>
+  <nav class="topnav" aria-label="Principal"><a href="/talleres/">Formación</a><a href="/crm-a-medida/">CRM</a><a href="/ia-y-automatizacion/">IA y automatización</a><a href="/#quienes">Quiénes somos</a><a href="/contacto/">Contacto</a></nav>
+  <a class="btn btn-primary btn-sm" href="/contacto/">¿Hablamos 15 minutos?</a>
+  <details class="mnav"><summary class="menu-btn" aria-label="Menú"><span></span></summary><nav aria-label="Menú móvil"><a href="/talleres/">Formación</a><a href="/crm-a-medida/">CRM</a><a href="/ia-y-automatizacion/">IA y automatización</a><a href="/#quienes">Quiénes somos</a><a href="/contacto/">Contacto</a></nav></details>
+</div></header>
+<div class="ruler" aria-label="Regleta De 0 a 100"><div class="ruler-in">
+  <p class="ruler-k"><b>0<em>/100</em></b><span>De 0 a 100: etapas de una venta</span></p>
+  <div class="ruler-track" style="--fill:3%"><i class="ruler-fill"></i><ol><li class="on now"><span>0</span><em class="t" style="font-style:normal">Mentalidad</em></li><li class=""><span>12</span><em class="t" style="font-style:normal">Prospección</em></li><li class=""><span>25</span><em class="t" style="font-style:normal">Cualificación</em></li><li class=""><span>37</span><em class="t" style="font-style:normal">Apertura</em></li><li class=""><span>50</span><em class="t" style="font-style:normal">Confianza</em></li><li class=""><span>62</span><em class="t" style="font-style:normal">Objeciones</em></li><li class=""><span>75</span><em class="t" style="font-style:normal">Negociación</em></li><li class=""><span>87</span><em class="t" style="font-style:normal">Cierre</em></li><li class=""><span>100</span><em class="t" style="font-style:normal">Seguimiento</em></li></ol></div>
+</div></div>
+<main id="main">
+<!-- ============================================================ 0 · hero (la presentación de Alejandro + /final/) -->
+<section class="hero" id="inicio" aria-labelledby="hero-t">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="num">00</span>· Formación comercial · Madrid</p>
+      <h1 class="h1" id="hero-t">Rumbo al cierre.</h1>
+      <p class="sub-slogan">La tranquilidad de hacer las cosas bien.</p>
+      <p class="lead">Talleres prácticos y consultoría para equipos comerciales de inmobiliarias, concesionarios, banca, seguros e inversión. Menos teoría y más práctica. Y, para que el método siga después del taller, un CRM a medida con IA.</p>
+      <div class="cycler" aria-hidden="true"><span class="cy-who">Endurance &amp; Co</span><span class="cy-window"><span class="cy-word" data-cy-word>talleres a dos voces</span></span></div>
+      <div class="hero-cta">
+        <a class="btn btn-primary shine" href="/contacto/">¿Hablamos 15 minutos? <span class="arr">→</span></a>
+        <a class="btn btn-line" href="/talleres/">Ver los talleres</a>
+      </div>
+      <ul class="chips"><li class="chip"><i></i>A dos voces</li><li class="chip"><i></i>Venta en directo</li><li class="chip"><i></i>En tu oficina</li><li class="chip"><i></i>De 8 a 20 comerciales</li></ul>
     </div>
-  </main>
-  <footer>© 2026 Endurance &amp; Co</footer>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="h-svg" viewBox="0 0 800 560">
+        <g><path class="hn-faint" d="M520 60 L610 110 L700 70 M610 110 L640 180 M560 470 L650 430 L730 490 M650 430 L700 360" />
+          <circle class="hn-dot-f" cx="520" cy="60" r="3.5" /><circle class="hn-dot-f" cx="700" cy="70" r="3.5" /><circle class="hn-dot-f" cx="610" cy="110" r="4" />
+          <circle class="hn-dot-f" cx="560" cy="470" r="3.5" /><circle class="hn-dot-f" cx="730" cy="490" r="3.5" /><circle class="hn-dot-f" cx="650" cy="430" r="4" /></g>
+        <path id="hl1" class="hl" d="M504 125 C 560 118, 600 150, 640 196 S 700 258, 724 262" />
+        <path id="hl2" class="hl" d="M504 265 C 560 262, 610 268, 650 266 S 700 264, 722 264" />
+        <path id="hl3" class="hl" d="M504 402 C 560 400, 600 370, 640 332 S 700 270, 724 266" />
+        <circle class="hn" cx="504" cy="125" r="6" /><circle class="hn" cx="640" cy="196" r="6" /><circle class="hn" cx="504" cy="265" r="6" />
+        <circle class="hn" cx="650" cy="266" r="6" /><circle class="hn" cx="504" cy="402" r="6" /><circle class="hn" cx="640" cy="332" r="6" />
+        <circle class="ht-ring" cx="740" cy="264" r="22" /><circle class="ht-core" cx="740" cy="264" r="9" />
+        <text class="ht-lbl" x="740" y="316" text-anchor="middle">CIERRE</text>
+        <circle class="sig" r="5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="indefinite"><mpath href="#hl1" /></animateMotion></circle>
+        <circle class="sig" r="5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="indefinite"><mpath href="#hl2" /></animateMotion></circle>
+        <circle class="sig" r="5"><animateMotion dur="2.6s" repeatCount="indefinite" begin="indefinite"><mpath href="#hl3" /></animateMotion></circle>
+        <g class="h-mark" transform="translate(-17.6 49.2) scale(0.9)">
+          <path class="pm" d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" />
+          <path class="pm" d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" />
+          <path class="pm" d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" />
+        </g>
+      </svg>
+      <figure class="peek peek-taller">
+        <div class="peek-bar"><i></i><i></i><i></i><span>Taller</span><em>a dos voces</em></div>
+        <div class="ill" style="background-image:url(/shared/img/hero-taller-1024.webp)"></div>
+        <figcaption><b>Uno vende, el otro hace de cliente.</b></figcaption>
+      </figure>
+      <figure class="peek peek-crm">
+        <div class="peek-bar"><i></i><i></i><i></i><span>CRM a medida</span><em>vista ilustrativa</em></div>
+        <div style="padding:10px"><div class="skel  sk-blur" role="img" aria-label="Silueta de interfaz (ilustrativa)"><div class="sk-rail"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sk-main"><div class="sk-stages"><b></b><b></b><b></b><b class="on"></b><b></b></div><div class="sk-next"><s></s><em></em></div><div class="sk-grid"><div class="sk-card"><s class="h"></s><s></s><s class="mid"></s><s class="short"></s></div><div class="sk-card"><s class="h"></s><div class="bar"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:84%"></i><i style="height:100%"></i></div></div><div class="sk-card sk-ai"><s class="h"></s><s></s><s class="mid"></s><div class="sk-dots"><i></i><i></i><i></i></div></div></div></div></div></div>
+      </figure>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>análisis</span><i></i><span class="o">optimización</span><i></i><span>endure</span><i></i><span class="o">fuerza</span><i></i><span>escalable</span><i></i>
+    <span>análisis</span><i></i><span class="o">optimización</span><i></i><span>endure</span><i></i><span class="o">fuerza</span><i></i><span>escalable</span><i></i>
+  </div></div>
+</section>
+
+<!-- ============================================================ ¿Quién eres? -->
+<section class="sec mist" id="para-quien" aria-labelledby="aud-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="num">01</span>· Para quién</p><h2 class="h2" id="aud-t">¿Quién eres?</h2></div>
+      <p class="lead">Elige tu perfil y te decimos por dónde empezar. Un recorrido corto, sin rodeos.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <span class="tab on" role="tab" aria-selected="true"><span class="ico" style="--i:url(/shared/icons/manager.svg)"></span>Director/a comercial</span>
+      <span class="tab" role="tab"><span class="ico" style="--i:url(/shared/icons/taller.svg)"></span>Comercial</span>
+      <span class="tab" role="tab"><span class="ico" style="--i:url(/shared/icons/bolsa-empleo.svg)"></span>RR. HH.</span>
+    </div>
+    <div class="aud">
+      <div class="card">
+        <p class="card-k">Te recomendamos</p>
+        <a class="rec" href="/talleres/#consultoria"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/consultoria.svg)"></span></span><span><small>De 3 a 5 días</small><b>Consultoría</b><p>De 3 a 5 días analizando tu proceso de venta para corregir errores y explotar los puntos fuertes.</p></span></a>
+        <a class="rec" href="/talleres/#tipos"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/personalizado.svg)"></span></span><span><small>Talleres</small><b>Personalizado</b><p>Lo preparamos con tu producto, tus objeciones y casos de tu sector: inmobiliaria, coches, banca…</p></span></a>
+        <a class="rec" href="/crm-a-medida/"><span class="ico-ring soft"><span class="ico" style="--i:url(/shared/icons/cierre.svg)"></span></span><span><small>Nuevo</small><b>CRM a medida</b><p>Tus fases de venta, tus perfiles y tus automatizaciones en un solo sitio.</p></span></a>
+      </div>
+      <div class="card">
+        <p class="card-k">Preguntas que nos hacemos</p>
+        <ul class="qlist">
+          <li>¿Cómo sabes que un comercial está realmente involucrado?</li>
+          <li>¿Por qué se queman los comerciales? ¿Qué mentalidad tienen?</li>
+          <li>¿Por qué no retienes a los comerciales y a los clientes?</li>
+          <li>¿Les ofreces a los comerciales un proyecto en el que tengan un objetivo?</li>
+        </ul>
+        <p class="q-foot">Las preguntas con las que empezamos cada consultoría y cada taller. <a class="link" href="/talleres/#consultoria">Ver la consultoría →</a></p>
+      </div>
+      <div class="card path">
+        <p class="card-k">Tu recorrido</p>
+        <ol>
+          <li><span class="n">1</span><div><b>15 minutos</b><em>Nos cuentas cómo vende tu equipo</em></div></li>
+          <li><span class="n">2</span><div><b>Consultoría</b><em>De 3 a 5 días con tu equipo</em></div></li>
+          <li><span class="n">3</span><div><b>Taller personalizado</b><em>Con tus casos y tus objeciones</em></div></li>
+          <li class="end"><span class="n">4</span><div><b>CRM a medida</b><em>El método, cada día</em></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Qué hacemos: tres puertas -->
+<section class="sec" id="servicios" aria-labelledby="srv-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="num">02</span>· Qué hacemos</p><h2 class="h2" id="srv-t">Formación, CRM e IA. Un mismo rumbo.</h2></div>
+      <p class="lead">Trabajamos con tu equipo, en tu oficina y con tus propios casos. Después, el CRM y la IA ayudan a que el método se quede.</p>
+    </div>
+    <div class="doors">
+      <a class="door door-form" href="/talleres/">
+        <div class="top"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/taller.svg)"></span></span><span class="chip"><i></i>Formación</span></div>
+        <h3>Talleres prácticos y consultoría</h3>
+        <p>Mala racha, buena racha o personalizado. Prácticos, a dos voces y con venta en directo. Y una consultoría de 3 a 5 días con tu equipo.</p>
+        <div class="mini-facts"><div><b>2,5 h</b><span>una mañana o una tarde</span></div><div><b>2</b><span>ponentes</span></div><div><b>4</b><span>dinámicas</span></div><div><b>8–20</b><span>comerciales</span></div></div>
+        <span class="link">Ver formación →</span>
+        <div class="ill" style="background-image:url(/shared/img/roleplay-1024.webp)" role="img" aria-label="Dibujo: dos comerciales practican una venta mientras un formador observa."></div>
+      </a>
+      <a class="door door-crm" href="/crm-a-medida/">
+        <div class="top"><span class="ico-ring soft"><span class="ico" style="--i:url(/shared/icons/cierre.svg)"></span></span><span class="chip"><i></i>CRM a medida</span></div>
+        <h3>Tu proceso, en un CRM</h3>
+        <p>Para vender a empresas, a particulares o a tu medida, con ediciones por tipo de negocio.</p>
+        <div class="shot" style="border:0"><div class="skel dark sk-blur" role="img" aria-label="Silueta de interfaz (ilustrativa)"><div class="sk-rail"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sk-main"><div class="sk-stages"><b></b><b></b><b></b><b class="on"></b><b></b></div><div class="sk-next"><s></s><em></em></div><div class="sk-grid"><div class="sk-card"><s class="h"></s><s></s><s class="mid"></s><s class="short"></s></div><div class="sk-card"><s class="h"></s><div class="bar"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:84%"></i><i style="height:100%"></i></div></div><div class="sk-card sk-ai"><s class="h"></s><s></s><s class="mid"></s><div class="sk-dots"><i></i><i></i><i></i></div></div></div></div></div></div>
+        <span class="link">Ver el CRM →</span>
+      </a>
+      <a class="door door-ai" href="/ia-y-automatizacion/">
+        <div class="top"><span class="ico-ring" style="background:var(--ai-soft);color:var(--ai)"><span class="ico" style="--i:url(/shared/icons/objeciones.svg)"></span></span><span class="chip chip-ai">IA y automatización</span></div>
+        <h3>La IA, dentro de tu método</h3>
+        <p>Sugerencias de respuesta, próxima tarea y automatizaciones. Nada sale sin tu clic.</p>
+        <div class="teaser" style="aspect-ratio:400/220;min-height:0;margin-top:auto"><svg viewBox="0 0 400 220" aria-hidden="true"><rect x="36" y="34" width="220" height="44" rx="14" fill="#1A2439" /><rect x="54" y="52" width="150" height="8" rx="4" fill="#3A4862" /><rect x="130" y="96" width="234" height="64" rx="14" fill="rgba(107,79,216,.28)" stroke="rgba(170,150,255,.6)" stroke-dasharray="5 5" /><rect x="150" y="114" width="160" height="8" rx="4" fill="rgba(200,190,255,.55)" /><rect x="150" y="132" width="110" height="8" rx="4" fill="rgba(200,190,255,.35)" /><circle cx="364" cy="96" r="9" fill="#3FD0FF" /><rect x="36" y="178" width="328" height="22" rx="11" fill="#131C2E" /></svg><span class="lbl">respuesta sugerida</span></div>
+        <span class="link">Ver IA y automatización →</span>
+      </a>
+      <div class="soon">
+        <div><div class="soon-h"><span class="chip chip-soon">Próximamente</span><b>Cursos, ebook y empleo</b></div>
+        <div class="soon-items"><span><span class="ico" style="--i:url(/shared/icons/curso.svg)"></span>Vendedor de 0 a 100</span><span><span class="ico" style="--i:url(/shared/icons/manager.svg)"></span>Manager de 0 a 100</span><span><span class="ico" style="--i:url(/shared/icons/ebook.svg)"></span>Ebook</span><span><span class="ico" style="--i:url(/shared/icons/bolsa-empleo.svg)"></span>Bolsa de empleo</span></div></div>
+        <div><a class="btn btn-line btn-sm" href="mailto:info@enduranceco.es?subject=Av%C3%ADsame%20cuando%20est%C3%A9%20listo%3A%20Cursos%20y%20ebook">Escríbenos y te avisamos <span class="arr">→</span></a>
+        <p class="wait-note" style="margin-top:10px">Todavía no están disponibles. Escríbenos y te avisamos cuando lo estén.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ De 0 a 100 + método ABC -->
+<section class="sec dark" id="metodo" aria-labelledby="met-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="num">03</span>· El método</p><h2 class="h2" id="met-t">De 0 a 100: etapas de una venta.</h2></div>
+      <p class="lead">Lo que entrenamos en los talleres, etapa por etapa. ABC: que el cierre sea el objetivo desde el primer momento.</p>
+    </div>
+    <ol class="journey">
+      <li><span class="dot">0</span><b>Mentalidad</b><p>Las herramientas y la mentalidad para ser exitoso en tu sector.</p></li>
+      <li><span class="dot">12</span><b>Prospección</b><p>Buscar a quién ofrecer, con método y constancia.</p></li>
+      <li><span class="dot">25</span><b>Cualificación</b><p>Saber pronto si un cliente va en serio o solo está mirando.</p></li>
+      <li><span class="dot">37</span><b>Apertura y presentación</b><p>Captar la atención del cliente desde el primer segundo.</p></li>
+      <li><span class="dot">50</span><b>Confianza y rapport</b><p>Ganarte la confianza del cliente escuchando de verdad.</p></li>
+      <li><span class="dot">62</span><b>Objeciones reales y falsas</b><p>Distinguir una objeción real de una excusa.</p></li>
+      <li><span class="dot">75</span><b>Negociación</b><p>Quitarle el riesgo al cliente sin regalar la venta.</p></li>
+      <li><span class="dot">87</span><b>Cierre</b><p>Cerrar sin presionar, en el momento más delicado.</p></li>
+      <li><span class="dot">100</span><b>Seguimiento y referidos</b><p>Que el cliente no se arrepienta y te recomiende.</p></li>
+    </ol>
+    <div class="abc">
+      <div class="abc-card"><span class="L">A</span><b>Presentación</b><p>Cómo presentar lo que vendes.</p></div>
+      <div class="abc-card"><span class="L">B</span><b>Servicio</b><p>Cómo atender al cliente para que vuelva.</p></div>
+      <div class="abc-card"><span class="L">C</span><b>Cierre</b><p>Cómo cerrar sin presionar.</p></div>
+      <div class="slogan-card"><q>Prepárate para el no. Gana el sí.</q><p><b>Puerto seguro:</b> llegar a un sí sincero, sin presionar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Talleres: racha -->
+<section class="sec" id="talleres" aria-labelledby="tal-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="num">04</span>· Talleres</p><h2 class="h2" id="tal-t">Talleres prácticos a dos voces.</h2></div>
+      <p class="lead">Una venta en directo entre los dos ponentes, dinámicas en las que participa todo el mundo y casos de tu sector.</p>
+    </div>
+    <div class="racha">
+      <div class="card racha-panel">
+        <div class="switch" role="tablist"><span class="on"><span class="ico" style="--i:url(/shared/icons/mala-racha.svg)"></span>Mala racha</span><span><span class="ico" style="--i:url(/shared/icons/buena-racha.svg)"></span>Buena racha</span><span><span class="ico" style="--i:url(/shared/icons/personalizado.svg)"></span>Personalizado</span></div>
+        <p class="racha-line">¿Ante un mes malo hay soluciones?</p>
+        <p style="color:var(--ink2)">Para cuando llegan varios «no» seguidos, baja la energía y se llama y se visita menos.</p>
+        <ul class="ticks"><li>El mejor vendedor es el que no necesita la venta.</li><li>Lo que más frena las ventas en tu oficina.</li><li>Una acción concreta para la semana siguiente.</li></ul>
+        <a class="link" href="/talleres/">Ver los tres talleres →</a>
+      </div>
+      <div class="racha-art" style="background-image:url(/shared/img/seminario-1024.webp)" role="img" aria-label="Dibujo: los dos socios dan una charla a un público.">
+        <span class="chip tag"><i></i>Charla de 1 a 2 horas · también disponible</span>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>2,5 h</b><span>una mañana o una tarde</span></div>
+      <div class="stat"><b>2 ponentes</b><span>uno vende, el otro hace de cliente</span></div>
+      <div class="stat"><b>4 dinámicas</b><span>propias: todo el mundo participa</span></div>
+      <div class="stat"><b>8–20</b><span>comerciales, en tu oficina</span></div>
+    </div>
+    <div class="dyn-mini">
+      <div><span class="dn">Dinámica propia</span><b>Carta náutica</b><p>Saber por dónde entrar con cada cliente.</p></div>
+      <div><span class="dn">Dinámica propia</span><b>Faro o niebla</b><p>Distinguir lo que frena de verdad una venta.</p></div>
+      <div><span class="dn">Dinámica propia</span><b>Mar de fondo</b><p>Leer cómo llega cada cliente y ajustar a tiempo.</p></div>
+      <div><span class="dn">Dinámica propia</span><b>Puerto seguro</b><p>Cerrar con un sí sincero, sin presionar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ Quiénes somos -->
+<section class="sec mist" id="quienes" aria-labelledby="qs-t">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow"><span class="num">05</span>· Quiénes somos</p><h2 class="h2" id="qs-t">Perseverantes y trabajadores.</h2></div>
+      <p class="lead">No venimos a decir que somos los mejores vendedores. Somos perseverantes y trabajadores: constancia, oficio y muchas horas de calle y de teléfono.</p>
+    </div>
+    <div class="team">
+      <article class="card person">
+        <div class="who"><span class="mono-av">VG</span><div><h3>Vincent Guacaran</h3><p class="role">Economista · 7 años de venta por teléfono y en persona</p></div></div>
+        <p>Asesor Financiero MiFID II. Vende inversión, hipotecas y renting de coches, y ha dirigido equipos comerciales en el sector de inversión.</p>
+        <ul><li>Dirigió dos equipos comerciales (unas 25 personas): selección y formación.</li><li>Coordinó un equipo de marketing de 9 personas.</li></ul>
+      </article>
+      <article class="card person">
+        <div class="who"><span class="mono-av">AM</span><div><h3>Alejandro Mendoza</h3><p class="role">Unos 5 años vendiendo por teléfono y en persona</p></div></div>
+        <p>Experiencia comercial en inversión, hipotecas y coches. Lleva al taller lo que funciona en la calle y al teléfono, con ejemplos reales.</p>
+        <ul><li>Coautor del método «Vendedor de 0 a 100».</li><li>Lleva al taller lo que funciona en la calle y al teléfono.</li></ul>
+      </article>
+      <article class="card shack">
+        <q>Nadie se queda atrás.</q>
+        <p>Como en la expedición de Shackleton (1914–1917): el Endurance quedó atrapado en el hielo y se hundió; los 28 hombres volvieron a casa.</p>
+        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg>
+      </article>
+    </div>
+    <div class="thoughts" id="pensamos">
+      <p class="thought">Muchas veces no existe una venta perdida. Puede que no te comprara el producto, pero sí te compró a ti.</p>
+      <p class="thought">Tú no evitas el conflicto en tu día a día; no es natural. ¿Por qué evitarlo con un cliente?</p>
+      <p class="thought">Lo único que podemos hacer es estar preparados para cuando la oportunidad se encuentre con nosotros.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CTA -->
+<section class="sec-tight dark cta-band" aria-labelledby="cta-t">
+  <svg class="proa-bg" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg>
+  <div class="wrap cta-in">
+    <div><p class="eyebrow">Equipos que no se rinden.</p><h2 class="h2" id="cta-t">¿Hablamos 15 minutos?</h2><p class="lead">Vamos a tu oficina en Madrid, con horario flexible. Escríbenos y te respondemos.</p></div>
+    <div class="cta-acts"><a class="btn btn-primary" href="/contacto/">Escríbenos <span class="arr">→</span></a><a class="cta-mail" href="mailto:info@enduranceco.es">o a <b>info@enduranceco.es</b></a></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-in">
+    <div><img class="foot-logo" src="/shared/brand/proa-lockup-slogan-light.svg" width="617" height="175" alt="Endurance &amp; Co · Formación comercial · Rumbo al cierre."></div>
+    <div><h4>Servicios</h4><ul><li><a href="/talleres/">Talleres y charla</a></li><li><a href="/talleres/#consultoria">Consultoría</a></li><li><a href="/crm-a-medida/">CRM a medida</a></li><li><a href="/ia-y-automatizacion/">IA y automatización</a></li></ul></div>
+    <div><h4>Endurance &amp; Co</h4><ul><li><a href="/#quienes">Quiénes somos</a></li><li><a href="/#pensamos">Lo que pensamos</a></li><li><a href="/contacto/">Contacto</a></li><li><a href="https://bitacora.enduranceco.es/">Acceso equipo</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/aviso-legal/">Aviso legal</a></li><li><a href="/privacidad/">Privacidad</a></li><li><a href="mailto:info@enduranceco.es">info@enduranceco.es · Madrid</a></li></ul></div>
+  </div>
+  <div class="foot-base"><span><b>Built to endure.</b> &nbsp;© 2026 Endurance &amp; Co</span></div>
+</div></footer>
+<script src="/assets/site.js"></script>
 </body>
 </html>
