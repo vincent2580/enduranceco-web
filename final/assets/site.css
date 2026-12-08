@@ -737,6 +737,7 @@ article.legal a { display: inline; padding: 0; border: 0; background: none; bord
 .legal-links a i { font-style: normal; color: var(--data); }
 
 /* ---------------------------------------------------------------- QA producción: móvil (≤ 64 px de hueco, sin desbordes) y contraste */
+.sig { opacity: 0; } .sig.on { opacity: 1; }
 .phero-in.wide { grid-template-columns: minmax(0, .86fr) minmax(0, 1.2fr); }
 .wrap.phero-in { padding-left: clamp(18px, 4vw, 40px); padding-right: clamp(18px, 4vw, 40px); }
 .type .n { color: #7A889C; }

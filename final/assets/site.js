@@ -18,6 +18,6 @@
   }
   document.querySelectorAll('.sig animateMotion').forEach(function (m, k) {
     if (still) { m.parentNode.style.opacity = 0; return; }
-    setTimeout(function () { try { m.beginElement(); } catch (e) {} }, 400 + k * 500);
+    setTimeout(function () { try { m.beginElement(); m.parentNode.classList.add('on'); } catch (e) {} }, 400 + k * 500);
   });
 })();
