@@ -7,6 +7,11 @@ Web de **Endurance & Co** (Vincent Guacaran y Alejandro Mendoza): formación com
 - Sin cookies, sin analítica, sin fuentes ni peticiones externas.
 - Correo: `info@enduranceco.es` (Zoho Mail, centro de datos UE).
 
+## Cómo se cambia (Smith, el Claude de Vincent y el de Alejandro)
+Nadie sube cambios directamente a `main`. Cada cambio va en su rama (`claude/…`, `smith/…`), se enseña en la rama `preview`
+(**https://preview.enduranceco.es**, marcada «VISTA PREVIA», sin indexar) y se publica con un pull request a `main` que fusiona
+una persona. Reglas para las IA: `CLAUDE.md` y `.claude/skills/enduranceco-web/SKILL.md`. Comprobación ligera: `python3 tools/web_check.py`.
+
 ## Estructura
 | Ruta | Qué es |
 |---|---|

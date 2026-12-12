@@ -1,0 +1,28 @@
+# Light check of the website (Vincent's rule: ship light). Runs on every pull request and on every push to `preview`.
+# What it checks: tools/web_check.py (broken internal links, external requests, /Users or /Volumes paths, secrets, lang="es").
+# Run it locally the same way:  python3 tools/web_check.py
+name: web-check
+
+on:
+  pull_request:
+  push:
+    branches: [preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: web_check
+        run: python3 tools/web_check.py .
