@@ -37,8 +37,8 @@ Plain static HTML/CSS/JS on **GitHub Pages from `main`** (folder root, domain `e
 - `404.html` also redirects old links (`/final/`, `/nueva/`, old proposals) to the root: keep its first `<script>`.
 - `CNAME` stays `enduranceco.es`. Do not touch `.nojekyll`.
 - Spanish of Spain on everything a visitor reads: tildes, «comillas latinas», «IA» (not «AI»), 24-h times, `1.000,50 €`.
-- No claims we cannot back: no «patentado», no invented numbers, results or clients, no competitor product names or their
-  wording (e.g. «Próxima tarea», «Add-ons», «Intégralo con lo que ya tienes»).
+- No claims we cannot back: no «patentado», no invented numbers, results or clients, no other companies' product names,
+  slogans or wording. **This repo is public** (and every file is served on enduranceco.es): no internal notes, prices, open questions.
 
 ## Checks
 `python3 tools/web_check.py` (stdlib, < 1 s): broken internal links/`src`, external requests in `<script src>`, `<link href>`,
