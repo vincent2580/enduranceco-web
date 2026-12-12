@@ -15,6 +15,4 @@ Disallow: /r2-1-constancia-claro/
 Disallow: /r2-2-constancia-oscuro/
 Disallow: /r2-3-recorrido-claro/
 Disallow: /r2-4-recorrido-oscuro/
-Disallow: /final/
-Disallow: /final-anterior/
 Disallow: /marca/
