@@ -53,7 +53,7 @@ Spanish of Spain for everything a visitor reads: tildes and ñ, «comillas latin
 - External requests of any kind (CDN, Google Fonts, analytics, maps/video embeds, pixels), cookies, `localStorage`.
 - Removing `noindex,nofollow` from pages (pre-launch decision; only on Vincent's/Alejandro's word).
 - «patentado» or other legal/marketing claims we cannot prove; invented numbers, clients, testimonials or results;
-  competitor names or their wording («Próxima tarea», «Add-ons», «Intégralo con lo que ya tienes»).
+  other companies' product names, slogans or wording.
 - Linking the private CRM or the Bitácora app beyond the existing footer link «Acceso equipo».
 - `/Users/…` or `/Volumes/…` paths, tokens or passwords in any file.
 
@@ -90,9 +90,7 @@ are not checked), external hosts in `<script src>`, request-making `<link href>`
 `@import`, `url(`; `/Users/` or `/Volumes/` in site files; AWS keys, `ghp_`/`github_pat_`, `sk-…`, private keys; missing
 `lang="es"` (staticrypt pages exempt). It does not check text, layout or JS behaviour - look at the page yourself.
 
-## Open questions for Alejandro (from round 3, 12 Dec 2026) - do not «fix» these without his answer
-1. Talleres: his note says «charla de 3 horas» and «1–2 días»; /talleres/ says 2,5 h, one morning or afternoon. Which is right?
-2. Is «1 to 100» (English) the final name? /talleres/ calls it «Charla de 1 a 2 horas».
-3. RR. HH. «Contrata los mejores comerciales» is shown as available; the old home said «Bolsa de empleo: próximamente». Available now?
-4. Ebook and Curso say «Gratuito» / «5 horas» but are «Próximamente»: drop that label once they exist.
-5. RR. HH. panel: his sentence with «capital humano patentado» was softened (kept in an HTML comment in `index.html`); restore only if he insists.
+## Open content questions
+They are tracked in the private Bitácora (Entregas, group «Web ronda 3 · 12 dic»), not here: this repo and every file in it are public.
+Before changing the talleres length, the «1 to 100» name, the RR. HH. panel text or the Ebook/Curso «Próximamente» labels, ask
+Vincent or Alejandro. Never write internal notes, prices, client names or open questions into this repo.

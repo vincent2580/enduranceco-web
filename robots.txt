@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /shared/
 Disallow: /marca/
+Disallow: /CLAUDE.md
+Disallow: /README.md
+Disallow: /tools/
+Disallow: /.claude/
