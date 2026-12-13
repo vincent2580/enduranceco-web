@@ -11,7 +11,7 @@ Static site (HTML + `assets/site.css` + `assets/site.js`, no framework, no build
 ## Map
 | Path | What |
 |---|---|
-| `index.html` | Home. Sections in order (ids): `#inicio` hero (headline = the slogan, still to be decided: the two inner `<span>` of `h1#hero-t`; rotating word = `data-cy-word`) · `#para-quien` 01 ¿Quién eres? (3 flip cards director/comercial/rrhh + panels `qe-p-*`) · `#servicios` 02 Qué hacemos (tabs Productos / Servicios (default) / Infraestructura with the illustrative CRM tour) · `#como-funciona` 03 nautical chart route · `#metodo` 04 El método (pinned, ship canvas; anchor `#metodo-objeciones`) · `#quienes` 05 Quiénes somos + `#pensamos` quotes · `#hablamos` CTA band. |
+| `index.html` | Home. Sections in order (ids): `#inicio` hero (headline = the slogan, still to be decided: the two inner `<span>` of `h1#hero-t`; rotating word = `data-cy-word`) · `#para-quien` 01 ¿Quién eres? (3 cards (hover = reveal) director/comercial/rrhh + panels `qe-p-*`) · `#servicios` 02 Qué hacemos (tabs Productos / Servicios (default) / Infraestructura with the illustrative CRM tour) · `#como-funciona` 03 nautical chart route · `#metodo` 04 El método (pinned, ship canvas; anchor `#metodo-objeciones`) · `#quienes` 05 Quiénes somos + `#pensamos` quotes · `#hablamos` CTA band. |
 | top «ruler» | `nav[data-ruler]` 0/100 sales stages; each `<li>` links a section id via `data-target`. Rename an id → update the ruler too. |
 | `talleres/` | Formación: `#tipos` (mala racha, buena racha, personalizado), `#dos-voces`, `#dinamicas`, `#se-lleva`, `#consultoria`, `#oficina` (also `#charla`). |
 | `crm-a-medida/` | `#versiones`, `#consigue`, `#perfiles`, `#cambia`, `#demo` |
@@ -20,7 +20,7 @@ Static site (HTML + `assets/site.css` + `assets/site.js`, no framework, no build
 | `aviso-legal/`, `privacidad/` | Legal pages (Spanish law wording: change only on Vincent's/Alejandro's request). |
 | `404.html` | Not-found page; its first `<script>` redirects old paths (`/final/`, `/nueva/`, `/p01…`, `/r2-…`, `/propuestas/`…) to the root. |
 | `assets/site.css` | All styles; tokens in `:root` at the top. Home-only rules are scoped by `body.p-index.r3`. |
-| `assets/site.js` | All behaviour (`FLIP_MODE` at the top: `'others'`/`'self'`). `?still=1` or reduced motion = static page. |
+| `assets/site.js` | All behaviour (`FLIP_MODE` at the top: `'reveal'` (default: image moves up, services show below) / `'self'` / `'others'` flips). `?still=1` or reduced motion = static page. |
 | `assets/fonts/` | The fonts the site uses (Outfit, Inter, Geist Mono) + `fonts.css`. |
 | `shared/img/` | Photos/illustrations as webp `-640`/`-1024` + `*-line.png` sources. `shared/brand/` logos (Proa mark, lockups, favicons, `og-proa.png`, `tokens.css`). `shared/icons/` line icons (+ `-badge`). `shared/logos/`, `shared/fonts/` (font library, not all used), `shared/data/` (old proposal data). |
 | `marca/`, `shared/index.html` | **staticrypt password pages** (brand sheet, asset index). `noindex`, disallowed in robots. Do not edit by hand. |
