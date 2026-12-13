@@ -1,6 +1,7 @@
 # Notes for AI agents working on enduranceco.es
 
 Full map and recipes: `.claude/skills/enduranceco-web/SKILL.md` — read it before any change.
+**Publishing (preview or live) = follow `.claude/skills/enduranceco-publicar/SKILL.md` step by step; never say «publicado» before `tools/preview_wait.py` / `tools/live_wait.py` print OK.**
 
 ## What this is
 The public website of Endurance & Co (Vincent Guacaran and Alejandro Mendoza): sales training, consulting, CRM a medida.
