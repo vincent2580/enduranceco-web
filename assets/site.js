@@ -2,8 +2,9 @@
    Basado en /assets/site.js (v2). ?still=1 o prefers-reduced-motion → html.still: todo visible, sin animaciones, sin fijar secciones. */
 (function () {
   'use strict';
-  // ¿Quién eres?: al pasar el cursor por una ficha, 'others' = se dan la vuelta las OTRAS dos (nota de Alejandro); 'self' = se da la vuelta la señalada.
-  var FLIP_MODE = 'others';
+  // ¿Quién eres?: al pasar el cursor por una ficha, 'reveal' = en la ficha señalada la imagen sube arriba y debajo aparece lo que ofrecemos (Vincent, 13 dic);
+  // 'self' = se da la vuelta la señalada; 'others' = se dan la vuelta las OTRAS dos (versión anterior).
+  var FLIP_MODE = 'reveal';
 
   var D = document, H = D.documentElement, W = window;
   var STILL = /[?&]still=1/.test(location.search);
@@ -78,7 +79,11 @@
       var tops = steps.map(function (s) { return s.el.getBoundingClientRect().top + W.scrollY; });
       var i = 0; for (var k = 0; k < tops.length; k++) if (tops[k] <= y) i = k;
       var pos = steps[i].p;
-      if (i < steps.length - 1) { var f = Math.max(0, Math.min(1, (y - tops[i]) / Math.max(1, tops[i + 1] - tops[i]))); pos = steps[i].p + f * (steps[i + 1].p - steps[i].p); }
+      if (i < steps.length - 1) {
+        // primer tramo: se mide desde donde está la línea con la página arriba del todo, así al cargar marca siempre 0 (antes salía 4)
+        var from = i === 0 ? Math.max(tops[0], y - W.scrollY) : tops[i];
+        var f = Math.max(0, Math.min(1, (y - from) / Math.max(1, tops[i + 1] - from))); pos = steps[i].p + f * (steps[i + 1].p - steps[i].p);
+      }
       if (bottom) { i = steps.length - 1; pos = 100; }
       if (lock !== null) { i = lock; pos = steps[lock].p; }
       return { i: i, pos: pos };
@@ -153,7 +158,7 @@
   // ------------------------------------------------------------------------------------------------ 01 · ¿Quién eres?: tres fichas (clic = elegir; ratón encima = giro)
   function quienEres() {
     var root = $('[data-qe]'); if (!root) return;
-    root.setAttribute('data-flip', FLIP_MODE === 'self' ? 'self' : 'others');
+    root.setAttribute('data-flip', /^(self|others|reveal)$/.test(FLIP_MODE) ? FLIP_MODE : 'reveal');
     var cards = $$('.qe-card', root);
     tabs(root);
     var canHover = !REDUCED && W.matchMedia && W.matchMedia('(hover: hover) and (pointer: fine)').matches;

@@ -15,7 +15,7 @@ una persona. Reglas para las IA: `CLAUDE.md` y `.claude/skills/enduranceco-web/S
 ## Estructura
 | Ruta | Qué es |
 |---|---|
-| `index.html`, `assets/` | Inicio (hero «Rumbo al cierre.», ¿Quién eres?, Qué hacemos, Cómo funciona, El método, Quiénes somos) |
+| `index.html`, `assets/` | Inicio (hero con el eslogan, pendiente de decidir; ¿Quién eres?, Qué hacemos, Cómo funciona, El método, Quiénes somos) |
 | `talleres/`, `crm-a-medida/`, `ia-y-automatizacion/`, `contacto/` | Páginas en profundidad |
 | `aviso-legal/`, `privacidad/` | Páginas legales |
 | `marca/` | Hoja de marca (protegida con código, `noindex`) |
@@ -24,3 +24,8 @@ una persona. Reglas para las IA: `CLAUDE.md` y `.claude/skills/enduranceco-web/S
 
 Las propuestas de diseño de diciembre de 2026 ya no están en la web pública: su historia (imágenes) está en la Bitácora,
 sección «Propuestas» y «Smith» (https://bitacora.enduranceco.es).
+
+## Eslogan
+El eslogan está **pendiente de decidir**. «Rumbo al cierre.» **ya no se usa** (en ningún texto, título ni logo): puede leerse
+como «cierre del negocio». Los logos `shared/brand/proa-lockup-slogan-*.svg` lo llevan todavía y no se usan; en el pie va el
+logo sin eslogan (`proa-lockup-horizontal-light.svg`).
