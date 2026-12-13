@@ -1163,8 +1163,8 @@ article.legal a:hover, article.legal a:focus-visible { color: var(--data-deep); 
 /* modo 'reveal' (FLIP_MODE en site.js): sin giro; en la ficha señalada la imagen sube a la parte de arriba y debajo salen los servicios */
 .qe[data-flip="reveal"] .qe-in { transform-style: flat; }
 .qe[data-flip="reveal"] .qe-img { transition: height .55s var(--ease-out); }
-.qe[data-flip="reveal"] .qe-img img { object-position: 50% 40%; }
-.qe[data-flip="reveal"] [data-k="comercial"] .qe-img img { object-position: 50% 28%; } .qe[data-flip="reveal"] [data-k="rrhh"] .qe-img img { object-position: 50% 12%; }
+.qe[data-flip="reveal"] .qe-img img { object-position: 50% 30%; }
+.qe[data-flip="reveal"] [data-k="comercial"] .qe-img img { object-position: 50% 60%; } .qe[data-flip="reveal"] [data-k="rrhh"] .qe-img img { object-position: 50% 12%; }
 .qe[data-flip="reveal"] .qe-cap, .qe[data-flip="reveal"] .qe-front::after { transition: opacity .3s; }
 .qe[data-flip="reveal"] .qe-back { transform: translateY(14px); top: 38%; border-radius: 0 0 22px 22px; border-width: 1px 0 0; border-color: var(--cyan);
   padding: 14px 16px 14px; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .35s, transform .5s var(--ease-out); }
