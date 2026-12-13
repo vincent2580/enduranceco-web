@@ -73,6 +73,7 @@ Spanish of Spain for everything a visitor reads: tildes and ñ, «comillas latin
 - **Local look:** `python3 -m http.server 8000` in the repo root → http://localhost:8000/ (root-absolute paths need a server).
 
 ## Flow (three AIs) - details in CLAUDE.md
+**To publish, follow the skill `enduranceco-publicar` (numbered steps, `tools/preview_wait.py` / `tools/live_wait.py`: never say «listo» before their OK).**
 1. `git fetch origin`; `gh pr list` / `git branch -r`: someone already on these files? Then do not touch them.
 2. `git switch -c claude/<topic> origin/main` (Smith: `smith/<topic>`). Small commits, Spanish or English messages.
 3. `python3 tools/web_check.py` → must print `web_check: OK`.
