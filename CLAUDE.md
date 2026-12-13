@@ -39,6 +39,8 @@ Plain static HTML/CSS/JS on **GitHub Pages from `main`** (folder root, domain `e
 - Spanish of Spain on everything a visitor reads: tildes, «comillas latinas», «IA» (not «AI»), 24-h times, `1.000,50 €`.
 - No claims we cannot back: no «patentado», no invented numbers, results or clients, no other companies' product names,
   slogans or wording. **This repo is public** (and every file is served on enduranceco.es): no internal notes, prices, open questions.
+- **Never use the old slogan «Rumbo al cierre.»** (text, titles, `alt`, images, logos): it can read as «the business is closing».
+  The slogan is pending decision; the footer logo is the lockup without slogan (`/shared/brand/proa-lockup-horizontal-light.svg`).
 
 ## Checks
 `python3 tools/web_check.py` (stdlib, < 1 s): broken internal links/`src`, external requests in `<script src>`, `<link href>`,
