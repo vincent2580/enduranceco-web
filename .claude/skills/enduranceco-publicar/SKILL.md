@@ -13,7 +13,7 @@ Subir un commit no es publicar: hay un workflow, GitHub Pages y una caché de 10
 | | Rama | Quién lo publica | Tarda (normal) |
 |---|---|---|---|
 | Vista previa https://preview.enduranceco.es | `preview` | workflow `preview.yml` de `vincent2580/enduranceco-preview` (lánzalo tú; su horario no es fiable) | workflow ~30 s + **5–8 min** de Pages y caché |
-| Web publicada https://enduranceco.es | `main` | GitHub Pages, solo tras fusionar un PR | **1–3 min** de build + hasta 10 min de caché |
+| Web publicada https://enduranceco.es | `main` | GitHub Pages, solo tras fusionar un PR | **1–5 min** de build (Pages puede ir lento) + hasta 10 min de caché |
 
 ## Los pasos (no te saltes ninguno; cada uno tiene su «hecho cuando»)
 
