@@ -5,7 +5,7 @@
     python3 tools/live_wait.py --sha 1a2b3c4 --path /talleres/ --expect "Mala racha"
     python3 tools/live_wait.py                                       # solo comprueba que Pages construyó origin/main
 
-Por qué existe: tras el merge, GitHub Pages construye `main` en ~1-3 min y la caché guarda cada página hasta 10 min.
+Por qué existe: tras el merge, GitHub Pages construye `main` en ~1-5 min (13 dic: 4,7 min) y la caché guarda cada página hasta 10 min.
 No digas «publicado» hasta que esta herramienta imprima «OK».
 
 Comprueba (cada 20 s, hasta --timeout):
@@ -120,7 +120,7 @@ class BuildCheck:
         self.state = None  # (sha, status, how)
 
     def poll(self, force=False):
-        if not force and self.state and time.time() - self.last < 60:
+        if not force and self.state and self.state[2] != "gh api pages/builds/latest" and time.time() - self.last < 60:
             return self.state
         self.last = time.time()
         d, how = gh_api(f"repos/{WEB_REPO}/pages/builds/latest")
@@ -216,9 +216,11 @@ def main():
         say(f"     Estado «{status}»: mira https://github.com/{WEB_REPO}/actions (pages build and deployment). "
             "Si es «errored», avisa a Smith.")
     say(f"  3. ¿Responde la página? {url} → HTTP {code}. Si es 404, ¿la ruta es la correcta (--path)?")
+    n = 4
     if a.expect:
         say(f"  4. ¿Está el texto tal cual? Busca «{a.expect}» en el archivo de tu commit (tildes, «» y espacios cuentan).")
-    say("  5. Caché: hasta 10 min después del build. Espera unos minutos y repite esta herramienta.")
+        n = 5
+    say(f"  {n}. Caché: hasta 10 min después del build. Espera unos minutos y repite esta herramienta.")
     return 1
 
 
