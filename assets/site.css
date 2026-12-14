@@ -1570,3 +1570,63 @@ html.still .mj .dot, html.still .mj b, html.still .mj p { transition: none; }
   .hero-foto .hero-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .7) 0%, rgba(11, 18, 32, .55) 45%, rgba(11, 18, 32, .75) 100%); }
   .hero-foto .hero-in { padding-top: calc(var(--bar) + 28px); padding-bottom: 44px; }
 }
+
+/* =====================================================================================================================
+   Portada, ronda 14 dic (Alejandro): títulos sin numeración; descripción debajo del título; ¿Quién eres? con fotos
+   realistas (capitán, marineros, vigía), algo apagadas y más claras al pasar el cursor; sonar que invita a elegir;
+   sin resumen ni contorno azul; el recuadro de servicios aparece al elegir una ficha y queda unido a ella.
+   ===================================================================================================================== */
+.p-index .sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.p-index .sec-head .lead { max-width: 62ch; }
+
+/* fichas: foto apagada → clara al pasar el cursor o al elegirla */
+.qe[data-flip="none"] .qe-img img { object-position: 50% 22%; filter: brightness(.6) saturate(.8); transition: filter .5s var(--ease-out), transform .9s var(--ease-out); }
+.qe[data-flip="none"] [data-k="comercial"] .qe-img img { object-position: 50% 32%; }
+.qe[data-flip="none"] [data-k="rrhh"] .qe-img img { object-position: 60% 18%; }
+.qe[data-flip="none"] .qe-card:hover .qe-img img, .qe[data-flip="none"] .qe-card:focus-visible .qe-img img, .qe[data-flip="none"] .qe-card[aria-selected="true"] .qe-img img { filter: none; }
+.qe[data-flip="none"] .qe-card:hover .qe-img img { transform: scale(1.04); }
+/* sin contorno azul (ni al elegir ni al pasar el cursor) */
+.qe[data-flip="none"] .qe-front, .qe[data-flip="none"] .qe-card[aria-selected="true"] .qe-front, .qe[data-flip="none"][data-hover] .qe-card.is-hot .qe-front { border-color: transparent; box-shadow: 0 24px 46px -30px rgba(11, 18, 32, .75); }
+.qe[data-flip="none"][data-hover] .qe-card.is-hot { transform: translateY(-6px); }
+.qe[data-flip="none"] .qe-card:focus-visible { outline: 3px solid var(--data); outline-offset: 4px; }
+
+/* sonar: ondas que salen del centro de la foto al pasar el cursor */
+.qe-sonar { position: absolute; z-index: 1; left: 50%; top: 42%; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.qe-sonar::before { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(63, 208, 255, .25), 0 0 18px rgba(63, 208, 255, .9); }
+.qe-sonar i { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(63, 208, 255, .85); transform: scale(.12); opacity: 0; }
+.qe-sonar b { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); white-space: nowrap; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(11, 18, 32, .55); border: 1px solid rgba(63, 208, 255, .45); border-radius: 999px; padding: 7px 12px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.qe-card:hover .qe-sonar, .qe-card:focus-visible .qe-sonar { opacity: 1; }
+.qe-card:hover .qe-sonar i, .qe-card:focus-visible .qe-sonar i { animation: qe-ping 2.1s cubic-bezier(.2, .6, .3, 1) infinite; }
+.qe-sonar i:nth-child(2) { animation-delay: .7s !important; } .qe-sonar i:nth-child(3) { animation-delay: 1.4s !important; }
+@keyframes qe-ping { 0% { transform: scale(.12); opacity: .95; } 100% { transform: scale(1.6); opacity: 0; } }
+.qe-card[aria-selected="true"] .qe-sonar { opacity: 0 !important; }
+/* en móvil y tableta (sin cursor): un sonar suave en las tres fichas hasta que se elige una */
+@media (hover: none), (pointer: coarse) {
+  .qe:not([data-chosen]) .qe-sonar { opacity: 1; }
+  .qe:not([data-chosen]) .qe-sonar i { animation: qe-ping 2.8s cubic-bezier(.2, .6, .3, 1) infinite; }
+  .qe-sonar b { display: none; }
+}
+html.still .qe-sonar i { animation: none !important; }
+
+/* el recuadro de servicios: oculto hasta elegir; unido a su ficha con una pestaña y la misma foto en la cabecera */
+.qe[data-flip="none"] .qe-cards { position: relative; z-index: 2; margin-bottom: 22px; }
+.qe[data-flip="none"] .qe-card[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 26px; height: 26px; margin-left: -13px; transform: rotate(45deg); background: #fff; border: 1px solid var(--line); border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
+.qe[data-flip="none"] .qe-card[aria-selected="true"]::before { content: ""; position: absolute; left: 50%; bottom: -22px; width: 2px; height: 22px; margin-left: -1px; background: linear-gradient(180deg, rgba(0, 114, 163, 0), var(--data)); }
+.qe-ph { display: flex; align-items: center; gap: 12px; }
+.qe-ph-av { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--data); }
+.qe-ph-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+#qe-p-rrhh .qe-ph-av img { object-position: 62% 15%; }
+@media (max-width: 760px) {
+  .qe[data-flip="none"] .qe-cards { margin-bottom: 18px; }
+  .qe[data-flip="none"] .qe-card[aria-selected="true"]::after { width: 20px; height: 20px; margin-left: -10px; bottom: -28px; }
+  .qe[data-flip="none"] .qe-card[aria-selected="true"]::before { display: none; }
+  .qe-sonar i { left: -40px; top: -40px; width: 80px; height: 80px; }
+  .qe-ph-av { width: 38px; height: 38px; }
+}
+/* unión más visible: pestaña azul bajo la ficha elegida → borde azul del recuadro; las otras fichas se apagan más */
+.qe[data-flip="none"] .qe-card[aria-selected="true"]::before { display: none; }
+.qe[data-flip="none"] .qe-card[aria-selected="true"]::after { bottom: -22px; width: 0; height: 0; margin-left: -16px; transform: none; background: none; border: 0; border-radius: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 14px solid var(--data); }
+.qe[data-flip="none"][data-chosen] .qe-panel { border-top: 3px solid var(--data); }
+.qe[data-chosen] .qe-card[aria-selected="false"] .qe-img img { filter: brightness(.42) saturate(.7); }
+.qe[data-chosen] .qe-card[aria-selected="false"]:hover .qe-img img { filter: none; }
+@media (max-width: 760px) { .qe[data-flip="none"] .qe-card[aria-selected="true"]::after { bottom: -18px; margin-left: -12px; border-left-width: 12px; border-right-width: 12px; border-bottom-width: 11px; } }
