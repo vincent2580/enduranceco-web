@@ -20,6 +20,14 @@
   // ------------------------------------------------------------------------------------------------ top bar shadow
   function onTop() { if (topbar) topbar.classList.toggle('scrolled', W.scrollY > 6); }
   W.addEventListener('scroll', onTop, { passive: true }); onTop();
+  // línea azul de recorrido a la izquierda (Alejandro, 14 dic; sustituye a la regleta 0/100): --sp de 0 a 1 según lo bajado
+  (function () {
+    var line = D.createElement('div'); line.className = 'scroll-line'; line.setAttribute('aria-hidden', 'true'); D.body.appendChild(line);
+    var ticking = false;
+    function set() { ticking = false; var max = H.scrollHeight - W.innerHeight; H.style.setProperty('--sp', max > 0 ? Math.min(1, Math.max(0, W.scrollY / max)).toFixed(4) : '0'); }
+    function req() { if (!ticking) { ticking = true; W.requestAnimationFrame(set); } }
+    W.addEventListener('scroll', req, { passive: true }); W.addEventListener('resize', req); set();
+  })();
 
   // ------------------------------------------------------------------------------------------------ hero: Proa sweep + data layer (igual que v2)
   function heroIntro() {
