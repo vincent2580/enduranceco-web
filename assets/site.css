@@ -1691,3 +1691,61 @@ html.still .qe-sonar i { animation: none !important; }
   .crm-foto .phero-in { padding-top: calc(var(--bar) + 24px); padding-bottom: 40px; }
 }
 .hf .topbar:not(.scrolled) .topnav a[aria-current="page"], .hf .topbar:not(.scrolled) .topnav a[aria-current="page"]:hover { color: var(--cyan); background-color: rgba(255, 255, 255, .12); }
+
+/* Talleres: foto del nudo de fondo, como en la portada (Alejandro, 15 dic) */
+.phero.tal-foto { background: var(--mid); min-height: 80vh; display: flex; align-items: center; }
+@supports (height: 100svh) { .phero.tal-foto { min-height: 80svh; } }
+.tal-foto .hero-photo { inset: auto; left: 0; top: 50%; width: 100%; height: 118%; max-width: none; object-fit: cover; object-position: 62% 50%; transform: translate3d(0, calc(-50% + var(--py, 0px)), 0); will-change: transform; }
+.tal-foto .hero-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .55) 0, rgba(11, 18, 32, 0) 160px), linear-gradient(90deg, rgba(11, 18, 32, .9) 0%, rgba(11, 18, 32, .72) 38%, rgba(11, 18, 32, .2) 66%, rgba(11, 18, 32, .05) 85%); }
+.tal-foto .phero-in { width: 100%; grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--bar) + 40px); padding-bottom: 56px; }
+.tal-foto .phero-in > div { max-width: 660px; }
+.tal-foto .crumb { color: #A7B3C5; } .tal-foto .crumb a { color: var(--cyan); }
+.tal-foto .quote-line { border-color: var(--cyan); color: #DCE3EC; }
+.tal-foto .stat-row { margin-top: 26px; }
+.tal-foto .stat { background: rgba(11, 18, 32, .45); border-color: rgba(255, 255, 255, .16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tal-foto .stat b { color: #fff; } .tal-foto .stat span { color: #B9C4D3; }
+@media (max-width: 760px) {
+  .tal-foto .hero-photo { object-position: 70% 50%; }
+  .tal-foto .phero-in { padding-top: calc(var(--bar) + 24px); padding-bottom: 40px; }
+}
+
+/* Talleres · tipos: el recuadro lleva la foto del taller de fondo y el texto en un panel oscuro translúcido */
+#tipos .ex-panel { position: relative; isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); min-height: 480px; padding: 30px 30px 30px 0;
+  background: var(--mid); border-color: var(--mid); color: #fff; }
+#tipos .ex-panel .ex-vis { position: absolute; inset: 0; z-index: -2; grid-row: auto; }
+#tipos .ex-panel .ex-ill { width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; background-size: cover; background-position: center; }
+#tipos .ex-panel::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; width: 60%;
+  background: linear-gradient(90deg, rgba(11, 18, 32, 0) 0, rgba(11, 18, 32, .78) 14%, rgba(11, 18, 32, .82) 100%); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
+#tipos .ex-panel > *:not(.ex-vis) { grid-column: 2; padding-left: 26px; }
+#tipos .ex-panel .ex-k { color: var(--cyan); }
+#tipos .ex-panel h3 { color: #fff; }
+#tipos .ex-panel .q { color: var(--cyan) !important; }
+#tipos .ex-panel .ex-lead { color: #D3DBE6; }
+#tipos .ex-panel .ticks li { color: #E1E7EF; border-color: rgba(255, 255, 255, .14); }
+#tipos .ex-panel .ticks li::before { background-color: rgba(255, 255, 255, .1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%233FD0FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+#tipos .ex-panel .btn-line { background: rgba(255, 255, 255, .14); color: #fff; }
+@media (max-width: 700px) {
+  #tipos .ex-panel { grid-template-columns: minmax(0, 1fr); padding: 150px 0 0; min-height: 0; }
+  #tipos .ex-panel::after { top: 120px; width: 100%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 40px); mask-image: linear-gradient(180deg, transparent 0, #000 40px); background: rgba(11, 18, 32, .84); }
+  #tipos .ex-panel > *:not(.ex-vis) { grid-column: 1; padding: 0 18px; }
+  #tipos .ex-panel .ex-act { padding-bottom: 20px; }
+}
+/* (15 dic, ajuste) panel del texto: la mitad de opaco, sin difuminado y con borde recto; mismo margen a izquierda y derecha del texto */
+#tipos .ex-panel { padding: 30px 0; column-gap: 24px; }
+#tipos .ex-panel::after { left: calc((100% - 24px) * .4 + 24px); right: 0; width: auto; background: rgba(11, 18, 32, .41); backdrop-filter: none; -webkit-backdrop-filter: none; -webkit-mask-image: none; mask-image: none; }
+#tipos .ex-panel > *:not(.ex-vis) { padding-left: 30px; padding-right: 30px; }
+#tipos .ex-panel h3, #tipos .ex-panel .q, #tipos .ex-panel .ex-lead, #tipos .ex-panel .ticks li, #tipos .ex-panel .ex-k { text-shadow: 0 1px 12px rgba(11, 18, 32, .65); }
+@media (max-width: 700px) {
+  #tipos .ex-panel { padding: 150px 0 20px; }
+  #tipos .ex-panel::after { left: 0; top: 120px; background: rgba(11, 18, 32, .42); }
+  #tipos .ex-panel > *:not(.ex-vis) { padding-left: 18px; padding-right: 18px; }
+}
+/* (15 dic, ajuste) que se vea el motivo de cada foto a la izquierda, fuera del panel del texto: mitad y mitad;
+   los barcos se reflejan en horizontal para quedar a la izquierda */
+@media (min-width: 701px) {
+  #tipos .ex-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #tipos .ex-panel::after { left: calc((100% - 24px) * .5 + 24px); }
+  #tipos .ex-ill[style*="realista-tormenta"], #tipos .ex-ill[style*="realista-mar-en-calma"] { transform: scaleX(-1); background-size: 115% auto; background-position: 0% 50%; }
+  #tipos .ex-ill[style*="realista-hoja-de-ruta-mesa"] { background-size: cover; background-position: 0% 40%; }
+}
