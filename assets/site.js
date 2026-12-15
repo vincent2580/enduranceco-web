@@ -4,7 +4,8 @@
   'use strict';
   // ¿Quién eres?: al pasar el cursor por una ficha, 'reveal' = en la ficha señalada la imagen sube arriba y debajo aparece lo que ofrecemos (Vincent, 13 dic);
   // 'self' = se da la vuelta la señalada; 'others' = se dan la vuelta las OTRAS dos (versión anterior).
-  var FLIP_MODE = 'reveal';
+  // 'none' (Alejandro, 14 dic): sin resumen al pasar el cursor; un sonar invita a elegir y la ficha elegida abre el recuadro de abajo.
+  var FLIP_MODE = 'none';
 
   var D = document, H = D.documentElement, W = window;
   var STILL = /[?&]still=1/.test(location.search);
@@ -20,6 +21,14 @@
   // ------------------------------------------------------------------------------------------------ top bar shadow
   function onTop() { if (topbar) topbar.classList.toggle('scrolled', W.scrollY > 6); }
   W.addEventListener('scroll', onTop, { passive: true }); onTop();
+  // línea azul de recorrido a la izquierda (Alejandro, 14 dic; sustituye a la regleta 0/100): --sp de 0 a 1 según lo bajado
+  (function () {
+    var line = D.createElement('div'); line.className = 'scroll-line'; line.setAttribute('aria-hidden', 'true'); D.body.appendChild(line);
+    var ticking = false;
+    function set() { ticking = false; var max = H.scrollHeight - W.innerHeight; H.style.setProperty('--sp', max > 0 ? Math.min(1, Math.max(0, W.scrollY / max)).toFixed(4) : '0'); }
+    function req() { if (!ticking) { ticking = true; W.requestAnimationFrame(set); } }
+    W.addEventListener('scroll', req, { passive: true }); W.addEventListener('resize', req); set();
+  })();
 
   // ------------------------------------------------------------------------------------------------ hero: Proa sweep + data layer (igual que v2)
   function heroIntro() {
@@ -158,9 +167,9 @@
   // ------------------------------------------------------------------------------------------------ 01 · ¿Quién eres?: tres fichas (clic = elegir; ratón encima = giro)
   function quienEres() {
     var root = $('[data-qe]'); if (!root) return;
-    root.setAttribute('data-flip', /^(self|others|reveal)$/.test(FLIP_MODE) ? FLIP_MODE : 'reveal');
+    root.setAttribute('data-flip', /^(self|others|reveal|none)$/.test(FLIP_MODE) ? FLIP_MODE : 'reveal');
     var cards = $$('.qe-card', root);
-    tabs(root);
+    tabs(root, function (b) { root.setAttribute('data-chosen', b.getAttribute('data-k')); });
     var canHover = !REDUCED && W.matchMedia && W.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!canHover) return;
     var timer = 0;
