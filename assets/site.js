@@ -595,19 +595,10 @@
 
   // ------------------------------------------------------------------------------------------------ Talleres · cuatro dinámicas
   // (Alejandro, 15 dic) al pasar el cursor se resalta la ficha (contorno azul + sonar); al hacer clic se queda fija
-  function dinamicas() {
-    var cards = $$('.dyn3 .dcard'); if (!cards.length) return;
-    function pick(c) { cards.forEach(function (x) { var on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
-    cards.forEach(function (c) {
-      c.addEventListener('click', function () { pick(c); });
-      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(c); } });
-    });
-  }
-
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); parallaxBg(); dinamicas(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
