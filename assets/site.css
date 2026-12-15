@@ -1749,3 +1749,7 @@ html.still .qe-sonar i { animation: none !important; }
   #tipos .ex-ill[style*="realista-tormenta"], #tipos .ex-ill[style*="realista-mar-en-calma"] { transform: scaleX(-1); background-size: 115% auto; background-position: 0% 50%; }
   #tipos .ex-ill[style*="realista-hoja-de-ruta-mesa"] { background-size: cover; background-position: 0% 40%; }
 }
+
+/* «De la primera señal al control de todo»: el mismo fondo de conexiones, en tono oscuro (Alejandro, 15 dic) */
+#como-funciona .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+#como-funciona > .wrap { position: relative; z-index: 1; }

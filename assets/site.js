@@ -505,10 +505,11 @@
   }
 
   // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones
-  // (Alejandro, 15 dic) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
+  // (Alejandro, 15 dic; también en «De la primera señal…», en tono oscuro) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
   // Tres profundidades: al hacer scroll, los puntos cercanos se desplazan más que los lejanos (parallax).
-  function netBg() {
-    var sec = $('#para-quien'); if (!sec) return;
+  function netBg(sec, tone) {
+    if (!sec) return;
+    var LINE = tone === 'dark' ? '120,200,240' : '0,114,163', DOT = tone === 'dark' ? '150,215,245' : '0,114,163', K = tone === 'dark' ? .8 : 1;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
     var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, nodes = [], pulses = [], nextPulse = 0, EXTRA = 260;
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -516,7 +517,7 @@
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       if (nodes.length && Math.abs(w - lastW) < 2) return; lastW = w;            // solo cambia el alto (se abre un recuadro): se quedan los mismos puntos
-      var n = Math.round(clamp(w * (h + EXTRA) / 11000, 34, 130)); nodes = [];
+      var n = Math.round(clamp(w * (h + EXTRA) / 11000, 34, 200)); nodes = [];
       for (var i = 0; i < n; i++) { var z = [.45, .7, 1][i % 3]; nodes.push({ x: rnd(0, w), y: rnd(-EXTRA / 2, h + EXTRA / 2), z: z, vx: rnd(-6, 6) * z, vy: rnd(-4, 4) * z, ph: rnd(0, 6.3) }); }
     }
     function pos(n, off) { return [n.x, n.y + off * n.z]; }
@@ -535,11 +536,11 @@
         if (nodes[i].z !== nodes[j].z) continue;
         var dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.sqrt(dx * dx + dy * dy), max = 175 * nodes[i].z;
         if (d < max) { a = (1 - d / max) * .42 * nodes[i].z; links.push([i, j]);
-          ctx.strokeStyle = 'rgba(0,114,163,' + a.toFixed(3) + ')'; ctx.lineWidth = .9 * nodes[i].z; ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
+          ctx.strokeStyle = 'rgba(' + LINE + ',' + (a * K).toFixed(3) + ')'; ctx.lineWidth = .9 * nodes[i].z; ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
       }
       for (i = 0; i < nodes.length; i++) {
         var z = nodes[i].z, tw = .55 + .45 * Math.sin(t * 1.4 + nodes[i].ph);
-        ctx.fillStyle = 'rgba(0,114,163,' + ((.25 + .35 * tw) * z).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.1 + 1.6 * z, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(' + DOT + ',' + ((.25 + .35 * tw) * z * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.1 + 1.6 * z, 0, Math.PI * 2); ctx.fill();
       }
       if (t > nextPulse && links.length) { var L = links[Math.floor(Math.random() * links.length)]; pulses.push({ a: L[0], b: L[1], t: 0, dur: rnd(.9, 1.6) }); nextPulse = t + rnd(.12, .4); }
       for (i = pulses.length - 1; i >= 0; i--) {
@@ -586,7 +587,7 @@
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg(); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
