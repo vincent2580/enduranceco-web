@@ -372,6 +372,15 @@
       dpr = Math.min(W.devicePixelRatio || 1, small ? 1.5 : 2);
       CW = Math.max(1, r.width); CH = Math.max(1, r.height);
       cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
+      // (Alejandro, 15 dic) el barco recorre la línea de etapas: de «Mentalidad» (0) a «Seguimiento y referidos» (100)
+      DOTX = items.map(function (li) { var d = $('.dot', li) || li, b = d.getBoundingClientRect(); return b.left + b.width / 2 - r.left; });
+      if (!DOTX.length || DOTX[DOTX.length - 1] - DOTX[0] < CW * .5) DOTX = null;     // etapas en columna (móvil): barco fijo
+    }
+    var DOTX = null;
+    function shipBaseX(sv) {
+      if (!DOTX) return CW * (small ? .7 : .76);
+      var i = clamp(Math.floor(sv), 0, DOTX.length - 1), f = clamp(sv - i, 0, 1), j = Math.min(i + 1, DOTX.length - 1);
+      return DOTX[i] + (DOTX[j] - DOTX[i]) * f;
     }
     function sstep(a, b, x) { var u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }
     var HZ = .5;
@@ -458,8 +467,8 @@
       ctx.globalAlpha = .35 + .2 * clear; ctx.strokeStyle = 'rgba(160,215,255,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(CW, y0); ctx.stroke();
       // barco e iceberg: posición en el mar (tt = profundidad 0 lejos → 1 cerca)
       var dodge = sstep(4.35, 4.95, sv) * (1 - sstep(5.55, 6.3, sv));
-      var shipTT = .34 + .2 * dodge, shipX = CW * (small ? .7 : .76) - CW * .05 * dodge;
-      var iceOn = sv > 3.8 && sv < 6.8, iceP = clamp((sv - 3.8) / 3, 0, 1), iceTT = .34, iceX = CW * (1.15 - .95 * iceP);
+      var shipTT = .34 + .2 * dodge, shipX = shipBaseX(sv) - CW * .05 * dodge;
+      var iceOn = sv > 3.8 && sv < 6.8, iceP = clamp((sv - 3.8) / 3, 0, 1), iceTT = .34, iceX = shipBaseX(sv) + CW * (.5 - iceP);
       var iceA = sstep(3.8, 4.3, sv) * (1 - sstep(6.2, 6.8, sv));
       // mar: filas de olas de lejos a cerca; barco e iceberg se pintan en su fila
       var R = small ? 12 : 17, dx = small ? 16 : 11, drawnShip = false, drawnIce = !iceOn;
