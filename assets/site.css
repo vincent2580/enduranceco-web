@@ -1809,3 +1809,13 @@ body .sec-head .lead { max-width: 62ch; }
 .dsonar i:nth-child(2) { animation-delay: .7s !important; } .dsonar i:nth-child(3) { animation-delay: 1.4s !important; }
 html.still .dsonar i { animation: none !important; }
 #dinamicas .idea-row { background: rgba(255, 255, 255, .94); }
+/* (15 dic, ajuste) «Todo el mundo participa.» sigue siendo el título (tamaño normal) y «04 / 06 · Cuatro dinámicas propias» va debajo;
+   las cuatro fichas del mismo tamaño; la ficha elegida queda resaltada pero sin sonar */
+#dinamicas .h2 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.04; }
+#dinamicas .eyebrow-below { margin: 12px 0 0; color: var(--cyan); } #dinamicas .eyebrow-below .num { color: #fff; }
+#dinamicas .dyn3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#dinamicas .dfeat h3 { font-size: 28px; }
+#dinamicas .dcard.on .dsonar { opacity: 0; }
+#dinamicas .dcard.on .dsonar i { animation: none; }
+@media (max-width: 1060px) { #dinamicas .dyn3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { #dinamicas .dyn3 { grid-template-columns: minmax(0, 1fr); } }
