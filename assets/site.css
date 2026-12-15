@@ -1846,3 +1846,9 @@ html.still .dsonar i { animation: none !important; }
 #proximamente .sec-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .35) 0%, rgba(11, 18, 32, .12) 50%, rgba(11, 18, 32, .4) 100%); }
 #proximamente .sec-photo { height: 135%; }
 #proximamente .card, #proximamente .list-wait > * { color: var(--ink); }
+
+/* Contacto (15 dic, ajuste): «Equipos que no se rinden» y sus etiquetas, en la columna derecha; abajo, fondo oscuro de la marca */
+.contact-teams { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.contact-teams .ct-k { font: 800 30px/1.05 var(--display); letter-spacing: -.02em; color: var(--ink); margin-bottom: 14px; }
+.prox-dark { background: var(--mid); }
+#proximamente.prox-dark .card { color: var(--ink); }
