@@ -1675,3 +1675,18 @@ html.still .qe-sonar i { animation: none !important; }
 .pc-ill, .ex-ill, .peek-taller .ill { background-color: var(--mid); background-size: cover; }
 .pc-ill { background-position: center 45%; }
 .list-wait .ill { background-size: cover; background-position: center; border: 0; }
+
+/* CRM a medida: foto del portátil de fondo, como en la portada (Alejandro, 15 dic) */
+.phero.crm-foto { background: var(--mid); min-height: 80vh; display: flex; align-items: center; }
+@supports (height: 100svh) { .phero.crm-foto { min-height: 80svh; } }
+.crm-foto .phero-in { width: 100%; grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--bar) + 40px); padding-bottom: 56px; }
+.crm-foto .phero-in > div { max-width: 640px; }
+.crm-foto .hero-photo { object-position: 70% 50%; transform: scale(1.18); transform-origin: 100% 55%; }
+.crm-foto .crumb { color: #A7B3C5; } .crm-foto .crumb a { color: var(--cyan); }
+.crm-foto .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #E6ECF3; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.crm-foto .chip i { background: var(--cyan); }
+@media (max-width: 760px) {
+  .crm-foto .hero-photo { object-position: 45% 50%; transform: none; }
+  .crm-foto .phero-in { padding-top: calc(var(--bar) + 24px); padding-bottom: 40px; }
+}
+.hf .topbar:not(.scrolled) .topnav a[aria-current="page"], .hf .topbar:not(.scrolled) .topnav a[aria-current="page"]:hover { color: var(--cyan); background-color: rgba(255, 255, 255, .12); }
