@@ -504,10 +504,70 @@
     W.__metodo = function () { return { pinned: pinned, s: s, now: lastNow, fill: mj.style.getPropertyValue('--fill') }; };
   }
 
+  // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones
+  // (Alejandro, 15 dic) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
+  // Tres profundidades: al hacer scroll, los puntos cercanos se desplazan más que los lejanos (parallax).
+  function netBg() {
+    var sec = $('#para-quien'); if (!sec) return;
+    var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
+    var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, nodes = [], pulses = [], nextPulse = 0, EXTRA = 260;
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function size() {
+      dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      if (nodes.length && Math.abs(w - lastW) < 2) return; lastW = w;            // solo cambia el alto (se abre un recuadro): se quedan los mismos puntos
+      var n = Math.round(clamp(w * (h + EXTRA) / 11000, 34, 130)); nodes = [];
+      for (var i = 0; i < n; i++) { var z = [.45, .7, 1][i % 3]; nodes.push({ x: rnd(0, w), y: rnd(-EXTRA / 2, h + EXTRA / 2), z: z, vx: rnd(-6, 6) * z, vy: rnd(-4, 4) * z, ph: rnd(0, 6.3) }); }
+    }
+    function pos(n, off) { return [n.x, n.y + off * n.z]; }
+    function draw(t, dt) {
+      var r = sec.getBoundingClientRect(), off = (r.top + r.height / 2 - W.innerHeight / 2) * .22;   // parallax por profundidad
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      var i, j, a, b, P = [];
+      for (i = 0; i < nodes.length; i++) {
+        var n = nodes[i]; n.x += n.vx * dt; n.y += n.vy * dt;
+        if (n.x < -20) n.x = w + 20; else if (n.x > w + 20) n.x = -20;
+        if (n.y < -EXTRA / 2) n.y = h + EXTRA / 2; else if (n.y > h + EXTRA / 2) n.y = -EXTRA / 2;
+        P.push(pos(n, off));
+      }
+      var links = [];
+      for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
+        if (nodes[i].z !== nodes[j].z) continue;
+        var dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.sqrt(dx * dx + dy * dy), max = 175 * nodes[i].z;
+        if (d < max) { a = (1 - d / max) * .42 * nodes[i].z; links.push([i, j]);
+          ctx.strokeStyle = 'rgba(0,114,163,' + a.toFixed(3) + ')'; ctx.lineWidth = .9 * nodes[i].z; ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
+      }
+      for (i = 0; i < nodes.length; i++) {
+        var z = nodes[i].z, tw = .55 + .45 * Math.sin(t * 1.4 + nodes[i].ph);
+        ctx.fillStyle = 'rgba(0,114,163,' + ((.25 + .35 * tw) * z).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.1 + 1.6 * z, 0, Math.PI * 2); ctx.fill();
+      }
+      if (t > nextPulse && links.length) { var L = links[Math.floor(Math.random() * links.length)]; pulses.push({ a: L[0], b: L[1], t: 0, dur: rnd(.9, 1.6) }); nextPulse = t + rnd(.12, .4); }
+      for (i = pulses.length - 1; i >= 0; i--) {
+        var q = pulses[i]; q.t += dt; var k = q.t / q.dur; if (k >= 1) { pulses.splice(i, 1); continue; }
+        a = P[q.a]; b = P[q.b]; var x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, zz = nodes[q.a].z;
+        var g = ctx.createRadialGradient(x, y, 0, x, y, 7 * zz); g.addColorStop(0, 'rgba(63,208,255,' + (.9 * zz) + ')'); g.addColorStop(1, 'rgba(63,208,255,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 7 * zz, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    size();
+    if (REDUCED) { draw(0, 0); return; }
+    var vis = false, raf = 0, last = 0, t0 = 0;
+    function frame(now) {
+      if (!t0) t0 = now; var dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
+      draw((now - t0) / 1000, dt);
+      raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
+    }
+    function go() { if (!raf && vis && !D.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+    var rt = 0; W.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (!raf) draw(0, 0); }, 150); });
+    W.addEventListener('r3:layout', function () { size(); });
+    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec); else { vis = true; go(); }
+    D.addEventListener('visibilitychange', go);
+  }
+
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
