@@ -1787,3 +1787,4 @@ body .sec-head .lead { max-width: 62ch; }
 .charla-in .h2 { margin: 0 0 10px; }
 .charla-in .cr-sub { font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: var(--cyan); margin-bottom: 12px; }
 .charla-in .q { color: #D3DBE6; }
+.charla-in .cr-sub { color: #DCE3EC; }
