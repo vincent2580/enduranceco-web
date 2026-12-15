@@ -518,7 +518,7 @@
   // Tres profundidades: al hacer scroll, los puntos cercanos se desplazan más que los lejanos (parallax).
   function netBg(sec, tone) {
     if (!sec) return;
-    var LINE = tone === 'dark' ? '120,200,240' : '0,114,163', DOT = tone === 'dark' ? '150,215,245' : '0,114,163', K = tone === 'dark' ? .8 : 1;
+    var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
     var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, nodes = [], pulses = [], nextPulse = 0, EXTRA = 260;
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -544,12 +544,12 @@
       for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
         if (nodes[i].z !== nodes[j].z) continue;
         var dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.sqrt(dx * dx + dy * dy), max = 175 * nodes[i].z;
-        if (d < max) { a = (1 - d / max) * .42 * nodes[i].z; links.push([i, j]);
-          ctx.strokeStyle = 'rgba(' + LINE + ',' + (a * K).toFixed(3) + ')'; ctx.lineWidth = .9 * nodes[i].z; ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
+        if (d < max) { a = (1 - d / max) * .55 * nodes[i].z; links.push([i, j]);
+          ctx.strokeStyle = 'rgba(' + LINE + ',' + (a * K).toFixed(3) + ')'; ctx.lineWidth = 1.1 * nodes[i].z; ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
       }
       for (i = 0; i < nodes.length; i++) {
         var z = nodes[i].z, tw = .55 + .45 * Math.sin(t * 1.4 + nodes[i].ph);
-        ctx.fillStyle = 'rgba(' + DOT + ',' + ((.25 + .35 * tw) * z * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.1 + 1.6 * z, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(' + DOT + ',' + Math.min(1, (.35 + .4 * tw) * z * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.3 + 1.9 * z, 0, Math.PI * 2); ctx.fill();
       }
       if (t > nextPulse && links.length) { var L = links[Math.floor(Math.random() * links.length)]; pulses.push({ a: L[0], b: L[1], t: 0, dur: rnd(.9, 1.6) }); nextPulse = t + rnd(.12, .4); }
       for (i = pulses.length - 1; i >= 0; i--) {
