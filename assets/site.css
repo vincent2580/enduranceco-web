@@ -1518,3 +1518,144 @@ html.still .mj .dot, html.still .mj b, html.still .mj p { transition: none; }
   .motto { padding: 22px 20px; }
   .r3 .thoughts .thought:nth-child(n+2) { display: block; }
 }
+
+/* =====================================================================================================================
+   Portada con foto (Alejandro, 14 dic): sin regleta 0/100 ni cinta de palabras; línea azul de recorrido a la izquierda;
+   en la portada el menú es transparente sobre la foto y se vuelve blanco al bajar (.topbar.scrolled, site.js).
+   ===================================================================================================================== */
+:root { --rul: 0px; }
+
+/* línea azul a la izquierda: se llena al bajar (site.js pone --sp de 0 a 1 en <html>) */
+.scroll-line { position: fixed; z-index: 48; left: 0; top: 0; bottom: 0; width: 4px; pointer-events: none; background: rgba(0, 114, 163, .14); }
+.scroll-line::after { content: ""; position: absolute; inset: 0; transform-origin: top; transform: scaleY(var(--sp, 0)); background: linear-gradient(180deg, var(--cyan), var(--data)); box-shadow: 0 0 10px rgba(63, 208, 255, .55); }
+@media (max-width: 560px) { .scroll-line { width: 3px; } }
+
+/* menú: blanco por defecto; en la portada (.hf) transparente hasta que se baja */
+.hf .topbar { position: fixed; left: 0; right: 0; top: 0; transition: background-color .35s, border-color .35s, box-shadow .3s, backdrop-filter .35s; }
+.hf .topbar:not(.scrolled) { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.hf .topbar .lk-d { display: none; }
+.hf .topbar:not(.scrolled) .lk-l { display: none; }
+.hf .topbar:not(.scrolled) .lk-d.lk-full { display: block; }
+.hf .topbar:not(.scrolled) .topnav a { color: rgba(255, 255, 255, .9); }
+.hf .topbar:not(.scrolled) .topnav a:hover { color: #fff; background-color: rgba(255, 255, 255, .12); }
+.hf .topbar:not(.scrolled) .menu-btn { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .35); }
+.hf .topbar:not(.scrolled) .menu-btn span { background: #fff; box-shadow: 0 -6px 0 #fff, 0 6px 0 #fff; }
+@media (max-width: 560px) {
+  .hf .topbar:not(.scrolled) .lk-d.lk-full { display: none; }
+  .hf .topbar:not(.scrolled) .lk-d.lk-mark { display: block; }
+}
+
+/* portada: la foto de fondo ocupa todo el ancho, desde arriba (bajo el menú) hasta el 80 % de la pantalla */
+.hero.hero-foto { background: var(--mid); min-height: 80vh; display: flex; align-items: center; }
+@supports (height: 100svh) { .hero.hero-foto { min-height: 80svh; } }
+.hero-foto .hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 62% 55%; }
+.hero-foto .hero-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(11, 18, 32, .55) 0, rgba(11, 18, 32, 0) 160px),
+    linear-gradient(90deg, rgba(11, 18, 32, .88) 0%, rgba(11, 18, 32, .72) 34%, rgba(11, 18, 32, .25) 62%, rgba(11, 18, 32, 0) 80%),
+    linear-gradient(0deg, rgba(11, 18, 32, .35) 0%, rgba(11, 18, 32, 0) 30%); }
+.hero-foto .hero-art, .hero-foto .hero-bg { display: none; }
+.hero-foto .hero-in { width: 100%; grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: calc(var(--bar) + 48px); padding-bottom: 64px; }
+.hero-foto .hero-copy { max-width: 640px; }
+.hero-foto .eyebrow { color: var(--cyan); }
+.hero-foto .eyebrow .num { color: #fff; }
+.hero-foto .h1, .hero-foto .hero-title { color: #fff; text-shadow: 0 2px 24px rgba(11, 18, 32, .35); }
+.hero-foto .cy-word { color: var(--cyan); }
+.hero-foto .sub-slogan { color: #fff; }
+.hero-foto .lead { color: #D3DCE8; }
+.hero-foto .btn-line { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hero-foto .btn-line:hover { background: rgba(255, 255, 255, .16); border-color: #fff; }
+@media (max-width: 760px) {
+  .hero-foto .hero-photo { object-position: 70% 50%; }
+  .hero-foto .hero-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .7) 0%, rgba(11, 18, 32, .55) 45%, rgba(11, 18, 32, .75) 100%); }
+  .hero-foto .hero-in { padding-top: calc(var(--bar) + 28px); padding-bottom: 44px; }
+}
+
+/* =====================================================================================================================
+   Portada, ronda 14 dic (Alejandro): títulos sin numeración; descripción debajo del título; ¿Quién eres? con fotos
+   realistas (capitán, marineros, vigía), algo apagadas y más claras al pasar el cursor; sonar que invita a elegir;
+   sin resumen ni contorno azul; el recuadro de servicios aparece al elegir una ficha y queda unido a ella.
+   ===================================================================================================================== */
+.p-index .sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.p-index .sec-head .lead { max-width: 62ch; }
+
+/* fichas: foto apagada → clara al pasar el cursor o al elegirla */
+.qe[data-flip="none"] .qe-img img { object-position: 50% 22%; filter: brightness(.6) saturate(.8); transition: filter .5s var(--ease-out), transform .9s var(--ease-out); }
+.qe[data-flip="none"] [data-k="comercial"] .qe-img img { object-position: 50% 32%; }
+.qe[data-flip="none"] [data-k="rrhh"] .qe-img img { object-position: 60% 18%; }
+.qe[data-flip="none"] .qe-card:hover .qe-img img, .qe[data-flip="none"] .qe-card:focus-visible .qe-img img, .qe[data-flip="none"] .qe-card[aria-selected="true"] .qe-img img { filter: none; }
+.qe[data-flip="none"] .qe-card:hover .qe-img img { transform: scale(1.04); }
+/* sin contorno azul (ni al elegir ni al pasar el cursor) */
+.qe[data-flip="none"] .qe-front, .qe[data-flip="none"] .qe-card[aria-selected="true"] .qe-front, .qe[data-flip="none"][data-hover] .qe-card.is-hot .qe-front { border-color: transparent; box-shadow: 0 24px 46px -30px rgba(11, 18, 32, .75); }
+.qe[data-flip="none"][data-hover] .qe-card.is-hot { transform: translateY(-6px); }
+.qe[data-flip="none"] .qe-card:focus-visible { outline: 3px solid var(--data); outline-offset: 4px; }
+
+/* sonar: ondas que salen del centro de la foto al pasar el cursor */
+.qe-sonar { position: absolute; z-index: 1; left: 50%; top: 42%; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.qe-sonar::before { content: ""; position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(63, 208, 255, .25), 0 0 18px rgba(63, 208, 255, .9); }
+.qe-sonar i { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 2px solid rgba(63, 208, 255, .85); transform: scale(.12); opacity: 0; }
+.qe-sonar b { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); white-space: nowrap; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(11, 18, 32, .55); border: 1px solid rgba(63, 208, 255, .45); border-radius: 999px; padding: 7px 12px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.qe-card:hover .qe-sonar, .qe-card:focus-visible .qe-sonar { opacity: 1; }
+.qe-card:hover .qe-sonar i, .qe-card:focus-visible .qe-sonar i { animation: qe-ping 2.1s cubic-bezier(.2, .6, .3, 1) infinite; }
+.qe-sonar i:nth-child(2) { animation-delay: .7s !important; } .qe-sonar i:nth-child(3) { animation-delay: 1.4s !important; }
+@keyframes qe-ping { 0% { transform: scale(.12); opacity: .95; } 100% { transform: scale(1.6); opacity: 0; } }
+.qe-card[aria-selected="true"] .qe-sonar { opacity: 0 !important; }
+/* en móvil y tableta (sin cursor): un sonar suave en las tres fichas hasta que se elige una */
+@media (hover: none), (pointer: coarse) {
+  .qe:not([data-chosen]) .qe-sonar { opacity: 1; }
+  .qe:not([data-chosen]) .qe-sonar i { animation: qe-ping 2.8s cubic-bezier(.2, .6, .3, 1) infinite; }
+  .qe-sonar b { display: none; }
+}
+html.still .qe-sonar i { animation: none !important; }
+
+/* el recuadro de servicios: oculto hasta elegir; unido a su ficha con una pestaña y la misma foto en la cabecera */
+.qe[data-flip="none"] .qe-cards { position: relative; z-index: 2; margin-bottom: 22px; }
+.qe[data-flip="none"] .qe-card[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 26px; height: 26px; margin-left: -13px; transform: rotate(45deg); background: #fff; border: 1px solid var(--line); border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
+.qe[data-flip="none"] .qe-card[aria-selected="true"]::before { content: ""; position: absolute; left: 50%; bottom: -22px; width: 2px; height: 22px; margin-left: -1px; background: linear-gradient(180deg, rgba(0, 114, 163, 0), var(--data)); }
+.qe-ph { display: flex; align-items: center; gap: 12px; }
+.qe-ph-av { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--data); }
+.qe-ph-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+#qe-p-rrhh .qe-ph-av img { object-position: 62% 15%; }
+@media (max-width: 760px) {
+  .qe[data-flip="none"] .qe-cards { margin-bottom: 18px; }
+  .qe[data-flip="none"] .qe-card[aria-selected="true"]::after { width: 20px; height: 20px; margin-left: -10px; bottom: -28px; }
+  .qe[data-flip="none"] .qe-card[aria-selected="true"]::before { display: none; }
+  .qe-sonar i { left: -40px; top: -40px; width: 80px; height: 80px; }
+  .qe-ph-av { width: 38px; height: 38px; }
+}
+/* unión más visible: pestaña azul bajo la ficha elegida → borde azul del recuadro; las otras fichas se apagan más */
+.qe[data-flip="none"] .qe-card[aria-selected="true"]::before { display: none; }
+.qe[data-flip="none"] .qe-card[aria-selected="true"]::after { bottom: -22px; width: 0; height: 0; margin-left: -16px; transform: none; background: none; border: 0; border-radius: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-bottom: 14px solid var(--data); }
+.qe[data-flip="none"][data-chosen] .qe-panel { border-top: 3px solid var(--data); }
+.qe[data-chosen] .qe-card[aria-selected="false"] .qe-img img { filter: brightness(.42) saturate(.7); }
+.qe[data-chosen] .qe-card[aria-selected="false"]:hover .qe-img img { filter: none; }
+@media (max-width: 760px) { .qe[data-flip="none"] .qe-card[aria-selected="true"]::after { bottom: -18px; margin-left: -12px; border-left-width: 12px; border-right-width: 12px; border-bottom-width: 11px; } }
+
+/* ¿Quién eres? con iconos (Alejandro, 15 dic): timón, dos remos y prismáticos de línea; título y subtítulo debajo.
+   Icono algo apagado → claro al pasar el cursor; el sonar sale del icono. */
+.qe[data-flip="none"] .qe-in { aspect-ratio: 1 / .92; }
+.qe[data-flip="none"] .qe-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 28px 20px; text-align: center;
+  background: radial-gradient(90% 70% at 50% 38%, #142A47 0%, #0B1220 72%); }
+.qe[data-flip="none"] .qe-front::after { display: none; }
+.qe-icon { position: relative; display: block; width: clamp(110px, 44%, 170px); aspect-ratio: 1; color: #fff; opacity: .55; transition: opacity .45s var(--ease-out), transform .6s var(--ease-out); }
+.qe-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.qe-icon .qe-sonar { top: 50%; }
+.qe-icon .qe-sonar::before { display: none; }
+.qe-icon .qe-sonar i { left: -90px; top: -90px; width: 180px; height: 180px; z-index: -1; }
+.qe-icon .qe-sonar b { top: auto; bottom: -112px; }
+.qe[data-flip="none"] .qe-cap { position: static; padding: 0; gap: 6px; justify-items: center; }
+.qe[data-flip="none"] .qe-cap b { font-size: clamp(22px, 2.1vw, 30px); }
+.qe[data-flip="none"] .qe-cap em { color: #A7B3C5; }
+.qe-card:hover .qe-icon, .qe-card:focus-visible .qe-icon, .qe-card[aria-selected="true"] .qe-icon { opacity: 1; }
+.qe-card:hover .qe-icon { transform: scale(1.05); }
+.qe[data-chosen] .qe-card[aria-selected="false"] .qe-icon { opacity: .35; }
+.qe[data-chosen] .qe-card[aria-selected="false"]:hover .qe-icon { opacity: 1; }
+.qe[data-chosen] .qe-card[aria-selected="false"] .qe-cap { opacity: .7; }
+@media (min-width: 761px) { .qe-icon .qe-sonar b { display: none; } }
+@media (max-width: 760px) {
+  .qe[data-flip="none"] .qe-in { aspect-ratio: 3 / 4; }
+  .qe[data-flip="none"] .qe-front { gap: 12px; padding: 14px 8px; }
+  .qe-icon { width: 58%; }
+  .qe[data-flip="none"] .qe-cap b { font-size: 15px; line-height: 1.1; }
+  .qe-icon .qe-sonar i { left: -55px; top: -55px; width: 110px; height: 110px; }
+}
