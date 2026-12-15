@@ -1834,3 +1834,21 @@ html.still .dsonar i { animation: none !important; }
 #quienes .sec-photo { height: 140%; }
 #quienes .founder { color: var(--ink); }
 #quienes .thought { color: #E6ECF3; border-color: var(--cyan); }
+
+/* Contacto (Alejandro, 15 dic): fondo de conexiones en claro, con parallax, en todas las secciones */
+.p-contacto main > section { position: relative; overflow: hidden; }
+.p-contacto main > section > .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.p-contacto main > section > .wrap { position: relative; z-index: 1; }
+/* el sobre centrado dentro de su círculo («.mail-big span» lo ponía en bloque) */
+.mail-big .ico-ring { display: grid; place-items: center; flex: none; }
+.mail-big .ico-ring svg { display: block; }
+/* Contacto: conexiones solo en la franja del formulario; abajo (ebook, aviso legal, privacidad…) foto del barco de papel */
+#proximamente .sec-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .35) 0%, rgba(11, 18, 32, .12) 50%, rgba(11, 18, 32, .4) 100%); }
+#proximamente .sec-photo { height: 135%; }
+#proximamente .card, #proximamente .list-wait > * { color: var(--ink); }
+
+/* Contacto (15 dic, ajuste): «Equipos que no se rinden» y sus etiquetas, en la columna derecha; abajo, fondo oscuro de la marca */
+.contact-teams { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.contact-teams .ct-k { font: 800 30px/1.05 var(--display); letter-spacing: -.02em; color: var(--ink); margin-bottom: 14px; }
+.prox-dark { background: var(--mid); }
+#proximamente.prox-dark .card { color: var(--ink); }
