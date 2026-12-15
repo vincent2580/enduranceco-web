@@ -1630,3 +1630,32 @@ html.still .qe-sonar i { animation: none !important; }
 .qe[data-chosen] .qe-card[aria-selected="false"] .qe-img img { filter: brightness(.42) saturate(.7); }
 .qe[data-chosen] .qe-card[aria-selected="false"]:hover .qe-img img { filter: none; }
 @media (max-width: 760px) { .qe[data-flip="none"] .qe-card[aria-selected="true"]::after { bottom: -18px; margin-left: -12px; border-left-width: 12px; border-right-width: 12px; border-bottom-width: 11px; } }
+
+/* ¿Quién eres? con iconos (Alejandro, 15 dic): timón, dos remos y prismáticos de línea; título y subtítulo debajo.
+   Icono algo apagado → claro al pasar el cursor; el sonar sale del icono. */
+.qe[data-flip="none"] .qe-in { aspect-ratio: 1 / .92; }
+.qe[data-flip="none"] .qe-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 28px 20px; text-align: center;
+  background: radial-gradient(90% 70% at 50% 38%, #142A47 0%, #0B1220 72%); }
+.qe[data-flip="none"] .qe-front::after { display: none; }
+.qe-icon { position: relative; display: block; width: clamp(110px, 44%, 170px); aspect-ratio: 1; color: #fff; opacity: .55; transition: opacity .45s var(--ease-out), transform .6s var(--ease-out); }
+.qe-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.qe-icon .qe-sonar { top: 50%; }
+.qe-icon .qe-sonar::before { display: none; }
+.qe-icon .qe-sonar i { left: -90px; top: -90px; width: 180px; height: 180px; z-index: -1; }
+.qe-icon .qe-sonar b { top: auto; bottom: -112px; }
+.qe[data-flip="none"] .qe-cap { position: static; padding: 0; gap: 6px; justify-items: center; }
+.qe[data-flip="none"] .qe-cap b { font-size: clamp(22px, 2.1vw, 30px); }
+.qe[data-flip="none"] .qe-cap em { color: #A7B3C5; }
+.qe-card:hover .qe-icon, .qe-card:focus-visible .qe-icon, .qe-card[aria-selected="true"] .qe-icon { opacity: 1; }
+.qe-card:hover .qe-icon { transform: scale(1.05); }
+.qe[data-chosen] .qe-card[aria-selected="false"] .qe-icon { opacity: .35; }
+.qe[data-chosen] .qe-card[aria-selected="false"]:hover .qe-icon { opacity: 1; }
+.qe[data-chosen] .qe-card[aria-selected="false"] .qe-cap { opacity: .7; }
+@media (min-width: 761px) { .qe-icon .qe-sonar b { display: none; } }
+@media (max-width: 760px) {
+  .qe[data-flip="none"] .qe-in { aspect-ratio: 3 / 4; }
+  .qe[data-flip="none"] .qe-front { gap: 12px; padding: 14px 8px; }
+  .qe-icon { width: 58%; }
+  .qe[data-flip="none"] .qe-cap b { font-size: 15px; line-height: 1.1; }
+  .qe-icon .qe-sonar i { left: -55px; top: -55px; width: 110px; height: 110px; }
+}
