@@ -1788,3 +1788,24 @@ body .sec-head .lead { max-width: 62ch; }
 .charla-in .cr-sub { font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: var(--cyan); margin-bottom: 12px; }
 .charla-in .q { color: #D3DBE6; }
 .charla-in .cr-sub { color: #DCE3EC; }
+
+/* Talleres · Cuatro dinámicas propias (Alejandro, 15 dic): foto del escenario de fondo con parallax; las fichas se resaltan
+   al pasar el cursor (contorno azul + sonar) y la que se elige se queda resaltada */
+.h2-sub.h2-sub-light { color: #DCE3EC; }
+#dinamicas .sec-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, .5) 40%, rgba(11, 18, 32, .82) 100%); }
+#dinamicas .dcard { position: relative; cursor: pointer; background: rgba(19, 27, 44, .78); border-color: rgba(255, 255, 255, .12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: background-color .3s, border-color .3s, box-shadow .3s, transform .3s var(--ease-out); }
+#dinamicas .dfeat { background: rgba(19, 27, 44, .78); border-color: rgba(255, 255, 255, .12); }
+#dinamicas .dcard:hover, #dinamicas .dcard:focus-visible, #dinamicas .dcard.on { background: linear-gradient(160deg, rgba(19, 48, 74, .92), rgba(19, 27, 44, .88) 60%); border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 24px 46px -28px rgba(63, 208, 255, .55); }
+#dinamicas .dcard:hover { transform: translateY(-4px); }
+#dinamicas .dcard:focus-visible { outline: none; }
+.dico, .dvis { position: relative; }
+.dsonar { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.dvis .dsonar { left: 78.6%; }
+.dsonar i { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 2px solid rgba(63, 208, 255, .8); transform: scale(.15); opacity: 0; }
+.dvis .dsonar i { left: -55px; top: -55px; width: 110px; height: 110px; }
+#dinamicas .dcard:hover .dsonar, #dinamicas .dcard:focus-visible .dsonar, #dinamicas .dcard.on .dsonar { opacity: 1; }
+#dinamicas .dcard:hover .dsonar i, #dinamicas .dcard:focus-visible .dsonar i, #dinamicas .dcard.on .dsonar i { animation: qe-ping 2.1s cubic-bezier(.2, .6, .3, 1) infinite; }
+.dsonar i:nth-child(2) { animation-delay: .7s !important; } .dsonar i:nth-child(3) { animation-delay: 1.4s !important; }
+html.still .dsonar i { animation: none !important; }
+#dinamicas .idea-row { background: rgba(255, 255, 255, .94); }
