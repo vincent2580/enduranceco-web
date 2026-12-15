@@ -1753,3 +1753,7 @@ html.still .qe-sonar i { animation: none !important; }
 /* «De la primera señal al control de todo»: el mismo fondo de conexiones, en tono oscuro (Alejandro, 15 dic) */
 #como-funciona .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 #como-funciona > .wrap { position: relative; z-index: 1; }
+
+/* En toda la web (Alejandro, 15 dic): la descripción de cada sección va debajo del título, no a la derecha */
+body .sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+body .sec-head .lead { max-width: 62ch; }
