@@ -1842,3 +1842,7 @@ html.still .dsonar i { animation: none !important; }
 /* el sobre centrado dentro de su círculo («.mail-big span» lo ponía en bloque) */
 .mail-big .ico-ring { display: grid; place-items: center; flex: none; }
 .mail-big .ico-ring svg { display: block; }
+/* Contacto: conexiones solo en la franja del formulario; abajo (ebook, aviso legal, privacidad…) foto del barco de papel */
+#proximamente .sec-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .35) 0%, rgba(11, 18, 32, .12) 50%, rgba(11, 18, 32, .4) 100%); }
+#proximamente .sec-photo { height: 135%; }
+#proximamente .card, #proximamente .list-wait > * { color: var(--ink); }
