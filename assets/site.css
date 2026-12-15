@@ -1670,3 +1670,8 @@ html.still .qe-sonar i { animation: none !important; }
 .btn-strong, .btn-strong:hover { border-color: transparent; }
 .hero-foto .btn-line { background: rgba(255, 255, 255, .16); border-color: transparent; }
 .hero-foto .btn-line:hover { background: rgba(255, 255, 255, .26); border-color: transparent; }
+
+/* Fotos realistas en lugar de dibujos de personas (Alejandro, 15 dic): las fotos llenan su hueco */
+.pc-ill, .ex-ill, .peek-taller .ill { background-color: var(--mid); background-size: cover; }
+.pc-ill { background-position: center 45%; }
+.list-wait .ill { background-size: cover; background-position: center; border: 0; }
