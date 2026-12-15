@@ -1741,3 +1741,11 @@ html.still .qe-sonar i { animation: none !important; }
   #tipos .ex-panel::after { left: 0; top: 120px; background: rgba(11, 18, 32, .42); }
   #tipos .ex-panel > *:not(.ex-vis) { padding-left: 18px; padding-right: 18px; }
 }
+/* (15 dic, ajuste) que se vea el motivo de cada foto a la izquierda, fuera del panel del texto: mitad y mitad;
+   los barcos se reflejan en horizontal para quedar a la izquierda */
+@media (min-width: 701px) {
+  #tipos .ex-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #tipos .ex-panel::after { left: calc((100% - 24px) * .5 + 24px); }
+  #tipos .ex-ill[style*="realista-tormenta"], #tipos .ex-ill[style*="realista-mar-en-calma"] { transform: scaleX(-1); background-size: 115% auto; background-position: 0% 50%; }
+  #tipos .ex-ill[style*="realista-hoja-de-ruta-mesa"] { background-size: cover; background-position: 0% 40%; }
+}
