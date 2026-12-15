@@ -1850,3 +1850,11 @@ html.still .dsonar i { animation: none !important; }
 /* Contacto (15 dic, ajuste): «Equipos que no se rinden» y sus etiquetas, en la columna derecha; abajo, fondo oscuro de la marca */
 .prox-dark { background: var(--mid); }
 #proximamente.prox-dark .card { color: var(--ink); }
+
+/* Talleres · «Todo el mundo participa» (15 dic): las fichas ya no se quedan seleccionadas al pulsar; solo se iluminan al pasar el ratón */
+#dinamicas .dcard { cursor: default; }
+@media (hover: none) {
+  #dinamicas .dcard:hover { background: rgba(19, 27, 44, .78); border-color: rgba(255, 255, 255, .12); box-shadow: none; transform: none; }
+  #dinamicas .dcard:hover .dsonar { opacity: 0; }
+  #dinamicas .dcard:hover .dsonar i { animation: none; }
+}
