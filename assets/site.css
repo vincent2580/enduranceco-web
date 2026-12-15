@@ -1675,3 +1675,19 @@ html.still .qe-sonar i { animation: none !important; }
 .pc-ill, .ex-ill, .peek-taller .ill { background-color: var(--mid); background-size: cover; }
 .pc-ill { background-position: center 45%; }
 .list-wait .ill { background-size: cover; background-position: center; border: 0; }
+
+/* CRM a medida: foto del portátil de fondo, como en la portada (Alejandro, 15 dic) */
+.phero.crm-foto { background: var(--mid); min-height: 80vh; display: flex; align-items: center; }
+@supports (height: 100svh) { .phero.crm-foto { min-height: 80svh; } }
+.crm-foto .phero-in { width: 100%; grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--bar) + 40px); padding-bottom: 56px; }
+.crm-foto .phero-in > div { max-width: 640px; }
+.crm-foto .hero-photo { inset: auto; left: auto; right: 0; top: 50%; width: auto; max-width: none; height: 118%; min-width: 72%; object-fit: cover; object-position: 50% 50%; transform: translate3d(0, calc(-50% + var(--py, 0px)), 0); will-change: transform; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28%); mask-image: linear-gradient(90deg, transparent 0, #000 28%); }
+.crm-foto .hero-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .55) 0, rgba(11, 18, 32, 0) 160px), linear-gradient(90deg, rgba(11, 18, 32, .85) 0%, rgba(11, 18, 32, .55) 35%, rgba(11, 18, 32, 0) 58%); }
+.crm-foto .crumb { color: #A7B3C5; } .crm-foto .crumb a { color: var(--cyan); }
+.crm-foto .chip { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .25); color: #E6ECF3; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.crm-foto .chip i { background: var(--cyan); }
+@media (max-width: 760px) {
+  .crm-foto .hero-photo { left: 0; right: 0; width: 100%; min-width: 0; height: 116%; object-position: 45% 50%; -webkit-mask-image: none; mask-image: none; }
+  .crm-foto .phero-in { padding-top: calc(var(--bar) + 24px); padding-bottom: 40px; }
+}
+.hf .topbar:not(.scrolled) .topnav a[aria-current="page"], .hf .topbar:not(.scrolled) .topnav a[aria-current="page"]:hover { color: var(--cyan); background-color: rgba(255, 255, 255, .12); }
