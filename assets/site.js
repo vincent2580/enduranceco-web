@@ -372,6 +372,15 @@
       dpr = Math.min(W.devicePixelRatio || 1, small ? 1.5 : 2);
       CW = Math.max(1, r.width); CH = Math.max(1, r.height);
       cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
+      // (Alejandro, 15 dic) el barco recorre la línea de etapas: de «Mentalidad» (0) a «Seguimiento y referidos» (100)
+      DOTX = items.map(function (li) { var d = $('.dot', li) || li, b = d.getBoundingClientRect(); return b.left + b.width / 2 - r.left; });
+      if (!DOTX.length || DOTX[DOTX.length - 1] - DOTX[0] < CW * .5) DOTX = null;     // etapas en columna (móvil): barco fijo
+    }
+    var DOTX = null;
+    function shipBaseX(sv) {
+      if (!DOTX) return CW * (small ? .7 : .76);
+      var i = clamp(Math.floor(sv), 0, DOTX.length - 1), f = clamp(sv - i, 0, 1), j = Math.min(i + 1, DOTX.length - 1);
+      return DOTX[i] + (DOTX[j] - DOTX[i]) * f;
     }
     function sstep(a, b, x) { var u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); }
     var HZ = .5;
@@ -458,8 +467,8 @@
       ctx.globalAlpha = .35 + .2 * clear; ctx.strokeStyle = 'rgba(160,215,255,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(CW, y0); ctx.stroke();
       // barco e iceberg: posición en el mar (tt = profundidad 0 lejos → 1 cerca)
       var dodge = sstep(4.35, 4.95, sv) * (1 - sstep(5.55, 6.3, sv));
-      var shipTT = .34 + .2 * dodge, shipX = CW * (small ? .7 : .76) - CW * .05 * dodge;
-      var iceOn = sv > 3.8 && sv < 6.8, iceP = clamp((sv - 3.8) / 3, 0, 1), iceTT = .34, iceX = CW * (1.15 - .95 * iceP);
+      var shipTT = .34 + .2 * dodge, shipX = shipBaseX(sv) - CW * .05 * dodge;
+      var iceOn = sv > 3.8 && sv < 6.8, iceP = clamp((sv - 3.8) / 3, 0, 1), iceTT = .34, iceX = shipBaseX(sv) + CW * (.5 - iceP);
       var iceA = sstep(3.8, 4.3, sv) * (1 - sstep(6.2, 6.8, sv));
       // mar: filas de olas de lejos a cerca; barco e iceberg se pintan en su fila
       var R = small ? 12 : 17, dx = small ? 16 : 11, drawnShip = false, drawnIce = !iceOn;
@@ -505,10 +514,11 @@
   }
 
   // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones
-  // (Alejandro, 15 dic) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
+  // (Alejandro, 15 dic; también en «De la primera señal…», en tono oscuro) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
   // Tres profundidades: al hacer scroll, los puntos cercanos se desplazan más que los lejanos (parallax).
-  function netBg() {
-    var sec = $('#para-quien'); if (!sec) return;
+  function netBg(sec, tone) {
+    if (!sec) return;
+    var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
     var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, nodes = [], pulses = [], nextPulse = 0, EXTRA = 260;
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -516,7 +526,7 @@
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       if (nodes.length && Math.abs(w - lastW) < 2) return; lastW = w;            // solo cambia el alto (se abre un recuadro): se quedan los mismos puntos
-      var n = Math.round(clamp(w * (h + EXTRA) / 11000, 34, 130)); nodes = [];
+      var n = Math.round(clamp(w * (h + EXTRA) / 11000, 34, 200)); nodes = [];
       for (var i = 0; i < n; i++) { var z = [.45, .7, 1][i % 3]; nodes.push({ x: rnd(0, w), y: rnd(-EXTRA / 2, h + EXTRA / 2), z: z, vx: rnd(-6, 6) * z, vy: rnd(-4, 4) * z, ph: rnd(0, 6.3) }); }
     }
     function pos(n, off) { return [n.x, n.y + off * n.z]; }
@@ -534,12 +544,12 @@
       for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
         if (nodes[i].z !== nodes[j].z) continue;
         var dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.sqrt(dx * dx + dy * dy), max = 175 * nodes[i].z;
-        if (d < max) { a = (1 - d / max) * .42 * nodes[i].z; links.push([i, j]);
-          ctx.strokeStyle = 'rgba(0,114,163,' + a.toFixed(3) + ')'; ctx.lineWidth = .9 * nodes[i].z; ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
+        if (d < max) { a = (1 - d / max) * .55 * nodes[i].z; links.push([i, j]);
+          ctx.strokeStyle = 'rgba(' + LINE + ',' + (a * K).toFixed(3) + ')'; ctx.lineWidth = 1.1 * nodes[i].z; ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
       }
       for (i = 0; i < nodes.length; i++) {
         var z = nodes[i].z, tw = .55 + .45 * Math.sin(t * 1.4 + nodes[i].ph);
-        ctx.fillStyle = 'rgba(0,114,163,' + ((.25 + .35 * tw) * z).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.1 + 1.6 * z, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(' + DOT + ',' + Math.min(1, (.35 + .4 * tw) * z * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.3 + 1.9 * z, 0, Math.PI * 2); ctx.fill();
       }
       if (t > nextPulse && links.length) { var L = links[Math.floor(Math.random() * links.length)]; pulses.push({ a: L[0], b: L[1], t: 0, dur: rnd(.9, 1.6) }); nextPulse = t + rnd(.12, .4); }
       for (i = pulses.length - 1; i >= 0; i--) {
@@ -583,10 +593,21 @@
     });
   }
 
+  // ------------------------------------------------------------------------------------------------ Talleres · cuatro dinámicas
+  // (Alejandro, 15 dic) al pasar el cursor se resalta la ficha (contorno azul + sonar); al hacer clic se queda fija
+  function dinamicas() {
+    var cards = $$('.dyn3 .dcard'); if (!cards.length) return;
+    function pick(c) { cards.forEach(function (x) { var on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () { pick(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(c); } });
+    });
+  }
+
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg(); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); parallaxBg(); dinamicas(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();

@@ -1749,3 +1749,81 @@ html.still .qe-sonar i { animation: none !important; }
   #tipos .ex-ill[style*="realista-tormenta"], #tipos .ex-ill[style*="realista-mar-en-calma"] { transform: scaleX(-1); background-size: 115% auto; background-position: 0% 50%; }
   #tipos .ex-ill[style*="realista-hoja-de-ruta-mesa"] { background-size: cover; background-position: 0% 40%; }
 }
+
+/* «De la primera señal al control de todo»: el mismo fondo de conexiones, en tono oscuro (Alejandro, 15 dic) */
+#como-funciona .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+#como-funciona > .wrap { position: relative; z-index: 1; }
+
+/* En toda la web (Alejandro, 15 dic): la descripción de cada sección va debajo del título, no a la derecha */
+body .sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+body .sec-head .lead { max-width: 62ch; }
+
+/* Talleres · charla «1 to 100» (Alejandro, 15 dic): a todo el ancho, pegada a la sección de abajo, fondo de conexiones con parallax */
+.charla-sec { position: relative; overflow: hidden; background: var(--mid); color: #fff; }
+.charla-sec .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.charla-sec > .wrap { position: relative; z-index: 1; }
+.charla-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 36px; align-items: start; }
+.charla-in .cr-k { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 4px; }
+.charla-in .ico-ring { background: var(--mid3); color: var(--cyan); width: 64px; height: 64px; }
+.charla-in .n { font: 800 30px/1 var(--display); color: var(--cyan); }
+.charla-in .cr-body { max-width: 720px; }
+.charla-in .eyebrow { color: var(--cyan); margin-bottom: 10px; } .charla-in .eyebrow .num { color: #fff; }
+.charla-in .cr-sub { font: 800 24px/1.15 var(--display); color: #DCE3EC; }
+.charla-in .h2 { color: #fff; font-size: clamp(52px, 6.4vw, 96px); line-height: 1; margin: 6px 0 12px; }
+.charla-in .q { color: var(--cyan); font: 500 19px/1.35 var(--display); margin-bottom: 18px; }
+.charla-in .ticks { margin-bottom: 22px; }
+.charla-in .ticks li { color: #DCE3EC; border-color: var(--mid-line); }
+.charla-in .ticks li::before { background-color: var(--mid3); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%233FD0FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (max-width: 600px) { .charla-in { grid-template-columns: minmax(0, 1fr); } .charla-in .cr-k { flex-direction: row; align-items: center; } }
+
+/* Talleres · Consultorías (Alejandro, 15 dic): foto del apretón de manos de fondo, con parallax; título y subtítulo grandes */
+.sec-foto { position: relative; isolation: isolate; overflow: hidden; background: var(--mid); color: #fff; }
+.sec-foto .sec-photo { position: absolute; z-index: -2; left: 0; top: 50%; width: 100%; height: 125%; max-width: none; object-fit: cover; object-position: 50% 50%; transform: translate3d(0, calc(-50% + var(--py, 0px)), 0); will-change: transform; }
+.sec-foto .sec-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(11, 18, 32, .72) 0%, rgba(11, 18, 32, .42) 45%, rgba(11, 18, 32, .78) 100%); }
+.sec-foto .h2 { color: #fff; font-size: clamp(52px, 6.4vw, 96px); line-height: 1; }
+.sec-foto .h2-sub { font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: var(--cyan); margin-top: 10px; }
+.sec-foto .sec-head .lead { color: #D3DBE6; }
+/* charla: «Charla de 1 a 2 horas» debajo de «1 to 100», en grande (mismo estilo que el subtítulo de Consultorías) */
+.charla-in .h2 { margin: 0 0 10px; }
+.charla-in .cr-sub { font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: var(--cyan); margin-bottom: 12px; }
+.charla-in .q { color: #D3DBE6; }
+.charla-in .cr-sub { color: #DCE3EC; }
+
+/* Talleres · Cuatro dinámicas propias (Alejandro, 15 dic): foto del escenario de fondo con parallax; las fichas se resaltan
+   al pasar el cursor (contorno azul + sonar) y la que se elige se queda resaltada */
+.h2-sub.h2-sub-light { color: #DCE3EC; }
+#dinamicas .sec-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, .5) 40%, rgba(11, 18, 32, .82) 100%); }
+#dinamicas .dcard { position: relative; cursor: pointer; background: rgba(19, 27, 44, .78); border-color: rgba(255, 255, 255, .12); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: background-color .3s, border-color .3s, box-shadow .3s, transform .3s var(--ease-out); }
+#dinamicas .dfeat { background: rgba(19, 27, 44, .78); border-color: rgba(255, 255, 255, .12); }
+#dinamicas .dcard:hover, #dinamicas .dcard:focus-visible, #dinamicas .dcard.on { background: linear-gradient(160deg, rgba(19, 48, 74, .92), rgba(19, 27, 44, .88) 60%); border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 24px 46px -28px rgba(63, 208, 255, .55); }
+#dinamicas .dcard:hover { transform: translateY(-4px); }
+#dinamicas .dcard:focus-visible { outline: none; }
+.dico, .dvis { position: relative; }
+.dsonar { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.dvis .dsonar { left: 78.6%; }
+.dsonar i { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; border-radius: 50%; border: 2px solid rgba(63, 208, 255, .8); transform: scale(.15); opacity: 0; }
+.dvis .dsonar i { left: -55px; top: -55px; width: 110px; height: 110px; }
+#dinamicas .dcard:hover .dsonar, #dinamicas .dcard:focus-visible .dsonar, #dinamicas .dcard.on .dsonar { opacity: 1; }
+#dinamicas .dcard:hover .dsonar i, #dinamicas .dcard:focus-visible .dsonar i, #dinamicas .dcard.on .dsonar i { animation: qe-ping 2.1s cubic-bezier(.2, .6, .3, 1) infinite; }
+.dsonar i:nth-child(2) { animation-delay: .7s !important; } .dsonar i:nth-child(3) { animation-delay: 1.4s !important; }
+html.still .dsonar i { animation: none !important; }
+#dinamicas .idea-row { background: rgba(255, 255, 255, .94); }
+/* (15 dic, ajuste) «Todo el mundo participa.» sigue siendo el título (tamaño normal) y «04 / 06 · Cuatro dinámicas propias» va debajo;
+   las cuatro fichas del mismo tamaño; la ficha elegida queda resaltada pero sin sonar */
+#dinamicas .h2 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.04; }
+#dinamicas .eyebrow-below { margin: 12px 0 0; color: var(--cyan); } #dinamicas .eyebrow-below .num { color: #fff; }
+#dinamicas .dyn3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#dinamicas .dfeat h3 { font-size: 28px; }
+#dinamicas .dcard.on .dsonar { opacity: 0; }
+#dinamicas .dcard.on .dsonar i { animation: none; }
+@media (max-width: 1060px) { #dinamicas .dyn3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { #dinamicas .dyn3 { grid-template-columns: minmax(0, 1fr); } }
+
+/* En toda la web (Alejandro, 15 dic): las etiquetas pequeñas («00 · …», «03 / 06 · …») van debajo del título */
+.eyebrow.eyebrow-below { margin: 10px 0 0; }
+.sec-head .eyebrow-below + .lead, .eyebrow-below + .lead { margin-top: 14px; }
+.h1 + .eyebrow-below, .hero-title + .eyebrow-below { margin: 0 0 18px; }
+.phero .h1 { margin-bottom: 12px; }
+.phero .eyebrow-below { margin-bottom: 18px; }
+.sec-foto .eyebrow { color: var(--cyan); } .sec-foto .eyebrow .num { color: #fff; }
