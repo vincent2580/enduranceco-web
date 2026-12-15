@@ -564,10 +564,29 @@
     D.addEventListener('visibilitychange', go);
   }
 
+  // ------------------------------------------------------------------------------------------------ foto de cabecera con parallax
+  // (Alejandro, 15 dic) <img data-parallax> dentro de una cabecera: al bajar, la foto baja más despacio que la página,
+  // sin pasar del margen que le sobra a la foto (así nunca se ve un hueco).
+  function parallaxBg() {
+    if (REDUCED) return;
+    $$('img[data-parallax]').forEach(function (img) {
+      var sec = img.parentNode, ticking = false;
+      function set() {
+        ticking = false;
+        var r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > W.innerHeight) return;
+        var slack = Math.max(0, (img.offsetHeight - sec.offsetHeight) / 2);
+        img.style.setProperty('--py', clamp(-r.top * .3, -slack, slack).toFixed(1) + 'px');
+      }
+      function req() { if (!ticking) { ticking = true; W.requestAnimationFrame(set); } }
+      W.addEventListener('scroll', req, { passive: true }); W.addEventListener('resize', req);
+      if (img.complete) set(); else img.addEventListener('load', set);
+    });
+  }
+
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg(); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
