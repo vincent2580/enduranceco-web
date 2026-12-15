@@ -1834,3 +1834,11 @@ html.still .dsonar i { animation: none !important; }
 #quienes .sec-photo { height: 140%; }
 #quienes .founder { color: var(--ink); }
 #quienes .thought { color: #E6ECF3; border-color: var(--cyan); }
+
+/* Contacto (Alejandro, 15 dic): fondo de conexiones en claro, con parallax, en todas las secciones */
+.p-contacto main > section { position: relative; overflow: hidden; }
+.p-contacto main > section > .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.p-contacto main > section > .wrap { position: relative; z-index: 1; }
+/* el sobre centrado dentro de su círculo («.mail-big span» lo ponía en bloque) */
+.mail-big .ico-ring { display: grid; place-items: center; flex: none; }
+.mail-big .ico-ring svg { display: block; }

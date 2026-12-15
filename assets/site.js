@@ -607,7 +607,7 @@
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); parallaxBg(); dinamicas(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-contacto')) $$('main > section').forEach(function (sec) { netBg(sec, 'light'); }); parallaxBg(); dinamicas(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
