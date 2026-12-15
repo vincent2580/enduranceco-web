@@ -1783,3 +1783,7 @@ body .sec-head .lead { max-width: 62ch; }
 .sec-foto .h2 { color: #fff; font-size: clamp(52px, 6.4vw, 96px); line-height: 1; }
 .sec-foto .h2-sub { font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: var(--cyan); margin-top: 10px; }
 .sec-foto .sec-head .lead { color: #D3DBE6; }
+/* charla: «Charla de 1 a 2 horas» debajo de «1 to 100», en grande (mismo estilo que el subtítulo de Consultorías) */
+.charla-in .h2 { margin: 0 0 10px; }
+.charla-in .cr-sub { font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: var(--cyan); margin-bottom: 12px; }
+.charla-in .q { color: #D3DBE6; }
