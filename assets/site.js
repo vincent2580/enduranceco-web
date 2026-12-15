@@ -504,90 +504,6 @@
     W.__metodo = function () { return { pinned: pinned, s: s, now: lastNow, fill: mj.style.getPropertyValue('--fill') }; };
   }
 
-  // ------------------------------------------------------------------------------------------------ portada: barco rompiendo el hielo
-  // (Alejandro, 15 dic) La misma foto, dibujada en un canvas: la cámara se acerca y se mece despacio, el barco rompe el hielo
-  // (trozos, salpicaduras y grietas que salen de la proa) y la foto baja más despacio que la página al hacer scroll (parallax).
-  // Con ?still=1 o movimiento reducido se queda la foto quieta (<img>).
-  function heroShip() {
-    var sec = $('.hero-foto'), img = sec && $('.hero-photo', sec); if (!sec || !img || REDUCED) return;
-    var cv = D.createElement('canvas'); cv.className = 'hero-canvas'; cv.setAttribute('aria-hidden', 'true');
-    img.parentNode.insertBefore(cv, img.nextSibling);
-    var ctx = cv.getContext('2d'), im = new Image(), ready = false;
-    var BOW = { x: 1000, y: 598 }, IW = 1280, IH = 853;          // proa en píxeles de la foto (1280 × 853)
-    var cw = 0, ch = 0, dpr = 1, mob = false, P = .25, parts = [], cracks = [], nextCrack = 0, nextChunk = 0;
-    function rnd(a, b) { return a + Math.random() * (b - a); }
-    function size() {
-      dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect();
-      cw = Math.round(r.width * dpr); ch = Math.round(r.height * dpr); cv.width = cw; cv.height = ch;
-      mob = r.width <= 760; P = mob ? .12 : .25;
-    }
-    function chunk(burst) {
-      var n = Math.floor(rnd(4, 7)), pts = [], rr = rnd(2.2, burst ? 7 : 4.5);
-      for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2 + rnd(-.3, .3), d = rr * rnd(.6, 1.1); pts.push([Math.cos(a) * d, Math.sin(a) * d * .55]); }
-      parts.push({ k: 'c', x: BOW.x + rnd(-14, 10), y: BOW.y + rnd(-4, 4), vx: rnd(8, 46), vy: rnd(-34, -8), g: rnd(70, 110), floor: BOW.y + rnd(4, 34),
-        rot: rnd(0, 6), vr: rnd(-2, 2), pts: pts, life: 0, max: rnd(3.5, 6), shade: rnd(.75, 1) });
-    }
-    function spray() {
-      parts.push({ k: 's', x: BOW.x + rnd(-10, 12), y: BOW.y + rnd(-6, 2), vx: rnd(-6, 30), vy: rnd(-40, -14), g: 26, life: 0, max: rnd(.9, 1.8), r: rnd(.5, 1.4) });
-    }
-    function crack() {
-      var pts = [[BOW.x + rnd(-6, 6), BOW.y + rnd(2, 6)]], a = rnd(-.15, .75), x = pts[0][0], y = pts[0][1], L = rnd(70, 190);
-      for (var d = 0; d < L; d += rnd(8, 16)) { a += rnd(-.35, .35); x += Math.cos(a) * 12; y += Math.sin(a) * 4.5; pts.push([x, y]); }
-      cracks.push({ pts: pts, life: 0, grow: rnd(.5, .9), max: rnd(2.5, 4) });
-    }
-    function draw(t, dt) {
-      var sy = Math.min(Math.max(W.scrollY || 0, 0), ch / dpr) * dpr;
-      var zoom = 1.06 + .03 * (.5 - .5 * Math.cos(t * .16));                          // la cámara se acerca y se aleja muy despacio
-      var fx = mob ? .7 : .62, fy = mob ? .5 : .55;
-      var s = Math.max(cw / IW, ch * (1 + P) / IH) * zoom;
-      var ox = (cw - IW * s) * fx + Math.sin(t * .11) * cw * .012;
-      var oy = (ch * (1 + P) - IH * s) * fy - ch * P + sy * P;                     // parallax: la foto baja más despacio que la página
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cw, ch);
-      ctx.translate(cw / 2, ch / 2); ctx.rotate(Math.sin(t * .9) * .0022); ctx.translate(-cw / 2, -ch / 2 + Math.sin(t * 1.1) * 1.6 * dpr);
-      ctx.transform(s, 0, 0, s, ox, oy);
-      ctx.drawImage(im, 0, 0, IW, IH);
-      // grietas en el hielo delante de la proa
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      for (var c = cracks.length - 1; c >= 0; c--) {
-        var k = cracks[c]; k.life += dt; if (k.life > k.max) { cracks.splice(c, 1); continue; }
-        var grow = Math.min(1, k.life / k.grow), fade = 1 - Math.max(0, (k.life - k.max * .55) / (k.max * .45)), m = Math.max(2, Math.round(k.pts.length * grow));
-        ctx.beginPath(); ctx.moveTo(k.pts[0][0], k.pts[0][1]); for (var i = 1; i < m; i++) ctx.lineTo(k.pts[i][0], k.pts[i][1]);
-        ctx.strokeStyle = 'rgba(20,38,62,' + (.6 * fade) + ')'; ctx.lineWidth = 1.1; ctx.stroke();
-        ctx.strokeStyle = 'rgba(200,220,240,' + (.28 * fade) + ')'; ctx.lineWidth = .4; ctx.stroke();
-      }
-      // trozos de hielo y salpicaduras
-      for (var p = parts.length - 1; p >= 0; p--) {
-        var q = parts[p]; q.life += dt; if (q.life > q.max) { parts.splice(p, 1); continue; }
-        var a = 1 - Math.max(0, (q.life - q.max * .6) / (q.max * .4));
-        if (q.k === 'c') {
-          if (q.y < q.floor) { q.vy += q.g * dt; } else { q.y = q.floor; q.vy = 0; q.vx *= (1 - 1.6 * dt); q.vr *= (1 - 2 * dt); }
-          q.x += q.vx * dt; q.y += q.vy * dt; q.rot += q.vr * dt;
-          ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.rot); ctx.beginPath(); ctx.moveTo(q.pts[0][0], q.pts[0][1]);
-          for (var j = 1; j < q.pts.length; j++) ctx.lineTo(q.pts[j][0], q.pts[j][1]); ctx.closePath();
-          var l = Math.round(150 + 55 * q.shade); ctx.fillStyle = 'rgba(' + (l - 14) + ',' + (l - 2) + ',' + Math.min(255, l + 22) + ',' + (.92 * a) + ')'; ctx.fill();
-          ctx.strokeStyle = 'rgba(40,62,92,' + (.7 * a) + ')'; ctx.lineWidth = .6; ctx.stroke(); ctx.restore();
-        } else {
-          q.vy += q.g * dt; q.x += q.vx * dt; q.y += q.vy * dt;
-          ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(215,230,245,' + (.45 * a) + ')'; ctx.fill();
-        }
-      }
-      if (t > nextChunk) { var burst = Math.random() < .2; for (var b = 0; b < (burst ? 5 : 1); b++) chunk(burst); for (var e = 0; e < (burst ? 6 : 1); e++) spray(); nextChunk = t + rnd(.16, .5); }
-      if (t > nextCrack) { crack(); nextCrack = t + rnd(1.6, 3.2); }
-    }
-    var vis = true, raf = 0, last = 0, t0 = 0;
-    function frame(now) {
-      if (!t0) t0 = now; var dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
-      draw((now - t0) / 1000, dt);
-      raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
-    }
-    function go() { if (ready && !raf && vis && !D.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
-    im.onload = function () { ready = true; size(); sec.classList.add('has-canvas'); go(); };
-    im.src = img.getAttribute('data-full') || img.src;
-    W.addEventListener('resize', function () { if (ready) size(); });
-    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec);
-    D.addEventListener('visibilitychange', go);
-  }
-
   // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones
   // (Alejandro, 15 dic) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
   // Tres profundidades: al hacer scroll, los puntos cercanos se desplazan más que los lejanos (parallax).
@@ -651,7 +567,7 @@
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); heroShip(); netBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
