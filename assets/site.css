@@ -1757,3 +1757,21 @@ html.still .qe-sonar i { animation: none !important; }
 /* En toda la web (Alejandro, 15 dic): la descripción de cada sección va debajo del título, no a la derecha */
 body .sec-head { grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
 body .sec-head .lead { max-width: 62ch; }
+
+/* Talleres · charla «1 to 100» (Alejandro, 15 dic): a todo el ancho, pegada a la sección de abajo, fondo de conexiones con parallax */
+.charla-sec { position: relative; overflow: hidden; background: var(--mid); color: #fff; }
+.charla-sec .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.charla-sec > .wrap { position: relative; z-index: 1; }
+.charla-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 36px; align-items: start; }
+.charla-in .cr-k { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 4px; }
+.charla-in .ico-ring { background: var(--mid3); color: var(--cyan); width: 64px; height: 64px; }
+.charla-in .n { font: 800 30px/1 var(--display); color: var(--cyan); }
+.charla-in .cr-body { max-width: 720px; }
+.charla-in .eyebrow { color: var(--cyan); margin-bottom: 10px; } .charla-in .eyebrow .num { color: #fff; }
+.charla-in .cr-sub { font: 800 24px/1.15 var(--display); color: #DCE3EC; }
+.charla-in .h2 { color: #fff; font-size: clamp(52px, 6.4vw, 96px); line-height: 1; margin: 6px 0 12px; }
+.charla-in .q { color: var(--cyan); font: 500 19px/1.35 var(--display); margin-bottom: 18px; }
+.charla-in .ticks { margin-bottom: 22px; }
+.charla-in .ticks li { color: #DCE3EC; border-color: var(--mid-line); }
+.charla-in .ticks li::before { background-color: var(--mid3); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%233FD0FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (max-width: 600px) { .charla-in { grid-template-columns: minmax(0, 1fr); } .charla-in .cr-k { flex-direction: row; align-items: center; } }
