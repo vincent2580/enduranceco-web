@@ -595,10 +595,41 @@
 
   // ------------------------------------------------------------------------------------------------ Talleres · cuatro dinámicas
   // (Alejandro, 15 dic) al pasar el cursor se resalta la ficha (contorno azul + sonar); al hacer clic se queda fija
+  // ------------------------------------------------------------------------------------------------ portada · la IA dentro del CRM (ejemplo que va cambiando)
+  function aiWidget() {
+    var root = $('[data-aiw]'); if (!root) return;
+    var items = $$('.aiw-list li', root), kind = $('[data-aiw-kind]', root), txt = $('[data-aiw-text]', root), btn = $('[data-aiw-btn]', root), bars = $$('.aiw-bars i', root);
+    var S = [
+      { k: 'Sugerencia de respuesta', t: 'Te propongo una llamada de 15 minutos hoy a las 17:00 para verlo con tu equipo.', b: 'Revisar y enviar', h: [40, 62, 55, 80, 70, 92] },
+      { k: 'Próxima tarea', t: 'Enviar la comparativa de opciones antes del jueves y llamar el viernes.', b: 'Crear tarea', h: [70, 45, 60, 38, 52, 46] },
+      { k: 'Aviso al equipo', t: 'El contrato vence en 30 días: prepara la propuesta de renovación.', b: 'Programar aviso', h: [30, 48, 66, 72, 58, 40] },
+      { k: 'Resumen para dirección', t: 'Esta semana, la mayoría de ventas se paran en la presentación.', b: 'Ver detalle', h: [88, 76, 34, 30, 26, 22] }
+    ];
+    var i = 0, timer = 0;
+    function show(n, typed) {
+      var s = S[n]; items.forEach(function (li, j) { li.classList.toggle('on', j === n); });
+      bars.forEach(function (b, j) { b.style.height = s.h[j] + '%'; });
+      root.classList.add('swap');
+      setTimeout(function () { kind.textContent = s.k; btn.textContent = s.b; root.classList.remove('swap'); }, REDUCED ? 0 : 350);
+      if (!typed) { txt.textContent = s.t; return; }
+      var c = 0; txt.textContent = '';
+      (function type() { c++; txt.textContent = s.t.slice(0, c); if (c < s.t.length) timer = setTimeout(type, 26 + Math.random() * 30); })();
+    }
+    if (REDUCED) { show(0, false); return; }
+    var running = false;
+    function loop() { show(i, true); i = (i + 1) % S.length; timer = setTimeout(loop, 5600); }
+    if ('IntersectionObserver' in W) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) {
+        if (e.isIntersecting && !running) { running = true; loop(); }
+        else if (!e.isIntersecting && running) { running = false; clearTimeout(timer); }
+      }); }, { threshold: .2 }).observe(root);
+    } else loop();
+  }
+
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-index')) netBg($('#como'), 'light'); aiWidget(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
