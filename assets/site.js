@@ -529,24 +529,25 @@
     if (!sec) return;
     var qv = (location.search.match(/[?&]red=([a-d1])\b/) || [])[1], V = qv || sec.getAttribute('data-net-variant') || 'a';
     if (V === '1') return netBgA(sec, tone);
+    var RECTA = !sec.hasAttribute('data-net-focus');   // resto de franjas: solo la lógica recta (sin resultado ni ondas)
     var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
-    var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, pts = [], back = [], rings = [], fire = 0, OFF = 0, T = 0, fx = 0, fy = 0, ex = 0;
+    var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, pts = [], back = [], rings = [], sig = [], nextSig = 0, fire = 0, OFF = 0, T = 0, fx = 0, fy = 0, ex = 0;
     var S = { a: 9, b: 10, c: 15, d: 0 }[V];
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function sm(a, b, x) { var k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }
     function spawn(p, anywhere) {
       p.x = anywhere ? rnd(-40, ex) : rnd(-80, -10); p.fy0 = rnd(-30, h + 30); p.vy = rnd(-14, 14); p.vx = rnd(16, 30);
       p.lane = rnd(-1, 1); p.z = [.6, .8, 1][Math.floor(Math.random() * 3)]; p.ph = rnd(0, 6.3); p.born = anywhere ? -9 : T;
-      p.si = S ? Math.floor(Math.random() * S) : 0; return p;
+      p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
     }
     function size() {
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = FX * w; fy = FY * h; ex = w + 30;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = RECTA ? w + 60 : FX * w; fy = FY * h; ex = w + 30;
       if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
-      var n = Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
+      var n = RECTA ? Math.round(clamp(w * h / 6500, 40, 200)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
       back = []; var nb = Math.round(clamp(w * h / 5200, 60, 320));
       for (i = 0; i < nb; i++) back.push({ x: rnd(0, w), y: rnd(-60, h + 60), vx: rnd(-4, 4), vy: rnd(-3, 3), r: rnd(.5, 1.4), ph: rnd(0, 6.3) });
     }
@@ -559,7 +560,8 @@
       return fy + l * h * .46 * Math.pow(v, .7) + Math.sin(x * .012 + l * 3 - t * .9) * 30 * sm(0, .4, v) + Math.sin(x * .031 - t * 1.7 + l) * 7 * v;
     }
     function place(p) {
-      if (p.x <= fx) {                                                        // antes: libre a la izquierda, en su carril al acercarse
+      if (RECTA) { p.py = p.fy0; p.u = 0; }
+      else if (p.x <= fx) {                                                        // antes: libre a la izquierda, en su carril al acercarse
         var u = clamp(p.x / fx, 0, 1), o = sm(.12, .85, u), sp = (h * .5 + 20) * Math.pow(1 - u, .85);
         p.py = p.fy0 * (1 - o) + (fy + p.lane * sp) * o; p.u = u;
       } else { p.py = wave(p.lane, p.x, p.si); p.u = 2; }
@@ -603,29 +605,32 @@
     function draw(t, dt) {
       var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      background(dt);
+      if (!RECTA) background(dt);
       var i, j, p, q, F = [fx, fy + OFF];
       for (i = 0; i < pts.length; i++) {
-        p = pts[i];
-        if (p.x <= fx) { var u0 = clamp(p.x / fx, 0, 1); p.x += p.vx * dt * (.8 + .45 * u0);
+        p = pts[i]; p.fire = Math.max(0, p.fire - dt * 1.3);
+        if (RECTA) { p.x += p.vx * dt * (.6 + .4 * p.z); p.vy = clamp(p.vy + rnd(-30, 30) * dt, -16, 16); p.fy0 += p.vy * dt;
+          if (p.fy0 < -40) p.fy0 = h + 40; else if (p.fy0 > h + 40) p.fy0 = -40; if (p.x > w + 40) spawn(p, false); }
+        else if (p.x <= fx) { var u0 = clamp(p.x / fx, 0, 1); p.x += p.vx * dt * (.8 + .45 * u0);
           p.vy = clamp(p.vy + rnd(-30, 30) * dt * (1 - u0), -22, 22); p.fy0 += p.vy * dt * (1 - u0);
           if (p.fy0 < -40) p.fy0 = h + 40; else if (p.fy0 > h + 40) p.fy0 = -40;
           if (p.x > fx) { fire = 1; if (rings.length < 5) rings.push({ t: 0 }); } }
         else { p.x += (V === 'd' ? 46 : 38) * dt * (.75 + .25 * p.z); if (p.x > ex) spawn(p, false); }
         place(p);
       }
-      strands();
-      ctx.lineWidth = 1;
+      if (!RECTA) strands();
+      ctx.lineWidth = 1; var NB = [];
+      for (i = 0; i < pts.length; i++) NB.push([]);
       for (i = 0; i < pts.length; i++) {                                       // antes del resultado: uniones rectas
         p = pts[i]; if (p.u > 1) continue;
         for (j = i + 1; j < pts.length; j++) {
           q = pts[j]; if (q.u > 1) continue;
           var dx = p.px - q.px, dy = p.py - q.py; if (dx > 165 || dx < -165) continue;
           var d = Math.sqrt(dx * dx + dy * dy), zz = Math.min(p.z, q.z), max = 160 * zz * (1 - .35 * Math.max(p.u, q.u));
-          if (d < max) { var fade = Math.min(1, (T - p.born) * 1.5, (T - q.born) * 1.5);
+          if (d < max) { if (RECTA) { NB[i].push(j); NB[j].push(i); } var fade = Math.min(1, (T - p.born) * 1.5, (T - q.born) * 1.5);
             ctx.strokeStyle = 'rgba(' + LINE + ',' + ((1 - d / max) * .5 * zz * K * fade).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(q.px, q.py); ctx.stroke(); }
         }
-        if (p.u > .62) { ctx.strokeStyle = 'rgba(' + LINE + ',' + (.26 * sm(.62, 1, p.u) * K).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(F[0], F[1]); ctx.stroke(); }
+        if (!RECTA && p.u > .62) { ctx.strokeStyle = 'rgba(' + LINE + ',' + (.26 * sm(.62, 1, p.u) * K).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(F[0], F[1]); ctx.stroke(); }
       }
       for (i = 0; i < pts.length; i++) {
         p = pts[i]; var a = Math.min(1, (.36 + .3 * Math.sin(t * 1.4 + p.ph) + (p.u > 1 ? .25 : 0)) * p.z * K) * Math.min(1, (T - p.born) * 2);
@@ -634,7 +639,21 @@
           for (var k = 1; k <= 5; k++) { var xx = Math.max(fx, p.x - k * 7); ctx.lineTo(xx, wave(p.lane, xx) + OFF * (.55 + .45 * p.z)); } ctx.stroke();
         }
         if (p.u > 1 && V !== 'd') glow(p.px, p.py, 5 * p.z, .35 * a);
+        if (p.fire > .02) { glow(p.px, p.py, 6 + 10 * p.fire, .55 * p.fire); a = Math.min(1, a + .5 * p.fire); }
         ctx.fillStyle = 'rgba(' + DOT + ',' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.px, p.py, 1.2 + 1.8 * p.z, 0, Math.PI * 2); ctx.fill();
+      }
+      if (RECTA) {                                                              // señales que saltan de punto en punto, hacia la derecha
+        if (dt && t > nextSig) { var c = Math.floor(Math.random() * pts.length), opts = NB[c].filter(function (j) { return pts[j].px > pts[c].px; });
+          if (opts.length) { sig.push({ a: c, b: opts[Math.floor(Math.random() * opts.length)], t: 0, hop: 0 }); pts[c].fire = 1; } nextSig = t + rnd(.25, .6); }
+        for (i = sig.length - 1; i >= 0; i--) {
+          var sg = sig[i]; sg.t += dt; var A = pts[sg.a], B = pts[sg.b], ks = sg.t / .7;
+          if (Math.abs(B.px - A.px) > 220 || Math.abs(B.py - A.py) > 220) { sig.splice(i, 1); continue; }
+          if (ks >= 1) { B.fire = 1; var nx = (NB[sg.b] || []).filter(function (j) { return pts[j].px > B.px; });
+            if (nx.length && sg.hop < 6 && Math.random() < .8) { sg.a = sg.b; sg.b = nx[Math.floor(Math.random() * nx.length)]; sg.t = 0; sg.hop++; } else sig.splice(i, 1); continue; }
+          ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.5 * K * (1 - Math.abs(ks - .5))).toFixed(3) + ')'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(A.px, A.py); ctx.lineTo(A.px + (B.px - A.px) * ks, A.py + (B.py - A.py) * ks); ctx.stroke();
+          glow(A.px + (B.px - A.px) * ks, A.py + (B.py - A.py) * ks, 7, .9);
+        }
+        return;
       }
       fire = Math.max(0, fire - dt * 1.4); var br = .5 + .5 * Math.sin(t * 1.6);                    // el resultado
       glow(F[0], F[1], 28 + 6 * br + 14 * fire, (.34 + .12 * br + .35 * fire) * (tone === 'dark' ? 1 : .8));
