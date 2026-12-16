@@ -2033,3 +2033,50 @@ html.still .qh-sonar i { animation: none !important; }
   .qh-media .qh-img { inset: 0; height: auto; opacity: 1; }
   .qh-row:hover .qh-media { transform: none; }
 }
+
+/* ¿Qué hacemos? (16 dic, 4): imágenes nuevas (claras), sin corte en flecha; se transparentan desde la mitad hacia la izquierda.
+   La imagen ya no se aparta: el botón está siempre a la vista, translúcido, y pasa a sólido al pasar el cursor. */
+.qh-media { width: 44%; transition: none; }
+.qh-media .qh-img { clip-path: none; transition: transform .8s var(--ease-out) !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .25) 25%, #000 52%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .25) 25%, #000 52%); }
+.qh-row:hover .qh-media, .qh-row:focus-visible .qh-media { transform: none; }
+.qh-row:hover .qh-media .qh-img, .qh-row:focus-visible .qh-media .qh-img { transform: scale(1.04) !important; }
+/* imágenes (las seis, claras): a la derecha del todo, enteras de alto, sin transparencia; se difuminan desde la mitad de la imagen
+   hacia la izquierda para dejar respirar al texto */
+.qh-list li .qh-media { left: auto; right: 0; width: 40%; aspect-ratio: auto; }
+.qh-list li .qh-img { background-size: cover; background-repeat: no-repeat; mix-blend-mode: normal;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .35) 25%, #000 50%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .35) 25%, #000 50%); }
+.qh-list li:nth-child(1) .qh-img { background-position: 50% 40%; }
+.qh-list li:nth-child(2) .qh-img { background-position: 50% 38%; }
+.qh-list li:nth-child(3) .qh-img { background-position: 50% 42%; }
+.qh-list li:nth-child(4) .qh-img { background-position: 50% 45%; }
+.qh-list li:nth-child(5) .qh-img { background-position: 50% 62%; }
+.qh-list li:nth-child(6) .qh-img { background-position: 50% 45%; }
+.qh-go { opacity: 1 !important; transform: none !important; background: color-mix(in srgb, var(--fill) 80%, transparent); color: #fff;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: none; transition: background-color .3s, box-shadow .3s; }
+.qh-row:hover .qh-go, .qh-row:focus-visible .qh-go { background: var(--fill); box-shadow: 0 10px 22px -12px var(--fill); }
+.qh-row:hover .qh-go span, .qh-row:focus-visible .qh-go span { display: inline-block; animation: qh-arrow 1s ease-in-out infinite; }
+@keyframes qh-arrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@media (max-width: 860px) {
+  .qh-media, .qh-list li .qh-media { width: auto; right: auto; aspect-ratio: auto; }
+  .qh-media .qh-img, .qh-list li .qh-img { -webkit-mask-image: none; mask-image: none; background-size: cover; background-position: 50% 45%; }
+  .qh-go { background: var(--fill); }
+}
+/* encuadre: filas algo más altas e imagen más estrecha para que se vea la escena completa */
+@media (min-width: 861px) {
+  .qh-row { min-height: 140px; }
+  .qh-list li .qh-media { width: 34%; }
+  .qh-list li:nth-child(1) .qh-img { background-position: 50% 45%; }
+  .qh-list li:nth-child(2) .qh-img { background-position: 60% 40%; }
+  .qh-list li:nth-child(3) .qh-img { background-position: 45% 45%; }
+  .qh-list li:nth-child(4) .qh-img { background-position: 75% 40%; }
+  .qh-list li:nth-child(5) .qh-img { background-position: 55% 70%; }
+  .qh-list li:nth-child(6) .qh-img { background-position: 40% 50%; }
+}
+@media (min-width: 861px) { .qh-go { justify-self: start; } }   /* el botón, sobre la parte difuminada; la escena queda libre a la derecha */
+/* botones de nuevo a la derecha; 1 to 100 con imagen propia (ponente a la vista entre el texto y el botón) */
+@media (min-width: 861px) {
+  .qh-go { justify-self: end; }
+  .qh-list li:nth-child(4) .qh-media { width: 46%; }
+  .qh-list li:nth-child(4) .qh-img { background-size: cover; background-position: 50% 50%; }
+}
