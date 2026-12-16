@@ -2074,3 +2074,9 @@ html.still .qh-sonar i { animation: none !important; }
   .qh-list li:nth-child(6) .qh-img { background-position: 40% 50%; }
 }
 @media (min-width: 861px) { .qh-go { justify-self: start; } }   /* el botón, sobre la parte difuminada; la escena queda libre a la derecha */
+/* botones de nuevo a la derecha; 1 to 100 con imagen propia (ponente a la vista entre el texto y el botón) */
+@media (min-width: 861px) {
+  .qh-go { justify-self: end; }
+  .qh-list li:nth-child(4) .qh-media { width: 46%; }
+  .qh-list li:nth-child(4) .qh-img, .qh-list[data-charla="b"] li:nth-child(4) .qh-img { background-size: cover; background-position: 50% 50%; }
+}
