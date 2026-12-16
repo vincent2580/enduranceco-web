@@ -850,6 +850,8 @@
   // ------------------------------------------------------------------------------------------------ portada · ¿Qué hacemos?: variante de la lista (?lista=a|b|c)
   function qhList() {
     var l = $('[data-qh-list]'); if (!l) return; var v = (location.search.match(/[?&]lista=([abc])\b/) || [])[1] || l.getAttribute('data-v') || 'a'; l.setAttribute('data-v', v);
+    var ch = (location.search.match(/[?&]charla=([ab])\b/) || [])[1];                // prueba de imagen para 1 to 100
+    if (ch === 'b') { l.setAttribute('data-charla', 'b'); var ci = $('li:nth-child(4) .qh-img', l); if (ci) ci.style.backgroundImage = 'image-set(url(/shared/img/servicio-charla-b-900.webp) 1x, url(/shared/img/servicio-charla-b-1800.webp) 2x)'; }
   }
 
   // ------------------------------------------------------------------------------------------------ boot
