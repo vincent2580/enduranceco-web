@@ -2078,5 +2078,5 @@ html.still .qh-sonar i { animation: none !important; }
 @media (min-width: 861px) {
   .qh-go { justify-self: end; }
   .qh-list li:nth-child(4) .qh-media { width: 46%; }
-  .qh-list li:nth-child(4) .qh-img, .qh-list[data-charla="b"] li:nth-child(4) .qh-img { background-size: cover; background-position: 50% 50%; }
+  .qh-list li:nth-child(4) .qh-img { background-size: cover; background-position: 50% 50%; }
 }
