@@ -547,7 +547,7 @@
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = RECTA ? w + 60 : FX * w; fy = FY * h; ex = w + 30;
       if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
-      var n = RECTA ? Math.round(clamp(w * h / 6500, 40, 200)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
+      var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
       back = []; var nb = Math.round(clamp(w * h / 5200, 60, 320));
       for (i = 0; i < nb; i++) back.push({ x: rnd(0, w), y: rnd(-60, h + 60), vx: rnd(-4, 4), vy: rnd(-3, 3), r: rnd(.5, 1.4), ph: rnd(0, 6.3) });
     }
@@ -569,6 +569,17 @@
       p.px = p.x; p.py += OFF * (.55 + .45 * p.z); return p;
     }
     function glow(x, y, r, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + GLOW + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + GLOW + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+    function waveGrid(off2, near) {                                            // retícula que ondula como olas en 3D: zonas más y menos densas
+        var g = 26, R = Math.max(w, h) * .8, tt = T;
+        for (var gx = -g; gx < w + g; gx += g) for (var gy = -g; gy < h + g * 2; gy += g) {
+          var ph1 = gx * .011 + tt * .7, ph2 = gy * .016 - tt * .55, ph3 = (gx + gy) * .006 + tt * .4;
+          var zh = Math.sin(ph1) + Math.sin(ph2) + Math.sin(ph3);                                    // altura de la ola (−3…3)
+          var px = gx + Math.cos(ph1) * 19 + Math.cos(ph3) * 12, py = gy + Math.cos(ph2) * 17 + Math.cos(ph3) * 12 + zh * 5 + off2;
+          var d = Math.sqrt((px - fx) * (px - fx) + (py - fy) * (py - fy)), lift = (zh + 3) / 6;          // 0 valle … 1 cresta
+          var a = (.02 + .2 * lift * lift + .1 * near * Math.max(0, 1 - d / R)) * K, rr = .4 + 1.4 * lift;
+          ctx.fillStyle = 'rgba(' + DOT + ',' + Math.min(.6, a).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(px, py, rr, 0, 6.283); ctx.fill();
+        }
+    }
     function background(dt) {
       var i, b, off2 = OFF * .35;
       if (V === 'a' || V === 'c') {
@@ -576,16 +587,7 @@
       }
       if (V === 'a') {
         for (i = 0; i < back.length; i++) { b = back[i]; ctx.fillStyle = 'rgba(' + DOT + ',' + ((.1 + .12 * Math.sin(T * 1.1 + b.ph)) * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(b.x, b.y + off2, b.r, 0, Math.PI * 2); ctx.fill(); }
-      } else if (V === 'b') {                                                   // retícula que ondula como olas en 3D: zonas más y menos densas
-        var g = 26, R = Math.max(w, h) * .8, tt = T;
-        for (var gx = -g; gx < w + g; gx += g) for (var gy = -g; gy < h + g * 2; gy += g) {
-          var ph1 = gx * .011 + tt * .7, ph2 = gy * .016 - tt * .55, ph3 = (gx + gy) * .006 + tt * .4;
-          var zh = Math.sin(ph1) + Math.sin(ph2) + Math.sin(ph3);                                    // altura de la ola (−3…3)
-          var px = gx + Math.cos(ph1) * 19 + Math.cos(ph3) * 12, py = gy + Math.cos(ph2) * 17 + Math.cos(ph3) * 12 + zh * 5 + off2;
-          var d = Math.sqrt((px - fx) * (px - fx) + (py - fy) * (py - fy)), lift = (zh + 3) / 6;          // 0 valle … 1 cresta
-          var a = (.02 + .2 * lift * lift + .1 * Math.max(0, 1 - d / R)) * K, rr = .4 + 1.4 * lift;
-          ctx.fillStyle = 'rgba(' + DOT + ',' + Math.min(.6, a).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(px, py, rr, 0, 6.283); ctx.fill();
-        }
+      } else if (V === 'b') { waveGrid(off2, 1);
       } else if (V === 'c') {
         ctx.lineWidth = .7;
         for (i = 0; i < back.length; i++) for (var j = i + 1; j < back.length; j++) {
@@ -611,7 +613,7 @@
     function draw(t, dt) {
       var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      if (!RECTA) background(dt);
+      if (!RECTA) background(dt); else waveGrid(OFF * .35, 0);
       var i, j, p, q, F = [fx, fy + OFF];
       for (i = 0; i < pts.length; i++) {
         p = pts[i]; p.fire = Math.max(0, p.fire - dt * 1.3);
@@ -631,8 +633,8 @@
         p = pts[i]; if (p.u > 1) continue;
         for (j = i + 1; j < pts.length; j++) {
           q = pts[j]; if (q.u > 1) continue;
-          var dx = p.px - q.px, dy = p.py - q.py; if (dx > 165 || dx < -165) continue;
-          var d = Math.sqrt(dx * dx + dy * dy), zz = Math.min(p.z, q.z), max = 160 * zz * (1 - .35 * Math.max(p.u, q.u));
+          var dx = p.px - q.px, dy = p.py - q.py; if (dx > 165 || dx < -165 || dy > 165 || dy < -165) continue;
+          var d = Math.sqrt(dx * dx + dy * dy), zz = Math.min(p.z, q.z), max = (RECTA ? 140 : 160) * zz * (1 - .35 * Math.max(p.u, q.u));
           if (d < max) { if (RECTA) { NB[i].push(j); NB[j].push(i); } var fade = Math.min(1, (T - p.born) * 1.5, (T - q.born) * 1.5);
             ctx.strokeStyle = 'rgba(' + LINE + ',' + ((1 - d / max) * .5 * zz * K * fade).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(q.px, q.py); ctx.stroke(); }
         }
