@@ -850,14 +850,6 @@
   // ------------------------------------------------------------------------------------------------ portada · ¿Qué hacemos?: variante de la lista (?lista=a|b|c)
   function qhList() {
     var l = $('[data-qh-list]'); if (!l) return; var v = (location.search.match(/[?&]lista=([abc])\b/) || [])[1] || l.getAttribute('data-v') || 'a'; l.setAttribute('data-v', v);
-    var fx = (location.search.match(/[?&]img=([abcd])\b/) || [])[1] || l.getAttribute('data-i') || 'a'; l.setAttribute('data-i', fx);
-    var N = { a: 7, b: 2, c: 12, d: 1 }[fx];                                     // piezas del efecto: persiana, cierre, puzle, flecha
-    $$('.qh-row', l).forEach(function (row) {
-      var m = $('.qh-media', row), go = $('.qh-go', row); if (!m || !go) return;
-      var c = D.createElement('span'); c.className = 'qh-cover'; var h = '';
-      for (var i = 0; i < N; i++) h += '<i style="--k:' + i + ';--r:' + ((i * 7) % N) + ';--x:' + (i % 6) + ';--y:' + Math.floor(i / 6) + '"></i>';
-      c.innerHTML = h + '<b>' + go.textContent.replace('→', '').trim() + ' <span>→</span></b>'; m.appendChild(c);
-    });
   }
 
   // ------------------------------------------------------------------------------------------------ boot
