@@ -527,7 +527,7 @@
   // ?red=1 = la versión anterior de capas fijas. Foco opcional: data-net-focus="x,y" (0–1). Por defecto, 0.82,0.5.
   function netBg(sec, tone) {
     if (!sec) return;
-    var qv = (location.search.match(/[?&]red=([a-d1])\b/) || [])[1], V = qv || sec.getAttribute('data-net-variant') || 'a';
+    var qv = (location.search.match(/[?&]red=([a-d1])\b/) || [])[1], V = qv || sec.getAttribute('data-net-variant') || 'b';
     if (V === '1') return netBgA(sec, tone);
     var RECTA = !sec.hasAttribute('data-net-focus');   // resto de franjas: solo la lógica recta (sin resultado ni ondas)
     var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
@@ -535,7 +535,7 @@
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
     var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, pts = [], back = [], rings = [], sig = [], nextSig = 0, fire = 0, OFF = 0, T = 0, fx = 0, fy = 0, ex = 0;
-    var S = { a: 9, b: 10, c: 15, d: 0 }[V];
+    var S = { a: 9, b: 14, c: 15, d: 0 }[V];
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function sm(a, b, x) { var k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }
     function spawn(p, anywhere) {
@@ -555,7 +555,8 @@
     function wave(l, x, si) {
       var v = clamp((x - fx) / (ex - fx), 0, 1), t = T;
       if (V === 'a') { var li = -1 + 2 * si / (S - 1); return fy + li * h * .36 * Math.pow(v, .85) + Math.sin(x * .017 - t * 1.6 + li * 1.3) * 26 * sm(0, .22, v); }
-      if (V === 'b') { return fy + Math.sin(x * .016 - t * 1.3 + si * 6.283 / S) * h * (.07 + .17 * v) * sm(0, .25, v) + Math.sin(x * .045 - t * 2.4 + si) * 5 * v; }
+      if (V === 'b') { var lb = -1 + 2 * si / (S - 1);                     // juntas al salir del resultado; se van separando en orden
+        return fy + lb * h * .2 * Math.pow(v, 1.35) + Math.sin(x * .016 - t * 1.3 + si * 6.283 / S) * h * .2 * Math.pow(v, 1.15) + Math.sin(x * .045 - t * 2.4 + si) * 5 * v; }
       if (V === 'c') { var lc = -1 + 2 * si / (S - 1); return fy + lc * h * .42 * sm(0, .55, v) + Math.sin(x * .028 - t * 2 + lc * .6) * 18 * Math.sin(Math.PI * Math.min(1, v * 1.15)) * (1 - .35 * Math.abs(lc)); }
       return fy + l * h * .46 * Math.pow(v, .7) + Math.sin(x * .012 + l * 3 - t * .9) * 30 * sm(0, .4, v) + Math.sin(x * .031 - t * 1.7 + l) * 7 * v;
     }
@@ -575,11 +576,15 @@
       }
       if (V === 'a') {
         for (i = 0; i < back.length; i++) { b = back[i]; ctx.fillStyle = 'rgba(' + DOT + ',' + ((.1 + .12 * Math.sin(T * 1.1 + b.ph)) * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(b.x, b.y + off2, b.r, 0, Math.PI * 2); ctx.fill(); }
-      } else if (V === 'b') {
-        var g = 30, R = Math.max(w, h) * .75;
-        for (var gx = g / 2; gx < w; gx += g) for (var gy = g / 2 - ((off2 % g) + g) % g; gy < h + g; gy += g) {
-          var d = Math.sqrt((gx - fx) * (gx - fx) + (gy - fy) * (gy - fy)), a = (.05 + .16 * Math.max(0, 1 - d / R)) * K;
-          ctx.fillStyle = 'rgba(' + DOT + ',' + a.toFixed(3) + ')'; ctx.fillRect(gx - .8, gy - .8, 1.6, 1.6);
+      } else if (V === 'b') {                                                   // retícula que ondula como olas en 3D: zonas más y menos densas
+        var g = 26, R = Math.max(w, h) * .8, tt = T;
+        for (var gx = -g; gx < w + g; gx += g) for (var gy = -g; gy < h + g * 2; gy += g) {
+          var ph1 = gx * .011 + tt * .7, ph2 = gy * .016 - tt * .55, ph3 = (gx + gy) * .006 + tt * .4;
+          var zh = Math.sin(ph1) + Math.sin(ph2) + Math.sin(ph3);                                    // altura de la ola (−3…3)
+          var px = gx + Math.cos(ph1) * 19 + Math.cos(ph3) * 12, py = gy + Math.cos(ph2) * 17 + Math.cos(ph3) * 12 + zh * 5 + off2;
+          var d = Math.sqrt((px - fx) * (px - fx) + (py - fy) * (py - fy)), lift = (zh + 3) / 6;          // 0 valle … 1 cresta
+          var a = (.02 + .2 * lift * lift + .1 * Math.max(0, 1 - d / R)) * K, rr = .4 + 1.4 * lift;
+          ctx.fillStyle = 'rgba(' + DOT + ',' + Math.min(.6, a).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(px, py, rr, 0, 6.283); ctx.fill();
         }
       } else if (V === 'c') {
         ctx.lineWidth = .7;
@@ -588,9 +593,10 @@
           ctx.strokeStyle = 'rgba(' + LINE + ',' + ((1 - Math.sqrt(dd) / 80) * .09 * K).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y + off2); ctx.lineTo(q.x, q.y + off2); ctx.stroke();
         }
         for (i = 0; i < back.length; i++) { b = back[i]; ctx.fillStyle = 'rgba(' + DOT + ',' + (.12 * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(b.x, b.y + off2, .9, 0, Math.PI * 2); ctx.fill(); }
-      } else {
-        ctx.lineWidth = 1;
-        for (i = 0; i < 9; i++) { var rr = ((T * 22 + i * 70) % 630) + 20, al = (1 - rr / 650) * .13 * K;
+      }
+      if (V === 'b' || V === 'd') {                                            // sonar grande desde el resultado
+        ctx.lineWidth = V === 'b' ? 1.3 : 1;
+        for (i = 0; i < 9; i++) { var rr = ((T * 22 + i * 70) % 630) + 20, al = (1 - rr / 650) * (V === 'b' ? .2 : .13) * K;
           ctx.strokeStyle = 'rgba(' + LINE + ',' + al.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(fx, fy + OFF, rr, 0, Math.PI * 2); ctx.stroke(); }
       }
     }
