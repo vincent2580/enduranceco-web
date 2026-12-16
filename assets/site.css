@@ -2033,3 +2033,4 @@ html.still .qh-sonar i { animation: none !important; }
   .qh-media .qh-img { inset: 0; height: auto; opacity: 1; }
   .qh-row:hover .qh-media { transform: none; }
 }
+@media (max-width: 860px) { .qh-media .qh-img { clip-path: none; } }   /* móvil: imagen sin corte en flecha */
