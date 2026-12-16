@@ -516,101 +516,135 @@
   // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones
   // (Alejandro, 15 dic; también en «De la primera señal…», en tono oscuro) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
   // Tres profundidades: al hacer scroll, los puntos cercanos se desplazan más que los lejanos (parallax).
-  // Fondo de conexiones, versión 2 (Alejandro, 16 dic): entropía que se ordena. A la izquierda, puntos sueltos que se
-  // mueven libres y se unen con líneas rectas; al avanzar hacia la derecha se van alineando en carriles, las uniones se
-  // vuelven onduladas y todo converge en un único punto (el resultado). Al llegar, cada punto enciende el resultado y
-  // vuelve a nacer por la izquierda: la red se va creando mientras avanzan. Parallax al bajar.
-  // La versión anterior (capas fijas) sigue disponible con ?red=1 en la dirección.
-  // Foco opcional por sección: data-net-focus="x,y" (0–1). Por defecto, 0.82,0.5.
+  // Fondo de conexiones (Alejandro, 16 dic). Dos lógicas: ANTES del punto de convergencia, entropía que se ordena (puntos
+  // sueltos unidos con líneas rectas que se van estrechando hacia el resultado); DESPUÉS, todo ondulado: los puntos pasan por
+  // el resultado y siguen por sus líneas hasta salir por la derecha (no desaparecen) y vuelven a entrar por la izquierda.
+  // Cuatro variantes de la parte ondulada y del fondo de segundo plano: ?red=a|b|c|d en la dirección (o data-net-variant).
+  //   a · Haz       — nueve hebras que se abren en abanico; detrás, polvo de estrellas lento.
+  //   b · Trenza    — hebras que se cruzan como una trenza; detrás, una retícula de puntos.
+  //   c · Espectro  — muchas líneas paralelas, como una onda de sonido; detrás, una segunda red tenue.
+  //   d · Corriente — un río de puntos con estela que se abre en delta; detrás, ondas desde el resultado.
+  // ?red=1 = la versión anterior de capas fijas. Foco opcional: data-net-focus="x,y" (0–1). Por defecto, 0.82,0.5.
   function netBg(sec, tone) {
     if (!sec) return;
-    if (/[?&]red=1\b/.test(location.search)) return netBgA(sec, tone);
+    var qv = (location.search.match(/[?&]red=([a-d1])\b/) || [])[1], V = qv || sec.getAttribute('data-net-variant') || 'a';
+    if (V === '1') return netBgA(sec, tone);
     var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
-    var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, pts = [], pulses = [], rings = [], fire = 0, nextPulse = 0, OFF = 0, T = 0, fx = 0, fy = 0;
+    var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, pts = [], back = [], rings = [], fire = 0, OFF = 0, T = 0, fx = 0, fy = 0, ex = 0;
+    var S = { a: 9, b: 10, c: 15, d: 0 }[V];
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function sm(a, b, x) { var k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }
     function spawn(p, anywhere) {
-      p.x = anywhere ? rnd(-40, fx) : rnd(-70, -10); p.fy0 = rnd(-30, h + 30); p.vy = rnd(-14, 14); p.vx = rnd(14, 30);
-      p.lane = rnd(-1, 1); p.z = [.6, .8, 1][Math.floor(Math.random() * 3)]; p.ph = rnd(0, 6.3); p.born = T; return p;
+      p.x = anywhere ? rnd(-40, ex) : rnd(-80, -10); p.fy0 = rnd(-30, h + 30); p.vy = rnd(-14, 14); p.vx = rnd(16, 30);
+      p.lane = rnd(-1, 1); p.z = [.6, .8, 1][Math.floor(Math.random() * 3)]; p.ph = rnd(0, 6.3); p.born = anywhere ? -9 : T;
+      p.si = S ? Math.floor(Math.random() * S) : 0; return p;
     }
     function size() {
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = FX * w; fy = FY * h;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = FX * w; fy = FY * h; ex = w + 30;
       if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
-      var n = Math.round(clamp(fx * h / 4600, 44, 220)); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
+      var n = Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
+      back = []; var nb = Math.round(clamp(w * h / 5200, 60, 320));
+      for (i = 0; i < nb; i++) back.push({ x: rnd(0, w), y: rnd(-60, h + 60), vx: rnd(-4, 4), vy: rnd(-3, 3), r: rnd(.5, 1.4), ph: rnd(0, 6.3) });
     }
-    function place(p) {                                                       // dónde se dibuja: libre a la izquierda, en su carril al acercarse
-      var u = clamp(p.x / fx, 0, 1), o = sm(.12, .8, u), sp = (h * .5 + 20) * Math.pow(1 - u, .85);
-      var yo = fy + p.lane * sp + Math.sin(p.x * .02 - T * 1.8 + p.lane * 2.4) * 18 * o * (1 - .75 * u);
-      var y = p.fy0 * (1 - o) + yo * o + OFF * (.55 + .45 * p.z);
-      p.u = u; p.o = o; p.px = p.x; p.py = y; return p;
+    // parte ondulada (después del resultado): y de la hebra / línea l en x
+    function wave(l, x, si) {
+      var v = clamp((x - fx) / (ex - fx), 0, 1), t = T;
+      if (V === 'a') { var li = -1 + 2 * si / (S - 1); return fy + li * h * .36 * Math.pow(v, .85) + Math.sin(x * .017 - t * 1.6 + li * 1.3) * 26 * sm(0, .22, v); }
+      if (V === 'b') { return fy + Math.sin(x * .016 - t * 1.3 + si * 6.283 / S) * h * (.07 + .17 * v) * sm(0, .25, v) + Math.sin(x * .045 - t * 2.4 + si) * 5 * v; }
+      if (V === 'c') { var lc = -1 + 2 * si / (S - 1); return fy + lc * h * .42 * sm(0, .55, v) + Math.sin(x * .028 - t * 2 + lc * .6) * 18 * Math.sin(Math.PI * Math.min(1, v * 1.15)) * (1 - .35 * Math.abs(lc)); }
+      return fy + l * h * .46 * Math.pow(v, .7) + Math.sin(x * .012 + l * 3 - t * .9) * 30 * sm(0, .4, v) + Math.sin(x * .031 - t * 1.7 + l) * 7 * v;
     }
-    function line(a, b, al, wavy) {
-      ctx.strokeStyle = 'rgba(' + LINE + ',' + al.toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a[0], a[1]);
-      if (wavy < .06) { ctx.lineTo(b[0], b[1]); ctx.stroke(); return; }
-      var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / L, ny = dx / L, seg = 12, amp = 9 * wavy;
-      for (var s = 1; s <= seg; s++) { var k = s / seg, off = Math.sin(k * Math.PI * 2 + T * 2.2) * amp * Math.sin(k * Math.PI); ctx.lineTo(a[0] + dx * k + nx * off, a[1] + dy * k + ny * off); }
-      ctx.stroke();
+    function place(p) {
+      if (p.x <= fx) {                                                        // antes: libre a la izquierda, en su carril al acercarse
+        var u = clamp(p.x / fx, 0, 1), o = sm(.12, .85, u), sp = (h * .5 + 20) * Math.pow(1 - u, .85);
+        p.py = p.fy0 * (1 - o) + (fy + p.lane * sp) * o; p.u = u;
+      } else { p.py = wave(p.lane, p.x, p.si); p.u = 2; }
+      p.px = p.x; p.py += OFF * (.55 + .45 * p.z); return p;
     }
     function glow(x, y, r, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + GLOW + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + GLOW + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+    function background(dt) {
+      var i, b, off2 = OFF * .35;
+      if (V === 'a' || V === 'c') {
+        for (i = 0; i < back.length; i++) { b = back[i]; b.x += b.vx * dt; b.y += b.vy * dt; if (b.x < -5) b.x = w + 5; else if (b.x > w + 5) b.x = -5; if (b.y < -60) b.y = h + 60; else if (b.y > h + 60) b.y = -60; }
+      }
+      if (V === 'a') {
+        for (i = 0; i < back.length; i++) { b = back[i]; ctx.fillStyle = 'rgba(' + DOT + ',' + ((.1 + .12 * Math.sin(T * 1.1 + b.ph)) * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(b.x, b.y + off2, b.r, 0, Math.PI * 2); ctx.fill(); }
+      } else if (V === 'b') {
+        var g = 30, R = Math.max(w, h) * .75;
+        for (var gx = g / 2; gx < w; gx += g) for (var gy = g / 2 - ((off2 % g) + g) % g; gy < h + g; gy += g) {
+          var d = Math.sqrt((gx - fx) * (gx - fx) + (gy - fy) * (gy - fy)), a = (.05 + .16 * Math.max(0, 1 - d / R)) * K;
+          ctx.fillStyle = 'rgba(' + DOT + ',' + a.toFixed(3) + ')'; ctx.fillRect(gx - .8, gy - .8, 1.6, 1.6);
+        }
+      } else if (V === 'c') {
+        ctx.lineWidth = .7;
+        for (i = 0; i < back.length; i++) for (var j = i + 1; j < back.length; j++) {
+          var p = back[i], q = back[j], dx = p.x - q.x, dy = p.y - q.y, dd = dx * dx + dy * dy; if (dd > 6400) continue;
+          ctx.strokeStyle = 'rgba(' + LINE + ',' + ((1 - Math.sqrt(dd) / 80) * .09 * K).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y + off2); ctx.lineTo(q.x, q.y + off2); ctx.stroke();
+        }
+        for (i = 0; i < back.length; i++) { b = back[i]; ctx.fillStyle = 'rgba(' + DOT + ',' + (.12 * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(b.x, b.y + off2, .9, 0, Math.PI * 2); ctx.fill(); }
+      } else {
+        ctx.lineWidth = 1;
+        for (i = 0; i < 9; i++) { var rr = ((T * 22 + i * 70) % 630) + 20, al = (1 - rr / 650) * .13 * K;
+          ctx.strokeStyle = 'rgba(' + LINE + ',' + al.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(fx, fy + OFF, rr, 0, Math.PI * 2); ctx.stroke(); }
+      }
+    }
+    function strands() {                                                      // las líneas onduladas, dibujadas enteras (a, b, c)
+      if (!S) return;
+      for (var si = 0; si < S; si++) {
+        ctx.strokeStyle = 'rgba(' + LINE + ',' + ((V === 'c' ? .2 : .26) * K).toFixed(3) + ')'; ctx.lineWidth = V === 'c' ? .9 : 1.1;
+        ctx.beginPath(); ctx.moveTo(fx, fy + OFF);
+        for (var x = fx; x <= ex; x += 8) ctx.lineTo(x, wave(0, x, si) + OFF); ctx.stroke();
+      }
+    }
     function draw(t, dt) {
       var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      background(dt);
       var i, j, p, q, F = [fx, fy + OFF];
-      for (i = 0; i < pts.length; i++) {                                        // avanzar: caos a la izquierda, cada vez más dirigido
-        p = pts[i]; var u0 = clamp(p.x / fx, 0, 1);
-        p.x += p.vx * dt * (.8 + .45 * u0);
-        p.vy = clamp(p.vy + rnd(-30, 30) * dt * (1 - u0), -22, 22); p.fy0 += p.vy * dt * (1 - u0);
-        if (p.fy0 < -40) p.fy0 = h + 40; else if (p.fy0 > h + 40) p.fy0 = -40;
-        if (p.x >= fx - 2) { fire = 1; rings.push({ t: 0 }); if (Math.random() < .5) pulses.push({ out: rnd(-1, 1), t: 0 }); spawn(p, false); }
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        if (p.x <= fx) { var u0 = clamp(p.x / fx, 0, 1); p.x += p.vx * dt * (.8 + .45 * u0);
+          p.vy = clamp(p.vy + rnd(-30, 30) * dt * (1 - u0), -22, 22); p.fy0 += p.vy * dt * (1 - u0);
+          if (p.fy0 < -40) p.fy0 = h + 40; else if (p.fy0 > h + 40) p.fy0 = -40;
+          if (p.x > fx) { fire = 1; if (rings.length < 5) rings.push({ t: 0 }); } }
+        else { p.x += (V === 'd' ? 46 : 38) * dt * (.75 + .25 * p.z); if (p.x > ex) spawn(p, false); }
         place(p);
       }
+      strands();
       ctx.lineWidth = 1;
-      for (i = 0; i < pts.length; i++) for (j = i + 1; j < pts.length; j++) {  // uniones: rectas en el caos, onduladas en el orden
-        p = pts[i]; q = pts[j]; var zz = Math.min(p.z, q.z);
-        var dx = p.px - q.px, dy = p.py - q.py, d = Math.sqrt(dx * dx + dy * dy), max = 165 * zz * (1 - .3 * Math.max(p.o, q.o));
-        if (d < max) {
-          var fade = Math.min(1, (T - p.born) * 1.5, (T - q.born) * 1.5);             // al nacer, sus uniones aparecen poco a poco
-          line([p.px, p.py], [q.px, q.py], (1 - d / max) * .5 * zz * K * fade, (p.o + q.o) / 2);
+      for (i = 0; i < pts.length; i++) {                                       // antes del resultado: uniones rectas
+        p = pts[i]; if (p.u > 1) continue;
+        for (j = i + 1; j < pts.length; j++) {
+          q = pts[j]; if (q.u > 1) continue;
+          var dx = p.px - q.px, dy = p.py - q.py; if (dx > 165 || dx < -165) continue;
+          var d = Math.sqrt(dx * dx + dy * dy), zz = Math.min(p.z, q.z), max = 160 * zz * (1 - .35 * Math.max(p.u, q.u));
+          if (d < max) { var fade = Math.min(1, (T - p.born) * 1.5, (T - q.born) * 1.5);
+            ctx.strokeStyle = 'rgba(' + LINE + ',' + ((1 - d / max) * .5 * zz * K * fade).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(q.px, q.py); ctx.stroke(); }
         }
-      }
-      for (i = 0; i < pts.length; i++) {                                        // los ya ordenados y cerca del final, enlazados al resultado
-        p = pts[i]; if (p.u < .62) continue; var k = sm(.62, 1, p.u);
-        line([p.px, p.py], F, .28 * k * K, 1);
+        if (p.u > .62) { ctx.strokeStyle = 'rgba(' + LINE + ',' + (.26 * sm(.62, 1, p.u) * K).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(F[0], F[1]); ctx.stroke(); }
       }
       for (i = 0; i < pts.length; i++) {
-        p = pts[i]; var tw = .55 + .45 * Math.sin(t * 1.4 + p.ph), a = Math.min(1, (.32 + .38 * tw) * p.z * K) * Math.min(1, (T - p.born) * 2);
+        p = pts[i]; var a = Math.min(1, (.36 + .3 * Math.sin(t * 1.4 + p.ph) + (p.u > 1 ? .25 : 0)) * p.z * K) * Math.min(1, (T - p.born) * 2);
+        if (V === 'd' && p.u > 1) {                                              // corriente: cada punto deja estela
+          ctx.strokeStyle = 'rgba(' + GLOW + ',' + (a * .55).toFixed(3) + ')'; ctx.lineWidth = 1.6 * p.z; ctx.beginPath(); ctx.moveTo(p.px, p.py);
+          for (var k = 1; k <= 5; k++) { var xx = Math.max(fx, p.x - k * 7); ctx.lineTo(xx, wave(p.lane, xx) + OFF * (.55 + .45 * p.z)); } ctx.stroke();
+        }
+        if (p.u > 1 && V !== 'd') glow(p.px, p.py, 5 * p.z, .35 * a);
         ctx.fillStyle = 'rgba(' + DOT + ',' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.px, p.py, 1.2 + 1.8 * p.z, 0, Math.PI * 2); ctx.fill();
       }
-      if (dt && t > nextPulse) {                                                // señales que viajan por las uniones hacia el resultado
-        var c = pts[Math.floor(Math.random() * pts.length)]; if (c.u > .15) pulses.push({ p: c, t: 0 }); nextPulse = t + rnd(.15, .4);
-      }
-      for (i = pulses.length - 1; i >= 0; i--) {
-        var s = pulses[i]; s.t += dt;
-        if (s.p) { var kk = s.t / 1.2; if (kk >= 1) { pulses.splice(i, 1); fire = Math.min(1, fire + .5); continue; }
-          var e = kk * kk, x = s.p.px + (F[0] - s.p.px) * e, y = s.p.py + (F[1] - s.p.py) * e + Math.sin(e * Math.PI * 3 + s.p.ph) * 10 * s.p.o * (1 - e);
-          glow(x, y, 6, .8 * (1 - kk * .4)); }
-        else { var ko = s.t / 1.4; if (ko >= 1) { pulses.splice(i, 1); continue; }
-          var ox = F[0] + (w + 40 - F[0]) * ko, oy = F[1] + s.out * 70 * ko + Math.sin(ko * Math.PI * 4) * 8 * (1 - ko);
-          glow(ox, oy, 6, .8 * (1 - ko)); }
-      }
-      for (i = -1; i <= 1; i++) {                                               // salida, ondulada, hacia la derecha
-        ctx.strokeStyle = 'rgba(' + LINE + ',' + (.16 * K).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(F[0], F[1]);
-        for (var sx = 1; sx <= 16; sx++) { var kx = sx / 16; ctx.lineTo(F[0] + (w + 40 - F[0]) * kx, F[1] + i * 70 * kx + Math.sin(kx * Math.PI * 4 - T * 2 + i) * 8 * (1 - kx)); }
-        ctx.stroke();
-      }
       fire = Math.max(0, fire - dt * 1.4); var br = .5 + .5 * Math.sin(t * 1.6);                    // el resultado
-      glow(F[0], F[1], 26 + 6 * br + 16 * fire, (.32 + .12 * br + .4 * fire) * (tone === 'dark' ? 1 : .8));
+      glow(F[0], F[1], 28 + 6 * br + 14 * fire, (.34 + .12 * br + .35 * fire) * (tone === 'dark' ? 1 : .8));
       ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.5 + .4 * fire).toFixed(3) + ')'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(F[0], F[1], 9 + 2 * br, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = 'rgba(' + GLOW + ',.95)'; ctx.beginPath(); ctx.arc(F[0], F[1], 4.2 + 1.5 * fire, 0, Math.PI * 2); ctx.fill();
-      for (i = rings.length - 1; i >= 0; i--) { var g = rings[i]; g.t += dt; var kr = g.t / 1.6; if (kr >= 1 || rings.length > 6) { rings.splice(i, 1); continue; }
-        ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.5 * (1 - kr)).toFixed(3) + ')'; ctx.lineWidth = 1.4 * (1 - kr) + .4; ctx.beginPath(); ctx.arc(F[0], F[1], 10 + 60 * kr, 0, Math.PI * 2); ctx.stroke(); }
+      ctx.fillStyle = 'rgba(' + GLOW + ',.95)'; ctx.beginPath(); ctx.arc(F[0], F[1], 4.4 + 1.4 * fire, 0, Math.PI * 2); ctx.fill();
+      for (i = rings.length - 1; i >= 0; i--) { var g = rings[i]; g.t += dt; var kr = g.t / 1.6; if (kr >= 1) { rings.splice(i, 1); continue; }
+        ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.45 * (1 - kr)).toFixed(3) + ')'; ctx.lineWidth = 1.3 * (1 - kr) + .4; ctx.beginPath(); ctx.arc(F[0], F[1], 10 + 55 * kr, 0, Math.PI * 2); ctx.stroke(); }
     }
     size();
-    if (REDUCED) { T = 9; pts.forEach(function (p) { p.born = 0; }); draw(9, 0); return; }
+    if (REDUCED) { draw(9, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
       if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .05) : 0; lastT = now;
