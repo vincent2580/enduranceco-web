@@ -516,58 +516,110 @@
   // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones
   // (Alejandro, 15 dic; también en «De la primera señal…», en tono oscuro) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
   // Tres profundidades: al hacer scroll, los puntos cercanos se desplazan más que los lejanos (parallax).
+  // Fondo de conexiones (Alejandro, 16 dic): red por capas, como una sinapsis. Muchas entradas a un lado; cada punto se une
+  // a los dos más cercanos de la capa siguiente; las señales saltan de capa en capa, algunas se pierden y las que llegan
+  // se juntan en un único punto (el resultado), que se ilumina. Un embudo de venta, en abstracto. Parallax al bajar.
+  // Foco opcional por sección: data-net-focus="x,y" (0–1). Por defecto, 0.82,0.5.
   function netBg(sec, tone) {
     if (!sec) return;
     var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
+    var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
+    var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
-    var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, nodes = [], pulses = [], nextPulse = 0, EXTRA = 260;
+    var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, nodes = [], edges = [], outs = [], pulses = [], rings = [], nextPulse = 0, last = null;
     function rnd(a, b) { return a + Math.random() * (b - a); }
+    function build() {
+      nodes = []; edges = []; outs = []; pulses = []; rings = [];
+      var fx = FX * w, fy = FY * h, nL = Math.round(clamp(fx / 105, 5, 10)), C0 = Math.round(clamp(h / 52, 6, 16)), layers = [];
+      for (var i = 0; i < nL; i++) {
+        var u = i / (nL - 1), c = i === nL - 1 ? 1 : Math.max(2, Math.round(C0 * Math.pow(1 - u, 1.25))), L = [];
+        var x0 = (-.01 * w) + (fx + .01 * w) * u, cy = h / 2 + (fy - h / 2) * u, sp = (h / 2 + 50) * Math.pow(1 - u, 1.1);
+        for (var j = 0; j < c; j++) {
+          var yy = c === 1 ? cy : cy - sp + 2 * sp * (j + .5) / c, jit = c === 1 ? 0 : sp / c * .55;
+          var n = { ax: x0 + (i && i < nL - 1 ? rnd(-16, 16) : 0), ay: yy + rnd(-jit, jit), z: i === nL - 1 ? 1 : rnd(.6, 1), ph: rnd(0, 6.3), fire: 0, out: [], L: i, end: i === nL - 1 };
+          nodes.push(n); L.push(n);
+        }
+        layers.push(L);
+      }
+      last = layers[nL - 1][0];
+      function link(a, b) { var e = { a: a, b: b, bend: rnd(-.18, .18), heat: 0 }; edges.push(e); a.out.push(e); }
+      for (i = 0; i < nL - 1; i++) {
+        var A = layers[i], B = layers[i + 1], got = [];
+        A.forEach(function (a) {
+          var s = B.slice().sort(function (p, q) { return Math.abs(p.ay - a.ay) - Math.abs(q.ay - a.ay); });
+          link(a, s[0]); got.push(s[0]); if (s[1] && Math.random() < .8) { link(a, s[1]); got.push(s[1]); }
+        });
+        B.forEach(function (b) { if (got.indexOf(b) < 0) { var s = A.slice().sort(function (p, q) { return Math.abs(p.ay - b.ay) - Math.abs(q.ay - b.ay); }); link(s[0], b); } });
+      }
+      for (i = 0; i < 3; i++) { var t = { ax: w + 40, ay: last.ay + (i - 1) * rnd(40, 90), z: 1, ph: 0, fire: 0, out: [], ghost: true }; var e = { a: last, b: t, bend: (i - 1) * .12, heat: 0, ghost: true }; outs.push(e); }
+    }
     function size() {
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      if (nodes.length && Math.abs(w - lastW) < 2) return; lastW = w;            // solo cambia el alto (se abre un recuadro): se quedan los mismos puntos
-      var n = Math.round(clamp(w * (h + EXTRA) / 11000, 34, 200)); nodes = [];
-      for (var i = 0; i < n; i++) { var z = [.45, .7, 1][i % 3]; nodes.push({ x: rnd(0, w), y: rnd(-EXTRA / 2, h + EXTRA / 2), z: z, vx: rnd(-6, 6) * z, vy: rnd(-4, 4) * z, ph: rnd(0, 6.3) }); }
+      if (nodes.length && Math.abs(w - lastW) < 2) return; lastW = w; build();
     }
-    function pos(n, off) { return [n.x, n.y + off * n.z]; }
+    var OFF = 0, T = 0;
+    function P(n) { if (n.ghost) return [n.ax, n.ay + OFF]; return [n.ax + Math.sin(T * .45 + n.ph) * 3, n.ay + Math.cos(T * .37 + n.ph) * 3 + OFF * (.55 + .45 * n.z)]; }
+    function bez(e, k) {
+      var a = P(e.a), b = P(e.b), mx = (a[0] + b[0]) / 2 - (b[1] - a[1]) * e.bend, my = (a[1] + b[1]) / 2 + (b[0] - a[0]) * e.bend, m = 1 - k;
+      return [m * m * a[0] + 2 * m * k * mx + k * k * b[0], m * m * a[1] + 2 * m * k * my + k * k * b[1], a, b, mx, my];
+    }
+    function len(e) { var a = P(e.a), b = P(e.b); return Math.sqrt((b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1])) * 1.05; }
+    function send(e) { pulses.push({ e: e, t: 0, dur: Math.max(.35, len(e) / 150) }); }
+    function edge(e, base) {
+      var q = bez(e, 0), al = (base + e.heat * .45) * K;
+      if (e.ghost) { var g = ctx.createLinearGradient(q[2][0], q[2][1], q[3][0], q[3][1]); g.addColorStop(0, 'rgba(' + LINE + ',' + (al * 1.4).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + LINE + ',0)'); ctx.strokeStyle = g; }
+      else ctx.strokeStyle = 'rgba(' + LINE + ',' + Math.min(.9, al).toFixed(3) + ')';
+      ctx.lineWidth = 1 + e.heat * .8; ctx.beginPath(); ctx.moveTo(q[2][0], q[2][1]); ctx.quadraticCurveTo(q[4], q[5], q[3][0], q[3][1]); ctx.stroke();
+    }
+    function glow(x, y, r, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + GLOW + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + GLOW + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
     function draw(t, dt) {
-      var r = sec.getBoundingClientRect(), off = (r.top + r.height / 2 - W.innerHeight / 2) * .22;   // parallax por profundidad
+      var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      var i, j, a, b, P = [];
+      var i, e, n, p;
+      for (i = 0; i < edges.length; i++) { e = edges[i]; e.heat = Math.max(0, e.heat - dt * .9); edge(e, .13 + .1 * e.a.z * (e.a.L / 10)); }
+      for (i = 0; i < outs.length; i++) { e = outs[i]; e.heat = Math.max(0, e.heat - dt * .9); edge(e, .2); }
       for (i = 0; i < nodes.length; i++) {
-        var n = nodes[i]; n.x += n.vx * dt; n.y += n.vy * dt;
-        if (n.x < -20) n.x = w + 20; else if (n.x > w + 20) n.x = -20;
-        if (n.y < -EXTRA / 2) n.y = h + EXTRA / 2; else if (n.y > h + EXTRA / 2) n.y = -EXTRA / 2;
-        P.push(pos(n, off));
+        n = nodes[i]; n.fire = Math.max(0, n.fire - dt * 1.6); p = P(n);
+        if (n.end) continue;
+        if (n.fire > .02) glow(p[0], p[1], 6 + 10 * n.fire, .55 * n.fire);
+        ctx.fillStyle = 'rgba(' + DOT + ',' + Math.min(1, (.42 + .5 * n.fire) * n.z * K).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(p[0], p[1], 1.4 + 1.5 * n.z + 1.2 * n.fire, 0, Math.PI * 2); ctx.fill();
       }
-      var links = [];
-      for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
-        if (nodes[i].z !== nodes[j].z) continue;
-        var dx = P[i][0] - P[j][0], dy = P[i][1] - P[j][1], d = Math.sqrt(dx * dx + dy * dy), max = 175 * nodes[i].z;
-        if (d < max) { a = (1 - d / max) * .55 * nodes[i].z; links.push([i, j]);
-          ctx.strokeStyle = 'rgba(' + LINE + ',' + (a * K).toFixed(3) + ')'; ctx.lineWidth = 1.1 * nodes[i].z; ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke(); }
+      if (last) {                                                                     // el resultado: siempre encendido, más al llegar una señal
+        p = P(last); var br = .5 + .5 * Math.sin(t * 1.6);
+        glow(p[0], p[1], 26 + 6 * br + 16 * last.fire, (.32 + .12 * br + .4 * last.fire) * (tone === 'dark' ? 1 : .8));
+        ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.5 + .4 * last.fire).toFixed(3) + ')'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(p[0], p[1], 9 + 2 * br, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(' + GLOW + ',.95)'; ctx.beginPath(); ctx.arc(p[0], p[1], 4.2 + 1.5 * last.fire, 0, Math.PI * 2); ctx.fill();
+        for (i = rings.length - 1; i >= 0; i--) { var g = rings[i]; g.t += dt; var k = g.t / 1.6; if (k >= 1) { rings.splice(i, 1); continue; }
+          ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.55 * (1 - k)).toFixed(3) + ')'; ctx.lineWidth = 1.5 * (1 - k) + .4; ctx.beginPath(); ctx.arc(p[0], p[1], 10 + 60 * k, 0, Math.PI * 2); ctx.stroke(); }
       }
-      for (i = 0; i < nodes.length; i++) {
-        var z = nodes[i].z, tw = .55 + .45 * Math.sin(t * 1.4 + nodes[i].ph);
-        ctx.fillStyle = 'rgba(' + DOT + ',' + Math.min(1, (.35 + .4 * tw) * z * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 1.3 + 1.9 * z, 0, Math.PI * 2); ctx.fill();
+      if (dt && t > nextPulse && nodes.length) {                                       // nuevas entradas, siempre por la primera capa
+        var first = nodes.filter(function (m) { return m.L === 0; }), s0 = first[Math.floor(Math.random() * first.length)];
+        s0.fire = 1; send(s0.out[Math.floor(Math.random() * s0.out.length)]); nextPulse = t + rnd(.22, .5);
       }
-      if (t > nextPulse && links.length) { var L = links[Math.floor(Math.random() * links.length)]; pulses.push({ a: L[0], b: L[1], t: 0, dur: rnd(.9, 1.6) }); nextPulse = t + rnd(.12, .4); }
       for (i = pulses.length - 1; i >= 0; i--) {
-        var q = pulses[i]; q.t += dt; var k = q.t / q.dur; if (k >= 1) { pulses.splice(i, 1); continue; }
-        a = P[q.a]; b = P[q.b]; var x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, zz = nodes[q.a].z;
-        var g = ctx.createRadialGradient(x, y, 0, x, y, 7 * zz); g.addColorStop(0, 'rgba(63,208,255,' + (.9 * zz) + ')'); g.addColorStop(1, 'rgba(63,208,255,0)');
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 7 * zz, 0, Math.PI * 2); ctx.fill();
+        var q = pulses[i]; q.t += dt; var kk = q.t / q.dur;
+        if (kk >= 1) {
+          pulses.splice(i, 1); q.e.heat = 1; var b = q.e.b;
+          if (q.e.ghost) continue;
+          b.fire = 1;
+          if (b.end) { rings.push({ t: 0 }); send(outs[Math.floor(Math.random() * outs.length)]); }
+          else if (Math.random() < .8 && b.out.length) send(b.out[Math.floor(Math.random() * b.out.length)]);   // algunas se quedan por el camino
+          continue;
+        }
+        for (var tr = 0; tr < 4; tr++) { var kt = Math.max(0, kk - tr * .035), pt = bez(q.e, kt); glow(pt[0], pt[1], 6 - tr, (.85 - tr * .2) * (q.e.ghost ? 1 - kk : 1)); }
       }
     }
     size();
     if (REDUCED) { draw(0, 0); return; }
-    var vis = false, raf = 0, last = 0, t0 = 0;
+    var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (!t0) t0 = now; var dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now;
+      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .05) : 0; lastT = now;
       draw((now - t0) / 1000, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
     }
-    function go() { if (!raf && vis && !D.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+    function go() { if (!raf && vis && !D.hidden) { lastT = 0; raf = requestAnimationFrame(frame); } }
     var rt = 0; W.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (!raf) draw(0, 0); }, 150); });
     W.addEventListener('r3:layout', function () { size(); });
     if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec); else { vis = true; go(); }
