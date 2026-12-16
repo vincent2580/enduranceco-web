@@ -1992,8 +1992,9 @@ html.still .qh-sonar i { animation: none !important; }
 
 /* ¿Qué hacemos? · imagen de cada servicio a la derecha, dentro de la fila, difuminada hacia la izquierda (16 dic) */
 .qh-row { grid-template-columns: 56px 250px minmax(0, 1fr) 370px; }
-.qh-img { position: absolute; top: 0; right: 0; bottom: 0; width: 35%; z-index: -1; background-size: cover; background-position: center; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 35%, #000 75%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .55) 35%, #000 75%);
+.qh-img { position: absolute; top: 0; right: 0; bottom: 0; width: 46%; z-index: -1; background-size: cover; background-position: center; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .06) 18%, rgba(0, 0, 0, .22) 36%, rgba(0, 0, 0, .5) 56%, rgba(0, 0, 0, .82) 78%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .06) 18%, rgba(0, 0, 0, .22) 36%, rgba(0, 0, 0, .5) 56%, rgba(0, 0, 0, .82) 78%, #000 100%);
   transition: transform .8s var(--ease-out); }
 .qh-row.is-crm .qh-img { background-position: 85% 50%; }
 .qh-row:hover .qh-img, .qh-row:focus-visible .qh-img { transform: scale(1.05); }
@@ -2001,7 +2002,7 @@ html.still .qh-sonar i { animation: none !important; }
 .qh-row.is-soon .qh-go { background: rgba(246, 241, 231, .94); }
 @media (max-width: 860px) {
   .qh-row { grid-template-columns: 40px minmax(0, 1fr); }
-  .qh-img { top: 0; bottom: auto; height: 80px; width: 46%;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%), linear-gradient(180deg, #000 40%, transparent); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, transparent, #000 70%), linear-gradient(180deg, #000 40%, transparent); mask-composite: intersect; opacity: .6; }
+  .qh-img { top: 0; bottom: auto; height: 90px; width: 60%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .3) 40%, #000 100%), linear-gradient(180deg, #000 20%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .3) 40%, #000 100%), linear-gradient(180deg, #000 20%, transparent); mask-composite: intersect; opacity: .6; }
 }
