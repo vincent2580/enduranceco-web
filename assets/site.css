@@ -2015,59 +2015,21 @@ html.still .qh-sonar i { animation: none !important; }
 .qh-row.is-crm .qh-go { background: var(--ai); color: #fff; box-shadow: 0 8px 20px -10px rgba(107, 79, 216, .75); }
 .qh-row.is-soon .qh-go { background: var(--beige-ink); color: #fff; box-shadow: 0 8px 20px -10px rgba(138, 106, 53, .7); }
 
-/* ¿Qué hacemos? (16 dic, 2): la imagen ya no se difumina: corte en flecha hacia la derecha con marcas que invitan a clicar;
-   al pasar el cursor se tapa con el color de la fila y aparece «Ver …». Efectos: ?img=a persiana · b cierre · c puzle · d flecha */
-.qh-list { --fill: var(--data); }
-.qh-row { --fill: var(--data); }
+/* ¿Qué hacemos? (16 dic, 3): imagen con corte en flecha, quieta, a la derecha. Al pasar el cursor se va hacia la derecha,
+   la fila queda clara (con su degradado de color a la izquierda) y aparece el botón relleno del color de la fila. */
+.qh-row { --fill: var(--data); grid-template-columns: 56px 250px minmax(0, 1fr) 330px; }
 .qh-row.is-crm { --fill: var(--ai); } .qh-row.is-soon { --fill: var(--beige-ink); }
-.qh-media { position: absolute; top: 0; right: 0; bottom: 0; width: 36%; z-index: -1; pointer-events: none; }
-.qh-media .qh-img { position: absolute; inset: 0; width: auto; -webkit-mask-image: none; mask-image: none;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 56px 50%); animation: qh-tip 2.4s var(--ease-out) infinite; }
-@keyframes qh-tip { 0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 56px 50%); } 50% { clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 68px 50%); } }
-.qh-chev { position: absolute; left: -58px; top: 50%; height: 34px; width: 60px; transform: translateY(-50%); display: flex; gap: 4px; align-items: center; }
-.qh-chev i { width: 14px; height: 30px; background: var(--fill); clip-path: polygon(0 0, 45% 0, 100% 50%, 45% 100%, 0 100%, 55% 50%); opacity: .2; animation: qh-chev 1.6s ease-in-out infinite; }
-.qh-chev i:nth-child(2) { animation-delay: .18s; } .qh-chev i:nth-child(3) { animation-delay: .36s; }
-@keyframes qh-chev { 0%, 100% { opacity: .15; transform: translateX(0); } 50% { opacity: .85; transform: translateX(6px); } }
-.qh-row:hover .qh-media .qh-img, .qh-row:focus-visible .qh-media .qh-img { transform: none; }
-/* la tapa: piezas del color de la fila + «Ver …» */
-.qh-cover { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 56px 50%); overflow: hidden; }
-.qh-cover i { position: absolute; background: var(--fill); }
-.qh-cover b { position: absolute; inset: 0 0 0 56px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 700 18px/1 var(--body); color: #fff; letter-spacing: -.01em;
-  opacity: 0; transform: translateX(-10px); transition: opacity .25s, transform .35s var(--ease-out); }
-.qh-cover b span { display: inline-block; }
-.qh-row:hover .qh-cover b, .qh-row:focus-visible .qh-cover b { opacity: 1; transform: none; transition-delay: .3s; }
-.qh-row:hover .qh-cover b span, .qh-row:focus-visible .qh-cover b span { animation: qh-arrow 1s ease-in-out .5s infinite; }
-@keyframes qh-arrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-.qh-row:hover .qh-chev i, .qh-row:focus-visible .qh-chev i { opacity: .9; }
-/* a · persiana: lamas verticales que se cierran de izquierda a derecha */
-.qh-list[data-i="a"] .qh-cover i { top: 0; bottom: 0; left: calc(var(--k) * 100% / 7); width: calc(100% / 7 + 1px); transform: scaleX(0); transform-origin: left; transition: transform .28s var(--ease-out); transition-delay: calc(var(--k) * 40ms); }
-.qh-list[data-i="a"] .qh-row:hover .qh-cover i, .qh-list[data-i="a"] .qh-row:focus-visible .qh-cover i { transform: scaleX(1); }
-/* b · cierre: dos mandíbulas que se juntan en el centro */
-.qh-list[data-i="b"] .qh-cover i { left: 0; right: 0; height: 51%; transition: transform .38s cubic-bezier(.7, 0, .2, 1); }
-.qh-list[data-i="b"] .qh-cover i:nth-child(1) { top: 0; transform: translateY(-101%); } .qh-list[data-i="b"] .qh-cover i:nth-child(2) { bottom: 0; transform: translateY(101%); }
-.qh-list[data-i="b"] .qh-row:hover .qh-cover i, .qh-list[data-i="b"] .qh-row:focus-visible .qh-cover i { transform: none; }
-/* c · puzle: piezas que encajan en desorden */
-.qh-list[data-i="c"] .qh-cover i { width: calc(100% / 6 + 1px); height: calc(50% + 1px); left: calc(var(--x) * 100% / 6); top: calc(var(--y) * 50%);
-  transform: scale(0) rotate(-25deg); border-radius: 6px; transition: transform .3s var(--ease-out), border-radius .3s; transition-delay: calc(var(--r) * 35ms); }
-.qh-list[data-i="c"] .qh-row:hover .qh-cover i, .qh-list[data-i="c"] .qh-row:focus-visible .qh-cover i { transform: none; border-radius: 0; }
-/* d · flecha: una flecha del color que entra desde la izquierda y llena el hueco */
-.qh-list[data-i="d"] .qh-cover i { top: 0; bottom: 0; left: -60px; right: 0; clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 0 100%, 40px 50%);
-  transform: translateX(-105%); transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
-.qh-list[data-i="d"] .qh-row:hover .qh-cover i, .qh-list[data-i="d"] .qh-row:focus-visible .qh-cover i { transform: translateX(40px); }
-/* el botón pasa a estar dentro de la imagen (en el ordenador); en pantallas táctiles se queda visible */
+.qh-media { position: absolute; top: 0; right: 0; bottom: 0; width: 28%; z-index: 0; pointer-events: none; transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+.qh-media .qh-img { position: absolute; inset: 0; width: auto; -webkit-mask-image: none; mask-image: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 52px 50%); transform: none !important; }
+.qh-row:hover .qh-media, .qh-row:focus-visible .qh-media { transform: translateX(105%); }
+.qh-go { position: relative; z-index: 1; background: var(--fill); color: #fff; padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 22px -12px var(--fill); }
 @media (hover: hover) and (min-width: 861px) {
-  .qh-go { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); padding: 0; box-shadow: none; }
+  .qh-go { opacity: 0; transform: translateX(-14px); transition: opacity .3s .15s, transform .45s var(--ease-out) .15s; }
+  .qh-row:hover .qh-go, .qh-row:focus-visible .qh-go { opacity: 1; transform: none; }
 }
-html.still .qh-media .qh-img, html.still .qh-chev i { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .qh-media .qh-img, .qh-chev i, .qh-cover b span { animation: none !important; } }
-@media (max-width: 860px) {
-  .qh-media { top: 0; bottom: auto; height: 90px; width: 52%; }
-  .qh-media .qh-img { inset: 0; width: auto; height: auto; -webkit-mask-image: none; mask-image: none; opacity: 1; }
-  .qh-chev { left: -46px; } .qh-chev i { width: 10px; height: 22px; }
-}
-.qh-chev { left: 2px; width: 44px; gap: 2px; height: 26px; } .qh-chev i { width: 11px; height: 22px; }
-@media (max-width: 860px) { .qh-chev { left: 0; } .qh-chev i { width: 9px; height: 18px; } }
 @media (max-width: 860px) {   /* en el móvil, la imagen va arriba de la ficha, a todo el ancho, con su corte en flecha */
-  .qh-row, .qh-list[data-v="b"] .qh-row { grid-template-areas: "i i" "m t" "x x" "g g"; }
-  .qh-media { grid-area: i; position: relative; top: auto; right: auto; width: auto; height: 110px; margin: -18px -18px 4px; z-index: 0; }
+  .qh-row, .qh-list[data-v="b"] .qh-row { grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "i i" "m t" "x x" "g g"; }
+  .qh-media { grid-area: i; position: relative; top: auto; right: auto; bottom: auto; width: auto; height: 110px; margin: -18px -18px 4px; transition: none; }
+  .qh-media .qh-img { inset: 0; height: auto; opacity: 1; }
+  .qh-row:hover .qh-media { transform: none; }
 }
