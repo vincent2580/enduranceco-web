@@ -1934,3 +1934,102 @@ html.still .dsonar i { animation: none !important; }
   .hero-red .hero-ship { order: 2; position: relative; right: auto; display: block; height: auto; width: min(88%, 460px); max-width: none; margin: 8px 0 0 auto; opacity: 1; }
   .hero.hero-red { flex-direction: column; align-items: stretch; }
 }
+
+/* Portada · ¿Qué hacemos? (16 dic): lista sin imágenes. Al pasar el cursor, la fila se señala como en «Todo el mundo participa»
+   (sube, borde y sonar); el sonar queda dentro de su fila (no invade la siguiente). CRM en violeta; Curso y Ebook (aún no) en beige.
+   Variantes: a · Filas (por defecto) · b · Índice · c · Mosaico (?lista=a|b|c) */
+.qh-list { --beige: #F6F1E7; --beige-line: #E6DAC2; --beige-ink: #8A6A35; list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 12px; }
+.qh-row { position: relative; overflow: hidden; isolation: isolate; display: grid; grid-template-columns: 56px 250px minmax(0, 1fr) 170px; align-items: center; gap: 26px;
+  padding: 22px 28px 22px 22px; border-radius: var(--r); border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none;
+  transition: transform .35s var(--ease-out), box-shadow .35s, border-color .35s, background-color .35s; --ring: rgba(0, 114, 163, .55); --acc: var(--data); }
+.qh-mark { position: relative; width: 48px; height: 48px; display: grid; place-items: center; }
+.qh-n { display: none; font: 800 34px/1 var(--display); letter-spacing: -.03em; color: var(--acc); }
+.qh-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 5px color-mix(in srgb, var(--acc) 16%, transparent); transition: transform .35s var(--ease-out); }
+.qh-sonar { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.qh-sonar i { position: absolute; left: -110px; top: -110px; width: 220px; height: 220px; border-radius: 50%; border: 2px solid var(--ring); transform: scale(.12); opacity: 0; }
+.qh-tt { display: grid; gap: 6px; }
+.qh-tt b { font: 800 clamp(22px, 2vw, 28px)/1.05 var(--display); letter-spacing: -.02em; }
+.qh-tt em { font: 500 11px/1.2 var(--mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+.qh-tx { font: 400 16px/1.55 var(--body); color: var(--muted); }
+.qh-go { justify-self: end; font: 600 15px/1 var(--body); color: var(--acc); white-space: nowrap; transition: transform .35s var(--ease-out); }
+.qh-row:hover, .qh-row:focus-visible { transform: translateY(-3px); border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc), 0 24px 44px -30px color-mix(in srgb, var(--acc) 70%, transparent);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--acc) 7%, #fff), #fff 60%); outline: none; }
+.qh-row:hover .qh-sonar, .qh-row:focus-visible .qh-sonar { opacity: 1; }
+.qh-row:hover .qh-sonar i, .qh-row:focus-visible .qh-sonar i { animation: qe-ping 2.1s cubic-bezier(.2, .6, .3, 1) infinite; }
+.qh-sonar i:nth-child(2) { animation-delay: .7s !important; } .qh-sonar i:nth-child(3) { animation-delay: 1.4s !important; }
+.qh-row:hover .qh-dot, .qh-row:focus-visible .qh-dot { transform: scale(1.15); }
+.qh-row:hover .qh-go, .qh-row:focus-visible .qh-go { transform: translateX(4px); }
+/* CRM: línea violeta y fondo violeta claro */
+.qh-row.is-crm { --acc: var(--ai); --ring: rgba(107, 79, 216, .5); background: rgba(107, 79, 216, .07); border-color: rgba(107, 79, 216, .28); box-shadow: inset 4px 0 0 var(--ai); }
+.qh-row.is-crm:hover, .qh-row.is-crm:focus-visible { background: linear-gradient(100deg, rgba(107, 79, 216, .14), rgba(107, 79, 216, .05) 70%); box-shadow: inset 4px 0 0 var(--ai), 0 0 0 1px var(--ai), 0 24px 44px -30px rgba(107, 79, 216, .7); }
+/* Curso y Ebook: aún no disponibles, en beige */
+.qh-row.is-soon { --acc: var(--beige-ink); --ring: rgba(138, 106, 53, .45); background: var(--beige); border-color: var(--beige-line); }
+.qh-row.is-soon .qh-tt b { color: #4A3D27; }
+.qh-row.is-soon .qh-tt em { justify-self: start; padding: 4px 8px; border-radius: 999px; background: rgba(138, 106, 53, .12); }
+.qh-row.is-soon .qh-tx { color: #7A6A50; }
+.qh-row.is-soon:hover, .qh-row.is-soon:focus-visible { background: linear-gradient(100deg, #F1E7D4, var(--beige) 65%); }
+html.still .qh-sonar i { animation: none !important; }
+@media (hover: none) { .qh-row:hover { transform: none; } .qh-row:hover .qh-sonar { opacity: 0; } }
+
+/* b · Índice: sin tarjetas, líneas finas, números grandes */
+.qh-list[data-v="b"] { gap: 0; border-top: 1px solid var(--line); }
+.qh-list[data-v="b"] .qh-row { border-radius: 0; border-width: 0 0 1px; border-color: var(--line); background: transparent; padding: 26px 18px; grid-template-columns: 72px 250px minmax(0, 1fr) 170px; }
+.qh-list[data-v="b"] .qh-n { display: block; } .qh-list[data-v="b"] .qh-dot { display: none; }
+.qh-list[data-v="b"] .qh-row:hover, .qh-list[data-v="b"] .qh-row:focus-visible { transform: translateX(6px); box-shadow: inset 3px 0 0 var(--acc); }
+.qh-list[data-v="b"] .qh-row.is-crm { background: rgba(107, 79, 216, .07); box-shadow: inset 4px 0 0 var(--ai); }
+.qh-list[data-v="b"] .qh-row.is-soon { background: var(--beige); }
+/* c · Mosaico: dos columnas, fichas de texto */
+.qh-list[data-v="c"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.qh-list[data-v="c"] .qh-row { grid-template-columns: 48px minmax(0, 1fr); grid-template-areas: "m t" "x x" "g g"; align-items: center; gap: 14px 18px; padding: 24px 26px; }
+.qh-list[data-v="c"] .qh-mark { grid-area: m; } .qh-list[data-v="c"] .qh-tt { grid-area: t; } .qh-list[data-v="c"] .qh-tx { grid-area: x; } .qh-list[data-v="c"] .qh-go { grid-area: g; justify-self: start; }
+
+@media (max-width: 860px) {
+  .qh-row, .qh-list[data-v="b"] .qh-row { grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "m t" "x x" "g g"; gap: 10px 14px; padding: 18px; }
+  .qh-mark { grid-area: m; width: 40px; height: 40px; } .qh-tt { grid-area: t; } .qh-tx { grid-area: x; font-size: 15px; } .qh-go { grid-area: g; justify-self: start; }
+  .qh-list[data-v="b"] .qh-n { font-size: 26px; }
+  .qh-list[data-v="c"] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ¿Qué hacemos? · imagen de cada servicio a la derecha, dentro de la fila, difuminada hacia la izquierda (16 dic) */
+.qh-row { grid-template-columns: 56px 250px minmax(0, 1fr) 370px; }
+.qh-img { position: absolute; top: 0; right: 0; bottom: 0; width: 46%; z-index: -1; background-size: cover; background-position: center; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .06) 18%, rgba(0, 0, 0, .22) 36%, rgba(0, 0, 0, .5) 56%, rgba(0, 0, 0, .82) 78%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .06) 18%, rgba(0, 0, 0, .22) 36%, rgba(0, 0, 0, .5) 56%, rgba(0, 0, 0, .82) 78%, #000 100%);
+  transition: transform .8s var(--ease-out); }
+.qh-row.is-crm .qh-img { background-position: 85% 50%; }
+.qh-row:hover .qh-img, .qh-row:focus-visible .qh-img { transform: scale(1.05); }
+.qh-go { position: relative; padding: 11px 16px; border-radius: 999px; background: rgba(255, 255, 255, .92); box-shadow: 0 6px 18px -10px rgba(11, 18, 32, .5); }
+.qh-row.is-soon .qh-go { background: rgba(246, 241, 231, .94); }
+@media (max-width: 860px) {
+  .qh-row { grid-template-columns: 40px minmax(0, 1fr); }
+  .qh-img { top: 0; bottom: auto; height: 90px; width: 60%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .3) 40%, #000 100%), linear-gradient(180deg, #000 20%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, rgba(0, 0, 0, .3) 40%, #000 100%), linear-gradient(180deg, #000 20%, transparent); mask-composite: intersect; opacity: .6; }
+}
+/* encuadre para que se vean las caras (consultoría, talleres, 1 to 100) */
+.qh-list li:nth-child(2) .qh-img { background-position: 50% 12%; }
+.qh-list li:nth-child(3) .qh-img { background-position: 50% 42%; }
+.qh-list li:nth-child(4) .qh-img { background-position: 50% 40%; }
+/* botones de la lista, rellenos: azul en los servicios, violeta en el CRM, beige oscuro en Curso y Ebook */
+.qh-go { background: var(--data); color: #fff; box-shadow: 0 8px 20px -10px rgba(0, 114, 163, .7); }
+.qh-row.is-crm .qh-go { background: var(--ai); color: #fff; box-shadow: 0 8px 20px -10px rgba(107, 79, 216, .75); }
+.qh-row.is-soon .qh-go { background: var(--beige-ink); color: #fff; box-shadow: 0 8px 20px -10px rgba(138, 106, 53, .7); }
+
+/* ¿Qué hacemos? (16 dic, 3): imagen con corte en flecha, quieta, a la derecha. Al pasar el cursor se va hacia la derecha,
+   la fila queda clara (con su degradado de color a la izquierda) y aparece el botón relleno del color de la fila. */
+.qh-row { --fill: var(--data); grid-template-columns: 56px 250px minmax(0, 1fr) 330px; }
+.qh-row.is-crm { --fill: var(--ai); } .qh-row.is-soon { --fill: var(--beige-ink); }
+.qh-media { position: absolute; top: 0; right: 0; bottom: 0; width: 28%; z-index: 0; pointer-events: none; transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+.qh-media .qh-img { position: absolute; inset: 0; width: auto; -webkit-mask-image: none; mask-image: none; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 52px 50%); transform: none !important; }
+.qh-row:hover .qh-media, .qh-row:focus-visible .qh-media { transform: translateX(105%); }
+.qh-go { position: relative; z-index: 1; background: var(--fill); color: #fff; padding: 12px 18px; border-radius: 999px; box-shadow: 0 10px 22px -12px var(--fill); }
+@media (hover: hover) and (min-width: 861px) {
+  .qh-go { opacity: 0; transform: translateX(-14px); transition: opacity .3s .15s, transform .45s var(--ease-out) .15s; }
+  .qh-row:hover .qh-go, .qh-row:focus-visible .qh-go { opacity: 1; transform: none; }
+}
+@media (max-width: 860px) {   /* en el móvil, la imagen va arriba de la ficha, a todo el ancho, con su corte en flecha */
+  .qh-row, .qh-list[data-v="b"] .qh-row { grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "i i" "m t" "x x" "g g"; }
+  .qh-media { grid-area: i; position: relative; top: auto; right: auto; bottom: auto; width: auto; height: 110px; margin: -18px -18px 4px; transition: none; }
+  .qh-media .qh-img { inset: 0; height: auto; opacity: 1; }
+  .qh-row:hover .qh-media { transform: none; }
+}
