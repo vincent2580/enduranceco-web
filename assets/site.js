@@ -516,11 +516,119 @@
   // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones
   // (Alejandro, 15 dic; también en «De la primera señal…», en tono oscuro) Puntos que se mueven despacio y se unen cuando se acercan; de vez en cuando un pulso recorre una conexión.
   // Tres profundidades: al hacer scroll, los puntos cercanos se desplazan más que los lejanos (parallax).
+  // Fondo de conexiones, versión 2 (Alejandro, 16 dic): entropía que se ordena. A la izquierda, puntos sueltos que se
+  // mueven libres y se unen con líneas rectas; al avanzar hacia la derecha se van alineando en carriles, las uniones se
+  // vuelven onduladas y todo converge en un único punto (el resultado). Al llegar, cada punto enciende el resultado y
+  // vuelve a nacer por la izquierda: la red se va creando mientras avanzan. Parallax al bajar.
+  // La versión anterior (capas fijas) sigue disponible con ?red=1 en la dirección.
+  // Foco opcional por sección: data-net-focus="x,y" (0–1). Por defecto, 0.82,0.5.
+  function netBg(sec, tone) {
+    if (!sec) return;
+    if (/[?&]red=1\b/.test(location.search)) return netBgA(sec, tone);
+    var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
+    var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
+    var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
+    var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
+    var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, pts = [], pulses = [], rings = [], fire = 0, nextPulse = 0, OFF = 0, T = 0, fx = 0, fy = 0;
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function sm(a, b, x) { var k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); }
+    function spawn(p, anywhere) {
+      p.x = anywhere ? rnd(-40, fx) : rnd(-70, -10); p.fy0 = rnd(-30, h + 30); p.vy = rnd(-14, 14); p.vx = rnd(14, 30);
+      p.lane = rnd(-1, 1); p.z = [.6, .8, 1][Math.floor(Math.random() * 3)]; p.ph = rnd(0, 6.3); p.born = T; return p;
+    }
+    function size() {
+      dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = FX * w; fy = FY * h;
+      if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
+      var n = Math.round(clamp(fx * h / 4600, 44, 220)); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
+    }
+    function place(p) {                                                       // dónde se dibuja: libre a la izquierda, en su carril al acercarse
+      var u = clamp(p.x / fx, 0, 1), o = sm(.12, .8, u), sp = (h * .5 + 20) * Math.pow(1 - u, .85);
+      var yo = fy + p.lane * sp + Math.sin(p.x * .02 - T * 1.8 + p.lane * 2.4) * 18 * o * (1 - .75 * u);
+      var y = p.fy0 * (1 - o) + yo * o + OFF * (.55 + .45 * p.z);
+      p.u = u; p.o = o; p.px = p.x; p.py = y; return p;
+    }
+    function line(a, b, al, wavy) {
+      ctx.strokeStyle = 'rgba(' + LINE + ',' + al.toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a[0], a[1]);
+      if (wavy < .06) { ctx.lineTo(b[0], b[1]); ctx.stroke(); return; }
+      var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / L, ny = dx / L, seg = 12, amp = 9 * wavy;
+      for (var s = 1; s <= seg; s++) { var k = s / seg, off = Math.sin(k * Math.PI * 2 + T * 2.2) * amp * Math.sin(k * Math.PI); ctx.lineTo(a[0] + dx * k + nx * off, a[1] + dy * k + ny * off); }
+      ctx.stroke();
+    }
+    function glow(x, y, r, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + GLOW + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + GLOW + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+    function draw(t, dt) {
+      var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      var i, j, p, q, F = [fx, fy + OFF];
+      for (i = 0; i < pts.length; i++) {                                        // avanzar: caos a la izquierda, cada vez más dirigido
+        p = pts[i]; var u0 = clamp(p.x / fx, 0, 1);
+        p.x += p.vx * dt * (.8 + .45 * u0);
+        p.vy = clamp(p.vy + rnd(-30, 30) * dt * (1 - u0), -22, 22); p.fy0 += p.vy * dt * (1 - u0);
+        if (p.fy0 < -40) p.fy0 = h + 40; else if (p.fy0 > h + 40) p.fy0 = -40;
+        if (p.x >= fx - 2) { fire = 1; rings.push({ t: 0 }); if (Math.random() < .5) pulses.push({ out: rnd(-1, 1), t: 0 }); spawn(p, false); }
+        place(p);
+      }
+      ctx.lineWidth = 1;
+      for (i = 0; i < pts.length; i++) for (j = i + 1; j < pts.length; j++) {  // uniones: rectas en el caos, onduladas en el orden
+        p = pts[i]; q = pts[j]; var zz = Math.min(p.z, q.z);
+        var dx = p.px - q.px, dy = p.py - q.py, d = Math.sqrt(dx * dx + dy * dy), max = 165 * zz * (1 - .3 * Math.max(p.o, q.o));
+        if (d < max) {
+          var fade = Math.min(1, (T - p.born) * 1.5, (T - q.born) * 1.5);             // al nacer, sus uniones aparecen poco a poco
+          line([p.px, p.py], [q.px, q.py], (1 - d / max) * .5 * zz * K * fade, (p.o + q.o) / 2);
+        }
+      }
+      for (i = 0; i < pts.length; i++) {                                        // los ya ordenados y cerca del final, enlazados al resultado
+        p = pts[i]; if (p.u < .62) continue; var k = sm(.62, 1, p.u);
+        line([p.px, p.py], F, .28 * k * K, 1);
+      }
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i]; var tw = .55 + .45 * Math.sin(t * 1.4 + p.ph), a = Math.min(1, (.32 + .38 * tw) * p.z * K) * Math.min(1, (T - p.born) * 2);
+        ctx.fillStyle = 'rgba(' + DOT + ',' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.px, p.py, 1.2 + 1.8 * p.z, 0, Math.PI * 2); ctx.fill();
+      }
+      if (dt && t > nextPulse) {                                                // señales que viajan por las uniones hacia el resultado
+        var c = pts[Math.floor(Math.random() * pts.length)]; if (c.u > .15) pulses.push({ p: c, t: 0 }); nextPulse = t + rnd(.15, .4);
+      }
+      for (i = pulses.length - 1; i >= 0; i--) {
+        var s = pulses[i]; s.t += dt;
+        if (s.p) { var kk = s.t / 1.2; if (kk >= 1) { pulses.splice(i, 1); fire = Math.min(1, fire + .5); continue; }
+          var e = kk * kk, x = s.p.px + (F[0] - s.p.px) * e, y = s.p.py + (F[1] - s.p.py) * e + Math.sin(e * Math.PI * 3 + s.p.ph) * 10 * s.p.o * (1 - e);
+          glow(x, y, 6, .8 * (1 - kk * .4)); }
+        else { var ko = s.t / 1.4; if (ko >= 1) { pulses.splice(i, 1); continue; }
+          var ox = F[0] + (w + 40 - F[0]) * ko, oy = F[1] + s.out * 70 * ko + Math.sin(ko * Math.PI * 4) * 8 * (1 - ko);
+          glow(ox, oy, 6, .8 * (1 - ko)); }
+      }
+      for (i = -1; i <= 1; i++) {                                               // salida, ondulada, hacia la derecha
+        ctx.strokeStyle = 'rgba(' + LINE + ',' + (.16 * K).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(F[0], F[1]);
+        for (var sx = 1; sx <= 16; sx++) { var kx = sx / 16; ctx.lineTo(F[0] + (w + 40 - F[0]) * kx, F[1] + i * 70 * kx + Math.sin(kx * Math.PI * 4 - T * 2 + i) * 8 * (1 - kx)); }
+        ctx.stroke();
+      }
+      fire = Math.max(0, fire - dt * 1.4); var br = .5 + .5 * Math.sin(t * 1.6);                    // el resultado
+      glow(F[0], F[1], 26 + 6 * br + 16 * fire, (.32 + .12 * br + .4 * fire) * (tone === 'dark' ? 1 : .8));
+      ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.5 + .4 * fire).toFixed(3) + ')'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(F[0], F[1], 9 + 2 * br, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = 'rgba(' + GLOW + ',.95)'; ctx.beginPath(); ctx.arc(F[0], F[1], 4.2 + 1.5 * fire, 0, Math.PI * 2); ctx.fill();
+      for (i = rings.length - 1; i >= 0; i--) { var g = rings[i]; g.t += dt; var kr = g.t / 1.6; if (kr >= 1 || rings.length > 6) { rings.splice(i, 1); continue; }
+        ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.5 * (1 - kr)).toFixed(3) + ')'; ctx.lineWidth = 1.4 * (1 - kr) + .4; ctx.beginPath(); ctx.arc(F[0], F[1], 10 + 60 * kr, 0, Math.PI * 2); ctx.stroke(); }
+    }
+    size();
+    if (REDUCED) { T = 9; pts.forEach(function (p) { p.born = 0; }); draw(9, 0); return; }
+    var vis = false, raf = 0, lastT = 0, t0 = 0;
+    function frame(now) {
+      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .05) : 0; lastT = now;
+      draw((now - t0) / 1000 + 5, dt);
+      raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
+    }
+    function go() { if (!raf && vis && !D.hidden) { lastT = 0; raf = requestAnimationFrame(frame); } }
+    var rt = 0; W.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (!raf) draw(T, 0); }, 150); });
+    W.addEventListener('r3:layout', function () { size(); });
+    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec); else { vis = true; go(); }
+    D.addEventListener('visibilitychange', go);
+  }
+
   // Fondo de conexiones (Alejandro, 16 dic): red por capas, como una sinapsis. Muchas entradas a un lado; cada punto se une
   // a los dos más cercanos de la capa siguiente; las señales saltan de capa en capa, algunas se pierden y las que llegan
   // se juntan en un único punto (el resultado), que se ilumina. Un embudo de venta, en abstracto. Parallax al bajar.
   // Foco opcional por sección: data-net-focus="x,y" (0–1). Por defecto, 0.82,0.5.
-  function netBg(sec, tone) {
+  function netBgA(sec, tone) {
     if (!sec) return;
     var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
