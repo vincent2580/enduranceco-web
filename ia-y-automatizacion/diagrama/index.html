@@ -202,6 +202,11 @@
   .ndetail .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--cyan); }
   .ndetail .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cyan); }
   .ndetail .nd-eye { display: block; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
+  .ndetail .nd-tag { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; padding: 5px 10px; border-radius: 999px; vertical-align: middle;
+    background: rgba(107, 79, 216, .22); border: 1px solid rgba(150, 125, 245, .55); color: #C9BCFF; font: 500 10.5px/1 var(--mono); letter-spacing: .12em; }
+  .ndetail .nd-tag.hum { background: rgba(63, 208, 255, .1); border-color: rgba(63, 208, 255, .45); color: var(--cyan); }
+  .ndetail .nd-tag svg { width: 12px; height: 12px; }
+  body[data-device="mobile"] .ndetail .nd-tag { display: flex; width: max-content; margin: 10px 0 0; }
   .ndetail h4 { font: 800 22px/1.15 var(--display); letter-spacing: -.015em; margin-bottom: 10px; }
   .ndetail p { color: #C9D3E2; font-size: 15.5px; line-height: 1.6; min-height: 4.8em; }
   .ndetail .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--cyan); animation: blink 1s steps(1) infinite; }
@@ -367,13 +372,13 @@
   ];
   var PH = [
     { n: 1, icon: 'chat', short: 'Contacto', title: 'Entra el cliente y se le contacta', desc: 'Primer contacto en cuanto llega el lead, por su mismo canal.', branches: 1,
-      nt: 'Respuesta a medida', nx: 'Se analiza el mensaje que ha enviado (correo, WhatsApp o formulario) junto con la oferta que ha visto y lo que le interesa. Con todo eso se prepara una respuesta personalizada, por su mismo canal, centrada en lo que de verdad busca.' },
+      nt: 'Respuesta a medida', tag: 'Lo hace la IA', nx: 'La IA lee el mensaje que ha enviado (correo, WhatsApp o formulario), lo cruza con la oferta que ha visto y con lo que le interesa, y redacta al momento una respuesta personalizada, por su mismo canal y centrada en lo que de verdad busca.' },
     { n: 2, icon: 'filter', short: 'Precualificación', title: 'Se precualifica y perfila', desc: 'Necesidades, presupuesto y encaje con lo que ofreces.', branches: 1,
-      nt: 'Documentación por adelantado', nx: 'Si la operación exige un proceso de selección, se le pide la documentación desde el principio y se revisa sobre la marcha. El proceso se agiliza y el caso llega al comercial con toda la información posible.' },
+      nt: 'Documentación por adelantado', tag: 'Automatizado', nx: 'Si la operación exige un proceso de selección, el sistema le pide la documentación por sí solo desde el principio y la va revisando a medida que llega. Sin esperas ni pasos manuales, el caso llega al comercial con toda la información posible.' },
     { n: 3, icon: 'layers', short: 'Opciones', title: 'Se envían opciones', desc: 'Propuestas adaptadas a su perfil, listas para comparar.', branches: 1,
-      nt: 'Una preselección a su medida', nx: 'Con su perfil y sus necesidades sobre la mesa, se le presenta una gama de opciones para que preescoja la que mejor le encaja, cuando el caso lo pide. Llega a la llamada sabiendo qué quiere.' },
+      nt: 'Una preselección a su medida', tag: 'IA y automatización', nx: 'Con su perfil y sus necesidades ya en la ficha, la IA arma una gama de opciones a su medida y se la envía sin que nadie tenga que intervenir, para que preescoja la que mejor le encaja cuando el caso lo pide. Llega a la llamada sabiendo qué quiere.' },
     { n: 4, icon: 'phone', short: 'Llamada', title: 'Llama el vendedor', desc: 'Conversación directa para resolver dudas y avanzar.', branches: 4,
-      nt: 'Un cliente listo para cerrar', nx: 'El vendedor recibe un cliente cualificado y perfilado, con la documentación ya reunida si hace falta. Retoma la conversación donde se quedó y la lleva al cierre con su propio criterio y creatividad.' }
+      nt: 'Un cliente listo para cerrar', tag: 'Lo hace el vendedor', hum: 1, nx: 'El vendedor recibe un cliente cualificado y perfilado, con la documentación ya reunida si hace falta. Retoma la conversación donde se quedó y la lleva al cierre con su propio criterio y creatividad.' }
   ];
   var st = { ch: 0, phase: 0, timer: 0 };
 
@@ -390,7 +395,7 @@
   /* ---------- 1 · la red de entrada ---------- */
   var web = $('web'), cv = $('webCv'), ctx = cv.getContext('2d'), WW = 0, WH = 0, dpr = 1, nodes = [], route = [], pulses = [], chanEls = [], T = 0, routeA = 0;
   function rnd(a, b) { return a + Math.random() * (b - a); }
-  var RED = +((/[?&]red=([1-4])/.exec(location.search) || [0, 1])[1]);   // 4 versiones de la red para comparar
+  var RED = +((/[?&]red=([1-4])/.exec(location.search) || [0, 4])[1]);   // elegida: la 4 (órbitas)   // 4 versiones de la red para comparar
   var ROT = 0, R = 150;                                     // los canales giran sobre el círculo (como el diseño original)
   function conv() { return { x: WW / 2, y: WH / 2 }; }
   function polar(r, a) { var C = conv(); return { x: C.x + Math.cos(a) * r, y: C.y + Math.sin(a) * r }; }
@@ -570,7 +575,7 @@
     renderPanel();
     var nx = $('next');
     nx.className = 'next wide';
-    nx.innerHTML = '<article class="ndetail" id="ndetail"><span class="dotb"></span><span class="nd-eye">Fase 0' + p.n + ' · Qué pasa aquí</span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></article>' +
+    nx.innerHTML = '<article class="ndetail" id="ndetail"><span class="dotb"></span><span class="nd-eye">Fase 0' + p.n + ' · Qué pasa aquí<span class="nd-tag' + (p.hum ? ' hum' : '') + '">' + (p.hum ? I.phone : '&#10022;') + ' ' + p.tag + '</span></span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></article>' +
       (p.branches === 4 ? '<div class="nbranches">' + [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + (i + 2) + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join('') + '</div>' : '');
     typeIt(nx.querySelector('.nd-txt'), p.nx);
     shown.next = true; draw(); setTimeout(draw, 700);
