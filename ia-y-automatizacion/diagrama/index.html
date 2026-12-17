@@ -94,9 +94,9 @@
   @keyframes bub { 0%, 10% { opacity: 0; transform: translateY(4px); } 22%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   .dev-a .bub { transform-box: fill-box; }
   /* ---------- 3 · ficha del cliente ---------- */
-  .ficha { margin-top: 64px; border-radius: 18px; background: rgba(19, 28, 46, .94); border: 1.5px solid var(--cyan); overflow: hidden;
+  .ficha { margin-top: 64px; border-radius: 18px; background: #1C222D; border: 1.5px solid var(--cyan); overflow: hidden;
     box-shadow: 0 0 0 6px rgba(63, 208, 255, .07), 0 40px 80px -40px rgba(0, 0, 0, .9); }
-  .f-bar { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid var(--mid-line); background: rgba(11, 18, 32, .5); }
+  .f-bar { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid rgba(255, 255, 255, .08); background: #262D3A; }
   .f-bar .dots { display: inline-flex; gap: 6px; } .f-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--mid-line); } .f-bar .dots i:first-child { background: var(--cyan); }
   .f-bar b { font: 600 15px/1 var(--display); letter-spacing: -.01em; }
   .f-body { padding: 18px; display: grid; gap: 16px; }
@@ -111,7 +111,7 @@
   .f-cols { display: grid; grid-template-columns: 238px 1fr 300px; gap: 14px; height: 470px; }
   body[data-device="mobile"] .f-cols { grid-template-columns: 1fr; height: auto; }
   body[data-device="mobile"] .tl-panel { height: 380px; } body[data-device="mobile"] .chat-panel { height: 500px; }
-  .pnl { border: 1px solid var(--mid-line); border-radius: 14px; padding: 16px; background: rgba(11, 18, 32, .55); min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  .pnl { border: 1px solid rgba(255, 255, 255, .07); border-radius: 14px; padding: 16px; background: #151A23; min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
   .pnl h3 { display: flex; align-items: center; gap: 8px; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 14px; }
   .pnl h3 svg { width: 15px; height: 15px; }
   .c-head { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
@@ -189,7 +189,8 @@
   /* ---------- 5 · etapa siguiente (por definir) ---------- */
   .next { display: grid; gap: 18px; margin-top: 30px; }
   .next.single { grid-template-columns: minmax(0, 320px); justify-content: center; }
-  .next.wide { grid-template-columns: 1fr; gap: 0; }
+  .next.wide { grid-template-columns: 1fr; gap: 0; align-content: start; }
+  #next { min-height: 470px; } body[data-device="mobile"] #next { min-height: 1100px; }   /* el hueco queda reservado: la página no salta al cambiar de ficha */
   .next.quad { grid-template-columns: repeat(4, 1fr); }
   body[data-device="mobile"] .next.quad { grid-template-columns: 1fr; }
   .ncard { position: relative; margin-top: 48px; text-align: center; border: 1.5px dashed var(--mid-line); border-radius: 16px; padding: 38px 16px 18px; background: rgba(11, 18, 32, .5);
@@ -198,7 +199,11 @@
   .ncard .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--cyan); }
   .ncard .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cyan); }
   .ndetail { position: relative; margin: 48px auto 0; max-width: 760px; width: 100%; text-align: left; border: 1.5px solid var(--cyan); border-radius: 16px; padding: 30px 30px 26px;
-    background: rgba(19, 28, 46, .94); box-shadow: 0 0 0 4px rgba(63, 208, 255, .1), 0 26px 50px -30px rgba(63, 208, 255, .5); animation: nin .6s var(--ease) backwards; }
+    background: rgba(19, 28, 46, .94); box-shadow: 0 0 0 4px rgba(63, 208, 255, .1), 0 26px 50px -30px rgba(63, 208, 255, .5);
+    opacity: 0; clip-path: inset(-20px -60px 100% -60px); transition: opacity .35s, clip-path .6s var(--ease); }
+  .ndetail.show { opacity: 1; clip-path: inset(-20px -60px -80px -60px); }
+  .nbranches { opacity: 0; transition: opacity .4s; } .nbranches.show { opacity: 1; }
+  .nbranches:not(.show) .ncard { animation: none; }
   .ndetail .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--cyan); }
   .ndetail .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cyan); }
   .ndetail .nd-eye { display: block; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
@@ -232,6 +237,7 @@
   .f-rail { fill: none; stroke: var(--mid-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dashoffset 1s var(--ease); }
   .f-dash { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 7 6; animation: fd 1s linear infinite; opacity: 0; transition: opacity .6s .5s; }
   .f-dash.on { opacity: .9; }
+  .f-dash.ai { stroke: var(--ai); } .f-rail.ai { stroke: rgba(142, 120, 240, .35); }
   @keyframes fd { to { stroke-dashoffset: -13; } }
   .f-dot { fill: #fff; filter: drop-shadow(0 0 6px var(--cyan)); }
 
@@ -576,18 +582,35 @@
       return '<button type="button" class="phase" data-rv data-k="ph' + p.n + '" data-phase="' + p.n + '" aria-pressed="false"><span class="p-ico">' + I[p.icon] + '</span>' +
         '<span class="p-num">0' + p.n + '</span><h3>' + p.title + '</h3><p>' + p.desc + '</p></button>';
     }).join('');
-    D.querySelectorAll('.phase').forEach(function (c) { c.addEventListener('click', function () { selectPhase(+c.dataset.phase); }); });
+    D.querySelectorAll('.phase').forEach(function (c) { c.addEventListener('click', function () { userPick = true; PH.forEach(function (q, k) { shown['ph' + (k + 1)] = true; }); D.querySelectorAll('.phase').forEach(reveal); applyShown(); selectPhase(+c.dataset.phase); }); });
+  }
+  var selTok = 0, userPick = false;
+  function clearNext() {                                    // se quita la ficha anterior (y su línea)
+    var nd = $('ndetail'); if (!nd) return Promise.resolve();
+    nd.classList.remove('show'); var br = D.querySelector('.nbranches'); if (br) br.classList.remove('show');
+    return wait(STILL ? 0 : 320).then(function () { $('next').innerHTML = ''; shown.next = false; shown.nbr = false; draw(); });
   }
   function selectPhase(n) {
-    st.phase = n; var p = PH[n - 1];
+    var tok = ++selTok; st.phase = n; var p = PH[n - 1];
     D.querySelectorAll('.phase').forEach(function (c) { var on = +c.dataset.phase === n; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     renderPanel();
-    var nx = $('next');
-    nx.className = 'next wide';
-    nx.innerHTML = '<article class="ndetail' + (p.hum ? '' : ' is-ai') + '" id="ndetail"><span class="dotb"></span>' + (p.hum ? '' : '<span class="nd-ai" aria-label="Lo hace la IA"><svg class="aimorph" viewBox="-11 -11 22 22" aria-hidden="true"><path></path></svg>IA</span>') + '<span class="nd-eye">Fase 0' + p.n + (p.hum ? ' · ' + p.tag : '') + '</span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></article>' +
-      (p.branches === 4 ? '<div class="nbranches">' + [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + (i + 2) + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join('') + '</div>' : '');
-    typeIt(nx.querySelector('.nd-txt'), p.nx);
-    shown.next = true; draw(); setTimeout(draw, 700);
+    return clearNext().then(function () {
+      if (tok !== selTok) return;
+      var nx = $('next'); nx.className = 'next wide';
+      nx.innerHTML = '<article class="ndetail' + (p.hum ? '' : ' is-ai') + '" id="ndetail"><span class="dotb"></span>' + (p.hum ? '' : '<span class="nd-ai" aria-label="Lo hace la IA"><svg class="aimorph" viewBox="-11 -11 22 22" aria-hidden="true"><path></path></svg>IA</span>') + '<span class="nd-eye">Fase 0' + p.n + (p.hum ? ' · ' + p.tag : '') + '</span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></article>' +
+        (p.branches === 4 ? '<div class="nbranches">' + [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + i + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join('') + '</div>' : '');
+      freshNext = true; draw();                              // 1) la línea baja hasta la ficha
+      return wait(STILL ? 0 : 60).then(function () { shown.next = true; applyShown(); return wait(STILL ? 0 : 750); });
+    }).then(function () {
+      if (tok !== selTok) return;
+      var nx2 = $('next'); nx2.style.minHeight = Math.max(parseFloat(nx2.style.minHeight) || 0, nx2.offsetHeight) + 'px';
+      var nd = $('ndetail'); nd.classList.add('show');      // 2) se despliega la ficha y se escribe
+      return new Promise(function (res) { typeIt(nd.querySelector('.nd-txt'), p.nx, res); });
+    }).then(function () {
+      if (tok !== selTok) return;
+      var br = D.querySelector('.nbranches'); if (!br) return;   // 3) en la fase 4, las ramas al final
+      shown.nbr = true; applyShown(); return wait(STILL ? 0 : 700).then(function () { br.classList.add('show'); draw(); });
+    });
   }
 
   (function aiMorph() {                                      // el símbolo de IA está vivo: círculo, plastilina y estrella, y gira al cambiar
@@ -620,12 +643,12 @@
     if (STILL) { setInterval(function () { frame(t0 + 3600); }, 500); } else requestAnimationFrame(frame);
   })();
   var typeTimer = 0;                                         // el texto se va escribiendo, como si alguien lo redactara en ese momento
-  function typeIt(el, txt) {
-    clearTimeout(typeTimer); if (STILL) { el.textContent = txt; return; }
-    var i = 0; (function step() { i = Math.min(txt.length, i + 2); el.textContent = txt.slice(0, i); if (i < txt.length) typeTimer = setTimeout(step, 22); })();
+  function typeIt(el, txt, done) {
+    clearTimeout(typeTimer); if (STILL) { el.textContent = txt; if (done) done(); return; }
+    var i = 0; (function step() { i = Math.min(txt.length, i + 2); el.textContent = txt.slice(0, i); if (i < txt.length) typeTimer = setTimeout(step, 22); else if (done) done(); })();
   }
   /* ---------- la línea: un solo camino, de etapa en etapa, que aparece al revelarse ---------- */
-  var shown = {}, paths = [], dot = $('fdot'), fT = 0;
+  var freshNext = false, shown = {}, paths = [], dot = $('fdot'), fT = 0;
   function rel(el, dr, s) { var r = el.getBoundingClientRect(); return { l: (r.left - dr.left) / s, r: (r.right - dr.left) / s, t: (r.top - dr.top) / s, b: (r.bottom - dr.top) / s, cx: (r.left - dr.left + r.width / 2) / s, cy: (r.top - dr.top + r.height / 2) / s }; }
   function f(n) { return Math.round(n * 10) / 10; }
   function vEl(x1, y1, x2, y2) {
@@ -663,12 +686,12 @@
     if (sel && ndl) {
       var sr2 = rel(sel, dr, s), dt2 = rel(ndl.querySelector('.dotb'), dr, s), nd = rel(ndl, dr, s);
       if (mob) sr2 = rel(cards[cards.length - 1], dr, s);
-      list.push({ k: 'next', d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.t) });
-      Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var t = rel(n.querySelector('.dotb'), dr, s); list.push({ k: 'next', d: vEl(nd.cx, nd.b, t.cx, t.t) }); });
+      list.push({ k: 'next', ai: ndl.classList.contains('is-ai'), d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.t) });
+      Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var t = rel(n.querySelector('.dotb'), dr, s); list.push({ k: 'nbr', d: vEl(nd.cx, nd.b, t.cx, t.t) }); });
     }
-    var old = {}; paths.forEach(function (p) { old[p.k + p.i] = p.drawn; });
-    $('rails').innerHTML = list.map(function (p) { return '<path class="f-rail" d="' + p.d + '"></path>'; }).join('');
-    $('dashes').innerHTML = list.map(function (p) { return '<path class="f-dash" d="' + p.d + '"></path>'; }).join('');
+    var old = {}; paths.forEach(function (p) { old[p.k + p.i] = p.drawn; }); if (freshNext) { freshNext = false; for (var o in old) if (/^(next|nbr)/.test(o)) old[o] = false; }
+    $('rails').innerHTML = list.map(function (p) { return '<path class="f-rail' + (p.ai ? ' ai' : '') + '" d="' + p.d + '"></path>'; }).join('');
+    $('dashes').innerHTML = list.map(function (p) { return '<path class="f-dash' + (p.ai ? ' ai' : '') + '" d="' + p.d + '"></path>'; }).join('');
     var rails = $('rails').children, dashes = $('dashes').children; paths = [];
     list.forEach(function (p, i) {
       var r = rails[i], L = 0; try { L = r.getTotalLength(); } catch (e) {}
@@ -706,10 +729,15 @@
   async function sequence() {                               // las fases aparecen una tras otra: la línea llega, la tarjeta «salta» y se suelta
     var cards = D.querySelectorAll('.phase');
     for (var i = 0; i < cards.length; i++) {
+      if (userPick) return;
+      if (i) await clearNext();                              // se quita la ficha anterior
+      if (userPick) return;
       shown['ph' + (i + 1)] = true; applyShown(); await wait(i ? 325 : 225);
       reveal(cards[i]); cards[i].classList.add('jump'); await wait(400); cards[i].classList.remove('jump'); await wait(75);
+      if (userPick) return;
+      await selectPhase(i + 1);                              // su línea y su ficha
+      if (i < cards.length - 1) await wait(STILL ? 0 : 1800);
     }
-    selectPhase(4);
   }
 
   /* ---------- alto para el marco de la página de IA ---------- */
