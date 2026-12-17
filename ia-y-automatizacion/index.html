@@ -65,6 +65,10 @@
   .ia-dev { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
 </style>
 <script>
+  (function () {                                            /* versión B de la imagen del inicio: ?foto=b */
+    if (!/[?&]foto=b\b/.test(location.search)) return; var im = document.querySelector('.ia-dev'); if (!im) return;
+    im.srcset = '/shared/img/ia-crm-ordenador-movil-b-900.webp 900w, /shared/img/ia-crm-ordenador-movil-b-1136.webp 1136w'; im.src = '/shared/img/ia-crm-ordenador-movil-b-900.webp'; im.width = 1136; im.height = 701;
+  })();
   (function () {                                            /* el mismo dibujo que el diagrama, en un lienzo que sigue a la pantalla */
     var box = document.getElementById('iaFlow'); if (!box) return;
     var W = window, STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
