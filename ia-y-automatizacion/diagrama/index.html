@@ -373,6 +373,7 @@
   /* ---------- 1 · la red de entrada ---------- */
   var web = $('web'), cv = $('webCv'), ctx = cv.getContext('2d'), WW = 0, WH = 0, dpr = 1, nodes = [], route = [], pulses = [], chanEls = [], T = 0, routeA = 0;
   function rnd(a, b) { return a + Math.random() * (b - a); }
+  var RED = +((/[?&]red=([1-4])/.exec(location.search) || [0, 1])[1]);   // 4 versiones de la red para comparar
   var ROT = 0, R = 150;                                     // los canales giran sobre el círculo (como el diseño original)
   function conv() { return { x: WW / 2, y: WH / 2 }; }
   function polar(r, a) { var C = conv(); return { x: C.x + Math.cos(a) * r, y: C.y + Math.sin(a) * r }; }
@@ -383,9 +384,10 @@
     for (var i = 0; i < N; i++) {                          // reparto inicial uniforme; luego cada punto se mueve libre dentro del contorno
       var r = R * Math.sqrt((i + .5) / N) + rnd(-8, 8), a = i * 2.39996 + rnd(-.2, .2), x = Math.cos(a) * r, y = Math.sin(a) * r;
       if ((x * x) / (112 * 112) + (y * y) / (44 * 44) <= 1) continue;
-      nodes.push({ lx: x, ly: y, vx: rnd(-14, 14), vy: rnd(-14, 14), z: rnd(.6, 1), fire: 0 });
+      nodes.push({ lx: x, ly: y, vx: rnd(-14, 14), vy: rnd(-14, 14), z: rnd(.6, 1), fire: 0, f: Math.pow(Math.random(), 1.4) * (RED === 2 ? .55 : .7), fc: .3, ex: 0, sp: rnd(.3, .7), ph: rnd(0, 6.3), w: rnd(.12, .35) * (Math.random() < .5 ? 1 : -1), tie: -1 });
     }
     CH.forEach(function (c, i) { c.r = R; c.a = -Math.PI / 2 + i * 2 * Math.PI / CH.length; });
+    if (RED === 2) CH.forEach(function (c, i) { for (var t = 0; t < 3; t++) { var n = nodes[(i * 3 + t) * 7 % nodes.length]; if (n.tie < 0) { n.tie = i; n.tj = rnd(-.3, .3); n.tr = rnd(.62, .84); } } });
     place(); makeRoute();
   }
   function place() {
@@ -411,28 +413,41 @@
   function drawWeb(dt) {
     if (!WW) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, WW, WH);
     if (!STILL) ROT += dt * .21;                            // una vuelta cada ~30 s
-    if (!STILL) nodes.forEach(function (n) {                 // cada punto fluctúa; el borde lo marcan los puntos, no un círculo exacto
-      n.vx = Math.max(-22, Math.min(22, n.vx + rnd(-40, 40) * dt)); n.vy = Math.max(-22, Math.min(22, n.vy + rnd(-40, 40) * dt));
+    if (!STILL) nodes.forEach(function (n) {                 // cada punto fluctúa, sobre todo hacia dentro; de vez en cuando se asoma al borde
+      var la = Math.atan2(n.ly, n.lx), r = Math.hypot(n.lx, n.ly), sa = la + ROT, cs = Math.cos(sa), sn = Math.sin(sa);
+      var re = 1 / Math.sqrt(cs * cs / (124 * 124) + sn * sn / (54 * 54)) + 8;          // borde del botón «Nuevo lead» en esa dirección
+      var lim = R * (.92 + .1 * Math.sin(3 * la + T * .35) + .05 * Math.sin(5 * la - T * .5)), room = Math.max(12, lim - re), f = n.f;
+      if (RED === 1 || RED === 4) { if (n.ex > 0) { n.ex -= dt; f = .95; } else if (Math.random() < (RED === 1 ? .025 : .018) * dt) n.ex = rnd(1.5, 3); }
+      if (RED === 3) { var ph = (T % 9) - 1.2, wv = Math.exp(-ph * ph * 2.2); f = f * (.8 + .2 * Math.sin(T * .7 + n.ph)); f += (.97 - f) * wv * .85; }
+      if (RED === 4) { f += .12 * Math.sin(T * n.sp + n.ph); var cw = Math.cos(n.w * dt), sw = Math.sin(n.w * dt), ox = n.lx; n.lx = ox * cw - n.ly * sw; n.ly = ox * sw + n.ly * cw; }
+      n.fc += (f - n.fc) * Math.min(1, dt * 1.1);
+      if (n.tie >= 0) {                                    // versión 2: unos puntos acompañan siempre a su red social
+        var c = CH[n.tie], ta = c.a + n.tj + .12 * Math.sin(T * n.sp + n.ph), tr = R * (n.tr + .06 * Math.sin(T * .9 + n.ph));
+        n.vx += (Math.cos(ta) * tr - n.lx) * 2.2 * dt; n.vy += (Math.sin(ta) * tr - n.ly) * 2.2 * dt;
+      } else { var dr = re + (.12 + .88 * n.fc) * room - r; n.vx += Math.cos(la) * dr * .9 * dt; n.vy += Math.sin(la) * dr * .9 * dt; }
+      n.vx += rnd(-70, 70) * dt; n.vy += rnd(-70, 70) * dt; n.vx *= 1 - Math.min(.5, dt * 1.2); n.vy *= 1 - Math.min(.5, dt * 1.2);
       n.lx += n.vx * dt; n.ly += n.vy * dt;
-      var a = Math.atan2(n.ly, n.lx), r = Math.hypot(n.lx, n.ly), lim = R * (.92 + .1 * Math.sin(3 * a + T * .35) + .05 * Math.sin(5 * a - T * .5));
-      if (r > lim) { n.lx -= Math.cos(a) * (r - lim) * .2; n.ly -= Math.sin(a) * (r - lim) * .2; n.vx -= Math.cos(a) * 8; n.vy -= Math.sin(a) * 8; }
-      var e = (n.lx * n.lx) / (118 * 118) + (n.ly * n.ly) / (48 * 48);
-      if (e < 1) { n.vx += n.lx * .8 * dt * 20 / 118; n.vy += (n.ly >= 0 ? 1 : -1) * 30 * dt; n.ly += (n.ly >= 0 ? 1 : -1) * 1.2; }
+      if (r > lim) { n.lx -= Math.cos(la) * (r - lim) * .3; n.ly -= Math.sin(la) * (r - lim) * .3; }
+      var bx = n.lx * Math.cos(ROT) - n.ly * Math.sin(ROT), by = n.lx * Math.sin(ROT) + n.ly * Math.cos(ROT);   // nunca encima del botón (que no gira)
+      if (bx * bx / (124 * 124) + by * by / (54 * 54) < 1) { n.lx += Math.cos(la) * 2; n.ly += Math.sin(la) * 2; }
     });
     if (!STILL) for (var ii = 0; ii < nodes.length; ii++) for (var jj = ii + 1; jj < nodes.length; jj++) {   // se separan un poco: la red no se amontona
       var na = nodes[ii], nb = nodes[jj], dx = na.lx - nb.lx, dy = na.ly - nb.ly, dd = dx * dx + dy * dy;
-      if (dd < 1600 && dd > .01) { var k = (40 - Math.sqrt(dd)) * dt * 1.5 / Math.sqrt(dd); na.lx += dx * k; na.ly += dy * k; nb.lx -= dx * k; nb.ly -= dy * k; }
+      if (dd < 1024 && dd > .01) { var k = (32 - Math.sqrt(dd)) * dt * 1.5 / Math.sqrt(dd); na.lx += dx * k; na.ly += dy * k; nb.lx -= dx * k; nb.ly -= dy * k; }
     }
     place(); makeRoute();
     var C = conv(), i, j, a, b, d;
     nodes.forEach(function (n) { n.fire = Math.max(0, n.fire - dt * 1.4); });
-    // anillo del círculo
     ctx.lineWidth = 1;
-    var all = nodes.concat(CH);
-    for (i = 0; i < all.length; i++) for (j = i + 1; j < all.length; j++) {
-      a = all[i]; b = all[j]; d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 92) continue;
+    for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
+      a = nodes[i]; b = nodes[j]; d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 92) continue;
       ctx.strokeStyle = 'rgba(80,190,240,' + ((1 - d / 92) * .34).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
+    CH.forEach(function (c, ci) {                            // cada red social, siempre conectada a la red
+      var near = nodes.map(function (n) { return { n: n, d: Math.hypot(n.x - c.x, n.y - c.y) }; }).sort(function (p, q) { return p.d - q.d; });
+      var keep = near.filter(function (p, k) { return k < (RED === 1 ? 3 : 2) || p.d < 92 || p.n.tie === ci; });
+      keep.forEach(function (p) { ctx.strokeStyle = 'rgba(80,190,240,' + Math.max(.18, (1 - p.d / 170) * .42).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(p.n.x, p.n.y); ctx.stroke(); });
+    });
     // el camino activo: la misma línea discontinua y en movimiento que recorre el diagrama
     routeA = Math.min(1, routeA + dt * 2);
     var pts = route.map(function (r) { return P(r.ref); });
