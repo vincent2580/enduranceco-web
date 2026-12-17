@@ -118,6 +118,7 @@
   /* el diagrama avisa de su alto (el marco se ajusta) y recibe la posición en pantalla para irse revelando al bajar */
   (function () {
     var f = document.querySelector('.diagram-frame'); if (!f) return;
+    var cv = /[?&]cierre=([1-3])/.exec(location.search); if (cv) f.src = '/ia-y-automatizacion/diagrama/?cierre=' + cv[1];   // para comparar las opciones del final
     function send() { var r = f.getBoundingClientRect(); if (f.contentWindow) f.contentWindow.postMessage({ ecView: { top: r.top, vh: window.innerHeight } }, location.origin); }
     window.addEventListener('message', function (e) {
       if (e.source === f.contentWindow && e.data && e.data.ecDiagramH) { f.style.height = Math.ceil(e.data.ecDiagramH) + 'px'; send(); }
