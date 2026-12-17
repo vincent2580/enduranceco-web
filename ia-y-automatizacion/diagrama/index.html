@@ -111,6 +111,13 @@
   .phase-chip.current { background: var(--cyan); color: var(--mid); }
   .f-cols { display: grid; grid-template-columns: 238px 1fr 300px; gap: 14px; height: 470px; }
   .app-top, .app-nav { display: none; }
+  .fview { display: flex; justify-content: flex-end; gap: 6px; margin-top: 52px; opacity: 0; transition: opacity .5s .3s; } .fview.in { opacity: 1; }
+  .fview button { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--mid-line); background: var(--mid2);
+    color: var(--mid-muted); font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
+  .fview button:hover { border-color: var(--cyan); color: var(--cyan); }
+  .fview button.on { background: var(--cyan); border-color: var(--cyan); color: var(--mid); }
+  .fview svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .fview + .ficha { margin-top: 14px; }
   /* móvil · 1) la ficha de ordenador entera, escalada a la pantalla del móvil */
   .ficha.m-desk, .ficha.m-app { transition: max-width .6s var(--ease), border-radius .6s, margin .6s; }
   .ficha.m-desk { position: relative; } .ficha.m-desk .f-screen { width: 1000px; transform-origin: 0 0; }
@@ -285,11 +292,21 @@
   .loop-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .loop-ico.spin svg { animation: lspin 6s linear infinite; } @keyframes lspin { to { transform: rotate(-360deg); } }
   .loop-ico.solid { background: var(--ai); color: #fff; }
-  .nclose { display: flex; justify-content: center; margin-top: 72px; opacity: 0; transition: opacity .45s; } .nclose.show { opacity: 1; }
+  .nclose { display: flex; justify-content: center; margin-top: 104px; opacity: 0; transition: opacity .45s; } .nclose.show { opacity: 1; }
   .cl-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font: 600 16px/1 var(--display); }
   .cl-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .cl-btn.fill { background: var(--cyan); color: var(--mid); box-shadow: 0 0 0 6px rgba(63, 208, 255, .12), 0 0 30px rgba(63, 208, 255, .35); }
   .cl-btn.line { border: 1.5px solid var(--cyan); color: var(--cyan); background: rgba(63, 208, 255, .08); }
+  .nclose { position: relative; }
+  .fest { position: absolute; left: 50%; top: 0; width: 160px; height: 70px; transform: translate(-50%, -100%); pointer-events: none; }
+  .fest svg { width: 100%; height: 100%; overflow: visible; }
+  .fest .pole { stroke: #E6ECF4; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+  .fest .flg { stroke-linejoin: round; transform-box: fill-box; animation: wave 1.6s ease-in-out infinite; }
+  .fest .flg.sq { fill: var(--cyan); transform-origin: 100% 0; } .fest .flg.tri { fill: var(--ai); transform-origin: 0 0; animation-delay: .4s; }
+  @keyframes wave { 50% { transform: skewY(-7deg) scaleX(.92); } }
+  .fest i { position: absolute; left: 50%; bottom: 0; width: 6px; height: 9px; border-radius: 1.5px; opacity: 0; animation: conf 2.6s var(--dl) ease-out infinite; }
+  .fest i:nth-child(3n) { background: var(--cyan); } .fest i:nth-child(3n+1) { background: var(--ai); } .fest i:nth-child(3n+2) { background: #F5C451; width: 5px; height: 5px; border-radius: 50%; }
+  @keyframes conf { 0% { opacity: 0; transform: translate(-50%, 0) rotate(0); } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--r)); } }
   .cl-node { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .cl-node .cl-c { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--cyan); color: var(--mid); box-shadow: 0 0 0 8px rgba(63, 208, 255, .12), 0 0 36px rgba(63, 208, 255, .4); }
   .cl-node .cl-c svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -362,6 +379,10 @@
     </section>
 
     <!-- 3 · ficha del cliente -->
+    <div class="fview" id="fview" role="group" aria-label="Ver la ficha como">
+      <button type="button" data-v="desk"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M1.5 19.5h21"/></svg>Ordenador</button>
+      <button type="button" data-v="app"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Móvil</button>
+    </div>
     <section class="ficha" id="ficha" data-rv data-k="ficha" aria-label="Ficha de cliente del CRM">
       <div class="f-screen" id="fScreen">
       <div class="app-top" aria-hidden="true">
@@ -494,19 +515,23 @@
     var s = Math.min(1, avail / w); wrap.style.transform = 'scale(' + s + ')';
     wrap.style.marginLeft = Math.max(0, (avail - w * s) / 2) + 'px'; stage.style.height = (h * s) + 'px';
   }
-  var morphed = false, morphT = 0;
-  function fichaMode() {                                     // móvil: ordenador escalado → app; ordenador: la ficha de siempre
+  var fv = 'desk', viewPicked = false, morphT = 0;
+  function fichaMode() {                                     // vista «Ordenador» o «Móvil» de la ficha, en cualquier dispositivo
     var fc = $('ficha'), sc = $('fScreen'); if (!fc || !sc) return;
-    if (D.body.dataset.device !== 'mobile') { fc.classList.remove('m-desk', 'm-app', 'morph'); fc.style.height = ''; sc.style.transform = ''; return; }
-    if (morphed) { fc.classList.remove('m-desk'); fc.classList.add('m-app'); fc.style.height = ''; sc.style.transform = ''; return; }
-    fc.classList.add('m-desk'); var k = (fc.clientWidth) / 1000; sc.style.transform = 'scale(' + k + ')'; fc.style.height = (sc.offsetHeight * k + 3) + 'px';
+    D.querySelectorAll('#fview button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === fv); b.setAttribute('aria-pressed', b.dataset.v === fv ? 'true' : 'false'); });
+    if (fv === 'app') { fc.classList.remove('m-desk'); fc.classList.add('m-app'); fc.style.height = ''; sc.style.transform = ''; return; }
+    fc.classList.remove('m-app');
+    if (D.body.dataset.device !== 'mobile') { fc.classList.remove('m-desk'); fc.style.height = ''; sc.style.transform = ''; return; }
+    fc.classList.add('m-desk'); var k = (fc.clientWidth) / 1000; sc.style.transform = 'scale(' + k + ')'; fc.style.height = (sc.offsetHeight * k + 3) + 'px';   // en el móvil, la pantalla de ordenador entera y escalada
   }
-  function morph() {
-    var fc = $('ficha'); if (!fc || morphed || D.body.dataset.device !== 'mobile') return;
-    fc.classList.add('morph');                               // se apaga la pantalla de ordenador…
-    setTimeout(function () { morphed = true; fichaMode(); fit(); draw(); report();
-      requestAnimationFrame(function () { fc.classList.remove('morph'); setTimeout(function () { fit(); draw(); report(); }, 650); }); }, 420);   // …y se enciende la de la app
+  function setView(v) {
+    var fc = $('ficha'); if (!fc || v === fv) return;
+    fc.classList.add('morph');                               // se apaga una pantalla…
+    setTimeout(function () { fv = v; fichaMode(); fit(); draw(); report();
+      requestAnimationFrame(function () { fc.classList.remove('morph'); setTimeout(function () { fit(); draw(); report(); }, 650); }); }, 420);   // …y se enciende la otra
   }
+  function morph() { if (!viewPicked && D.body.dataset.device === 'mobile') setView('app'); }
+  D.querySelectorAll('#fview button').forEach(function (b) { b.addEventListener('click', function () { viewPicked = true; setView(b.dataset.v); }); });
   function setDevice() { D.body.dataset.device = device(); fichaMode(); fit(); }
 
   /* ---------- 1 · la red de entrada ---------- */
@@ -722,13 +747,15 @@
       return new Promise(function (res) { typeIt(nd.querySelector('.nd-txt'), p.nx, res); });
     }).then(function () {
       if (tok !== selTok || p.branches !== 4) return;
-      var CV = +((/[?&]cierre=([1-3])/.exec(location.search) || [0, 1])[1]);   // 3 opciones para el final
+      var CV = +((/[?&]cierre=([1-3])/.exec(location.search) || [0, 2])[1]);   // elegida: la 2   // 3 opciones para el final
       var LI = { re: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3.5M4 4v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14.9 3.5M20 20v-3.5h-3.5"/></svg>',
         inf: '<svg viewBox="0 0 24 24"><path d="M7.5 15.5C5.6 15.5 4 13.9 4 12s1.6-3.5 3.5-3.5c3.5 0 5.5 7 9 7 1.9 0 3.5-1.6 3.5-3.5s-1.6-3.5-3.5-3.5c-3.5 0-5.5 7-9 7z"/></svg>',
         back: '<svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></svg>' };
       var CL = [null,
         { ico: '<span class="loop-ico spin" id="loopIco">' + LI.re + '</span>', end: '<span class="cl-btn fill"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cliente cerrado</span>' },
-        { ico: '<span class="loop-ico solid" id="loopIco">' + LI.inf + '</span>', end: '<span class="cl-btn line"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.5 9.5"/></svg>Venta cerrada</span>' },
+        { ico: '<span class="loop-ico solid" id="loopIco">' + LI.inf + '</span>', end: '<span class="cl-btn line"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.5 9.5"/></svg>Venta cerrada</span>' +
+          '<span class="fest" aria-hidden="true"><svg viewBox="-80 -70 160 70"><path class="pole" d="M0 0L-36 -46M0 0L36 -46"/><path class="flg sq" d="M-36 -46L-64 -40L-59 -23L-31 -29Z"/><path class="flg tri" d="M36 -46L64 -33L32 -30Z"/></svg>' +
+          [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (k) { var a = -Math.PI / 2 + (k - 5.5) * .24, d = 46 + (k % 3) * 14; return '<i style="--dx:' + Math.round(Math.cos(a) * d) + 'px;--dy:' + Math.round(Math.sin(a) * d - 18) + 'px;--r:' + (k * 47 % 360) + 'deg;--dl:' + (k * .17).toFixed(2) + 's"></i>'; }).join('') + '</span>' },
         { ico: '<span class="loop-ico" id="loopIco">' + LI.back + '</span>', end: '<span class="cl-node"><span class="cl-c"><svg viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4h11.5l-2.2 4 2.2 4H5.5"/></svg></span><small>Cierre</small><b>Cliente cerrado</b></span>' }][CV];
       var OBJ = ['No me cuadra el precio, buscaba algo más económico.', 'No es lo que buscaba, necesito otras condiciones.', 'Ahora no puedo, mejor más adelante.', 'Necesitamos un paquete completo, no solo una parte.'];
       var OIC = [                                            // precio (€), otras condiciones (ajustes), más adelante (reloj), paquete completo (flechas hacia arriba)
@@ -788,6 +815,30 @@
   var freshNext = false, shown = {}, paths = [], dot = $('fdot'), fT = 0;
   function rel(el, dr, s) { var r = el.getBoundingClientRect(); return { l: (r.left - dr.left) / s, r: (r.right - dr.left) / s, t: (r.top - dr.top) / s, b: (r.bottom - dr.top) / s, cx: (r.left - dr.left + r.width / 2) / s, cy: (r.top - dr.top + r.height / 2) / s }; }
   function f(n) { return Math.round(n * 10) / 10; }
+  function split(k, sx, sy, T, ai) {                         // uno → varios: tronco hasta el reparto y un brazo por destino (sin tramos repetidos)
+    var out = [], same = T.every(function (t) { return Math.abs(t.x - sx) < 2; });
+    if (same) { var py = sy; T.forEach(function (t) { out.push({ k: k, ai: ai, d: 'M' + f(sx) + ' ' + f(py) + 'L' + f(t.x) + ' ' + f(t.y) }); py = t.b; }); return out; }
+    var my = sy + (Math.min.apply(null, T.map(function (t) { return t.y; })) - sy) / 2, xs = T.map(function (t) { return t.x; }), lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
+    out.push({ k: k, ai: ai, d: 'M' + f(sx) + ' ' + f(sy) + 'L' + f(sx) + ' ' + f(my) });
+    T.forEach(function (t) {
+      var r = Math.min(16, Math.abs(t.x - sx) / 2, t.y - my), dir = t.x < sx ? -1 : 1;
+      if ((t.x === lo || t.x === hi) && Math.abs(t.x - sx) > 2) out.push({ k: k, ai: ai, d: 'M' + f(sx) + ' ' + f(my) + 'L' + f(t.x - dir * r) + ' ' + f(my) + 'Q' + f(t.x) + ' ' + f(my) + ' ' + f(t.x) + ' ' + f(my + r) + 'L' + f(t.x) + ' ' + f(t.y) });
+      else out.push({ k: k, ai: ai, d: 'M' + f(t.x) + ' ' + f(my) + 'L' + f(t.x) + ' ' + f(t.y) });
+    });
+    return out;
+  }
+  function merge(k, S, tx, ty, ai) {                         // varios → uno: cada brazo llega al reparto y un solo tronco baja al destino
+    var out = [], same = S.every(function (q) { return Math.abs(q.x - tx) < 2; });
+    if (same) { var q0 = S[S.length - 1]; return [{ k: k, ai: ai, d: 'M' + f(q0.x) + ' ' + f(q0.y) + 'L' + f(tx) + ' ' + f(ty) }]; }
+    var my = Math.max.apply(null, S.map(function (q) { return q.y; })), my2 = my + (ty - my) / 2, xs = S.map(function (q) { return q.x; }), lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
+    S.forEach(function (q) {
+      var r = Math.min(16, Math.abs(q.x - tx) / 2, my2 - q.y), dir = q.x < tx ? 1 : -1;
+      if ((q.x === lo || q.x === hi) && Math.abs(q.x - tx) > 2) out.push({ k: k, ai: ai, d: 'M' + f(q.x) + ' ' + f(q.y) + 'L' + f(q.x) + ' ' + f(my2 - r) + 'Q' + f(q.x) + ' ' + f(my2) + ' ' + f(q.x + dir * r) + ' ' + f(my2) + 'L' + f(tx) + ' ' + f(my2) });
+      else out.push({ k: k, ai: ai, d: 'M' + f(q.x) + ' ' + f(q.y) + 'L' + f(q.x) + ' ' + f(my2) });
+    });
+    out.push({ k: k, ai: ai, d: 'M' + f(tx) + ' ' + f(my2) + 'L' + f(tx) + ' ' + f(ty) });
+    return out;
+  }
   function vEl(x1, y1, x2, y2) {
     if (Math.abs(x1 - x2) < 2) return 'M' + f(x1) + ' ' + f(y1) + 'L' + f(x2) + ' ' + f(y2);
     var my = (y1 + y2) / 2, dir = x2 > x1 ? 1 : -1, r = Math.min(16, Math.abs(x2 - x1) / 2, (y2 - y1) / 2);
@@ -827,11 +878,12 @@
         var sr2 = rel(mob ? cards[cards.length - 1] : cards[n - 1], dr, s);
         list.push({ k: 'nx' + n, ai: !PH[n - 1].hum, d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.cy) });
       });
-      Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var t = rel(n.querySelector('.dotb'), dr, s); list.push({ k: 'nbr', d: vEl(nd.cx, nd.b, t.cx, t.t) }); });
+      var obs = Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard'));
+      if (obs.length) list = list.concat(split('nbr', nd.cx, nd.b, obs.map(function (n) { var t = rel(n.querySelector('.dotb'), dr, s), c = rel(n, dr, s); return { x: t.cx, y: t.t, b: c.b }; }), false));
       var lp = $('nloop');
-      if (lp) { var lt = rel(lp.querySelector('.dotb'), dr, s); Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var c = rel(n, dr, s); list.push({ k: 'nlp', ai: true, d: vEl(c.cx, c.b, lt.cx, lt.cy) }); }); }
+      if (lp && obs.length) { var lt = rel(lp.querySelector('.dotb'), dr, s); list = list.concat(merge('nlp', obs.map(function (n) { var c = rel(n, dr, s); return { x: c.cx, y: c.b }; }), lt.cx, lt.cy, true)); }
       var li = $('loopIco'), ce = $('nclose');
-      if (li && ce) { var a1 = rel(li, dr, s), a2 = rel(ce.firstElementChild, dr, s); list.push({ k: 'ncl', ai: true, d: 'M' + f(a1.cx) + ' ' + f(a1.cy) + 'L' + f(a1.cx) + ' ' + f(a2.t) }); }
+      if (li && ce) { var a1 = rel(li, dr, s), a2 = rel(ce.querySelector('.cl-btn, .cl-node'), dr, s); list.push({ k: 'ncl', ai: true, d: 'M' + f(a1.cx) + ' ' + f(a1.cy) + 'L' + f(a1.cx) + ' ' + f(a2.t) }); }
     }
     if (paths.length) {                                      // las líneas que siguen no se vuelven a crear (no parpadean); las nuevas se dibujan y las que sobran se apagan
       var NS = 'http://www.w3.org/2000/svg', byKey = {}, cnt = {}, next = [];
@@ -890,6 +942,7 @@
   function reveal(el) { if (el.classList.contains('in')) return; el.classList.add('in'); shown[el.dataset.k] = true; setTimeout(draw, 950); setTimeout(draw, 1600); }
   function check() {
     ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el && (STILL || seen(el))) reveal(el); });
+    if (shown.ficha) $('fview').classList.add('in');
     if (shown.ficha && !convoStarted) { convoStarted = true; renderPanel(); conversation(); }
     if (shown.ficha && !morphT && D.body.dataset.device === 'mobile') morphT = setTimeout(morph, STILL ? 0 : 3800);
     var p1 = D.querySelector('.phase'); if (p1 && !seqStarted && (STILL || seen(p1))) { seqStarted = true; sequence(); }
