@@ -137,7 +137,18 @@
   .ficha.m-app .f-cols { display: contents; } .ficha.m-app .f-cols > .pnl:first-child { display: contents; }
   .ficha.m-app .f-cols > .pnl:first-child > :not(.c-head), .ficha.m-app .tl-panel { display: none; }
   .ficha.m-app .c-head { order: 1; margin: 0; } .ficha.m-app .phase-panel { order: 2; flex-wrap: nowrap; gap: 4px; }
-  .ficha.m-app .chat-panel { order: 3; flex: 1; min-height: 0; height: auto; padding: 12px; }
+  .opp { display: none; }
+  .ficha.m-app .opp { order: 3; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(135deg, rgba(63, 208, 255, .1), rgba(142, 120, 240, .1));
+    border: 1px solid rgba(63, 208, 255, .28); }
+  .opp-i { width: 38px; height: 38px; border-radius: 11px; flex: none; display: grid; place-items: center; background: rgba(63, 208, 255, .14); color: var(--cyan); }
+  .opp-i svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .opp-t { flex: 1; min-width: 0; } .opp-t small { display: block; font: 500 9px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
+  .opp-t b { display: block; font: 700 14px/1.15 var(--display); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .opp-t span { display: block; font-size: 11px; color: var(--mid-muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .opp-v { text-align: right; flex: none; } .opp-v b { display: block; font: 800 15px/1 var(--display); color: var(--cyan); white-space: nowrap; }
+  .opp-d { display: inline-flex; gap: 3px; margin-top: 7px; } .opp-d i { width: 5px; height: 5px; border-radius: 50%; background: var(--mid-line); transition: background .3s, width .3s; } .opp-d i.on { width: 12px; border-radius: 3px; background: var(--cyan); }
+  .opp-i, .opp-t b, .opp-t span, .opp-v b { transition: opacity .3s, transform .3s; } .opp.sw .opp-i, .opp.sw .opp-t b, .opp.sw .opp-t span, .opp.sw .opp-v b { opacity: 0; transform: translateY(6px); }
+  .ficha.m-app .chat-panel { order: 4; flex: 1; min-height: 0; height: auto; padding: 12px; }
   .ficha.m-app .phase-chip { flex: 1 1 0; justify-content: center; font-size: 0; gap: 0; padding: 9px 6px 9px 14px; min-width: 0; }
   .ficha.m-app .phase-chip:first-child { padding-left: 8px; }
   .ficha.m-app .phase-chip.current { flex: 3.4 1 0; font-size: 9px; gap: 5px; letter-spacing: .02em; white-space: nowrap; padding-right: 14px; }
@@ -194,14 +205,15 @@
   .pr { font: 500 9px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; border-radius: 999px; }
   .pr.hi { color: #FF9C8A; background: rgba(255, 120, 100, .12); } .pr.md { color: #F5C451; background: rgba(245, 196, 81, .12); } .pr.lo { color: var(--mid-muted); background: rgba(255, 255, 255, .05); }
   /* calendario */
-  .cal { background: #151A23; border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; overflow: hidden; }
+  .ficha[data-page="cal"] .ap[data-p="cal"] { display: flex; flex-direction: column; }
+  .cal { flex: 1; display: flex; flex-direction: column; min-height: 0; background: #151A23; border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; overflow: hidden; }
   .cal-days { display: grid; grid-template-columns: 38px repeat(5, 1fr); border-bottom: 1px solid rgba(255, 255, 255, .07); }
   .cal-days span { text-align: center; padding: 8px 0; font: 500 9.5px/1 var(--mono); color: var(--mid-muted); letter-spacing: .08em; }
   .cal-days b { display: block; margin: 5px auto 0; width: 24px; height: 24px; line-height: 24px; border-radius: 50%; font: 600 13px/24px var(--display); color: #E6ECF4; }
   .cal-days .today { color: var(--cyan); } .cal-days .today b { background: var(--cyan); color: var(--mid); }
-  .cal-grid { display: grid; grid-template-columns: 38px repeat(5, 1fr); height: 210px;
-    background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(255, 255, 255, .05) 39px 40px); }
-  .cal-hours span { display: block; height: 40px; font: 500 8.5px/1 var(--mono); color: var(--mid-muted); padding: 4px 0 0 5px; }
+  .cal-grid { flex: 1; min-height: 210px; display: grid; grid-template-columns: 38px repeat(5, 1fr);
+    background: linear-gradient(180deg, transparent calc(100% - 1px), rgba(255, 255, 255, .05) 0) 0 0 / 100% 20%; }
+  .cal-hours span { display: block; height: 20%; font: 500 8.5px/1 var(--mono); color: var(--mid-muted); padding: 4px 0 0 5px; }
   .cal-col { position: relative; border-left: 1px solid rgba(255, 255, 255, .05); } .cal-col.today { background: rgba(63, 208, 255, .04); }
   .ev { position: absolute; left: 2px; right: 2px; border-radius: 6px; padding: 4px 4px; font: 600 9.5px/1.15 var(--body); color: var(--mid); background: var(--cyan); overflow: hidden; }
   .ev small { display: block; font-weight: 400; font-size: 8.5px; opacity: .8; } .ev.c2 { background: #8E78F0; color: #fff; } .ev.c3 { background: #5B8DEF; color: #fff; } .ev.c4 { background: #F5C451; }
@@ -485,6 +497,7 @@
       <div class="f-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Ficha de cliente</b></div>
       <div class="f-body">
         <div class="phase-panel" id="phasePanel" aria-label="Fases"></div>
+        <div class="opp" id="opp" aria-live="polite"><span class="opp-i" id="oppI"></span><span class="opp-t"><small>Oportunidad</small><b id="oppT"></b><span id="oppM"></span></span><span class="opp-v"><b id="oppV"></b><span class="opp-d" id="oppD"></span></span></div>
         <div class="f-cols">
           <div class="pnl">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>Cliente</h3>
@@ -555,11 +568,11 @@
             <div class="cal-days"><span></span><span>L<b>14</b></span><span>M<b>15</b></span><span>X<b>16</b></span><span class="today">J<b>17</b></span><span>V<b>18</b></span></div>
             <div class="cal-grid">
               <div class="cal-hours"><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div>
-              <div class="cal-col"><span class="ev c2" style="top:80px;height:46px">Demo<small>Carlos Ruiz</small></span></div>
-              <div class="cal-col"><span class="ev c4" style="top:118px;height:30px">Formación</span></div>
-              <div class="cal-col"><span class="ev c3" style="top:20px;height:40px">Equipo<small>Semanal</small></span></div>
-              <div class="cal-col today"><span class="now" style="top:150px"></span><span class="ev c3" style="top:160px;height:38px">Ana<small>Seguim.</small></span></div>
-              <div class="cal-col"><span class="ev" style="top:40px;height:40px">Llamada<small>Lucía M.</small></span><span class="ev ia" style="top:120px;height:46px">Cita<small>Lucía M.</small></span></div>
+              <div class="cal-col"><span class="ev c2" style="top:40%;height:23%">Demo<small>Carlos Ruiz</small></span></div>
+              <div class="cal-col"><span class="ev c4" style="top:59%;height:15%">Formación</span></div>
+              <div class="cal-col"><span class="ev c3" style="top:10%;height:20%">Equipo<small>Semanal</small></span></div>
+              <div class="cal-col today"><span class="now" style="top:75%"></span><span class="ev c3" style="top:80%;height:19%">Ana<small>Seguim.</small></span></div>
+              <div class="cal-col"><span class="ev" style="top:20%;height:20%">Llamada<small>Lucía M.</small></span><span class="ev ia" style="top:60%;height:23%">Cita<small>Lucía M.</small></span></div>
             </div>
           </div>
           <p class="cal-note"><i></i>Citas agendadas por la IA desde el chat</p>
@@ -899,6 +912,27 @@
     }
   }
 
+
+
+  /* ---------- la oportunidad que se está vendiendo (en la app, bajo las etapas; va cambiando) ---------- */
+  var OPP = [
+    { i: '<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>', t: 'Hipoteca', m: '80 % financiado · tipo fijo', v: '350.000 €' },
+    { i: '<svg viewBox="0 0 24 24"><path d="M5 16.5h14M3.5 16.5v-3.2l2.2-4.6a2 2 0 0 1 1.8-1.2h9a2 2 0 0 1 1.8 1.2l2.2 4.6v3.2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>', t: 'Renting Kia Niro 1.6', m: '36 meses · 10.000 km/año', v: '389 €/mes' },
+    { i: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10z"/><path d="M12 10.5v5M9.5 13h5"/></svg>', t: 'Seguro de salud', m: 'Sin copagos · familiar', v: '4 personas' },
+    { i: '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>', t: 'Compra de piso', m: 'El Retiro, Madrid · 3 hab.', v: '1.000.000 €' },
+    { i: '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M8 20h8M12 16.5V20"/></svg>', t: 'CRM para su equipo', m: '12 usuarios · implantación', v: 'Anual' },
+    { i: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/></svg>', t: 'Reforma integral', m: 'Cocina y dos baños', v: '45.000 €' }
+  ];
+  var oppK = 0;
+  function oppShow(k) {
+    var o = OPP[k]; $('oppI').innerHTML = o.i; $('oppT').textContent = o.t; $('oppM').textContent = o.m; $('oppV').textContent = o.v;
+    $('oppD').innerHTML = OPP.map(function (_, j) { return '<i' + (j === k ? ' class="on"' : '') + '></i>'; }).join('');
+  }
+  oppShow(0);
+  if (!STILL) setInterval(function () {
+    var el = $('opp'); el.classList.add('sw');
+    setTimeout(function () { oppK = (oppK + 1) % OPP.length; oppShow(oppK); el.classList.remove('sw'); }, 320);
+  }, 3600);
 
   /* ---------- app del móvil: navegación entre pantallas y paneles ---------- */
   var PAGES = { inicio: 'Inicio', contacto: 'Contacto', tareas: 'Tareas', cal: 'Calendario', avisos: 'Avisos' };
