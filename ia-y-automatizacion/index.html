@@ -62,6 +62,19 @@
   .ia-flow > section { position: relative; z-index: 1; background: transparent; }
   .ia-flow > section > canvas.net-bg, .ia-flow #como-funciona > .net-bg { display: none; }   /* «De la primera señal…» usa el mismo fondo que lo de arriba */
   .ia-flow > canvas { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; }
+  /* versión con «De la primera señal…» en blanco (?fondo=blanco): mismo dibujo, sincronizado, en azul sobre claro */
+  .ia-flow > #como-funciona.cf-light { background: #F4F7FB; color: var(--ink); }
+  .cf-light > .cf-light-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .cf-light > .wrap { position: relative; z-index: 1; }
+  .cf-light .h2 { color: var(--ink); } .cf-light .lead { color: var(--muted); }
+  .cf-light .cfx-ic { background: #fff; border-color: #CFD9E6; color: var(--data); box-shadow: 0 8px 20px -12px rgba(11, 18, 32, .35); }
+  .cf-light .cfx-s:hover .cfx-ic, .cf-light .cfx-s.on .cfx-ic { background: var(--mid); border-color: var(--mid); color: var(--cyan); }
+  .cf-light .cfx-h h3 { color: var(--ink); } .cf-light .cfx[data-v] .cfx-s.on h3 { color: var(--data); } .cf-light .cfx-n { color: var(--muted); }
+  .cf-light .cfx-steps::before { border-color: rgba(0, 114, 163, .35) !important; }
+  .cf-light .cfx-detail p { color: #2E3A4D; } .cf-light .cfx-detail .cfx-w { color: var(--muted); } .cf-light .cfx-w b { color: var(--ink); }
+  .cf-light .cfx-res { background: #fff; border-color: rgba(0, 114, 163, .45); box-shadow: 0 24px 50px -30px rgba(11, 18, 32, .45); }
+  .cf-light .cfx-res-ic { background: var(--mid); } .cf-light .cfx-res-h { color: var(--ink); }
+  .cf-light .cfx-chips li { color: var(--data); background: rgba(0, 114, 163, .08); } .cf-light .cfx-cta small { color: var(--muted); }
   .ia-dev { display: block; width: 100%; max-width: 600px; margin: 0 auto; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
 </style>
 <script>
@@ -71,15 +84,28 @@
     var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.insertBefore(cv, box.firstChild);
     var ctx = cv.getContext('2d'), dpr = 1, w = 0, h = 0, t0 = 0;
     function size() { dpr = Math.min(W.devicePixelRatio || 1, 1.5); w = box.clientWidth; h = W.innerHeight + 60; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
+    function grid(c, cw, ch, off, T, rgb, k) {             // la misma ola en cualquier lienzo: off = dónde empieza dentro del conjunto
+      var g = 26, y0 = Math.floor(off / g) * g;
+      for (var gx = -g; gx < cw + g; gx += g) for (var gy = y0 - g * 2; gy < off + ch + g * 2; gy += g) {
+        var p1 = gx * .011 + T * .7, p2 = gy * .016 - T * .55, p3 = (gx + gy) * .006 + T * .4, zh = Math.sin(p1) + Math.sin(p2) + Math.sin(p3);
+        var px = gx + Math.cos(p1) * 19 + Math.cos(p3) * 12, py = gy + Math.cos(p2) * 17 + Math.cos(p3) * 12 + zh * 5 - off, lift = (zh + 3) / 6;
+        c.fillStyle = 'rgba(' + rgb + ',' + (Math.min(.75, .05 + .42 * lift * lift) * k).toFixed(3) + ')'; c.beginPath(); c.arc(px, py, .5 + 1.5 * lift, 0, 6.283); c.fill();
+      }
+    }
+    var LIGHT = /[?&]fondo=blanco\b/.test(location.search), ls = null, lc = null, lx = null;
+    function lightInit() {                                   // la franja aún no existe cuando corre este código: se prepara en cuanto está
+      ls = document.getElementById('como-funciona'); if (!ls) return;
+      ls.classList.remove('dark'); ls.classList.add('cf-light'); lc = document.createElement('canvas'); lc.className = 'cf-light-bg'; lc.setAttribute('aria-hidden', 'true'); ls.insertBefore(lc, ls.firstChild); lx = lc.getContext('2d');
+    }
+    if (LIGHT) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lightInit); else lightInit(); }
     function draw(T) {
       var r = box.getBoundingClientRect(), off = Math.max(0, Math.min(-r.top, box.clientHeight - h)); cv.style.transform = 'translateY(' + off + 'px)';
       if (r.bottom < 0 || r.top > W.innerHeight) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      var g = 26, y0 = Math.floor(off / g) * g;
-      for (var gx = -g; gx < w + g; gx += g) for (var gy = y0 - g * 2; gy < off + h + g * 2; gy += g) {
-        var p1 = gx * .011 + T * .7, p2 = gy * .016 - T * .55, p3 = (gx + gy) * .006 + T * .4, zh = Math.sin(p1) + Math.sin(p2) + Math.sin(p3);
-        var px = gx + Math.cos(p1) * 19 + Math.cos(p3) * 12, py = gy + Math.cos(p2) * 17 + Math.cos(p3) * 12 + zh * 5 - off, lift = (zh + 3) / 6;
-        ctx.fillStyle = 'rgba(110,210,250,' + Math.min(.75, .05 + .42 * lift * lift).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(px, py, .5 + 1.5 * lift, 0, 6.283); ctx.fill();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); grid(ctx, w, h, off, T, '110,210,250', 1);
+      if (lc) {                                              // franja blanca: la misma ola, a la vez, en azul oscuro
+        var lw = ls.clientWidth, lh = ls.clientHeight; if (lc.width !== Math.round(lw * dpr) || lc.height !== Math.round(lh * dpr)) { lc.width = Math.round(lw * dpr); lc.height = Math.round(lh * dpr); }
+        var lr = ls.getBoundingClientRect(); if (lr.bottom < 0 || lr.top > W.innerHeight) return;
+        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, lw, lh); grid(lx, lw, lh, ls.offsetTop, T, '0,114,163', .55);
       }
     }
     size(); W.addEventListener('resize', size);
@@ -100,14 +126,13 @@
   })();
 </script>
 <section class="sec dark cf-sec" id="como-funciona" aria-labelledby="j-title">
-  <svg class="cf-rose" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="62"/><path d="M100 4 L112 100 L100 196 L88 100 Z M4 100 L100 88 L196 100 L100 112 Z"/><path d="M32 32 L104 96 L168 168 M168 32 L96 104 L32 168"/><text x="100" y="26" text-anchor="middle">N</text></svg>
   <div class="wrap">
     <div class="sec-head">
       <div>
       <h2 id="j-title" class="h2">De la primera señal al control de todo.</h2></div>
       <p class="lead">La fuerza comercial pone el movimiento; la capa de datos lo convierte en un sistema. Baja despacio: cada paso añade una capa.</p>
     </div>
-    <div class="cfx" id="cfx" data-v="1">
+    <div class="cfx" id="cfx" data-v="3">
       <ol class="cfx-steps">
         <li class="cfx-s" data-i="0"><div class="cfx-h"><span class="cfx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/><circle cx="10.5" cy="9" r="2"/><path d="M7.3 13.6a3.6 3.6 0 0 1 6.4 0"/></svg></span><span class="cfx-n">01</span><h3>Identificar</h3></div>
           <div class="cfx-b"><p>Cada contacto que entra por WhatsApp, correo, web o teléfono queda reconocido: quién es, qué busca y con qué urgencia.</p><p class="cfx-w"><span><b class="c-force">Fuerza:</b> el equipo atiende antes y mejor.</span><span><b class="c-data">Datos:</b> dicen dónde está la oportunidad.</span></p></div></li>
@@ -191,7 +216,7 @@
 <script>
   (function () {
     var x = document.getElementById('cfx'); if (!x) return;
-    var v = (/[?&]cf=([1-3])/.exec(location.search) || [0, '1'])[1]; x.dataset.v = v;
+    var v = '3'; x.dataset.v = v;   // elegida: la versión 3 (mínima)
     var S = x.querySelectorAll('.cfx-s'), det = document.getElementById('cfxDetail'), k = 0, timer = 0;
     var still = /[?&]still=1\b/.test(location.search) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     function show(i) { k = i; S.forEach(function (s, j) { s.classList.toggle('on', j === i); }); if (v === '3') { det.innerHTML = S[i].querySelector('.cfx-b').innerHTML; det.classList.remove('sw'); void det.offsetWidth; det.classList.add('sw'); } }
