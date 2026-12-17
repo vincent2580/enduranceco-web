@@ -186,12 +186,12 @@
   .donut text { transform: rotate(90deg); transform-origin: 50px 50px; text-anchor: middle; fill: #fff; } .dn-n { font: 800 17px var(--display); } .dn-l { font: 500 7px var(--mono); fill: var(--mid-muted) !important; letter-spacing: .1em; }
   .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; margin-top: 8px; font-size: 10px; color: #C9D3E2; } .lg.row { display: flex; gap: 12px; }
   .lg li { display: flex; align-items: center; gap: 5px; } .lg i { width: 7px; height: 7px; border-radius: 2px; flex: none; }
-  .bars { width: 100%; display: block; } .bars .gl, .line .gl { stroke: rgba(255, 255, 255, .07); stroke-width: 1; fill: none; }
-  .bw { fill: #3FD0FF; rx: 2; } .bl { fill: #8E78F0; rx: 2; } .bars text, .line text { font: 500 7px var(--mono); fill: var(--mid-muted); text-anchor: middle; } .line text { text-anchor: start; }
+  .bars { width: 100%; display: block; } .bars .gl, .pjline .gl { stroke: rgba(255, 255, 255, .07); stroke-width: 1; fill: none; }
+  .bw { fill: #3FD0FF; rx: 2; } .bl { fill: #8E78F0; rx: 2; } .bars text, .pjline text { font: 500 7px var(--mono); fill: var(--mid-muted); text-anchor: middle; } .pjline text { text-anchor: start; }
   .chc.wide { margin-bottom: 4px; } .pj-n { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; } .pj-n b { font: 800 24px/1 var(--display); color: var(--cyan); } .pj-n span { font-size: 11px; color: var(--mid-muted); }
-  .line { width: 100%; display: block; overflow: visible; } .line .ln { fill: none; stroke: #3FD0FF; stroke-width: 2.2; stroke-linejoin: round; } .line .ar { fill: rgba(63, 208, 255, .12); }
-  .line .pr { fill: none; stroke: #3FD0FF; stroke-width: 2; stroke-dasharray: 5 5; opacity: .7; } .line .tg { stroke: #8E78F0; stroke-width: 1; stroke-dasharray: 3 4; } .line .tgt { fill: #A996FF; }
-  .line .nw { fill: var(--mid); stroke: #3FD0FF; stroke-width: 2; }
+  .pjline { width: 100%; display: block; overflow: visible; } .pjline .ln { fill: none; stroke: #3FD0FF; stroke-width: 2.2; stroke-linejoin: round; } .pjline .ar { fill: rgba(63, 208, 255, .12); }
+  .pjline .pr { fill: none; stroke: #3FD0FF; stroke-width: 2; stroke-dasharray: 5 5; opacity: .7; } .pjline .tg { stroke: #8E78F0; stroke-width: 1; stroke-dasharray: 3 4; } .pjline .tgt { fill: #A996FF; }
+  .pjline .nw { fill: var(--mid); stroke: #3FD0FF; stroke-width: 2; }
 
   /* contactos */
   .ct-search { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 12px; background: #151A23; border: 1px solid rgba(255, 255, 255, .07); color: var(--mid-muted); font-size: 13px; }
@@ -586,7 +586,7 @@
           </div>
           <div class="chc wide"><h4>Proyección del mes<span class="ap-ej">Ejemplo</span></h4>
             <div class="pj-n"><b>38</b><span>cierres previstos · objetivo 35</span></div>
-            <svg class="line" viewBox="0 0 300 96"><path class="gl" d="M0 86.5h300M0 56.5h300M0 26.5h300"/><path class="tg" d="M0 30H300"/>
+            <svg class="pjline" viewBox="0 0 300 96"><path class="gl" d="M0 86.5h300M0 56.5h300M0 26.5h300"/><path class="tg" d="M0 30H300"/>
               <path class="ar" d="M0 86 L30 80 L60 74 L90 66 L120 60 L150 50 L165 46 L165 86Z"/><path class="ln" d="M0 86 L30 80 L60 74 L90 66 L120 60 L150 50 L165 46"/>
               <path class="pr" d="M165 46 L200 38 L240 30 L300 20"/><circle cx="165" cy="46" r="3.5" class="nw"/>
               <text x="0" y="95">1</text><text x="160" y="95">hoy</text><text x="288" y="95">31</text><text x="252" y="27" class="tgt">objetivo</text></svg>
