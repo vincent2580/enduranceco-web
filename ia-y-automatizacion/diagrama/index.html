@@ -131,7 +131,8 @@
   .ficha.m-app .app-top { display: flex; align-items: center; gap: 10px; padding: 16px 16px 10px; background: #262D3A; }
   .app-top b { font: 600 16px/1 var(--display); } .app-top .ab-r { margin-left: auto; display: flex; gap: 6px; }
   .app-top .ab { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, .05); color: #E6ECF4; }
-  .app-top svg, .app-nav svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .am-h .ab { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(255, 255, 255, .05); color: #E6ECF4; }
+  .app-top svg, .app-nav svg, .am-h svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .ficha.m-app .f-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 10px; }
   .ficha.m-app .f-cols { display: contents; } .ficha.m-app .f-cols > .pnl:first-child { display: contents; }
   .ficha.m-app .f-cols > .pnl:first-child > :not(.c-head), .ficha.m-app .tl-panel { display: none; }
@@ -147,6 +148,97 @@
     font: 700 9.5px/16px var(--body); font-style: normal; text-align: center; transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); }
   .app-nav .bdg.on { transform: scale(1); } .app-nav .bdg.pop { animation: bpop .6s ease; }
   @keyframes bpop { 40% { transform: scale(1.45); } }
+  /* ---------- app del móvil: pantallas, menú lateral e información del cliente ---------- */
+  .app-pages, .app-scrim, .app-menu, .app-info { display: none; }
+  .ficha.m-app .f-screen { position: relative; overflow: hidden; }
+  .ficha.m-app .app-top button.ab { border: 0; cursor: pointer; } .app-nav button.an { border: 0; background: none; cursor: pointer; padding: 0; }
+  .ficha.m-app .app-pages { display: block; flex: 1; min-height: 0; }
+  .ficha.m-app:not([data-page="contacto"]) .f-body { display: none; }
+  .ficha.m-app[data-page="contacto"] .app-pages { display: none; }
+  .ap { display: none; height: 100%; overflow-y: auto; scrollbar-width: none; padding: 14px; animation: apin .35s var(--ease); } .ap::-webkit-scrollbar { display: none; }
+  @keyframes apin { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .ficha[data-page="inicio"] .ap[data-p="inicio"], .ficha[data-page="tareas"] .ap[data-p="tareas"], .ficha[data-page="cal"] .ap[data-p="cal"], .ficha[data-page="avisos"] .ap[data-p="avisos"] { display: block; }
+  .ap-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; } .ap-h b { font: 800 19px/1 var(--display); }
+  .ap-chip { font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(63, 208, 255, .4); border-radius: 999px; padding: 6px 9px; }
+  .ap-ej { margin-left: auto; font: 500 8.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid-muted); border: 1px solid var(--mid-line); border-radius: 999px; padding: 3px 6px; }
+  /* inicio (panel) */
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .kpi { background: #151A23; border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; padding: 10px; }
+  .kpi small { display: block; font: 500 9px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid-muted); }
+  .kpi b { display: block; font: 800 21px/1.1 var(--display); margin-top: 6px; color: #fff; } .kpi em { font-style: normal; font-size: 10.5px; color: var(--mid-muted); }
+  .ch-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .chc { background: #151A23; border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; padding: 10px; }
+  .chc h4 { display: flex; align-items: center; gap: 6px; font: 600 12px/1.2 var(--display); margin-bottom: 8px; }
+  .donut { width: 100%; max-width: 116px; display: block; margin: 0 auto; transform: rotate(-90deg); }
+  .donut circle { fill: none; stroke-width: 13; } .dn-bg { stroke: var(--mid3); }
+  .dn { stroke: var(--c); stroke-dasharray: calc(var(--a) * 1px) 214; stroke-dashoffset: calc(var(--o) * 1px); }
+  .donut text { transform: rotate(90deg); transform-origin: 50px 50px; text-anchor: middle; fill: #fff; } .dn-n { font: 800 17px var(--display); } .dn-l { font: 500 7px var(--mono); fill: var(--mid-muted) !important; letter-spacing: .1em; }
+  .lg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 6px; margin-top: 8px; font-size: 10px; color: #C9D3E2; } .lg.row { display: flex; gap: 12px; }
+  .lg li { display: flex; align-items: center; gap: 5px; } .lg i { width: 7px; height: 7px; border-radius: 2px; flex: none; }
+  .bars { width: 100%; display: block; } .bars .gl, .line .gl { stroke: rgba(255, 255, 255, .07); stroke-width: 1; fill: none; }
+  .bw { fill: #3FD0FF; rx: 2; } .bl { fill: #8E78F0; rx: 2; } .bars text, .line text { font: 500 7px var(--mono); fill: var(--mid-muted); text-anchor: middle; } .line text { text-anchor: start; }
+  .chc.wide { margin-bottom: 4px; } .pj-n { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; } .pj-n b { font: 800 24px/1 var(--display); color: var(--cyan); } .pj-n span { font-size: 11px; color: var(--mid-muted); }
+  .line { width: 100%; display: block; overflow: visible; } .line .ln { fill: none; stroke: #3FD0FF; stroke-width: 2.2; stroke-linejoin: round; } .line .ar { fill: rgba(63, 208, 255, .12); }
+  .line .pr { fill: none; stroke: #3FD0FF; stroke-width: 2; stroke-dasharray: 5 5; opacity: .7; } .line .tg { stroke: #8E78F0; stroke-width: 1; stroke-dasharray: 3 4; } .line .tgt { fill: #A996FF; }
+  .line .nw { fill: var(--mid); stroke: #3FD0FF; stroke-width: 2; }
+  /* tareas */
+  .tk-grp { background: #151A23; border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+  .tk-who { display: flex; align-items: center; gap: 8px; font: 600 13px/1 var(--display); margin-bottom: 6px; }
+  .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--cyan); color: var(--mid); font: 700 14px/1 var(--display); flex: none; }
+  .av.s { width: 26px; height: 26px; font-size: 10px; } .av.c2 { background: #8E78F0; } .av.c3 { background: #F5C451; }
+  .tk { display: flex; align-items: center; gap: 10px; padding: 8px 2px; border-top: 1px solid rgba(255, 255, 255, .05); cursor: pointer; }
+  .tk input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; border-radius: 6px; border: 1.5px solid var(--mid-line); flex: none; display: grid; place-items: center; cursor: pointer; margin: 0; }
+  .tk input:checked { background: var(--cyan); border-color: var(--cyan); } .tk input:checked::after { content: ""; width: 8px; height: 4px; border: 2px solid var(--mid); border-top: 0; border-right: 0; transform: rotate(-45deg) translateY(-1px); }
+  .tk-t { flex: 1; font-size: 13px; line-height: 1.3; } .tk-t small { display: block; font-size: 11px; color: var(--mid-muted); }
+  .tk input:checked + .tk-t { color: var(--mid-muted); text-decoration: line-through; }
+  .pr { font: 500 9px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; border-radius: 999px; }
+  .pr.hi { color: #FF9C8A; background: rgba(255, 120, 100, .12); } .pr.md { color: #F5C451; background: rgba(245, 196, 81, .12); } .pr.lo { color: var(--mid-muted); background: rgba(255, 255, 255, .05); }
+  /* calendario */
+  .cal { background: #151A23; border: 1px solid rgba(255, 255, 255, .07); border-radius: 12px; overflow: hidden; }
+  .cal-days { display: grid; grid-template-columns: 38px repeat(5, 1fr); border-bottom: 1px solid rgba(255, 255, 255, .07); }
+  .cal-days span { text-align: center; padding: 8px 0; font: 500 9.5px/1 var(--mono); color: var(--mid-muted); letter-spacing: .08em; }
+  .cal-days b { display: block; margin: 5px auto 0; width: 24px; height: 24px; line-height: 24px; border-radius: 50%; font: 600 13px/24px var(--display); color: #E6ECF4; }
+  .cal-days .today { color: var(--cyan); } .cal-days .today b { background: var(--cyan); color: var(--mid); }
+  .cal-grid { display: grid; grid-template-columns: 38px repeat(5, 1fr); height: 210px;
+    background: repeating-linear-gradient(180deg, transparent 0 39px, rgba(255, 255, 255, .05) 39px 40px); }
+  .cal-hours span { display: block; height: 40px; font: 500 8.5px/1 var(--mono); color: var(--mid-muted); padding: 4px 0 0 5px; }
+  .cal-col { position: relative; border-left: 1px solid rgba(255, 255, 255, .05); } .cal-col.today { background: rgba(63, 208, 255, .04); }
+  .ev { position: absolute; left: 2px; right: 2px; border-radius: 6px; padding: 4px 4px; font: 600 9.5px/1.15 var(--body); color: var(--mid); background: var(--cyan); overflow: hidden; }
+  .ev small { display: block; font-weight: 400; font-size: 8.5px; opacity: .8; } .ev.c2 { background: #8E78F0; color: #fff; } .ev.c3 { background: #5B8DEF; color: #fff; } .ev.c4 { background: #F5C451; }
+  .ev.ia { background: rgba(142, 120, 240, .25); color: #D9D0FF; border: 1px solid #8E78F0; }
+  .now { position: absolute; left: 0; right: 0; height: 2px; background: #FF7A66; } .now::before { content: ""; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #FF7A66; }
+  .cal-note { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--mid-muted); margin-top: 10px; } .cal-note i { width: 10px; height: 10px; border-radius: 3px; border: 1px solid #8E78F0; background: rgba(142, 120, 240, .25); }
+  /* avisos */
+  .nt li { display: flex; gap: 10px; padding: 10px; border-radius: 12px; background: #151A23; border: 1px solid rgba(255, 255, 255, .06); margin-bottom: 7px; position: relative; font-size: 12px; color: #C9D3E2; line-height: 1.35; }
+  .nt li b { display: block; font: 600 13px/1.25 var(--display); color: #fff; } .nt li small { display: block; font: 500 9.5px/1 var(--mono); color: var(--mid-muted); margin-top: 5px; letter-spacing: .06em; }
+  .nt li.new::after { content: ""; position: absolute; right: 10px; top: 12px; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
+  .nt-i { width: 32px; height: 32px; border-radius: 10px; flex: none; display: grid; place-items: center; background: rgba(63, 208, 255, .12); color: var(--cyan); }
+  .nt-i svg, .am-l svg, .am-set svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .nt-i.ia { background: rgba(142, 120, 240, .18); color: #A996FF; } .nt-i.g { background: rgba(74, 222, 128, .12); color: var(--human); } .nt-i.y { background: rgba(245, 196, 81, .12); color: #F5C451; }
+  /* menú lateral (izquierda) e información del cliente (se despliega hacia la izquierda) */
+  .ficha.m-app .app-scrim { display: block; position: absolute; inset: 0; background: rgba(5, 9, 17, .6); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 5; }
+  .ficha.m-app.menu-open .app-scrim, .ficha.m-app.info-open .app-scrim { opacity: 1; pointer-events: auto; }
+  .ficha.m-app .app-menu, .ficha.m-app .app-info { display: flex; flex-direction: column; position: absolute; top: 0; bottom: 0; width: 84%; background: #1C222D; z-index: 6; transition: transform .38s var(--ease); }
+  .ficha.m-app .app-menu { left: 0; transform: translateX(-102%); border-right: 1px solid rgba(255, 255, 255, .08); } .ficha.m-app.menu-open .app-menu { transform: none; }
+  .ficha.m-app .app-info { right: 0; transform: translateX(102%); border-left: 1px solid rgba(255, 255, 255, .08); } .ficha.m-app.info-open .app-info { transform: none; }
+  .am-h { display: flex; align-items: center; gap: 10px; padding: 16px; background: #262D3A; } .am-h b { font: 600 16px/1 var(--display); } .am-h .ab { margin-left: auto; border: 0; cursor: pointer; }
+  .am-logo { width: 34px; height: 34px; border-radius: 10px; background: var(--cyan); color: var(--mid); display: grid; place-items: center; font: 800 10px/1 var(--display); }
+  .am-l { display: flex; flex-direction: column; padding: 10px; gap: 2px; flex: 1; overflow-y: auto; }
+  .am-l button, .am-set { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; background: none; color: #E6ECF4; font: 500 14px/1 var(--body); text-align: left; cursor: pointer; }
+  .am-l button:hover, .am-set:hover { background: rgba(255, 255, 255, .05); } .am-l svg { color: var(--cyan); } .am-l .am-ia svg { color: #A996FF; }
+  .am-l button.on { background: rgba(63, 208, 255, .12); color: var(--cyan); }
+  .am-set { margin: 0 10px 14px; border-top: 1px solid rgba(255, 255, 255, .07); border-radius: 0; color: var(--mid-muted); } .am-set svg { color: var(--mid-muted); }
+  .ai-sc { flex: 1; overflow-y: auto; padding: 16px; scrollbar-width: none; } .ai-sc::-webkit-scrollbar { display: none; }
+  .ai-top { display: flex; align-items: center; gap: 12px; } .ai-top b { display: block; font: 700 17px/1.2 var(--display); } .ai-top small { color: var(--mid-muted); font-size: 12.5px; }
+  .ai-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; } .ai-tags span { font: 500 9.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; background: rgba(63, 208, 255, .1); color: var(--cyan); }
+  .ai-tags .ia { background: rgba(142, 120, 240, .18); color: #A996FF; }
+  .app-info h5 { font: 500 10px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin: 18px 0 8px; }
+  .app-info dl { display: grid; grid-template-columns: auto 1fr; gap: 7px 12px; font-size: 12.5px; } .app-info dt { color: var(--mid-muted); } .app-info dd { margin: 0; text-align: right; color: #E6ECF4; word-break: break-word; }
+  .docs li { display: flex; align-items: center; gap: 10px; padding: 9px; border-radius: 10px; background: #151A23; border: 1px solid rgba(255, 255, 255, .06); margin-bottom: 6px; font-size: 12.5px; }
+  .docs small { display: block; color: var(--mid-muted); font-size: 11px; }
+  .dc { width: 34px; height: 40px; border-radius: 6px; background: rgba(255, 120, 100, .14); color: #FF9C8A; display: grid; place-items: center; font: 700 9px/1 var(--mono); flex: none; } .dc.d2 { background: rgba(91, 141, 239, .18); color: #8FB2FF; }
+  .ai-note { font-size: 12.5px; color: #C9D3E2; line-height: 1.5; background: #151A23; border-radius: 10px; padding: 10px; }
+
   body[data-device="mobile"] .f-cols { grid-template-columns: 1fr; height: auto; }
   body[data-device="mobile"] .tl-panel { height: 380px; } body[data-device="mobile"] .chat-panel { height: 500px; }
   .pnl { border: 1px solid rgba(255, 255, 255, .07); border-radius: 14px; padding: 16px; background: #151A23; min-width: 0; min-height: 0; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
@@ -385,10 +477,10 @@
     </div>
     <section class="ficha" id="ficha" data-rv data-k="ficha" aria-label="Ficha de cliente del CRM">
       <div class="f-screen" id="fScreen">
-      <div class="app-top" aria-hidden="true">
-        <span class="ab"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
-        <b>Contacto</b>
-        <span class="ab-r"><span class="ab"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><span class="ab"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="18.5" r="1.2"/></svg></span></span>
+      <div class="app-top">
+        <button type="button" class="ab" data-open="menu" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <b id="appTitle">Contacto</b>
+        <span class="ab-r"><span class="ab" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><button type="button" class="ab" data-open="info" aria-label="Información del cliente"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="18.5" r="1.2"/></svg></button></span>
       </div>
       <div class="f-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Ficha de cliente</b></div>
       <div class="f-body">
@@ -416,12 +508,110 @@
           </div>
         </div>
       </div>
-      <nav class="app-nav" aria-hidden="true">
-        <span class="an"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Inicio</span>
-        <span class="an on"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></svg>Contactos</span>
-        <span class="an" data-nav="tareas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tareas<i class="bdg"></i></span>
-        <span class="an" data-nav="cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario<i class="bdg"></i></span>
-        <span class="an" data-nav="avisos"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Avisos<i class="bdg"></i></span>
+      <div class="app-pages">
+        <section class="ap" data-p="inicio" aria-label="Inicio">
+          <div class="kpis"><div class="kpi"><small>Ganados</small><b>28</b><em>este mes</em></div><div class="kpi"><small>Abiertos</small><b>41</b><em>en curso</em></div><div class="kpi"><small>Conversión</small><b>32 %</b><em>leads → clientes</em></div></div>
+          <div class="ch-row">
+            <div class="chc"><h4>Clientes por canal<span class="ap-ej">Ejemplo</span></h4>
+              <svg class="donut" viewBox="0 0 100 100"><circle r="34" cx="50" cy="50" class="dn-bg"/>
+                <circle r="34" cx="50" cy="50" class="dn" style="--c:#3FD0FF;--a:64;--o:0"/><circle r="34" cx="50" cy="50" class="dn" style="--c:#8E78F0;--a:53;--o:-64"/>
+                <circle r="34" cx="50" cy="50" class="dn" style="--c:#5B8DEF;--a:43;--o:-117"/><circle r="34" cx="50" cy="50" class="dn" style="--c:#F5C451;--a:32;--o:-160"/><circle r="34" cx="50" cy="50" class="dn" style="--c:#77DAFF;--a:22;--o:-192"/>
+                <text x="50" y="49" class="dn-n">69</text><text x="50" y="61" class="dn-l">leads</text></svg>
+              <ul class="lg"><li><i style="background:#3FD0FF"></i>Web</li><li><i style="background:#8E78F0"></i>WhatsApp</li><li><i style="background:#5B8DEF"></i>LinkedIn</li><li><i style="background:#F5C451"></i>Instagram</li><li><i style="background:#77DAFF"></i>Facebook</li></ul>
+            </div>
+            <div class="chc"><h4>Ganados y perdidos<span class="ap-ej">Ejemplo</span></h4>
+              <svg class="bars" viewBox="0 0 120 84"><path class="gl" d="M0 70.5h120M0 47.5h120M0 24.5h120"/>
+                <rect x="8" y="34" width="9" height="36" class="bw"/><rect x="18" y="52" width="9" height="18" class="bl"/>
+                <rect x="38" y="22" width="9" height="48" class="bw"/><rect x="48" y="58" width="9" height="12" class="bl"/>
+                <rect x="68" y="40" width="9" height="30" class="bw"/><rect x="78" y="46" width="9" height="24" class="bl"/>
+                <rect x="98" y="16" width="9" height="54" class="bw"/><rect x="108" y="58" width="9" height="12" class="bl"/>
+                <text x="17" y="81">S1</text><text x="47" y="81">S2</text><text x="77" y="81">S3</text><text x="107" y="81">S4</text></svg>
+              <ul class="lg row"><li><i style="background:#3FD0FF"></i>Ganados</li><li><i style="background:#8E78F0"></i>Perdidos</li></ul>
+            </div>
+          </div>
+          <div class="chc wide"><h4>Proyección del mes<span class="ap-ej">Ejemplo</span></h4>
+            <div class="pj-n"><b>38</b><span>cierres previstos · objetivo 35</span></div>
+            <svg class="line" viewBox="0 0 300 96"><path class="gl" d="M0 86.5h300M0 56.5h300M0 26.5h300"/><path class="tg" d="M0 30H300"/>
+              <path class="ar" d="M0 86 L30 80 L60 74 L90 66 L120 60 L150 50 L165 46 L165 86Z"/><path class="ln" d="M0 86 L30 80 L60 74 L90 66 L120 60 L150 50 L165 46"/>
+              <path class="pr" d="M165 46 L200 38 L240 30 L300 20"/><circle cx="165" cy="46" r="3.5" class="nw"/>
+              <text x="0" y="95">1</text><text x="160" y="95">hoy</text><text x="288" y="95">31</text><text x="252" y="27" class="tgt">objetivo</text></svg>
+          </div>
+        </section>
+        <section class="ap" data-p="tareas" aria-label="Tareas">
+          <div class="ap-h"><b>Tareas</b><span class="ap-chip">5 pendientes</span></div>
+          <div class="tk-grp"><div class="tk-who"><span class="av s">LM</span>Lucía Martín</div>
+            <label class="tk"><input type="checkbox"><span class="tk-t">Enviar presupuesto<small>Hoy · creada por la IA</small></span><i class="pr hi">Alta</i></label>
+            <label class="tk"><input type="checkbox"><span class="tk-t">Llamada de seguimiento<small>Mañana · 10:00</small></span><i class="pr md">Media</i></label></div>
+          <div class="tk-grp"><div class="tk-who"><span class="av s c2">CR</span>Carlos Ruiz</div>
+            <label class="tk"><input type="checkbox" checked><span class="tk-t">Revisar contrato marco<small>Ayer</small></span><i class="pr md">Media</i></label>
+            <label class="tk"><input type="checkbox"><span class="tk-t">Preparar demo del CRM<small>Lunes · 11:00</small></span><i class="pr hi">Alta</i></label></div>
+          <div class="tk-grp"><div class="tk-who"><span class="av s c3">AG</span>Ana Gómez</div>
+            <label class="tk"><input type="checkbox"><span class="tk-t">Enviar caso práctico<small>Viernes</small></span><i class="pr lo">Baja</i></label>
+            <label class="tk"><input type="checkbox"><span class="tk-t">Confirmar formación<small>Próxima semana</small></span><i class="pr lo">Baja</i></label></div>
+        </section>
+        <section class="ap" data-p="cal" aria-label="Calendario">
+          <div class="ap-h"><b>Diciembre</b><span class="ap-chip">Semana</span></div>
+          <div class="cal">
+            <div class="cal-days"><span></span><span>L<b>14</b></span><span>M<b>15</b></span><span>X<b>16</b></span><span class="today">J<b>17</b></span><span>V<b>18</b></span></div>
+            <div class="cal-grid">
+              <div class="cal-hours"><span>9:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span></div>
+              <div class="cal-col"><span class="ev c2" style="top:80px;height:46px">Demo<small>Carlos Ruiz</small></span></div>
+              <div class="cal-col"><span class="ev c4" style="top:118px;height:30px">Formación</span></div>
+              <div class="cal-col"><span class="ev c3" style="top:20px;height:40px">Equipo<small>Semanal</small></span></div>
+              <div class="cal-col today"><span class="now" style="top:150px"></span><span class="ev c3" style="top:160px;height:38px">Ana<small>Seguim.</small></span></div>
+              <div class="cal-col"><span class="ev" style="top:40px;height:40px">Llamada<small>Lucía M.</small></span><span class="ev ia" style="top:120px;height:46px">Cita<small>Lucía M.</small></span></div>
+            </div>
+          </div>
+          <p class="cal-note"><i></i>Citas agendadas por la IA desde el chat</p>
+        </section>
+        <section class="ap" data-p="avisos" aria-label="Avisos">
+          <div class="ap-h"><b>Avisos</b><span class="ap-chip">Hoy</span></div>
+          <ul class="nt">
+            <li class="new"><span class="nt-i ia"><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.9-5.7 1.9L12 18.5l-1.8-5.7L4.5 10.9 10.2 9z"/></svg></span><span><b>La IA agendó una cita</b>Lucía Martín · viernes 12:00<small>Hace 2 min</small></span></li>
+            <li class="new"><span class="nt-i"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span><b>Nueva tarea: Enviar presupuesto</b>Creada desde el chat<small>Hace 3 min</small></span></li>
+            <li><span class="nt-i"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/></svg></span><span><b>Nuevo lead</b>Lucía Martín · desde la web<small>Hace 4 min</small></span></li>
+            <li><span class="nt-i g"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><span><b>Propuesta abierta</b>Carlos Ruiz la ha visto 2 veces<small>Hace 1 h</small></span></li>
+            <li><span class="nt-i y"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2"/></svg></span><span><b>Recordatorio</b>Seguimiento con Ana Gómez, 13:00<small>Hace 2 h</small></span></li>
+          </ul>
+        </section>
+      </div>
+      <div class="app-scrim" data-close></div>
+      <aside class="app-menu" aria-label="Menú del CRM">
+        <div class="am-h"><span class="am-logo">E&amp;Co</span><b>CRM</b><button type="button" class="ab" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <nav class="am-l">
+          <button type="button" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Panel</button>
+          <button type="button" data-go="contacto"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/></svg>Contactos</button>
+          <button type="button"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Embudos de venta</button>
+          <button type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg>Oportunidades</button>
+          <button type="button" data-go="tareas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tareas</button>
+          <button type="button" data-go="cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</button>
+          <button type="button" class="am-ia"><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 9l5.7 1.9-5.7 1.9L12 18.5l-1.8-5.7L4.5 10.9 10.2 9z"/></svg>Automatizaciones con IA</button>
+          <button type="button"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Informes</button>
+          <button type="button"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Documentos</button>
+        </nav>
+        <button type="button" class="am-set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button>
+      </aside>
+      <aside class="app-info" aria-label="Información del cliente">
+        <div class="am-h"><b>Lucía Martín</b><button type="button" class="ab" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="ai-sc">
+          <div class="ai-top"><span class="av">LM</span><span><b>Lucía Martín</b><small>Responsable comercial</small></span></div>
+          <div class="ai-tags"><span>Lead cualificado</span><span>Interés alto</span><span class="ia">Gestionado con IA</span></div>
+          <h5>Contacto</h5>
+          <dl><dt>Correo</dt><dd>lucia.martin@ejemplo.es</dd><dt>Teléfono</dt><dd>+34 600 000 000</dd><dt>Ciudad</dt><dd>Madrid</dd><dt>Origen</dt><dd id="infoOrigin">Web</dd></dl>
+          <h5>Oportunidad</h5>
+          <dl><dt>Interés</dt><dd>CRM para su equipo</dd><dt>Etapa</dt><dd id="infoStage">Contacto</dd><dt>Responsable</dt><dd>María</dd></dl>
+          <h5>Documentos enviados</h5>
+          <ul class="docs"><li><span class="dc">PDF</span><span>Propuesta CRM<small>Enviado hoy · abierto</small></span></li><li><span class="dc">PDF</span><span>Presupuesto<small>Pendiente de envío</small></span></li><li><span class="dc d2">DOC</span><span>Ficha de requisitos<small>Enviado ayer</small></span></li></ul>
+          <h5>Notas</h5>
+          <p class="ai-note">Busca centralizar los contactos de su equipo comercial. Prefiere que la llamen por la mañana.</p>
+        </div>
+      </aside>
+      <nav class="app-nav" aria-label="Menú de la app">
+        <button type="button" class="an" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+        <button type="button" class="an on" data-go="contacto"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></svg>Contactos</button>
+        <button type="button" class="an" data-go="tareas" data-nav="tareas"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Tareas<i class="bdg"></i></button>
+        <button type="button" class="an" data-go="cal" data-nav="cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario<i class="bdg"></i></button>
+        <button type="button" class="an" data-go="avisos" data-nav="avisos"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Avisos<i class="bdg"></i></button>
       </nav>
       </div>
     </section>
@@ -708,6 +898,24 @@
       chat.classList.add('fading'); tl.querySelectorAll('li').forEach(function (li) { li.classList.add('out'); }); await wait(500); chat.classList.remove('fading');
     }
   }
+
+
+  /* ---------- app del móvil: navegación entre pantallas y paneles ---------- */
+  var PAGES = { inicio: 'Inicio', contacto: 'Contacto', tareas: 'Tareas', cal: 'Calendario', avisos: 'Avisos' };
+  function appGo(pg) {
+    var fc = $('ficha'); if (!fc || !PAGES[pg]) return;
+    fc.dataset.page = pg; $('appTitle').textContent = PAGES[pg]; fc.classList.remove('menu-open', 'info-open');
+    D.querySelectorAll('.app-nav .an').forEach(function (b) { b.classList.toggle('on', b.dataset.go === pg); });
+    D.querySelectorAll('.am-l button').forEach(function (b) { b.classList.toggle('on', b.dataset.go === pg); });
+    if (bdg[pg]) { bdg[pg] = 0; var e = D.querySelector('.app-nav [data-nav="' + pg + '"] .bdg'); if (e) e.classList.remove('on', 'pop'); }   // al abrir la pantalla, sus avisos se dan por vistos
+    if (pg === 'contacto') scroll();
+  }
+  D.querySelectorAll('#ficha [data-go]').forEach(function (b) { b.addEventListener('click', function () { appGo(b.dataset.go); }); });
+  appGo('contacto');
+  D.querySelectorAll('#ficha [data-open]').forEach(function (b) { b.addEventListener('click', function () {
+    var fc = $('ficha'); if (b.dataset.open === 'info') { $('infoOrigin').textContent = CH[st.ch].label; $('infoStage').textContent = PH[Math.max(0, st.phase - 1)].short; }
+    fc.classList.add(b.dataset.open + '-open'); }); });
+  D.querySelectorAll('#ficha [data-close]').forEach(function (b) { b.addEventListener('click', function () { $('ficha').classList.remove('menu-open', 'info-open'); }); });
 
   /* ---------- fases (tarjetas) y siguiente etapa ---------- */
   function buildPhases() {
