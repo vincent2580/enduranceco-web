@@ -189,6 +189,7 @@
   /* ---------- 5 · etapa siguiente (por definir) ---------- */
   .next { display: grid; gap: 18px; margin-top: 30px; }
   .next.single { grid-template-columns: minmax(0, 320px); justify-content: center; }
+  .next.wide { grid-template-columns: 1fr; gap: 0; }
   .next.quad { grid-template-columns: repeat(4, 1fr); }
   body[data-device="mobile"] .next.quad { grid-template-columns: 1fr; }
   .ncard { position: relative; margin-top: 48px; text-align: center; border: 1.5px dashed var(--mid-line); border-radius: 16px; padding: 38px 16px 18px; background: rgba(11, 18, 32, .5);
@@ -196,6 +197,18 @@
   @keyframes nin { from { opacity: 0; transform: translateY(-12px) scale(.96); } to { opacity: 1; transform: none; } }
   .ncard .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--cyan); }
   .ncard .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cyan); }
+  .ndetail { position: relative; margin: 48px auto 0; max-width: 760px; width: 100%; text-align: left; border: 1.5px solid var(--cyan); border-radius: 16px; padding: 30px 30px 26px;
+    background: rgba(19, 28, 46, .94); box-shadow: 0 0 0 4px rgba(63, 208, 255, .1), 0 26px 50px -30px rgba(63, 208, 255, .5); animation: nin .6s var(--ease) backwards; }
+  .ndetail .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--cyan); }
+  .ndetail .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cyan); }
+  .ndetail .nd-eye { display: block; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
+  .ndetail h4 { font: 800 22px/1.15 var(--display); letter-spacing: -.015em; margin-bottom: 10px; }
+  .ndetail p { color: #C9D3E2; font-size: 15.5px; line-height: 1.6; min-height: 4.8em; }
+  .ndetail .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--cyan); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .nbranches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  body[data-device="mobile"] .nbranches { grid-template-columns: 1fr; }
+  body[data-device="mobile"] .ndetail { padding: 26px 20px 22px; } body[data-device="mobile"] .ndetail h4 { font-size: 20px; }
   .ncard h4 { font: 800 17px/1.2 var(--display); } .ncard span { display: inline-block; margin-top: 8px; font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mid-muted); }
 
   /* ---------- línea que recorre el diagrama ---------- */
@@ -353,10 +366,14 @@
     { id: 'facebook', label: 'Facebook', detail: 'Formulario de anuncio', at: [.90, .34] }
   ];
   var PH = [
-    { n: 1, icon: 'chat', short: 'Contacto', title: 'Entra el cliente y se le contacta', desc: 'Primer contacto en cuanto llega el lead, por su mismo canal.', branches: 1 },
-    { n: 2, icon: 'filter', short: 'Precualificación', title: 'Se precualifica y perfila', desc: 'Necesidades, presupuesto y encaje con lo que ofreces.', branches: 1 },
-    { n: 3, icon: 'layers', short: 'Opciones', title: 'Se envían opciones', desc: 'Propuestas adaptadas a su perfil, listas para comparar.', branches: 1 },
-    { n: 4, icon: 'phone', short: 'Llamada', title: 'Llama el vendedor', desc: 'Conversación directa para resolver dudas y avanzar.', branches: 4 }
+    { n: 1, icon: 'chat', short: 'Contacto', title: 'Entra el cliente y se le contacta', desc: 'Primer contacto en cuanto llega el lead, por su mismo canal.', branches: 1,
+      nt: 'Respuesta a medida', nx: 'Se analiza el mensaje que ha enviado (correo, WhatsApp o formulario) junto con la oferta que ha visto y lo que le interesa. Con todo eso se prepara una respuesta personalizada, por su mismo canal, centrada en lo que de verdad busca.' },
+    { n: 2, icon: 'filter', short: 'Precualificación', title: 'Se precualifica y perfila', desc: 'Necesidades, presupuesto y encaje con lo que ofreces.', branches: 1,
+      nt: 'Documentación por adelantado', nx: 'Si la operación exige un proceso de selección, se le pide la documentación desde el principio y se revisa sobre la marcha. El proceso se agiliza y el caso llega al comercial con toda la información posible.' },
+    { n: 3, icon: 'layers', short: 'Opciones', title: 'Se envían opciones', desc: 'Propuestas adaptadas a su perfil, listas para comparar.', branches: 1,
+      nt: 'Una preselección a su medida', nx: 'Con su perfil y sus necesidades sobre la mesa, se le presenta una gama de opciones para que preescoja la que mejor le encaja, cuando el caso lo pide. Llega a la llamada sabiendo qué quiere.' },
+    { n: 4, icon: 'phone', short: 'Llamada', title: 'Llama el vendedor', desc: 'Conversación directa para resolver dudas y avanzar.', branches: 4,
+      nt: 'Un cliente listo para cerrar', nx: 'El vendedor recibe un cliente cualificado y perfilado, con la documentación ya reunida si hace falta. Retoma la conversación donde se quedó y la lleva al cierre con su propio criterio y creatividad.' }
   ];
   var st = { ch: 0, phase: 0, timer: 0 };
 
@@ -552,11 +569,18 @@
     D.querySelectorAll('.phase').forEach(function (c) { var on = +c.dataset.phase === n; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     renderPanel();
     var nx = $('next');
-    if (p.branches === 4) { nx.className = 'next quad'; nx.innerHTML = [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + i + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join(''); }
-    else { nx.className = 'next single'; nx.innerHTML = '<article class="ncard" style="--i:0"><span class="dotb"></span><h4>Por definir</h4><span>Siguiente · fase ' + p.n + '</span></article>'; }
+    nx.className = 'next wide';
+    nx.innerHTML = '<article class="ndetail" id="ndetail"><span class="dotb"></span><span class="nd-eye">Fase 0' + p.n + ' · Qué pasa aquí</span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></article>' +
+      (p.branches === 4 ? '<div class="nbranches">' + [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + (i + 2) + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join('') + '</div>' : '');
+    typeIt(nx.querySelector('.nd-txt'), p.nx);
     shown.next = true; draw(); setTimeout(draw, 700);
   }
 
+  var typeTimer = 0;                                         // el texto se va escribiendo, como si alguien lo redactara en ese momento
+  function typeIt(el, txt) {
+    clearTimeout(typeTimer); if (STILL) { el.textContent = txt; return; }
+    var i = 0; (function step() { i = Math.min(txt.length, i + 2); el.textContent = txt.slice(0, i); if (i < txt.length) typeTimer = setTimeout(step, 22); })();
+  }
   /* ---------- la línea: un solo camino, de etapa en etapa, que aparece al revelarse ---------- */
   var shown = {}, paths = [], dot = $('fdot'), fT = 0;
   function rel(el, dr, s) { var r = el.getBoundingClientRect(); return { l: (r.left - dr.left) / s, r: (r.right - dr.left) / s, t: (r.top - dr.top) / s, b: (r.bottom - dr.top) / s, cx: (r.left - dr.left + r.width / 2) / s, cy: (r.top - dr.top + r.height / 2) / s }; }
@@ -585,12 +609,19 @@
       if (mob) list.push({ k: 'ph' + (i + 1), d: vEl(p.cx, p.b, ico.cx, ico.t) });
       else list.push({ k: 'ph' + (i + 1), d: 'M' + f(p.r) + ' ' + f(a.cy) + 'L' + f(a.l) + ' ' + f(a.cy) });
     });
-    var sel = D.querySelector('.phase.sel'), nc = Array.prototype.slice.call(D.querySelectorAll('.ncard'));
+    var sel = D.querySelector('.phase.sel'), nc = Array.prototype.slice.call(D.querySelectorAll('.next > .ncard'));
     if (sel && nc.length) {
       var sr = rel(sel, dr, s), tops = nc.map(function (n) { return rel(n.querySelector('.dotb'), dr, s); });
       var top = Math.min.apply(null, tops.map(function (t) { return t.t; })), bus = sr.b + (top - sr.b) / 2;
       if (mob) { var last = cards[cards.length - 1], lr = rel(last, dr, s); sr = lr; bus = lr.b + (top - lr.b) / 2; }
       tops.forEach(function (t) { list.push({ k: 'next', d: vEl(sr.cx, sr.b, t.cx, t.t) }); });
+    }
+    var ndl = $('ndetail');
+    if (sel && ndl) {
+      var sr2 = rel(sel, dr, s), dt2 = rel(ndl.querySelector('.dotb'), dr, s), nd = rel(ndl, dr, s);
+      if (mob) sr2 = rel(cards[cards.length - 1], dr, s);
+      list.push({ k: 'next', d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.t) });
+      Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var t = rel(n.querySelector('.dotb'), dr, s); list.push({ k: 'next', d: vEl(nd.cx, nd.b, t.cx, t.t) }); });
     }
     var old = {}; paths.forEach(function (p) { old[p.k + p.i] = p.drawn; });
     $('rails').innerHTML = list.map(function (p) { return '<path class="f-rail" d="' + p.d + '"></path>'; }).join('');
