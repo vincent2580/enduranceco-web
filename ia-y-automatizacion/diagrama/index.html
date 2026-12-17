@@ -55,7 +55,8 @@
   .chan svg { width: 30px; height: 30px; }
   body[data-device="mobile"] .chan svg { width: 26px; height: 26px; }
   .chan:hover { border-color: var(--cyan); }
-  .chan.on { border-color: var(--cyan); color: var(--cyan); transform: scale(1.1); box-shadow: 0 0 0 6px rgba(63, 208, 255, .14), 0 0 28px rgba(63, 208, 255, .35); }
+  .chan { transition: background .3s, color .3s, transform .3s, box-shadow .3s, border-color .3s; }
+  .chan.on { border-color: var(--cyan); background: var(--cyan); color: var(--mid); transform: scale(1.1); box-shadow: 0 0 0 6px rgba(63, 208, 255, .14), 0 0 28px rgba(63, 208, 255, .35); }
   .chan.on::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid var(--cyan); animation: ping 1.8s ease-out infinite; }
   @keyframes ping { from { transform: scale(.85); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
   .chan-name { opacity: 0; transition: opacity .35s, color .35s; }
