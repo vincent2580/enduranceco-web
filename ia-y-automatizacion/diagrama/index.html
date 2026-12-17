@@ -162,11 +162,11 @@
 
   /* ---------- ficha (ordenador): cliente más claro, oportunidades y notas ---------- */
   .pnl { gap: 0; }
-  .c-head { padding: 12px; margin: 0 -4px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .06); min-height: 72px; }
-  .c-id { min-width: 0; display: block; } .c-name { font-size: 16px; line-height: 1.15; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .c-role { font-size: 12.5px; display: block; line-height: 1.35; }
+  .c-head { padding: 12px; margin: 0 -4px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .06); height: 86px; overflow: hidden; }
+  .c-id { min-width: 0; display: block; } .c-name { font-size: 15.5px; line-height: 1.15; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .c-role { font-size: 12.5px; display: block; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .avatar { width: 44px; height: 44px; font-size: 15px; transition: border-radius .4s, background .4s; } .avatar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .c-head.org .avatar { border-radius: 12px; }
-  .c-head .c-id, .c-head .avatar { transition: opacity .3s, transform .3s; } .c-head.sw .c-id, .c-head.sw .avatar { opacity: 0; transform: translateY(5px); }
+  .c-head, #opRow, .rel-l, .opp { transition: opacity .32s, transform .32s; } .c-head.sw, #opRow.sw, .rel-l.sw, .opp.sw { opacity: 0; transform: translateY(6px); }
   .data { gap: 10px; font-size: 14px; } .data li { align-items: center; } .data svg { margin-top: 0; }
   .data .k { font-size: 9.5px; } .data .v { font-size: 13.5px; }
   .rel { margin-top: 14px; } .rel-k { display: block; font: 500 9.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mid-muted); margin-bottom: 7px; }
@@ -177,12 +177,17 @@
   .rel-l .rc { display: none; font: 500 8.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); } .rel-l button.on .rc { display: inline; }
   .origin { margin-top: 12px; }
   .op-row { display: grid; grid-template-columns: 1fr 1fr .62fr; gap: 8px; margin-bottom: 10px; }
-  .op { border-radius: 12px; padding: 10px; background: rgba(63, 208, 255, .06); border: 1px solid rgba(63, 208, 255, .25); min-width: 0; }
+  .op { text-align: left; color: inherit; font: inherit; cursor: pointer; transition: border-color .25s, box-shadow .25s, transform .25s; border-radius: 12px; padding: 10px; background: rgba(63, 208, 255, .06); border: 1px solid rgba(63, 208, 255, .25); min-width: 0; }
   .op .oi { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(63, 208, 255, .14); color: var(--cyan); margin-bottom: 7px; }
   .op .oi svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .op b { display: block; font: 700 13px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .op small { display: block; font-size: 11px; color: var(--mid-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
   .op .ov { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; } .op .ov strong { font: 800 13.5px/1 var(--display); color: var(--cyan); white-space: nowrap; }
   .op .ov i { font: 500 8.5px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--mid-muted); white-space: nowrap; }
+  .op .otop { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-bottom: 7px; } .op .otop .oi { margin: 0; }
+  .op .ost { font: 500 8px/1.2 var(--mono); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--mid-muted); text-align: right; max-width: 70%; padding-top: 2px; }
+  .op .oval { display: block; margin-top: 7px; font: 800 14px/1 var(--display); color: var(--cyan); white-space: nowrap; } .op.c2 .oval { color: #A996FF; }
+  .op b { white-space: normal !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-height: 2.4em; }
+  .op:hover { transform: translateY(-2px); } .op.sel { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 10px 24px -14px rgba(63, 208, 255, .7); } .op.c2.sel { border-color: #A996FF; box-shadow: 0 0 0 1px #A996FF, 0 10px 24px -14px rgba(142, 120, 240, .8); }
   .op.c2 { background: rgba(142, 120, 240, .07); border-color: rgba(142, 120, 240, .3); } .op.c2 .oi { background: rgba(142, 120, 240, .18); color: #A996FF; } .op.c2 .ov strong { color: #A996FF; }
   .op-add { border-radius: 12px; border: 1.5px dashed var(--mid-line); background: none; color: var(--mid-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 500 11px/1.2 var(--body); cursor: pointer; transition: border-color .2s, color .2s; text-align: center; }
   .op-add:hover { border-color: var(--cyan); color: var(--cyan); } .op-add span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid currentColor; font: 400 18px/1 var(--body); }
@@ -963,9 +968,10 @@
 
   /* ---------- fases de la ficha ---------- */
   function renderPanel() {
+    var ph = (typeof OSEL !== 'undefined' && OSEL != null) ? ops()[OSEL].st : st.phase;   // si se elige una oportunidad, sus etapas
     $('phasePanel').innerHTML = PH.map(function (p) {
-      var cls = p.n < st.phase ? 'done' : (p.n === st.phase ? 'current' : '');
-      return '<span class="phase-chip ' + cls + '">' + (p.n < st.phase ? I.check : I[p.icon]) + p.n + '. ' + p.short + '</span>';
+      var cls = p.n < ph ? 'done' : (p.n === ph ? 'current' : '');
+      return '<span class="phase-chip ' + cls + '">' + (p.n < ph ? I.check : I[p.icon]) + p.n + '. ' + p.short + '</span>';
     }).join('');
   }
 
@@ -978,7 +984,7 @@
     w.innerHTML = '<span class="who">' + (kind === 'ia' ? I.spark : kind === 'human' ? I.person : '') + who + '</span><div class="bubble">' + text + '<span class="when">' + (kind === 'in' ? 'ahora' : 'ahora ✓✓') + '</span></div>';
     chat.appendChild(w); scroll();
   }
-  function typing(kind, label) { var e = D.createElement('div'); e.className = 'typing ' + kind; e.innerHTML = (kind === 'ia' ? I.spark : kind === 'human' ? I.person : '') + '<span>' + label + '</span><span class="dts"><i></i><i></i><i></i></span>'; chat.appendChild(e); scroll(); return e; }
+  function typing(kind, label) { chat.querySelectorAll('.typing').forEach(function (x) { x.remove(); }); var e = D.createElement('div'); e.className = 'typing ' + kind; e.innerHTML = (kind === 'ia' ? I.spark : kind === 'human' ? I.person : '') + '<span>' + label + '</span><span class="dts"><i></i><i></i><i></i></span>'; chat.appendChild(e); scroll(); return e; }
   function tlItem(it, isNew) {
     var li = D.createElement('li'); if (isNew) li.className = 'tl-new';
     li.innerHTML = '<span class="tl-ico">' + I[it.icon] + '</span><span><span class="tl-time">' + it.time + '</span>' + (it.tag ? '<span class="tl-tag">' + I[it.tagIcon] + it.tag + '</span>' : '') + '<span class="tl-title">' + it.title + '</span><span class="tl-desc">' + it.desc + '</span></span>';
@@ -1004,7 +1010,7 @@
     try { for (;;) {
       chat.innerHTML = ''; tl.innerHTML = ''; resetBadges(); tlItem({ icon: 'spark', time: 'Ahora', title: 'Lead creado', desc: 'Ficha creada automáticamente en el CRM.' }, false);
       await cw(900);
-      var t = typing('client', spk() + ' escribe'); await cw(1300); t.remove(); msg('in', spk() + ' · ' + spkR(), 'Hola, quiero información sobre ' + OPP[CUR.o].a + '. ¿Podemos hablar mañana?'); await cw(800);
+      var t = typing('client', spk() + ' escribe'); await cw(1300); t.remove(); msg('in', spk() + ' · ' + spkR(), 'Hola, quiero información sobre ' + ops()[0].a + '. ¿Podemos hablar mañana?'); await cw(800);
       tlItem({ icon: 'spark', time: 'Ahora', tag: 'IA', tagIcon: 'spark', title: 'Lead cualificado', desc: 'La IA detecta interés alto en la oportunidad.' }, true);
       t = typing('ia', 'IA escribe'); await cw(1500); t.remove(); msg('ia', 'IA', '¡Hola, ' + spk() + '! Claro. ¿Te viene bien mañana a las 10:00?'); await cw(700);
       await task('Crear tarea · Llamada mañana 10:00', 'Llamada agendada', { icon: 'phone', time: 'Mañana · 10:00', tag: 'Calendario', tagIcon: 'calendar', title: 'Llamada agendada', desc: 'Salta en el calendario del equipo.' }); await cw(900);
@@ -1019,78 +1025,106 @@
       t = typing('human', 'María escribe'); await cw(1400); t.remove(); msg('human', 'María · Persona', '¡Hecho! Queda todo en tu ficha. Nos vemos el viernes.');
       if (STILL) return; await cw(4600);
       chat.classList.add('fading'); tl.querySelectorAll('li').forEach(function (li) { li.classList.add('out'); }); await cw(500); chat.classList.remove('fading');
+      nextScene(); await cw(400);
     } } catch (e) { if (e !== ABORT) throw e; }
   }
 
   /* ---------- la oportunidad que se está vendiendo (en la app, bajo las etapas; va cambiando) ---------- */
 
-  var CONTACTS = [
-    { n: 'Lucía Martín', r: 'Responsable comercial', c: 'Madrid', o: 4, st: 'Llamada', col: '#3FD0FF', note: 'Busca centralizar los contactos de su equipo comercial. Prefiere que la llamen por la mañana.' },
-    { n: 'Carlos Ruiz', r: 'Director de operaciones', c: 'Valencia', o: 1, st: 'Opciones', col: '#8E78F0', note: 'Necesita el coche antes de febrero. Compara con otra oferta.' },
-    { n: 'Ana Gómez', r: 'Gerente', c: 'Sevilla', o: 2, st: 'Precualificado', col: '#F5C451', note: 'Seguro para ella y su familia. Pide la póliza por correo.' },
-    { n: 'Javier Torres', r: 'Autónomo', c: 'Madrid', o: 0, st: 'Nuevo', col: '#5B8DEF', note: 'Primera vivienda. Tiene la tasación pendiente.' },
-    { n: 'Marta Sánchez', r: 'Directora financiera', c: 'Barcelona', o: 3, st: 'Llamada', col: '#4ADE80', note: 'Busca piso con terraza cerca del parque. Decide con su pareja.' },
-    { n: 'David Moreno', r: 'Propietario', c: 'Bilbao', o: 5, st: 'Opciones', col: '#FF9C8A', note: 'Quiere empezar la obra en primavera.' },
-    { n: 'Laura Jiménez', r: 'Jefa de ventas', c: 'Málaga', o: 4, st: 'Ganado', col: '#3FD0FF', note: 'Equipo de 8 comerciales. Implantación en enero.' },
-    { n: 'Pablo Navarro', r: 'CEO', c: 'Zaragoza', o: 1, st: 'Precualificado', col: '#8E78F0', note: 'Flota de tres coches para el equipo.' },
-    { n: 'Elena Castro', r: 'Responsable de RR. HH.', c: 'Madrid', o: 2, st: 'Nuevo', col: '#F5C451', note: 'Seguro colectivo para la plantilla.' },
-    { n: 'Sergio Ortega', r: 'Comercial', c: 'Valencia', o: 0, st: 'Opciones', col: '#5B8DEF', note: 'Cambio de hipoteca de variable a fija.' },
-    { n: 'Irene Delgado', r: 'Arquitecta', c: 'Madrid', o: 5, st: 'Llamada', col: '#4ADE80', note: 'Reforma de su estudio. Tiene los planos hechos.' },
-    { n: 'Álvaro Romero', r: 'Gerente', c: 'Murcia', o: 3, st: 'Precualificado', col: '#FF9C8A', note: 'Inversión: busca piso para alquilar.' }
+  var IC2 = {
+    house: '<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>',
+    key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>',
+    car: '<svg viewBox="0 0 24 24"><path d="M5 16.5h14M3.5 16.5v-3.2l2.2-4.6a2 2 0 0 1 1.8-1.2h9a2 2 0 0 1 1.8 1.2l2.2 4.6v3.2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>',
+    swap: '<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
+    crm: '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M8 20h8M12 16.5V20"/></svg>',
+    gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
+    health: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10z"/><path d="M12 10.5v5M9.5 13h5"/></svg>',
+    shield: '<svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+    build: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/></svg>',
+    euro: '<svg viewBox="0 0 24 24"><path d="M17.5 6.2A7 7 0 1 0 17.5 17.8"/><path d="M4.5 10h9M4.5 14h9"/></svg>',
+    truck: '<svg viewBox="0 0 24 24"><path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>'
+  };
+  var TPL = {                                                // oportunidades del mismo tipo, cada una en su etapa (1–4)
+    casa: [{ i: 'house', t: 'Hipoteca', a: 'la hipoteca', m: '80 % financiado · tipo fijo', v: '350.000 €', st: 2 }, { i: 'key', t: 'Compraventa de piso', a: 'el piso de El Retiro', m: 'El Retiro, Madrid · 3 hab.', v: '1.000.000 €', st: 4 }],
+    coche: [{ i: 'car', t: 'Renting Kia Niro 1.6', a: 'el renting del Kia Niro', m: '36 meses · 10.000 km/año', v: '389 €/mes', st: 3 }, { i: 'swap', t: 'Venta de su coche', a: 'vender mi coche', m: 'Tasación y cambio de titular', v: '9.500 €', st: 1 }],
+    crm: [{ i: 'crm', t: 'Suscripción al CRM', a: 'el CRM', m: '12 usuarios · plan anual', v: '149 €/mes', st: 3 }, { i: 'gear', t: 'Implantación del CRM', a: 'implantar el CRM', m: 'Migración de datos y formación', v: 'Proyecto', st: 2 }],
+    salud: [{ i: 'health', t: 'Seguro de salud', a: 'el seguro de salud', m: 'Sin copagos · familiar', v: '4 personas', st: 2 }, { i: 'shield', t: 'Seguro de hogar', a: 'el seguro de hogar', m: 'Continente y contenido', v: '28 €/mes', st: 1 }],
+    reforma: [{ i: 'build', t: 'Reforma integral', a: 'la reforma', m: 'Cocina y dos baños', v: '45.000 €', st: 3 }, { i: 'euro', t: 'Financiación de la obra', a: 'financiar la obra', m: 'Préstamo a 5 años', v: '30.000 €', st: 1 }],
+    flota: [{ i: 'truck', t: 'Renting de flota', a: 'el renting de la flota', m: '3 furgonetas · 48 meses', v: '1.150 €/mes', st: 2 }, { i: 'gear', t: 'Mantenimiento de flota', a: 'el mantenimiento', m: 'Revisiones y neumáticos', v: 'Anual', st: 1 }],
+    colectivo: [{ i: 'health', t: 'Seguro colectivo', a: 'el seguro colectivo', m: 'Salud para la plantilla', v: '40 personas', st: 2 }, { i: 'shield', t: 'Plan de bienestar', a: 'el plan de bienestar', m: 'Fisioterapia y nutrición', v: 'Anual', st: 1 }]
+  };
+  function P(f, r) { return { f: f, r: r }; }
+  var CONTACTS = [                                           // particular → oportunidades de particular; empresa → de empresa
+    { n: 'Lucía Martín', c: 'Madrid', st: 'Llamada', col: '#3FD0FF', note: 'Lleva a la vez la compra de su piso y el CRM de su empresa.',
+      sc: [{ k: 'emp', co: 'Altamar Distribución', cd: 'Distribución alimentaria', rel: [P('Lucía', 'Resp. comercial'), P('Andrés', 'Socio')], tpl: 'crm' },
+           { k: 'part', sub: 'Particular · Madrid', rel: [P('Lucía', 'Titular'), P('Pablo', 'Pareja')], tpl: 'casa' }] },
+    { n: 'Carlos Ruiz', c: 'Valencia', st: 'Opciones', col: '#8E78F0', note: 'Necesita las furgonetas antes de febrero.', sc: [{ k: 'emp', co: 'Turia Logística', cd: 'Transporte y almacenaje', rel: [P('Carlos', 'Dir. de operaciones'), P('Nerea', 'Administración')], tpl: 'flota' }] },
+    { n: 'Ana Gómez', c: 'Sevilla', st: 'Precualificado', col: '#F5C451', note: 'Seguro para ella y su familia. Pide la póliza por correo.', sc: [{ k: 'part', sub: 'Particular · Sevilla', rel: [P('Ana', 'Titular'), P('Rocío', 'Pareja')], tpl: 'salud' }] },
+    { n: 'Javier Torres', c: 'Madrid', st: 'Nuevo', col: '#5B8DEF', note: 'Primera vivienda. Tiene la tasación pendiente.', sc: [{ k: 'part', sub: 'Particular · Madrid', rel: [P('Javier', 'Titular'), P('Antonio', 'Padre')], tpl: 'casa' }] },
+    { n: 'Marta Sánchez', c: 'Barcelona', st: 'Llamada', col: '#4ADE80', note: 'Busca piso con terraza. Decide con su pareja.', sc: [{ k: 'part', sub: 'Particular · Barcelona', rel: [P('Marta', 'Titular'), P('Jordi', 'Pareja')], tpl: 'casa' }] },
+    { n: 'David Moreno', c: 'Bilbao', st: 'Opciones', col: '#FF9C8A', note: 'Quiere empezar la obra en primavera.', sc: [{ k: 'part', sub: 'Particular · Bilbao', rel: [P('David', 'Titular'), P('Marcos', 'Pareja')], tpl: 'reforma' }] },
+    { n: 'Laura Jiménez', c: 'Málaga', st: 'Ganado', col: '#3FD0FF', note: 'Equipo de 8 comerciales. Implantación en enero.', sc: [{ k: 'emp', co: 'Costa Sol Software', cd: 'Software para hoteles', rel: [P('Laura', 'Jefa de ventas'), P('Hugo', 'CEO')], tpl: 'crm' }] },
+    { n: 'Pablo Navarro', c: 'Zaragoza', st: 'Precualificado', col: '#8E78F0', note: 'Quiere cambiar de coche antes del verano.', sc: [{ k: 'part', sub: 'Particular · Zaragoza', rel: [P('Pablo', 'Titular'), P('Clara', 'Pareja')], tpl: 'coche' }] },
+    { n: 'Elena Castro', c: 'Madrid', st: 'Nuevo', col: '#F5C451', note: 'Seguro colectivo para la plantilla.', sc: [{ k: 'emp', co: 'Grupo Castellana', cd: 'Consultoría de RR. HH.', rel: [P('Elena', 'Resp. de RR. HH.'), P('Teresa', 'Dirección')], tpl: 'colectivo' }] },
+    { n: 'Sergio Ortega', c: 'Valencia', st: 'Opciones', col: '#5B8DEF', note: 'Cambio de hipoteca de variable a fija.', sc: [{ k: 'part', sub: 'Particular · Valencia', rel: [P('Sergio', 'Titular'), P('Lucas', 'Hermano')], tpl: 'casa' }] },
+    { n: 'Irene Delgado', c: 'Madrid', st: 'Llamada', col: '#4ADE80', note: 'Reforma de su estudio. Tiene los planos hechos.', sc: [{ k: 'part', sub: 'Particular · Madrid', rel: [P('Irene', 'Titular'), P('Pilar', 'Madre')], tpl: 'reforma' }] },
+    { n: 'Álvaro Romero', c: 'Murcia', st: 'Precualificado', col: '#FF9C8A', note: 'Busca coche nuevo y vender el suyo.', sc: [{ k: 'part', sub: 'Particular · Murcia', rel: [P('Álvaro', 'Titular'), P('Pilar', 'Madre')], tpl: 'coche' }] }
   ];
-  var CO = [['Altamar Distribución', 'Distribución alimentaria'], ['Turia Logística', 'Transporte y almacenaje'], ['Estudio Giralda', 'Diseño de interiores'], ['Torres Reformas', 'Construcción y reformas'],
-    ['Mediterránea Capital', 'Gestión de inversiones'], ['Talleres Nervión', 'Mecánica industrial'], ['Costa Sol Software', 'Software para hoteles'], ['Ebro Instalaciones', 'Climatización'],
-    ['Grupo Castellana', 'Consultoría de RR. HH.'], ['Levante Correduría', 'Seguros'], ['Delgado Arquitectos', 'Arquitectura'], ['Romero Agro', 'Exportación agrícola']];
-  var REL = [['Pablo', 'Pareja'], ['Andrés', 'Socio'], ['Rocío', 'Pareja'], ['Antonio', 'Padre'], ['Jordi', 'Pareja'], ['Nerea', 'Socia'], ['Marcos', 'Pareja'], ['Lucas', 'Socio'], ['Teresa', 'Madre'], ['Clara', 'Pareja'], ['Hugo', 'Socio'], ['Pilar', 'Madre']];
-  CONTACTS.forEach(function (k, j) { k.co = CO[j][0]; k.cd = CO[j][1]; k.rel = [{ f: k.n.split(' ')[0], r: 'Titular' }, { f: REL[j][0], r: REL[j][1] }]; });
   CONTACTS.forEach(function (k) { var w = k.n.split(' '); k.f = w[0]; k.ini = w[0][0] + w[1][0];
     k.mail = (w[0] + '.' + w[1]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '@ejemplo.es'; });
-  var CUR = CONTACTS[0];
-  var OPP = [
-    { i: '<svg viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>', t: 'Hipoteca', a: 'la hipoteca', m: '80 % financiado · tipo fijo', v: '350.000 €' },
-    { i: '<svg viewBox="0 0 24 24"><path d="M5 16.5h14M3.5 16.5v-3.2l2.2-4.6a2 2 0 0 1 1.8-1.2h9a2 2 0 0 1 1.8 1.2l2.2 4.6v3.2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>', t: 'Renting Kia Niro 1.6', a: 'el renting del Kia Niro', m: '36 meses · 10.000 km/año', v: '389 €/mes' },
-    { i: '<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.6-7.5 10-7.5 10z"/><path d="M12 10.5v5M9.5 13h5"/></svg>', t: 'Seguro de salud', a: 'el seguro de salud', m: 'Sin copagos · familiar', v: '4 personas' },
-    { i: '<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16.5 6.5l2.5 2.5M14 9l2 2"/></svg>', t: 'Compra de piso', a: 'el piso de El Retiro', m: 'El Retiro, Madrid · 3 hab.', v: '1.000.000 €' },
-    { i: '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M8 20h8M12 16.5V20"/></svg>', t: 'CRM para su equipo', a: 'el CRM', m: '12 usuarios · implantación', v: 'Anual' },
-    { i: '<svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/></svg>', t: 'Reforma integral', a: 'la reforma', m: 'Cocina y dos baños', v: '45.000 €' }
-  ];
-  var oppK = 0, oppPinned = false;
-  function oppShow(k) {
-    var o = OPP[k]; $('oppI').innerHTML = o.i; $('oppT').textContent = o.t; $('oppM').textContent = o.m; $('oppV').textContent = o.v;
-    $('oppD').innerHTML = OPP.map(function (_, j) { return '<i' + (j === k ? ' class="on"' : '') + '></i>'; }).join('');
+  var CUR = CONTACTS[0], SCI = 0, OSEL = null, pinned = false, appK = 0;
+  function sc() { return CUR.sc[SCI]; }
+  function ops() { return TPL[sc().tpl]; }
+  function appOppShow() {                                     // app: la oportunidad bajo las etapas (las dos del cliente, alternando)
+    var L = ops(), k = OSEL != null ? OSEL : appK % L.length, o = L[k];
+    $('oppI').innerHTML = IC2[o.i]; $('oppT').textContent = o.t; $('oppM').textContent = o.m; $('oppV').textContent = o.v;
+    $('oppD').innerHTML = L.map(function (_, j) { return '<i' + (j === k ? ' class="on"' : '') + '></i>'; }).join('');
   }
-  oppShow(0);
   if (!STILL) setInterval(function () {
-    if (oppPinned) return;
-    var el = $('opp'); el.classList.add('sw');
-    setTimeout(function () { oppK = (oppK + 1) % OPP.length; oppShow(oppK); el.classList.remove('sw'); }, 320);
+    if (OSEL != null) return; var el = $('opp'); el.classList.add('sw');
+    setTimeout(function () { appK++; appOppShow(); el.classList.remove('sw'); }, 320);
   }, 3600);
 
-
-
   /* ---------- ficha (ordenador): persona / empresa, interlocutores, oportunidades y notas ---------- */
-  var SPK = null, orgOn = false;
-  function spk() { return SPK || CUR.f; }
-  function spkR() { if (!SPK) return 'Cliente'; var r = CUR.rel.filter(function (q) { return q.f === SPK; })[0]; return r ? r.r : 'Cliente'; }
+  var SPK = null;
+  function spk() { return SPK || sc().rel[0].f; }
+  function spkR() { if (!SPK) return 'Cliente'; var r = sc().rel.filter(function (q) { return q.f === SPK; })[0]; return r ? r.r : 'Cliente'; }
   function headShow() {
-    var h = $('cHead'); h.classList.toggle('org', orgOn);
-    if (orgOn) { $('cAv').innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 21V5.5l8-3 8 3V21"/><path d="M9 21v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg>'; $('cAv').style.background = '#8E78F0'; $('cName').textContent = CUR.co; $('cRole').textContent = CUR.cd; }
-    else { $('cAv').textContent = CUR.ini; $('cAv').style.background = CUR.col; $('cName').textContent = CUR.n; $('cRole').textContent = CUR.r; }
+    var h = $('cHead'), x = sc(); h.classList.toggle('org', x.k === 'emp');
+    if (x.k === 'emp') { $('cAv').innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 21V5.5l8-3 8 3V21"/><path d="M9 21v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg>'; $('cAv').style.background = '#8E78F0'; $('cName').textContent = x.co; $('cRole').textContent = x.cd; }
+    else { $('cAv').textContent = CUR.ini; $('cAv').style.background = CUR.col; $('cName').textContent = CUR.n; $('cRole').textContent = x.sub; }
+    $('cName').title = $('cName').textContent;
   }
-  if (!STILL) setInterval(function () { var h = $('cHead'); h.classList.add('sw'); setTimeout(function () { orgOn = !orgOn; headShow(); h.classList.remove('sw'); }, 300); }, 4200);
   function relShow() {
-    $('relList').innerHTML = CUR.rel.map(function (r, j) {
-      var on = (SPK || CUR.f) === r.f; return '<li><button type="button" data-r="' + j + '"' + (on ? ' class="on"' : '') + '><span class="ra"' + (j ? '' : ' style="background:' + CUR.col + '"') + '>' + r.f.slice(0, 2).toUpperCase() + '</span><span class="rt">' + r.f + '<small>' + r.r + '</small></span><span class="rc">En el chat</span></button></li>';
+    var R = sc().rel;
+    $('relList').innerHTML = R.map(function (r, j) {
+      var on = spk() === r.f; return '<li><button type="button" data-r="' + j + '"' + (on ? ' class="on"' : '') + '><span class="ra"' + (j ? '' : ' style="background:' + CUR.col + '"') + '>' + r.f.slice(0, 2).toUpperCase() + '</span><span class="rt">' + r.f + '<small>' + r.r + '</small></span><span class="rc">En el chat</span></button></li>';
     }).join('');
     $('chatWith').textContent = 'con ' + spk();
     D.querySelectorAll('#relList button').forEach(function (b) { b.addEventListener('click', function () {
-      var r = CUR.rel[+b.dataset.r]; SPK = r.f === CUR.f ? null : r.f; relShow(); conversation();   // el chat pasa a esa persona
+      var r = R[+b.dataset.r]; pinned = true; SPK = r.f === R[0].f ? null : r.f; relShow(); conversation();   // el chat pasa a esa persona
     }); });
   }
   function opShow() {
-    var a = OPP[CUR.o], b = OPP[(CUR.o + 2) % OPP.length];
-    function card(o, c, st) { return '<div class="op' + c + '"><span class="oi">' + o.i + '</span><b>' + o.t + '</b><small>' + o.m + '</small><span class="ov"><strong>' + o.v + '</strong><i>' + st + '</i></span></div>'; }
-    $('opRow').innerHTML = card(a, '', 'En curso') + card(b, ' c2', 'Propuesta') + '<button type="button" class="op-add" aria-label="Añadir oportunidad"><span>+</span>Nueva</button>';
+    $('opRow').innerHTML = ops().map(function (o, j) {
+      return '<button type="button" class="op' + (j ? ' c2' : '') + (OSEL === j ? ' sel' : '') + '" data-o="' + j + '"><span class="otop"><span class="oi">' + IC2[o.i] + '</span><i class="ost">0' + o.st + ' · ' + PH[o.st - 1].short + '</i></span><b>' + o.t + '</b><small>' + o.m + '</small><strong class="oval">' + o.v + '</strong></button>';
+    }).join('') + '<button type="button" class="op-add" aria-label="Añadir oportunidad"><span>+</span>Nueva</button>';
+    D.querySelectorAll('#opRow .op').forEach(function (b) { b.addEventListener('click', function () {
+      var j = +b.dataset.o; OSEL = OSEL === j ? null : j; pinned = true; opShow(); renderPanel(); appOppShow(); $('cInt').textContent = ops()[OSEL != null ? OSEL : 0].t;   // las etapas de arriba muestran la de esta oportunidad
+    }); });
+  }
+  function infoShow() {
+    var x = sc(), o = ops()[0];
+    $('cInt').textContent = ops()[OSEL != null ? OSEL : 0].t; $('cCity').textContent = CUR.c;
+    $('iName').textContent = x.k === 'emp' ? x.co : CUR.n; $('iName2').textContent = CUR.n; $('iAv').textContent = CUR.ini; $('iAv').style.background = CUR.col;
+    $('iRole').textContent = x.k === 'emp' ? x.rel[0].r + ' · ' + x.co : x.sub;
+    $('iMail').textContent = CUR.mail; $('iCity').textContent = CUR.c; $('iInt').textContent = o.t + ' · ' + o.m; $('iNote').textContent = CUR.note; $('iDoc').textContent = 'Propuesta · ' + o.t;
+  }
+  function showAll() { headShow(); relShow(); opShow(); appOppShow(); infoShow(); renderPanel(); }
+  function nextScene() {                                     // persona ↔ empresa: cambian a la vez la cabecera, los interlocutores, las oportunidades y las etapas
+    if (pinned || CUR.sc.length < 2) return;
+    var els = [$('cHead'), $('relList'), $('opRow'), $('opp')]; els.forEach(function (e) { e.classList.add('sw'); });
+    setTimeout(function () { SCI = (SCI + 1) % CUR.sc.length; SPK = null; OSEL = null; appK = 0; showAll(); els.forEach(function (e) { e.classList.remove('sw'); }); }, 340);
   }
   $('noteForm').addEventListener('submit', function (e) {
     e.preventDefault(); var v = $('noteIn').value.trim(); if (!v) return;
@@ -1099,20 +1133,16 @@
 
   /* ---------- contactos, perfil (fichaje) y chat interno ---------- */
   function setContact(k) {
-    CUR = CONTACTS[k]; var o = OPP[CUR.o];
-    SPK = null; orgOn = false; headShow(); relShow(); opShow(); $('cInt').textContent = o.t; $('cCity').textContent = CUR.c;
-    $('iName').textContent = CUR.n; $('iName2').textContent = CUR.n; $('iAv').textContent = CUR.ini; $('iAv').style.background = CUR.col; $('iRole').textContent = CUR.r;
-    $('iMail').textContent = CUR.mail; $('iCity').textContent = CUR.c; $('iInt').textContent = o.t + ' · ' + o.m; $('iNote').textContent = CUR.note;
-    oppK = CUR.o; oppShow(oppK); oppPinned = true; $('iDoc').textContent = 'Propuesta · ' + o.t;   // al elegir un cliente, su oportunidad se queda fija
+    CUR = CONTACTS[k]; SCI = 0; SPK = null; OSEL = null; appK = 0; pinned = false; showAll();
     D.querySelectorAll('#ctList li').forEach(function (li, j) { li.classList.toggle('on', j === k); });
     conversation();                                           // la conversación empieza de nuevo con este cliente
   }
   $('ctList').innerHTML = CONTACTS.map(function (k, j) {
-    var cls = k.st === 'Ganado' ? ' won' : k.st === 'Nuevo' ? ' new' : '';
-    return '<li data-k="' + j + '"><span class="av" style="background:' + k.col + '">' + k.ini + '</span><span class="ct-t"><b>' + k.n + '</b><small>' + k.r + ' · ' + OPP[k.o].t + '</small></span><span class="ct-s' + cls + '">' + k.st + '</span></li>';
+    var cls = k.st === 'Ganado' ? ' won' : k.st === 'Nuevo' ? ' new' : '', x = k.sc[0];
+    return '<li data-k="' + j + '"><span class="av" style="background:' + k.col + '">' + k.ini + '</span><span class="ct-t"><b>' + k.n + '</b><small>' + (x.k === 'emp' ? x.co : 'Particular') + ' · ' + TPL[x.tpl][0].t + '</small></span><span class="ct-s' + cls + '">' + k.st + '</span></li>';
   }).join('');
   D.querySelectorAll('#ctList li').forEach(function (li) { li.addEventListener('click', function () { setContact(+li.dataset.k); appGo('contacto'); }); });
-  D.querySelector('#ctList li').classList.add('on'); headShow(); relShow(); opShow();
+  D.querySelector('#ctList li').classList.add('on'); showAll();
 
   var pfOn = false, pfStart = 0, pfTimer = 0;                // fichaje: entrada / salida con el tiempo corriendo
   $('pfBtn').addEventListener('click', function () {
