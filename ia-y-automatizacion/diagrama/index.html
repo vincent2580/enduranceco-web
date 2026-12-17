@@ -953,7 +953,7 @@
   var chat = $('chat'), tl = $('timeline'), paused = false;
   function wait(ms) { return new Promise(function (r) { setTimeout(r, STILL ? 0 : ms); }); }
   /* si se baja muy rápido hasta el final del diagrama, la secuencia de fases se completa de golpe (sin huecos vacíos) */
-  var RUSH = false, seqDone = false, pend = [];
+  var RUSH = false, seqDone = false, pend = [], KEEPBR = false;
   function qwait(ms) { return new Promise(function (r) { if (STILL || RUSH || !ms) return r(); var o = { r: r }; o.t = setTimeout(function () { var k = pend.indexOf(o); if (k > -1) pend.splice(k, 1); r(); }, ms); pend.push(o); }); }
   function rush() {
     if (RUSH || seqDone || STILL) return; RUSH = true; D.body.classList.add('rush');
@@ -1211,7 +1211,9 @@
     D.querySelectorAll('.phase').forEach(function (c) { var on = +c.dataset.phase === n; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     renderPanel();
     var nd = ensureDetail(), inn = nd.querySelector('.nd-in'), br = D.querySelector('.nbranches');
-    clearTimeout(typeTimer); if (br) br.remove(); if ($('nloop')) $('nloop').remove(); if ($('nclose')) $('nclose').remove(); shown.nbr = false; shown.nlp = false; shown.ncl = false;
+    clearTimeout(typeTimer);
+    if (KEEPBR && n < 4) shown.nbr = false;                   // tras bajar rápido: las objeciones se quedan, sin conectarse a las fases 01–03
+    else { if (br) br.remove(); if ($('nloop')) $('nloop').remove(); if ($('nclose')) $('nclose').remove(); shown.nbr = false; shown.nlp = false; shown.ncl = false; }
     inn.classList.add('out');                                      // se va el texto; la ficha, el punto y las líneas se quedan
     var isNew = true; reached[n] = true; shown['nx' + n] = false; draw();
     return qwait(fresh ? 30 : 170).then(function () {
@@ -1358,7 +1360,7 @@
         list.push({ k: 'nx' + n, ai: !PH[n - 1].hum, d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.cy) });
       });
       var obs = Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard'));
-      if (obs.length) list = list.concat(split('nbr', nd.cx, nd.b, obs.map(function (n) { var t = rel(n.querySelector('.dotb'), dr, s), c = rel(n, dr, s); return { x: t.cx, y: t.t, b: c.b }; }), false));
+      if (obs.length && !(KEEPBR && st.phase < 4)) list = list.concat(split('nbr', nd.cx, nd.b, obs.map(function (n) { var t = rel(n.querySelector('.dotb'), dr, s), c = rel(n, dr, s); return { x: t.cx, y: t.t, b: c.b }; }), false));
       var lp = $('nloop');
       if (lp && obs.length) { var lt = rel(lp.querySelector('.dotb'), dr, s); list = list.concat(merge('nlp', obs.map(function (n) { var c = rel(n, dr, s); return { x: c.cx, y: c.b }; }), lt.cx, lt.cy, true)); }
       var li = $('loopIco'), ce = $('nclose');
@@ -1443,7 +1445,12 @@
       await done; if (userPick) return;
       if (i < cards.length - 1) await qwait(STILL ? 0 : 1300);
     }
-    seqDone = true; RUSH = false;
+    var wasRush = RUSH; seqDone = true; RUSH = false;
+    if (wasRush && !userPick && D.body.dataset.device !== 'mobile') rushCycle();
+  }
+  async function rushCycle() {                              // se bajó rápido: abajo queda el cierre; arriba la ficha de IA va pasando por 01, 02 y 03
+    KEEPBR = true;
+    for (;;) for (var n = 1; n <= 3; n++) { if (userPick) return; await selectPhase(n); if (userPick) return; await qwait(2800); }
   }
 
   /* ---------- alto para el marco de la página de IA ---------- */
