@@ -2103,3 +2103,17 @@ html.still .qh-sonar i { animation: none !important; }
 .lf-msg { font-size: 14px; color: var(--data); min-height: 1.2em; }
 .lf-msg.is-err { color: #C2410C; }
 @media (max-width: 1100px) { .lf-grid { grid-template-columns: minmax(0, 1fr); } }
+/* formulario (17 dic, 2): campos uno encima de otro, con el nombre dentro del recuadro (sube al escribir), más redondeados;
+   botones lado a lado: «Quiero que me contactéis» (cian) y «Escríbenos» (como «¿Hablamos 15 minutos?» del menú); sin línea */
+.lf-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+.lf-f { position: relative; display: block; text-transform: none; letter-spacing: 0; }
+.lf-f input { border-radius: 16px; padding: 24px 18px 10px; font-size: 16px; background: #F7F9FC; border-color: #DCE3EC; }
+.lf-f input:focus { background: #fff; }
+.lf-f span { position: absolute; left: 19px; top: 50%; transform: translateY(-50%); font: 400 16px/1 var(--body); color: var(--muted); pointer-events: none;
+  transition: top .2s var(--ease-out), font-size .2s, color .2s, transform .2s; }
+.lf-f input:focus + span, .lf-f input:not(:placeholder-shown) + span { top: 15px; transform: none; font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--data); }
+.lf-actions { gap: 12px; }
+.btn-write { background: #E3ECFD; color: #005F8A; border: 1px solid transparent; font-weight: 600; }
+.btn-write:hover, .btn-write:focus-visible { background: #D2E1FB; color: #004A6B; }
+.lf-msg { flex-basis: 100%; }
+.contact-r .form-foot { border-top: 0; padding-top: 4px; }
