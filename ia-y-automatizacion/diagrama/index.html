@@ -109,7 +109,7 @@
   .phase-chip svg { width: 15px; height: 15px; flex: none; }
   .phase-chip.done { background: rgba(63, 208, 255, .12); color: var(--cyan); }
   .phase-chip.current { background: var(--cyan); color: var(--mid); }
-  .f-cols { display: grid; grid-template-columns: 238px 1fr 300px; gap: 14px; height: 470px; }
+  .f-cols { display: grid; grid-template-columns: 250px 1fr 300px; gap: 14px; height: 520px; }
   .app-top, .app-nav { display: none; }
   .fview { display: flex; justify-content: flex-start; gap: 6px; padding-left: calc(50% + 7px); margin-top: 52px; opacity: 0; transition: opacity .5s .3s; } .fview.in { opacity: 1; }
   .fview button { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 34px; padding: 0; font-size: 0 !important; border-radius: 999px; border: 1.5px solid var(--mid-line); background: var(--mid2);
@@ -121,7 +121,7 @@
   /* móvil · 1) la ficha de ordenador entera, escalada a la pantalla del móvil */
   .ficha.m-desk, .ficha.m-app { transition: max-width .6s var(--ease), border-radius .6s, margin .6s; }
   .ficha.m-desk { position: relative; } .ficha.m-desk .f-screen { width: 1000px; transform-origin: 0 0; }
-  .ficha.m-desk .f-cols { grid-template-columns: 238px 1fr 300px; height: 470px; }
+  .ficha.m-desk .f-cols { grid-template-columns: 250px 1fr 300px; height: 520px; }
   .ficha.m-desk .tl-panel, .ficha.m-desk .chat-panel { height: 100%; }
   .f-screen { transition: opacity .35s, transform .45s var(--ease); } .ficha.morph .f-screen { opacity: 0; }
   /* móvil · 2) la app: cabecera, cliente, etapas, chat y menú inferior */
@@ -159,6 +159,40 @@
     font: 700 9.5px/16px var(--body); font-style: normal; text-align: center; transform: scale(0); transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); }
   .app-nav .bdg.on { transform: scale(1); } .app-nav .bdg.pop { animation: bpop .6s ease; }
   @keyframes bpop { 40% { transform: scale(1.45); } }
+
+  /* ---------- ficha (ordenador): cliente más claro, oportunidades y notas ---------- */
+  .pnl { gap: 0; }
+  .c-head { padding: 12px; margin: 0 -4px 14px; border-radius: 12px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .06); min-height: 72px; }
+  .c-id { min-width: 0; display: block; } .c-name { font-size: 16px; line-height: 1.15; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .c-role { font-size: 12.5px; display: block; line-height: 1.35; }
+  .avatar { width: 44px; height: 44px; font-size: 15px; transition: border-radius .4s, background .4s; } .avatar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .c-head.org .avatar { border-radius: 12px; }
+  .c-head .c-id, .c-head .avatar { transition: opacity .3s, transform .3s; } .c-head.sw .c-id, .c-head.sw .avatar { opacity: 0; transform: translateY(5px); }
+  .data { gap: 10px; font-size: 14px; } .data li { align-items: center; } .data svg { margin-top: 0; }
+  .data .k { font-size: 9.5px; } .data .v { font-size: 13.5px; }
+  .rel { margin-top: 14px; } .rel-k { display: block; font: 500 9.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mid-muted); margin-bottom: 7px; }
+  .rel-l { display: grid; gap: 4px; } .rel-l button { width: 100%; display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 10px; border: 1px solid transparent; background: none; color: #E6ECF4; text-align: left; cursor: pointer; font: 600 13px/1.1 var(--body); transition: background .2s, border-color .2s; }
+  .rel-l button:hover { background: rgba(255, 255, 255, .04); } .rel-l button.on { background: rgba(63, 208, 255, .1); border-color: rgba(63, 208, 255, .35); }
+  .rel-l .ra { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 9.5px/1 var(--display); color: var(--mid); background: #8FA3BF; flex: none; }
+  .rel-l small { display: block; font: 400 11px/1.2 var(--body); color: var(--mid-muted); margin-top: 2px; } .rel-l .rt { flex: 1; min-width: 0; }
+  .rel-l .rc { display: none; font: 500 8.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); } .rel-l button.on .rc { display: inline; }
+  .origin { margin-top: 12px; }
+  .op-row { display: grid; grid-template-columns: 1fr 1fr .62fr; gap: 8px; margin-bottom: 10px; }
+  .op { border-radius: 12px; padding: 10px; background: rgba(63, 208, 255, .06); border: 1px solid rgba(63, 208, 255, .25); min-width: 0; }
+  .op .oi { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(63, 208, 255, .14); color: var(--cyan); margin-bottom: 7px; }
+  .op .oi svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .op b { display: block; font: 700 13px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .op small { display: block; font-size: 11px; color: var(--mid-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .op .ov { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; } .op .ov strong { font: 800 13.5px/1 var(--display); color: var(--cyan); white-space: nowrap; }
+  .op .ov i { font: 500 8.5px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--mid-muted); white-space: nowrap; }
+  .op.c2 { background: rgba(142, 120, 240, .07); border-color: rgba(142, 120, 240, .3); } .op.c2 .oi { background: rgba(142, 120, 240, .18); color: #A996FF; } .op.c2 .ov strong { color: #A996FF; }
+  .op-add { border-radius: 12px; border: 1.5px dashed var(--mid-line); background: none; color: var(--mid-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font: 500 11px/1.2 var(--body); cursor: pointer; transition: border-color .2s, color .2s; text-align: center; }
+  .op-add:hover { border-color: var(--cyan); color: var(--cyan); } .op-add span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid currentColor; font: 400 18px/1 var(--body); }
+  .note-in { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 6px 0 12px; border-radius: 12px; border: 1px solid var(--mid-line); background: rgba(255, 255, 255, .02); margin-bottom: 14px; transition: border-color .2s; }
+  .note-in:focus-within { border-color: var(--cyan); } .note-in > svg { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--mid-muted); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .note-in input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #E6ECF4; font: 400 13.5px/1 var(--body); } .note-in input::placeholder { color: var(--mid-muted); }
+  .note-in button { width: 28px; height: 28px; border-radius: 8px; border: 0; background: var(--cyan); color: var(--mid); display: grid; place-items: center; cursor: pointer; } .note-in button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+  .h3-tl { margin-bottom: 10px !important; }
+  .chat-head .with { margin-left: 8px; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); padding: 4px 7px; border-radius: 999px; background: rgba(63, 208, 255, .1); }
+
   /* ---------- app del móvil: pantallas, menú lateral e información del cliente ---------- */
   .app-pages, .app-scrim, .app-menu, .app-info { display: none; }
   .ficha.m-app .f-screen { position: relative; overflow: hidden; }
@@ -544,20 +578,24 @@
         <div class="f-cols">
           <div class="pnl">
             <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>Cliente</h3>
-            <div class="c-head"><span class="avatar" id="cAv" aria-hidden="true">LM</span><span><span class="c-name" id="cName" style="display:block">Lucía Martín</span><span class="c-role" id="cRole">Responsable comercial</span></span></div>
+            <div class="c-head" id="cHead"><span class="avatar" id="cAv" aria-hidden="true">LM</span><span class="c-id"><span class="c-name" id="cName" style="display:block">Lucía Martín</span><span class="c-role" id="cRole">Responsable comercial</span></span></div>
             <ul class="data">
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg><span><span class="k">Interés</span><span class="v" id="cInt">CRM para su equipo</span></span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="k">Ciudad</span><span class="v" id="cCity">Madrid</span></span></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><span class="k">Entrada</span><span class="v">Hace 4 min</span></span></li>
             </ul>
+            <div class="rel"><span class="rel-k">Interlocutores</span><ul class="rel-l" id="relList"></ul></div>
             <div class="origin" id="originBox"><span id="originIcon" aria-hidden="true"></span><span><span class="k">Origen</span><span id="originLabel"></span><small id="originDetail"></small></span></div>
           </div>
           <div class="pnl tl-panel">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Timeline</h3>
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h18v12H3z"/><path d="M8.5 7.5V5h7v2.5"/></svg>Oportunidades</h3>
+            <div class="op-row" id="opRow"></div>
+            <form class="note-in" id="noteForm"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><input id="noteIn" type="text" placeholder="Añadir una nota…" aria-label="Añadir una nota" autocomplete="off"><button type="submit" aria-label="Guardar nota"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></form>
+            <h3 class="h3-tl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Timeline</h3>
             <ul class="timeline" id="timeline"></ul>
           </div>
           <div class="pnl chat-panel">
-            <div class="chat-head"><b>Chat</b><span class="on"><i></i>en línea</span></div>
+            <div class="chat-head"><b>Chat</b><span class="with" id="chatWith">con Lucía</span><span class="on"><i></i>en línea</span></div>
             <div class="legend" aria-hidden="true"><span class="lia"><i></i>IA</span><span class="lhu"><i></i>Persona</span></div>
             <div class="chat-msgs" id="chat"></div>
             <div class="chat-input" aria-hidden="true"><span>Escribe un mensaje…</span><span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></span></div>
@@ -966,14 +1004,16 @@
     try { for (;;) {
       chat.innerHTML = ''; tl.innerHTML = ''; resetBadges(); tlItem({ icon: 'spark', time: 'Ahora', title: 'Lead creado', desc: 'Ficha creada automáticamente en el CRM.' }, false);
       await cw(900);
-      var t = typing('client', CUR.f + ' escribe'); await cw(1300); t.remove(); msg('in', CUR.f + ' · Cliente', 'Hola, quiero información sobre ' + OPP[CUR.o].a + '. ¿Podemos hablar mañana?'); await cw(800);
-      t = typing('ia', 'IA escribe'); await cw(1500); t.remove(); msg('ia', 'IA', '¡Hola, ' + CUR.f + '! Claro. ¿Te viene bien mañana a las 10:00?'); await cw(700);
+      var t = typing('client', spk() + ' escribe'); await cw(1300); t.remove(); msg('in', spk() + ' · ' + spkR(), 'Hola, quiero información sobre ' + OPP[CUR.o].a + '. ¿Podemos hablar mañana?'); await cw(800);
+      tlItem({ icon: 'spark', time: 'Ahora', tag: 'IA', tagIcon: 'spark', title: 'Lead cualificado', desc: 'La IA detecta interés alto en la oportunidad.' }, true);
+      t = typing('ia', 'IA escribe'); await cw(1500); t.remove(); msg('ia', 'IA', '¡Hola, ' + spk() + '! Claro. ¿Te viene bien mañana a las 10:00?'); await cw(700);
       await task('Crear tarea · Llamada mañana 10:00', 'Llamada agendada', { icon: 'phone', time: 'Mañana · 10:00', tag: 'Calendario', tagIcon: 'calendar', title: 'Llamada agendada', desc: 'Salta en el calendario del equipo.' }); await cw(900);
-      t = typing('human', 'María escribe'); await cw(1400); t.remove(); msg('human', 'María · Persona', 'Hola, ' + CUR.f + ', soy María. Yo misma te llamo mañana a las 10:00.'); await cw(1100);
-      t = typing('client', CUR.f + ' escribe'); await cw(1200); t.remove(); msg('in', CUR.f + ' · Cliente', 'Perfecto. ¿Me podéis enviar también un presupuesto?'); await cw(800);
+      t = typing('human', 'María escribe'); await cw(1400); t.remove(); msg('human', 'María · Persona', 'Hola, ' + spk() + ', soy María. Yo misma te llamo mañana a las 10:00.'); await cw(1100);
+      t = typing('client', spk() + ' escribe'); await cw(1200); t.remove(); msg('in', spk() + ' · ' + spkR(), 'Perfecto. ¿Me podéis enviar también un presupuesto?'); await cw(800);
       t = typing('ia', 'IA escribe'); await cw(1500); t.remove(); msg('ia', 'IA', 'Por supuesto, te lo preparo y te lo envío hoy mismo.'); await cw(700);
       await task('Crear tarea · Enviar presupuesto', 'Tarea creada', { icon: 'doc', time: 'Hoy', tag: 'Tarea pendiente', tagIcon: 'clock', title: 'Enviar presupuesto', desc: 'Nueva tarea generada desde el chat.' }); await cw(900);
-      t = typing('client', CUR.f + ' escribe'); await cw(1200); t.remove(); msg('in', CUR.f + ' · Cliente', 'Genial. ¿Podemos vernos el viernes para repasarlo?'); await cw(800);
+      tlItem({ icon: 'doc', time: 'Ahora', title: 'Propuesta abierta', desc: spk() + ' ha abierto la propuesta.' }, true);
+      t = typing('client', spk() + ' escribe'); await cw(1200); t.remove(); msg('in', spk() + ' · ' + spkR(), 'Genial. ¿Podemos vernos el viernes para repasarlo?'); await cw(800);
       t = typing('ia', 'IA escribe'); await cw(1500); t.remove(); msg('ia', 'IA', 'Te agendo una cita el viernes a las 12:00. ¿Te encaja?'); await cw(700);
       await task('Agendar cita · Viernes 12:00', 'Cita agendada', { icon: 'calendar', time: 'Viernes · 12:00', tag: 'Calendario', tagIcon: 'calendar', title: 'Cita agendada', desc: 'Salta en el calendario del equipo.' }); await cw(1000);
       t = typing('human', 'María escribe'); await cw(1400); t.remove(); msg('human', 'María · Persona', '¡Hecho! Queda todo en tu ficha. Nos vemos el viernes.');
@@ -998,6 +1038,11 @@
     { n: 'Irene Delgado', r: 'Arquitecta', c: 'Madrid', o: 5, st: 'Llamada', col: '#4ADE80', note: 'Reforma de su estudio. Tiene los planos hechos.' },
     { n: 'Álvaro Romero', r: 'Gerente', c: 'Murcia', o: 3, st: 'Precualificado', col: '#FF9C8A', note: 'Inversión: busca piso para alquilar.' }
   ];
+  var CO = [['Altamar Distribución', 'Distribución alimentaria'], ['Turia Logística', 'Transporte y almacenaje'], ['Estudio Giralda', 'Diseño de interiores'], ['Torres Reformas', 'Construcción y reformas'],
+    ['Mediterránea Capital', 'Gestión de inversiones'], ['Talleres Nervión', 'Mecánica industrial'], ['Costa Sol Software', 'Software para hoteles'], ['Ebro Instalaciones', 'Climatización'],
+    ['Grupo Castellana', 'Consultoría de RR. HH.'], ['Levante Correduría', 'Seguros'], ['Delgado Arquitectos', 'Arquitectura'], ['Romero Agro', 'Exportación agrícola']];
+  var REL = [['Pablo', 'Pareja'], ['Andrés', 'Socio'], ['Rocío', 'Pareja'], ['Antonio', 'Padre'], ['Jordi', 'Pareja'], ['Nerea', 'Socia'], ['Marcos', 'Pareja'], ['Lucas', 'Socio'], ['Teresa', 'Madre'], ['Clara', 'Pareja'], ['Hugo', 'Socio'], ['Pilar', 'Madre']];
+  CONTACTS.forEach(function (k, j) { k.co = CO[j][0]; k.cd = CO[j][1]; k.rel = [{ f: k.n.split(' ')[0], r: 'Titular' }, { f: REL[j][0], r: REL[j][1] }, { f: 'Administración', r: 'Empresa' }]; });
   CONTACTS.forEach(function (k) { var w = k.n.split(' '); k.f = w[0]; k.ini = w[0][0] + w[1][0];
     k.mail = (w[0] + '.' + w[1]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '@ejemplo.es'; });
   var CUR = CONTACTS[0];
@@ -1022,10 +1067,40 @@
   }, 3600);
 
 
+
+  /* ---------- ficha (ordenador): persona / empresa, interlocutores, oportunidades y notas ---------- */
+  var SPK = null, orgOn = false;
+  function spk() { return SPK || CUR.f; }
+  function spkR() { if (!SPK) return 'Cliente'; var r = CUR.rel.filter(function (q) { return q.f === SPK; })[0]; return r ? r.r : 'Cliente'; }
+  function headShow() {
+    var h = $('cHead'); h.classList.toggle('org', orgOn);
+    if (orgOn) { $('cAv').innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 21V5.5l8-3 8 3V21"/><path d="M9 21v-5h6v5M8 9h2M14 9h2M8 12.5h2M14 12.5h2"/></svg>'; $('cAv').style.background = '#8E78F0'; $('cName').textContent = CUR.co; $('cRole').textContent = CUR.cd; }
+    else { $('cAv').textContent = CUR.ini; $('cAv').style.background = CUR.col; $('cName').textContent = CUR.n; $('cRole').textContent = CUR.r; }
+  }
+  if (!STILL) setInterval(function () { var h = $('cHead'); h.classList.add('sw'); setTimeout(function () { orgOn = !orgOn; headShow(); h.classList.remove('sw'); }, 300); }, 4200);
+  function relShow() {
+    $('relList').innerHTML = CUR.rel.map(function (r, j) {
+      var on = (SPK || CUR.f) === r.f; return '<li><button type="button" data-r="' + j + '"' + (on ? ' class="on"' : '') + '><span class="ra"' + (j ? '' : ' style="background:' + CUR.col + '"') + '>' + r.f.slice(0, 2).toUpperCase() + '</span><span class="rt">' + r.f + '<small>' + r.r + '</small></span><span class="rc">En el chat</span></button></li>';
+    }).join('');
+    $('chatWith').textContent = 'con ' + spk();
+    D.querySelectorAll('#relList button').forEach(function (b) { b.addEventListener('click', function () {
+      var r = CUR.rel[+b.dataset.r]; SPK = r.f === CUR.f ? null : r.f; relShow(); conversation();   // el chat pasa a esa persona
+    }); });
+  }
+  function opShow() {
+    var a = OPP[CUR.o], b = OPP[(CUR.o + 2) % OPP.length];
+    function card(o, c, st) { return '<div class="op' + c + '"><span class="oi">' + o.i + '</span><b>' + o.t + '</b><small>' + o.m + '</small><span class="ov"><strong>' + o.v + '</strong><i>' + st + '</i></span></div>'; }
+    $('opRow').innerHTML = card(a, '', 'En curso') + card(b, ' c2', 'Propuesta') + '<button type="button" class="op-add" aria-label="Añadir oportunidad"><span>+</span>Nueva</button>';
+  }
+  $('noteForm').addEventListener('submit', function (e) {
+    e.preventDefault(); var v = $('noteIn').value.trim(); if (!v) return;
+    tlItem({ icon: 'doc', time: 'Ahora', tag: 'Nota', tagIcon: 'person', title: v.length > 60 ? v.slice(0, 60) + '…' : v, desc: 'Nota de María.' }, true); $('noteIn').value = '';
+  });
+
   /* ---------- contactos, perfil (fichaje) y chat interno ---------- */
   function setContact(k) {
     CUR = CONTACTS[k]; var o = OPP[CUR.o];
-    $('cAv').textContent = CUR.ini; $('cAv').style.background = CUR.col; $('cName').textContent = CUR.n; $('cRole').textContent = CUR.r; $('cInt').textContent = o.t; $('cCity').textContent = CUR.c;
+    SPK = null; orgOn = false; headShow(); relShow(); opShow(); $('cInt').textContent = o.t; $('cCity').textContent = CUR.c;
     $('iName').textContent = CUR.n; $('iName2').textContent = CUR.n; $('iAv').textContent = CUR.ini; $('iAv').style.background = CUR.col; $('iRole').textContent = CUR.r;
     $('iMail').textContent = CUR.mail; $('iCity').textContent = CUR.c; $('iInt').textContent = o.t + ' · ' + o.m; $('iNote').textContent = CUR.note;
     oppK = CUR.o; oppShow(oppK); oppPinned = true; $('iDoc').textContent = 'Propuesta · ' + o.t;   // al elegir un cliente, su oportunidad se queda fija
@@ -1037,7 +1112,7 @@
     return '<li data-k="' + j + '"><span class="av" style="background:' + k.col + '">' + k.ini + '</span><span class="ct-t"><b>' + k.n + '</b><small>' + k.r + ' · ' + OPP[k.o].t + '</small></span><span class="ct-s' + cls + '">' + k.st + '</span></li>';
   }).join('');
   D.querySelectorAll('#ctList li').forEach(function (li) { li.addEventListener('click', function () { setContact(+li.dataset.k); appGo('contacto'); }); });
-  D.querySelector('#ctList li').classList.add('on');
+  D.querySelector('#ctList li').classList.add('on'); headShow(); relShow(); opShow();
 
   var pfOn = false, pfStart = 0, pfTimer = 0;                // fichaje: entrada / salida con el tiempo corriendo
   $('pfBtn').addEventListener('click', function () {
