@@ -46,7 +46,7 @@
       <ul class="chips"><li class="chip"><i></i>Nada sale sin tu clic</li><li class="chip"><i></i>Con «Deshacer»</li><li class="chip"><i></i>Tú decides</li></ul>
     </div>
     <div>
-      <img class="ia-dev" src="/shared/img/ia-crm-ordenador-movil-900.webp" srcset="/shared/img/ia-crm-ordenador-movil-900.webp 900w, /shared/img/ia-crm-ordenador-movil-1500.webp 1500w" sizes="(max-width: 900px) 92vw, 52vw" width="1500" height="927" alt="El CRM en un portátil y en un móvil: gráficas, clientes y menú de la app" fetchpriority="high">
+      <img class="ia-dev" src="/shared/img/ia-crm-dispositivos-900.webp" srcset="/shared/img/ia-crm-dispositivos-900.webp 900w, /shared/img/ia-crm-dispositivos-1500.webp 1500w" sizes="(max-width: 900px) 92vw, 46vw" width="1500" height="1417" alt="El CRM en un portátil y en un móvil: gráficas, clientes y menú de la app" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -62,13 +62,9 @@
   .ia-flow { position: relative; background: var(--mid); overflow: hidden; isolation: isolate; }
   .ia-flow > section { position: relative; z-index: 1; background: transparent; }
   .ia-flow > canvas { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; }
-  .ia-dev { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
+  .ia-dev { display: block; width: 100%; max-width: 600px; margin: 0 auto; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
 </style>
 <script>
-  (function () {                                            /* versión B de la imagen del inicio: ?foto=b */
-    if (!/[?&]foto=b\b/.test(location.search)) return; var im = document.querySelector('.ia-dev'); if (!im) return;
-    im.srcset = '/shared/img/ia-crm-ordenador-movil-b-900.webp 900w, /shared/img/ia-crm-ordenador-movil-b-1136.webp 1136w'; im.src = '/shared/img/ia-crm-ordenador-movil-b-900.webp'; im.width = 1136; im.height = 701;
-  })();
   (function () {                                            /* el mismo dibujo que el diagrama, en un lienzo que sigue a la pantalla */
     var box = document.getElementById('iaFlow'); if (!box) return;
     var W = window, STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -111,67 +107,100 @@
       <h2 id="j-title" class="h2">De la primera señal al control de todo.</h2></div>
       <p class="lead">La fuerza comercial pone el movimiento; la capa de datos lo convierte en un sistema. Baja despacio: cada paso añade una capa.</p>
     </div>
-    <div class="cf" data-cf>
-      <svg class="cf-route" aria-hidden="true"><path class="cf-r-base" d=""/><path class="cf-r-draw" d=""/></svg>
-      <span class="cf-prow" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z"/><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z"/><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z"/></svg></span>
-      <ol class="cf-list">
-        <li class="cf-step" data-step="1">
-          <span class="cf-node" aria-hidden="true">01</span>
-          <div class="cf-txt"><h3><span class="cf-n">01</span>Identificar</h3>
-            <p>Cada contacto que entra por WhatsApp, correo, web o teléfono queda reconocido: quién es, qué busca y con qué urgencia.</p>
-            <p class="j-who"><span><b class="c-force">Fuerza:</b> el equipo atiende antes y mejor.</span> <span><b class="c-data">Datos:</b> dicen dónde está la oportunidad.</span></p></div>
-          <div class="cf-vis cf-v1" aria-hidden="true">
-            <span class="v-ch"><span>WhatsApp</span><span>Correo</span><span>Web</span><span>Llamada</span></span>
-            <span class="v-tags"><span class="hot">Empresa · urgente</span><span>Particular · precio</span><span>Renovación</span></span>
-          </div>
-        </li>
-        <li class="cf-step" data-step="2">
-          <span class="cf-node" aria-hidden="true">02</span>
-          <div class="cf-txt"><h3><span class="cf-n">02</span>Automatizar</h3>
-            <p>Lo repetitivo se hace solo: sugerencias de respuesta, la próxima tarea con cada cliente y avisos al equipo cuando algo se para.</p>
-            <p class="j-who"><span><b class="c-force">Fuerza:</b> más tiempo para vender.</span> <span><b class="c-data">Datos:</b> reglas y sugerencias que siguen tu proceso.</span></p></div>
-          <div class="cf-vis cf-v2" aria-hidden="true">
-            <span class="v-rows"><span><i></i>Respuesta sugerida</span><span><i></i>Siguiente paso</span><span><i></i>Aviso al equipo</span></span>
-            <span class="v-note">Nada sale sin tu clic</span>
-          </div>
-        </li>
-        <li class="cf-step" data-step="3">
-          <span class="cf-node" aria-hidden="true">03</span>
-          <div class="cf-txt"><h3><span class="cf-n">03</span>Optimizar</h3>
-            <p>Se ve qué camino vende más y se refuerza; lo que no funciona se corrige antes de que cueste una venta.</p>
-            <p class="j-who"><span><b class="c-force">Fuerza:</b> el método se afina con la práctica.</span> <span><b class="c-data">Datos:</b> optimización con hechos, no con intuiciones.</span></p></div>
-          <div class="cf-vis cf-v3" aria-hidden="true">
-            <span class="v-fun"><span style="--w:100%">Prospección</span><span style="--w:82%">Cualificación</span><span class="stop" style="--w:46%">Presentación <em>aquí se para · ejemplo</em></span><span style="--w:40%">Negociación</span><span style="--w:34%">Venta</span></span>
-          </div>
-        </li>
-        <li class="cf-step" data-step="4">
-          <span class="cf-node" aria-hidden="true">04</span>
-          <div class="cf-txt"><h3><span class="cf-n">04</span>Escalar</h3>
-            <p>El mismo sistema sirve para un comercial o para diez, para un canal o para todos: más equipos, más mercados, sin perder el control.</p>
-            <p class="j-who"><span><b class="c-force">Endure:</b> aguantar el ritmo al crecer.</span> <span><b class="c-data">Escalable:</b> el motor ya está preparado.</span></p></div>
-          <div class="cf-vis cf-v4" aria-hidden="true">
-            <svg viewBox="0 0 320 130"><g class="g1"><circle cx="40" cy="55" r="16"/></g><path class="ar" d="M66 55 H92"/><g class="g3"><circle cx="118" cy="40" r="11"/><circle cx="118" cy="70" r="11"/><circle cx="144" cy="55" r="11"/></g><path class="ar" d="M168 55 H194"/><g class="g10"><circle cx="212" cy="35" r="6"/><circle cx="232" cy="35" r="6"/><circle cx="252" cy="35" r="6"/><circle cx="272" cy="35" r="6"/><circle cx="292" cy="35" r="6"/><circle cx="212" cy="75" r="6"/><circle cx="232" cy="75" r="6"/><circle cx="252" cy="75" r="6"/><circle cx="272" cy="75" r="6"/><circle cx="292" cy="75" r="6"/></g><text x="160" y="118" text-anchor="middle">+ equipos · canales · mercados</text></svg>
-          </div>
-        </li>
-        <li class="cf-step" data-step="5">
-          <span class="cf-node" aria-hidden="true">05</span>
-          <div class="cf-txt"><h3><span class="cf-n">05</span>Controlar todo</h3>
-            <p>Dirección, equipo y marketing ven lo mismo, cada uno desde su perfil: contactos, tareas, ventas y resultados en un único panel.</p>
-            <p class="j-who"><span><b class="c-data">Juntos:</b> identificar, automatizar, optimizar y escalar para controlarlo todo.</span></p></div>
-          <div class="cf-vis cf-v5" aria-hidden="true">
-            <span class="v-tabs"><span>Dirección</span><span>Equipo</span><span>Marketing</span><i></i></span>
-            <span class="v-panel"><span class="v-mini"><i style="--h:40%"></i><i style="--h:58%"></i><i style="--h:52%"></i><i style="--h:74%"></i><i style="--h:88%"></i></span><em>ejemplo</em></span>
-          </div>
-        </li>
+    <div class="cfx" id="cfx" data-v="1">
+      <ol class="cfx-steps">
+        <li class="cfx-s" data-i="0"><div class="cfx-h"><span class="cfx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/><circle cx="10.5" cy="9" r="2"/><path d="M7.3 13.6a3.6 3.6 0 0 1 6.4 0"/></svg></span><span class="cfx-n">01</span><h3>Identificar</h3></div>
+          <div class="cfx-b"><p>Cada contacto que entra por WhatsApp, correo, web o teléfono queda reconocido: quién es, qué busca y con qué urgencia.</p><p class="cfx-w"><span><b class="c-force">Fuerza:</b> el equipo atiende antes y mejor.</span><span><b class="c-data">Datos:</b> dicen dónde está la oportunidad.</span></p></div></li>
+        <li class="cfx-s" data-i="1"><div class="cfx-h"><span class="cfx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg></span><span class="cfx-n">02</span><h3>Automatizar</h3></div>
+          <div class="cfx-b"><p>Lo repetitivo se hace solo: sugerencias de respuesta, la próxima tarea con cada cliente y avisos al equipo cuando algo se para.</p><p class="cfx-w"><span><b class="c-force">Fuerza:</b> más tiempo para vender.</span><span><b class="c-data">Datos:</b> reglas y sugerencias que siguen tu proceso.</span></p></div></li>
+        <li class="cfx-s" data-i="2"><div class="cfx-h"><span class="cfx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19.5h17"/><path d="M5 15.5l4.5-4.5 3.5 3 6-6.5"/><path d="M15 7.5h4v4"/></svg></span><span class="cfx-n">03</span><h3>Optimizar</h3></div>
+          <div class="cfx-b"><p>Se ve qué camino vende más y se refuerza; lo que no funciona se corrige antes de que cueste una venta.</p><p class="cfx-w"><span><b class="c-force">Fuerza:</b> el método se afina con la práctica.</span><span><b class="c-data">Datos:</b> optimización con hechos, no con intuiciones.</span></p></div></li>
+        <li class="cfx-s" data-i="3"><div class="cfx-h"><span class="cfx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.5 4.5L12 12 3.5 7.5z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg></span><span class="cfx-n">04</span><h3>Escalar</h3></div>
+          <div class="cfx-b"><p>El mismo sistema sirve para un comercial o para diez, para un canal o para todos: más equipos, más mercados, sin perder el control.</p><p class="cfx-w"><span><b class="c-force">Endure:</b> aguantar el ritmo al crecer.</span><span><b class="c-data">Escalable:</b> el motor ya está preparado.</span></p></div></li>
+        <li class="cfx-s" data-i="4"><div class="cfx-h"><span class="cfx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14.5V12M11 14.5V9M15 14.5v-3.5M8 21h8"/></svg></span><span class="cfx-n">05</span><h3>Controlar todo</h3></div>
+          <div class="cfx-b"><p>Dirección, equipo y marketing ven lo mismo, cada uno desde su perfil: contactos, tareas, ventas y resultados en un único panel.</p><p class="cfx-w"><span><b class="c-data">Juntos:</b> identificar, automatizar, optimizar y escalar para controlarlo todo.</span></p></div></li>
       </ol>
-      <div class="cf-sum">
-        <p class="j-sum-t">El resultado: un solo sistema</p>
-        <ul class="j-sum-chips"><li>✓ Identificado</li><li>✓ Automatizado</li><li>✓ Optimizado</li><li>✓ Escalable</li></ul>
-        <p class="j-sum-x">Cada perfil ve su inicio, su menú y sus herramientas. <a href="/crm-a-medida/">Ver el CRM a medida →</a></p>
+      <div class="cfx-detail" id="cfxDetail" aria-live="polite"></div>
+      <div class="cfx-res">
+        <span class="cfx-res-ic" aria-hidden="true"><svg viewBox="0 0 512 512"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z"/><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z"/><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z"/></svg></span>
+        <div class="cfx-res-t"><p class="cfx-res-h">El resultado: un solo sistema</p>
+          <ul class="cfx-chips"><li>✓ Identificado</li><li>✓ Automatizado</li><li>✓ Optimizado</li><li>✓ Escalable</li></ul></div>
+        <div class="cfx-cta"><a class="btn btn-primary shine" href="/contacto/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Agenda una llamada</a>
+          <small>Te llamamos y lo instalamos contigo.</small></div>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  /* «De la primera señal al control de todo»: de izquierda a derecha (?cf=1 ruta · 2 tarjetas · 3 mínima) */
+  .cfx { margin-top: 40px; }
+  .cfx-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; position: relative; }
+  .cfx-h { all: unset; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: default; width: 100%; }
+  .cfx-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--mid3); border: 1.5px solid var(--mid-line); color: var(--cyan); position: relative; z-index: 1; transition: background .3s, color .3s, border-color .3s, transform .3s; }
+  .cfx-ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .cfx-s:hover .cfx-ic, .cfx-s.on .cfx-ic { background: var(--cyan); border-color: var(--cyan); color: var(--mid); }
+  .cfx-n { font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--mid-muted); }
+  .cfx-h h3 { font: 800 19px/1.15 var(--display); letter-spacing: -.015em; margin: 0; color: #fff; }
+  .cfx-b p { color: var(--mid-muted); font-size: 14.5px; line-height: 1.55; margin: 0; }
+  .cfx-w { display: grid; gap: 4px; margin-top: 10px !important; font-size: 13px !important; } .cfx-w b { font-weight: 700; }
+  .cfx-detail { display: none; }
+  /* resultado y llamada a la acción */
+  .cfx-res { margin-top: 44px; display: flex; align-items: center; gap: 22px; padding: 22px 26px; border-radius: 18px; border: 1.5px solid var(--cyan);
+    background: linear-gradient(135deg, rgba(63, 208, 255, .1), rgba(19, 28, 46, .9)); box-shadow: 0 0 0 6px rgba(63, 208, 255, .06); }
+  .cfx-res-ic { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(63, 208, 255, .14); flex: none; }
+  .cfx-res-ic svg { width: 30px; height: 30px; fill: var(--cyan); }
+  .cfx-res-t { flex: 1; min-width: 0; } .cfx-res-h { font: 800 22px/1.15 var(--display); margin: 0 0 10px; color: #fff; }
+  .cfx-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .cfx-chips li { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); padding: 7px 10px; border-radius: 999px; background: rgba(63, 208, 255, .1); }
+  .cfx-cta { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; }
+  .cfx-cta .btn { display: inline-flex; align-items: center; gap: 9px; } .cfx-cta .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .cfx-cta small { color: var(--mid-muted); font-size: 12.5px; }
+  /* 1 · ruta: iconos unidos por una línea, texto debajo */
+  .cfx[data-v="1"] .cfx-steps::before { content: ""; position: absolute; left: 10%; right: 10%; top: 32px; border-top: 2px dashed rgba(63, 208, 255, .4); }
+  .cfx[data-v="1"] .cfx-b { text-align: center; margin-top: 12px; }
+  /* 2 · tarjetas: una tarjeta por paso, con el icono en el borde y una flecha entre tarjetas */
+  .cfx[data-v="2"] .cfx-steps { gap: 30px; margin-top: 36px; }
+  .cfx[data-v="2"] .cfx-s { position: relative; padding: 48px 16px 18px; border-radius: 16px; border: 1.5px solid var(--mid-line); background: rgba(19, 28, 46, .94); transition: transform .35s, border-color .35s, box-shadow .35s; }
+  .cfx[data-v="2"] .cfx-s:hover { transform: translateY(-6px); border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 26px 50px -28px rgba(63, 208, 255, .55); }
+  .cfx[data-v="2"] .cfx-ic { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); }
+  .cfx[data-v="2"] .cfx-b { text-align: center; margin-top: 10px; }
+  .cfx[data-v="2"] .cfx-s:not(:last-child)::after { content: ""; position: absolute; right: -23px; top: 50%; width: 16px; height: 2px; background: rgba(63, 208, 255, .55); }
+  .cfx[data-v="2"] .cfx-s:not(:last-child)::before { content: ""; position: absolute; right: -24px; top: calc(50% - 4px); width: 7px; height: 7px; border-top: 2px solid rgba(63, 208, 255, .7); border-right: 2px solid rgba(63, 208, 255, .7); transform: rotate(45deg); }
+  /* 3 · mínima: solo iconos y nombres; el texto del paso activo debajo, cambiando solo */
+  .cfx[data-v="3"] .cfx-steps::before { content: ""; position: absolute; left: 10%; right: 10%; top: 32px; border-top: 2px dashed rgba(63, 208, 255, .4); }
+  .cfx[data-v="3"] .cfx-b { display: none; } .cfx[data-v="3"] .cfx-h { cursor: pointer; }
+  .cfx[data-v="3"] .cfx-s.on h3 { color: var(--cyan); }
+  .cfx[data-v="3"] .cfx-detail { display: block; max-width: 760px; margin: 26px auto 0; text-align: center; min-height: 104px; }
+  .cfx-detail p { color: #C9D3E2; font-size: 16.5px; line-height: 1.6; margin: 0; } .cfx-detail .cfx-w { justify-items: center; color: var(--mid-muted); font-size: 14px !important; }
+  .cfx-detail.sw { animation: cfxin .4s ease both; } @keyframes cfxin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 900px) {
+    .cfx-steps { grid-template-columns: 1fr; gap: 18px; }
+    .cfx[data-v="1"] .cfx-steps::before { left: 31px; right: auto; top: 30px; bottom: 30px; border-top: 0; border-left: 2px dashed rgba(63, 208, 255, .4); }
+    .cfx[data-v="1"] .cfx-s { display: grid; grid-template-columns: 64px 1fr; column-gap: 16px; }
+    .cfx[data-v="1"] .cfx-h { display: contents; } .cfx[data-v="1"] .cfx-ic { grid-row: 1 / 4; }
+    .cfx[data-v="1"] .cfx-n, .cfx[data-v="1"] .cfx-h h3 { text-align: left; } .cfx[data-v="1"] .cfx-b { text-align: left; margin-top: 6px; grid-column: 2; }
+    .cfx[data-v="2"] .cfx-steps { gap: 46px; } .cfx[data-v="2"] .cfx-s:not(:last-child)::after { right: auto; left: 50%; top: auto; bottom: -32px; width: 2px; height: 18px; }
+    .cfx[data-v="2"] .cfx-s:not(:last-child)::before { right: auto; left: calc(50% - 3.5px); top: auto; bottom: -33px; transform: rotate(135deg); }
+    .cfx[data-v="3"] .cfx-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .cfx[data-v="3"] .cfx-ic { width: 52px; height: 52px; } .cfx[data-v="3"] .cfx-ic svg { width: 23px; height: 23px; }
+    .cfx[data-v="3"] .cfx-steps::before { top: 26px; } .cfx[data-v="3"] .cfx-h h3 { font-size: 12.5px; } .cfx[data-v="3"] .cfx-n { display: none; }
+    .cfx-res { flex-direction: column; text-align: center; } .cfx-chips { justify-content: center; }
+  }
+</style>
+<script>
+  (function () {
+    var x = document.getElementById('cfx'); if (!x) return;
+    var v = (/[?&]cf=([1-3])/.exec(location.search) || [0, '1'])[1]; x.dataset.v = v;
+    var S = x.querySelectorAll('.cfx-s'), det = document.getElementById('cfxDetail'), k = 0, timer = 0;
+    var still = /[?&]still=1\b/.test(location.search) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function show(i) { k = i; S.forEach(function (s, j) { s.classList.toggle('on', j === i); }); if (v === '3') { det.innerHTML = S[i].querySelector('.cfx-b').innerHTML; det.classList.remove('sw'); void det.offsetWidth; det.classList.add('sw'); } }
+    if (v === '3') {
+      show(0); if (!still) timer = setInterval(function () { show((k + 1) % S.length); }, 4500);
+      S.forEach(function (s, j) { var h = s.querySelector('.cfx-h'); h.setAttribute('role', 'button'); h.tabIndex = 0;
+        h.addEventListener('click', function () { clearInterval(timer); show(j); }); h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); clearInterval(timer); show(j); } }); });
+    }
+  })();
+</script>
 
 <!-- ============================================================ 50 · Cuatro ayudas (qué, no cómo) -->
 <section class="sec" id="en-el-crm" aria-labelledby="ec-h">
