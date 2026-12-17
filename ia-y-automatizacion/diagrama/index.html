@@ -234,7 +234,8 @@
   .ficha.m-app .app-menu { left: 0; transform: translateX(-102%); border-right: 1px solid rgba(255, 255, 255, .08); } .ficha.m-app.menu-open .app-menu { transform: none; }
   .ficha.m-app .app-info { right: 0; transform: translateX(102%); border-left: 1px solid rgba(255, 255, 255, .08); } .ficha.m-app.info-open .app-info { transform: none; }
   .am-h { display: flex; align-items: center; gap: 10px; padding: 16px; background: #262D3A; } .am-h b { font: 600 16px/1 var(--display); } .am-h .ab { margin-left: auto; border: 0; cursor: pointer; }
-  .am-logo { width: 34px; height: 34px; border-radius: 10px; background: var(--cyan); color: var(--mid); display: grid; place-items: center; font: 800 10px/1 var(--display); }
+  .am-logo { height: 24px; width: auto; display: block; }
+  .am-crm { font: 500 9.5px/1 var(--mono); letter-spacing: .14em; color: var(--cyan); border: 1px solid rgba(63, 208, 255, .4); border-radius: 999px; padding: 4px 7px; }
   .am-l { display: flex; flex-direction: column; padding: 10px; gap: 2px; flex: 1; overflow-y: auto; }
   .am-l button, .am-set { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0; border-radius: 10px; background: none; color: #E6ECF4; font: 500 14px/1 var(--body); text-align: left; cursor: pointer; }
   .am-l button:hover, .am-set:hover { background: rgba(255, 255, 255, .05); } .am-l svg { color: var(--cyan); } .am-l .am-ia svg { color: #A996FF; }
@@ -590,7 +591,7 @@
       </div>
       <div class="app-scrim" data-close></div>
       <aside class="app-menu" aria-label="Menú del CRM">
-        <div class="am-h"><span class="am-logo">E&amp;Co</span><b>CRM</b><button type="button" class="ab" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="am-h"><img class="am-logo" src="/shared/brand/proa-lockup-horizontal-dark.svg" alt="Endurance &amp; Co" width="617" height="124"><span class="am-crm">CRM</span><button type="button" class="ab" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
         <nav class="am-l">
           <button type="button" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg>Panel</button>
           <button type="button" data-go="contacto"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/></svg>Contactos</button>
