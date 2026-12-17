@@ -357,6 +357,7 @@
   /* ---------- 4 · fases (en cadena) ---------- */
   .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 96px; }
   body[data-device="mobile"] .phases { grid-template-columns: 1fr; gap: 60px; margin-top: 80px; }
+  .mdet { display: none; } body[data-device="mobile"] .mdet { display: block; margin: 0; }   /* móvil: la ficha de IA justo debajo de su fase */
   .phase[data-rv] { transition: opacity .4s var(--ease), transform .45s var(--ease), border-color .35s, box-shadow .35s, background .35s; }
   .phase { position: relative; text-align: center; border: 1.5px solid var(--mid-line); background: rgba(19, 28, 46, .94); border-radius: 16px; padding: 50px 16px 20px;
     transition: transform .35s var(--ease), border-color .35s, box-shadow .35s, background .35s; }
@@ -1088,9 +1089,11 @@
   function buildPhases() {
     $('phases').innerHTML = PH.map(function (p) {
       return '<button type="button" class="phase" data-rv data-k="ph' + p.n + '" data-phase="' + p.n + '" aria-pressed="false"><span class="p-ico">' + I[p.icon] + '</span>' +
-        '<span class="p-num">0' + p.n + '</span><h3>' + p.title + '</h3><p>' + p.desc + '</p></button>';
+        '<span class="p-num">0' + p.n + '</span><h3>' + p.title + '</h3><p>' + p.desc + '</p></button>' +
+        (p.hum ? '' : '<article class="ndetail is-ai mdet" data-m="' + p.n + '"><span class="dotb"></span><span class="nd-ai" aria-label="Lo hace la IA"><svg class="aimorph" viewBox="-11 -11 22 22" aria-hidden="true"><path></path></svg>IA</span>' +
+          '<div class="nd-in"><span class="nd-eye">Fase 0' + p.n + '</span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></div></article>');
     }).join('');
-    D.querySelectorAll('.phase').forEach(function (c) { c.addEventListener('click', function () { userPick = true; PH.forEach(function (q, k) { shown['ph' + (k + 1)] = true; }); D.querySelectorAll('.phase').forEach(reveal); applyShown(); selectPhase(+c.dataset.phase); }); });
+    D.querySelectorAll('.phase').forEach(function (c) { c.addEventListener('click', function () { userPick = true; PH.forEach(function (q, k) { shown['ph' + (k + 1)] = true; }); D.querySelectorAll('.phase').forEach(reveal); applyShown(); if (D.body.dataset.device === 'mobile') [1, 2, 3].forEach(function (k) { mobDet(k, true); }); selectPhase(+c.dataset.phase); }); });
   }
   var selTok = 0, userPick = false, reached = {};
   function ensureDetail() {                                 // la ficha ancha se crea una vez y se queda
@@ -1100,7 +1103,23 @@
       '<div class="nd-in out"><span class="nd-eye"></span><h4></h4><p><span class="nd-txt"></span><span class="caret"></span></p></div></article>';
     nd = $('ndetail'); nd.getBoundingClientRect(); nd.classList.add('show'); return nd;
   }
+  function mobDet(n, instant) {                              // móvil: se despliega la ficha de IA de esa fase y se escribe su texto
+    var m = D.querySelector('.mdet[data-m="' + n + '"]'); if (!m) return Promise.resolve();
+    var tx = m.querySelector('.nd-txt'), full = PH[n - 1].nx;
+    if (m.classList.contains('show')) return Promise.resolve();
+    m.classList.add('show'); shown['md' + n] = true; draw(); applyShown();
+    return wait(instant || STILL ? 0 : 430).then(function () {
+      m.classList.add('linked');
+      if (instant || STILL) { tx.textContent = full; return; }
+      return new Promise(function (res) { var i = 0; (function step() { i = Math.min(full.length, i + 3); tx.textContent = full.slice(0, i); if (i < full.length) setTimeout(step, 15); else res(); })(); });
+    });
+  }
   function selectPhase(n) {
+    if (D.body.dataset.device === 'mobile' && n < 4) {
+      st.phase = n; renderPanel();
+      D.querySelectorAll('.phase').forEach(function (c) { var on = +c.dataset.phase === n; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      return mobDet(n);
+    }
     var tok = ++selTok; st.phase = n; var p = PH[n - 1], fresh = !$('ndetail');
     D.querySelectorAll('.phase').forEach(function (c) { var on = +c.dataset.phase === n; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     renderPanel();
@@ -1234,7 +1253,9 @@
     cards.forEach(function (c, i) {
       var a = rel(c, dr, s), ico = rel(c.querySelector('.p-ico'), dr, s);
       if (!i) { list.push({ k: 'ph1', d: vEl(fi.cx, fi.b, ico.cx, ico.t) }); return; }
-      var p = rel(cards[i - 1], dr, s);
+      var p = rel(cards[i - 1], dr, s), md = mob && D.querySelector('.mdet[data-m="' + i + '"]');
+      if (md) { var mr = rel(md, dr, s), mt = rel(md.querySelector('.dotb'), dr, s);
+        list.push({ k: 'md' + i, ai: true, d: vEl(p.cx, p.b, mt.cx, mt.cy) }); p = mr; }
       if (mob) list.push({ k: 'ph' + (i + 1), d: vEl(p.cx, p.b, ico.cx, ico.t) });
       else list.push({ k: 'ph' + (i + 1), d: 'M' + f(p.r) + ' ' + f(a.cy) + 'L' + f(a.l) + ' ' + f(a.cy) });
     });
@@ -1248,7 +1269,7 @@
     var ndl = $('ndetail');
     if (sel && ndl) {
       var dt2 = rel(ndl.querySelector('.dotb'), dr, s), nd = rel(ndl, dr, s);
-      [st.phase].forEach(function (n) {
+      [mob ? 4 : st.phase].forEach(function (n) {
         if (!reached[n]) return;
         var sr2 = rel(mob ? cards[cards.length - 1] : cards[n - 1], dr, s);
         list.push({ k: 'nx' + n, ai: !PH[n - 1].hum, d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.cy) });
