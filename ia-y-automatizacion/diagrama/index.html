@@ -11,7 +11,7 @@
 <style>
   /* Diagrama de flujo del CRM (Alejandro, 17 dic) — rediseño con la marca de la web: Midnight, cian, Outfit / Inter / Geist Mono.
      Se revela al bajar; arriba, una red que cambia con cada canal y converge en «Nuevo lead»; una sola línea recorre el diagrama.
-     Ejemplos del bloque CRM: ?crm=a (rótulo) · ?crm=b (ventana con tablero, por defecto) · ?crm=c (anillo). ?still=1: todo a la vista, sin movimiento. */
+     CRM: ordenador y móvil en línea fina. ?still=1: todo a la vista, sin movimiento. */
   :root {
     --mid: #0B1220; --mid2: #131C2E; --mid3: #1A2439; --mid-line: #2A3650; --mid-muted: #A3AFC2; --soft: #DCE3EC;
     --cyan: #3FD0FF; --cyan-deep: #0093B9; --ai: #8E78F0; --ai-line: #5B49B5; --human: #4ADE80; --human-line: #1F7A45;
@@ -75,15 +75,16 @@
   .crm { display: flex; flex-direction: column; align-items: center; margin-top: 64px; }
   .crm-card { position: relative; border-radius: 18px; background: linear-gradient(180deg, rgba(26, 36, 57, .92), rgba(19, 28, 46, .92)); border: 1.5px solid var(--cyan);
     box-shadow: 0 0 0 6px rgba(63, 208, 255, .08), 0 30px 60px -30px rgba(0, 0, 0, .8); }
-  .crm-word { font: 800 44px/1 var(--display); letter-spacing: -.03em; color: #fff; margin-top: 16px; }
+  .crm-word { font: 800 44px/1 var(--display); letter-spacing: -.03em; color: #fff; margin-top: 2px; }
   .crm-word em { font-style: normal; background: linear-gradient(90deg, var(--cyan), #9BE8FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .crm-alt { display: none; }
   body[data-crm="a"] .crm-a, body[data-crm="b"] .crm-b, body[data-crm="c"] .crm-c { display: flex; }
   /* a · línea */
   .crm-a, .crm-b, .crm-c { flex-direction: column; align-items: center; }
-  .dev-a { width: 300px; height: auto; overflow: visible; filter: drop-shadow(0 0 18px rgba(63, 208, 255, .25)); }
+  .dev-a { margin-left: 36px; width: 300px; height: auto; overflow: visible; filter: drop-shadow(0 0 18px rgba(63, 208, 255, .25)); }
   .dev-a .l { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .dev-a .l.s { stroke: var(--mid-muted); stroke-width: 3; } .dev-a .fillm { fill: var(--mid); }
+  .dev-a .l.t { stroke: rgba(63, 208, 255, .45); stroke-width: 1.3; } .dev-a .l.k { stroke: rgba(63, 208, 255, .3); stroke-width: 1.2; stroke-dasharray: 2.5 3; } .dev-a .dotf { fill: var(--cyan); }
   .dev-a .chart { fill: none; stroke: #9BE8FF; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 200; animation: chart 4s var(--ease) infinite; }
   .dev-a .cdot { fill: var(--cyan); animation: cdot 4s var(--ease) infinite; }
   @keyframes chart { 0% { stroke-dashoffset: 200; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
@@ -92,37 +93,6 @@
   .dev-a .b2 { fill: rgba(63, 208, 255, .25); animation-delay: .5s; } .dev-a .b3 { animation-delay: 1s; }
   @keyframes bub { 0%, 10% { opacity: 0; transform: translateY(4px); } 22%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   .dev-a .bub { transform-box: fill-box; }
-  /* b · cristal */
-  .dev-b { position: relative; width: 320px; height: 190px; }
-  body[data-device="mobile"] .dev-b { transform: scale(.9); }
-  .dev-b .lap { position: absolute; left: 0; top: 0; width: 250px; height: 160px; border-radius: 14px; background: linear-gradient(160deg, rgba(63, 208, 255, .16), rgba(26, 36, 57, .6));
-    border: 1px solid rgba(155, 232, 255, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 20px 50px -24px rgba(63, 208, 255, .6), inset 0 1px 0 rgba(255, 255, 255, .25); overflow: hidden; }
-  .dev-b .bar { display: flex; gap: 5px; padding: 10px 12px; border-bottom: 1px solid rgba(155, 232, 255, .2); } .dev-b .bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(155, 232, 255, .5); } .dev-b .bar i:first-child { background: var(--cyan); }
-  .dev-b .cols { display: grid; gap: 10px; padding: 16px 16px; }
-  .dev-b .cols span { display: block; height: 10px; border-radius: 5px; background: rgba(155, 232, 255, .18); position: relative; overflow: hidden; }
-  .dev-b .cols span::after { content: ""; position: absolute; inset: 0; width: var(--w); border-radius: 5px; background: linear-gradient(90deg, var(--cyan), #9BE8FF); animation: grow 3.6s var(--ease) infinite; transform-origin: left; }
-  .dev-b .cols span:nth-child(2)::after { animation-delay: .3s; } .dev-b .cols span:nth-child(3)::after { animation-delay: .6s; } .dev-b .cols span:nth-child(4)::after { animation-delay: .9s; }
-  @keyframes grow { 0% { transform: scaleX(.15); } 45%, 100% { transform: scaleX(1); } }
-  .dev-b .pho { position: absolute; right: 6px; bottom: 0; width: 86px; height: 158px; border-radius: 18px; background: linear-gradient(170deg, rgba(155, 232, 255, .22), rgba(19, 28, 46, .85));
-    border: 1px solid rgba(155, 232, 255, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .3); padding: 26px 10px 10px; display: grid; align-content: start; gap: 8px; }
-  .dev-b .pho .notch { position: absolute; top: 9px; left: 50%; width: 26px; height: 5px; margin-left: -13px; border-radius: 3px; background: rgba(155, 232, 255, .4); }
-  .dev-b .pho b { height: 14px; border-radius: 7px; background: rgba(155, 232, 255, .22); } .dev-b .pho b:nth-of-type(2) { background: var(--cyan); width: 75%; justify-self: end; } .dev-b .pho b:nth-of-type(3) { width: 60%; }
-  .dev-b .ping { position: absolute; top: -6px; right: -6px; width: 16px; height: 16px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 3px var(--mid); }
-  .dev-b .ping::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--cyan); animation: ping 1.8s ease-out infinite; }
-  /* c · duotono */
-  .dev-c { position: relative; width: 320px; height: 190px; }
-  body[data-device="mobile"] .dev-c { transform: scale(.9); }
-  .dev-c .lap { position: absolute; left: 6px; top: 6px; width: 250px; }
-  .dev-c .lap .scr { height: 150px; border-radius: 12px 12px 4px 4px; background: linear-gradient(180deg, #16304A, var(--mid3)); border: 6px solid #22304A; display: flex; align-items: flex-end; gap: 10px; padding: 16px 18px; }
-  .dev-c .lap .scr span { flex: 1; height: var(--h); border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--cyan), rgba(63, 208, 255, .25)); transform-origin: bottom; animation: rise 3.6s var(--ease) infinite; }
-  .dev-c .lap .scr span:nth-child(2) { animation-delay: .15s; } .dev-c .lap .scr span:nth-child(3) { animation-delay: .3s; } .dev-c .lap .scr span:nth-child(4) { animation-delay: .45s; background: linear-gradient(180deg, var(--ai), rgba(142, 120, 240, .25)); } .dev-c .lap .scr span:nth-child(5) { animation-delay: .6s; }
-  @keyframes rise { 0% { transform: scaleY(.1); } 40%, 100% { transform: scaleY(1); } }
-  .dev-c .lap .base { height: 12px; margin: 0 -16px; border-radius: 0 0 12px 12px; background: #2A3A57; }
-  .dev-c .pho { position: absolute; right: 8px; bottom: 0; width: 84px; height: 156px; border-radius: 18px; background: #22304A; padding: 7px; box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .9); }
-  .dev-c .pho .scr { height: 100%; border-radius: 12px; background: linear-gradient(180deg, #0E3A52, #12233B); display: grid; align-content: end; gap: 7px; padding: 10px 8px; }
-  .dev-c .pho b { height: 14px; border-radius: 7px; background: rgba(155, 232, 255, .35); opacity: 0; animation: msg3 4.2s ease infinite; }
-  .dev-c .pho .m2 { width: 78%; justify-self: end; background: var(--cyan); animation-delay: .7s; } .dev-c .pho .m3 { width: 62%; animation-delay: 1.4s; }
-  @keyframes msg3 { 0%, 8% { opacity: 0; transform: translateY(6px); } 18%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   /* ---------- 3 · ficha del cliente ---------- */
   .ficha { margin-top: 64px; border-radius: 18px; background: rgba(19, 28, 46, .94); border: 1.5px solid var(--cyan); overflow: hidden;
     box-shadow: 0 0 0 6px rgba(63, 208, 255, .07), 0 40px 80px -40px rgba(0, 0, 0, .9); }
@@ -203,6 +173,7 @@
   /* ---------- 4 · fases (en cadena) ---------- */
   .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 96px; }
   body[data-device="mobile"] .phases { grid-template-columns: 1fr; gap: 60px; margin-top: 80px; }
+  .phase[data-rv] { transition: opacity .4s var(--ease), transform .45s var(--ease), border-color .35s, box-shadow .35s, background .35s; }
   .phase { position: relative; text-align: center; border: 1.5px solid var(--mid-line); background: rgba(19, 28, 46, .94); border-radius: 16px; padding: 50px 16px 20px;
     transition: transform .35s var(--ease), border-color .35s, box-shadow .35s, background .35s; }
   .phase .p-ico { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
@@ -241,7 +212,7 @@
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
-<body data-device="desktop" data-crm="b">
+<body data-device="desktop" data-crm="a">
 <div class="stage" id="stage">
 <div class="dwrap" id="wrap">
   <main class="diagram" id="diagram" aria-label="Del primer clic a la llamada: cómo trabaja el CRM">
@@ -259,34 +230,26 @@
     <section class="crm" id="crm" data-rv data-k="crm" aria-label="El CRM">
       <!-- a · línea: ordenador y móvil dibujados con trazo fino -->
       <div class="crm-alt crm-a" id="crmA">
-        <svg class="dev-a" viewBox="0 0 300 180" aria-hidden="true">
-          <rect x="34" y="14" width="196" height="122" rx="10" class="l"/>
-          <path d="M16 150h232l-14-14H30z" class="l"/>
-          <path class="chart" d="M52 112 L84 94 L108 102 L140 70 L166 80 L206 44"/>
-          <circle class="cdot" cx="206" cy="44" r="4"/>
-          <path d="M52 126h60" class="l s"/>
-          <rect x="222" y="56" width="62" height="114" rx="12" class="l fillm"/>
-          <path d="M246 65h14" class="l s"/>
-          <rect class="bub b1" x="231" y="82" width="34" height="12" rx="6"/>
-          <rect class="bub b2" x="241" y="100" width="34" height="12" rx="6"/>
-          <rect class="bub b3" x="231" y="118" width="26" height="12" rx="6"/>
+        <svg class="dev-a" id="devA" viewBox="0 0 300 186" aria-hidden="true">
+          <rect x="34" y="12" width="196" height="126" rx="11" class="l"/>
+          <rect x="43" y="21" width="178" height="106" rx="5" class="l t"/>
+          <circle cx="132" cy="16.5" r="1.6" class="dotf"/>
+          <path d="M14 152h236l-16-14H30z" class="l"/>
+          <path d="M14 152v3.5a4 4 0 0 0 4 4h228a4 4 0 0 0 4-4V152" class="l"/>
+          <path d="M112 152l3 3.5h34l3-3.5" class="l t"/>
+          <path d="M42 142.5h180M46 146.5h172" class="l k"/>
+          <path class="chart" d="M56 108 L86 92 L108 99 L138 70 L162 79 L198 46"/>
+          <circle class="cdot" cx="198" cy="46" r="4"/>
+          <path d="M56 117h56M56 122h34" class="l s"/>
+          <rect x="222" y="54" width="64" height="122" rx="13" class="l fillm"/>
+          <rect x="228" y="62" width="52" height="106" rx="8" class="l t"/>
+          <path d="M248 66.5h12" class="l s"/>
+          <path d="M286.5 78v14" class="l"/>
+          <rect class="bub b1" x="234" y="86" width="32" height="11" rx="5.5"/>
+          <rect class="bub b2" x="242" y="103" width="32" height="11" rx="5.5"/>
+          <rect class="bub b3" x="234" y="120" width="25" height="11" rx="5.5"/>
+          <path d="M246 160h20" class="l s"/>
         </svg>
-        <span class="crm-word"><em>CRM</em></span>
-      </div>
-      <!-- b · cristal: ventana y móvil translúcidos, con su contenido moviéndose -->
-      <div class="crm-alt crm-b" id="crmB">
-        <div class="dev-b" aria-hidden="true">
-          <div class="lap"><div class="bar"><i></i><i></i><i></i></div><div class="cols"><span style="--w:70%"></span><span style="--w:45%"></span><span style="--w:85%"></span><span style="--w:55%"></span></div></div>
-          <div class="pho"><i class="notch"></i><span class="ping"></span><b></b><b></b><b></b></div>
-        </div>
-        <span class="crm-word"><em>CRM</em></span>
-      </div>
-      <!-- c · duotono: formas llenas, gráfico que crece y mensajes que llegan -->
-      <div class="crm-alt crm-c" id="crmC">
-        <div class="dev-c" aria-hidden="true">
-          <div class="lap"><div class="scr"><span style="--h:40%"></span><span style="--h:65%"></span><span style="--h:50%"></span><span style="--h:85%"></span><span style="--h:70%"></span></div><div class="base"></div></div>
-          <div class="pho"><div class="scr"><b class="m1"></b><b class="m2"></b><b class="m3"></b></div></div>
-        </div>
         <span class="crm-word"><em>CRM</em></span>
       </div>
     </section>
@@ -361,7 +324,6 @@
   var STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (STILL) D.documentElement.classList.add('still');
   var $ = function (id) { return D.getElementById(id); };
-  var qc = (location.search.match(/[?&]crm=([abc])\b/) || [])[1]; if (qc) D.body.dataset.crm = qc;
 
   /* ---------- iconos de línea (mismo trazo que la web) ---------- */
   function ic(p, fill) { return '<svg viewBox="0 0 24 24" fill="' + (fill ? 'currentColor' : 'none') + '" stroke="' + (fill ? 'none' : 'currentColor') + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; }
@@ -427,23 +389,28 @@
     place(); makeRoute();
   }
   function place() {
-    nodes.forEach(function (n) { var p = polar(n.r + Math.sin(T * n.sp + n.ph) * 4, n.a + ROT * .6); n.x = p.x; n.y = p.y; });
+    nodes.forEach(function (n) { var p = polar(n.r + Math.sin(T * n.sp + n.ph) * 4, n.a + ROT); n.x = p.x; n.y = p.y; });
     CH.forEach(function (c, k) { var p = polar(c.r, c.a + ROT); c.x = p.x; c.y = p.y; chanEls[k].style.left = p.x + 'px'; chanEls[k].style.top = p.y + 'px'; });
   }
-  function makeRoute() {                                   // camino directo del canal al centro: uno o dos quiebres, cerca de la recta
-    if (!nodes.length) return; var c = CH[st.ch], C = conv(), used = [], pts = [{ ref: c }];
-    [.42, .74].forEach(function (k) {
-      var tx = c.x + (C.x - c.x) * k, ty = c.y + (C.y - c.y) * k, best = null, bd = 1e9;
-      nodes.forEach(function (n) { if (used.indexOf(n) >= 0) return; var d = Math.hypot(n.x - tx, n.y - ty); if (d < bd) { bd = d; best = n; } });
-      if (best && bd < 46) { used.push(best); pts.push({ ref: best }); }
-    });
-    pts.push({ ref: 'C' }); route = pts; routeA = 0;
+  function endPt(c) {                                       // punto del borde del botón donde entra el camino (arriba o por un lado, nunca por debajo)
+    var C = conv(), b = $('leadBtn'), hw = b.offsetWidth / 2, hh = b.offsetHeight / 2;
+    if (c.y < C.y - hh) return { x: C.x + Math.max(-hw + 22, Math.min(hw - 22, (c.x - C.x) * .45)), y: C.y - hh };
+    return { x: c.x < C.x ? C.x - hw : C.x + hw, y: C.y };
   }
-  function P(r) { if (r === 'C') return conv(); return { x: r.x, y: r.y }; }
+  function makeRoute() {                                   // camino directo: uno o dos quiebres cerca de la recta, sin azar (estable al girar)
+    if (!nodes.length) return; var c = CH[st.ch], E = endPt(c), used = [], pts = [{ ref: c }];
+    [.4, .72].forEach(function (k) {
+      var tx = c.x + (E.x - c.x) * k, ty = c.y + (E.y - c.y) * k, best = null, bd = 1e9;
+      nodes.forEach(function (n) { if (used.indexOf(n) >= 0) return; var d = Math.hypot(n.x - tx, n.y - ty); if (d < bd) { bd = d; best = n; } });
+      if (best && bd < 40) { used.push(best); pts.push({ ref: best }); }
+    });
+    pts.push({ ref: 'C' }); route = pts;
+  }
+  function P(r) { if (r === 'C') return endPt(CH[st.ch]); return { x: r.x, y: r.y }; }
   function drawWeb(dt) {
     if (!WW) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, WW, WH);
     if (!STILL) ROT += dt * .21;                            // una vuelta cada ~30 s
-    place();
+    place(); makeRoute();
     var C = conv(), i, j, a, b, d;
     nodes.forEach(function (n) { n.fire = Math.max(0, n.fire - dt * 1.4); });
     // anillo del círculo
@@ -465,6 +432,7 @@
       if (n.fire > .02) { var g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 14); g.addColorStop(0, 'rgba(63,208,255,' + (.6 * n.fire).toFixed(3) + ')'); g.addColorStop(1, 'rgba(63,208,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, 14, 0, 6.3); ctx.fill(); }
       ctx.fillStyle = onR ? '#3FD0FF' : 'rgba(110,210,250,' + (.35 + .35 * n.z).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(n.x, n.y, onR ? 3.2 : 1.2 + 1.2 * n.z, 0, 6.3); ctx.fill();
     });
+    var Ep = pts[pts.length - 1]; ctx.fillStyle = '#3FD0FF'; ctx.beginPath(); ctx.arc(Ep.x, Ep.y, 3.5 * routeA, 0, 6.3); ctx.fill();
     // una luz recorre el camino hasta «Nuevo lead» (y sigue por la línea de abajo)
     if (!STILL && (!pulses.length || pulses[pulses.length - 1].t > .9)) pulses.push({ t: 0 });
     var L = [], tot = 0; for (i = 1; i < pts.length; i++) { var l = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); L.push(l); tot += l; }
@@ -489,7 +457,7 @@
     chanEls.forEach(function (el, k) { el.classList.toggle('on', k === i); el.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
     $('originIcon').innerHTML = I[c.id]; $('originLabel').textContent = c.label; $('originDetail').textContent = c.detail;
     var o = $('originBox'); o.classList.remove('swap'); void o.offsetWidth; o.classList.add('swap');
-    if (WW) makeRoute(); if (manual) cycle();
+    if (WW) { makeRoute(); routeA = 0; } if (manual) cycle();
   }
   function cycle() { clearInterval(st.timer); if (STILL) return; st.timer = setInterval(function () { setChannel((st.ch + 1) % CH.length, false); }, 4200); }
   $('leadBtn').addEventListener('click', function () { setChannel((st.ch + 1) % CH.length, true); });
@@ -575,12 +543,12 @@
     var dg = $('diagram'), svg = $('flow'); var dr = dg.getBoundingClientRect(), s = dg.offsetWidth ? dr.width / dg.offsetWidth : 1;
     svg.setAttribute('viewBox', '0 0 ' + dg.offsetWidth + ' ' + dg.offsetHeight);
     var list = [], C = conv(), wb = rel(web, dr, s), crm = rel($('crm'), dr, s), fi = rel($('ficha'), dr, s);
-    var crmTop = rel($('crm').querySelector('.crm-alt:not([style*="none"])') || $('crm'), dr, s);
-    var visible = Array.prototype.filter.call($('crm').children, function (e) { return getComputedStyle(e).display !== 'none'; })[0];
-    if (visible) crmTop = rel(visible, dr, s);
+    var sv = rel($('devA'), dr, s), sw = sv.r - sv.l, sh = sv.b - sv.t, word = rel($('crm').querySelector('.crm-word'), dr, s);
+    var scrX = sv.l + sw * 132 / 300, scrTop = sv.t + sh * 12 / 186, kbBot = sv.t + sh * 159.5 / 186;
     var lb = rel($('leadBtn'), dr, s);
-    list.push({ k: 'crm', d: vEl(lb.cx, lb.b, crmTop.cx, crmTop.t) });
-    list.push({ k: 'ficha', d: vEl(crm.cx, crm.b, fi.cx, fi.t) });
+    list.push({ k: 'crm', d: vEl(lb.cx, lb.b, scrX, scrTop) });
+    list.push({ k: 'crm', d: vEl(scrX, kbBot, word.cx, word.t + 4) });
+    list.push({ k: 'ficha', d: vEl(word.cx, word.b, fi.cx, fi.t) });
     var cards = Array.prototype.slice.call(D.querySelectorAll('.phase'));
     var mob = D.body.dataset.device === 'mobile';
     cards.forEach(function (c, i) {
@@ -627,7 +595,7 @@
   W.addEventListener('message', function (e) { if (e.origin === location.origin && e.data && e.data.ecView) { view = e.data.ecView; check(); } });
   if (!inFrame) W.addEventListener('scroll', function () { view = { top: -W.scrollY, vh: W.innerHeight }; check(); }, { passive: true });
   function seen(el) { var r = el.getBoundingClientRect(), y = (inFrame ? view.top + r.top : r.top); return y < view.vh * .84; }
-  function reveal(el) { if (el.classList.contains('in')) return; el.classList.add('in'); shown[el.dataset.k] = true; }
+  function reveal(el) { if (el.classList.contains('in')) return; el.classList.add('in'); shown[el.dataset.k] = true; setTimeout(draw, 950); setTimeout(draw, 1600); }
   function check() {
     ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el && (STILL || seen(el))) reveal(el); });
     if (shown.ficha && !convoStarted) { convoStarted = true; renderPanel(); conversation(); }
@@ -637,8 +605,8 @@
   async function sequence() {                               // las fases aparecen una tras otra: la línea llega, la tarjeta «salta» y se suelta
     var cards = D.querySelectorAll('.phase');
     for (var i = 0; i < cards.length; i++) {
-      shown['ph' + (i + 1)] = true; applyShown(); await wait(i ? 650 : 450);
-      reveal(cards[i]); cards[i].classList.add('jump'); await wait(800); cards[i].classList.remove('jump'); await wait(150);
+      shown['ph' + (i + 1)] = true; applyShown(); await wait(i ? 325 : 225);
+      reveal(cards[i]); cards[i].classList.add('jump'); await wait(400); cards[i].classList.remove('jump'); await wait(75);
     }
     selectPhase(4);
   }
