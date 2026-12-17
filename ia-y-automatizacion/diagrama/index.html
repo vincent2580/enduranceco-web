@@ -191,7 +191,7 @@
   .next { display: grid; gap: 18px; margin-top: 30px; }
   .next.single { grid-template-columns: minmax(0, 320px); justify-content: center; }
   .next.wide { grid-template-columns: 1fr; gap: 0; align-content: start; }
-  #next { min-height: 470px; } body[data-device="mobile"] #next { min-height: 1100px; }   /* el hueco queda reservado: la página no salta al cambiar de ficha */
+  #next { min-height: 800px; } body[data-device="mobile"] #next { min-height: 1750px; }   /* el hueco queda reservado: la página no salta al cambiar de ficha */
   .next.quad { grid-template-columns: repeat(4, 1fr); }
   body[data-device="mobile"] .next.quad { grid-template-columns: 1fr; }
   .ncard { position: relative; margin-top: 48px; text-align: center; border: 1.5px dashed var(--mid-line); border-radius: 16px; padding: 38px 16px 18px; background: rgba(11, 18, 32, .5);
@@ -231,6 +231,24 @@
   .ndetail .caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: var(--cyan); animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   .nbranches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .ncard.obj { text-align: left; padding: 30px 14px 16px; border-style: solid; border-color: rgba(255, 255, 255, .08); background: #1C222D; display: flex; flex-direction: column; gap: 12px; }
+  .ncard.obj .o-k { margin: 0; color: var(--cyan); }
+  .ncard.obj .o-head { display: flex; align-items: center; gap: 10px; margin: 0; }
+  .ncard.obj .o-ico { margin: 0; display: grid; }
+  .o-ico { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--cyan); color: var(--cyan); background: rgba(63, 208, 255, .08); }
+  .o-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .wa { position: relative; align-self: flex-start; max-width: 100%; background: #262D3A; border-radius: 4px 14px 14px 14px; padding: 10px 12px 8px; font-size: 14px; line-height: 1.45; color: #E6ECF4; }
+  .wa::before { content: ""; position: absolute; left: -7px; top: 0; border-top: 9px solid #262D3A; border-left: 8px solid transparent; }
+  .wa small { display: block; text-align: right; margin-top: 4px; font: 500 10px/1 var(--mono); color: var(--mid-muted); letter-spacing: .06em; }
+  .nloop { position: relative; margin: 52px auto 0; max-width: 620px; text-align: left; border: 1.5px solid var(--ai); border-radius: 16px; padding: 26px 28px 24px; background: rgba(19, 28, 46, .94);
+    box-shadow: 0 0 0 4px rgba(142, 120, 240, .12), 0 26px 50px -30px rgba(142, 120, 240, .6); opacity: 0; transition: opacity .45s; }
+  .nloop.show { opacity: 1; }
+  .nloop .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--ai); }
+  .nloop .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--ai); }
+  .nloop .nd-eye { display: block; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ai); margin-bottom: 10px; }
+  .nloop .nd-ai { top: 26px; right: 28px; }
+  .nloop h4 { font: 800 20px/1.15 var(--display); letter-spacing: -.015em; margin-bottom: 8px; } .nloop p { color: #C9D3E2; font-size: 15px; line-height: 1.55; }
+  body[data-device="mobile"] .nloop { padding: 24px 20px 22px; } body[data-device="mobile"] .nloop .nd-ai { right: 20px; top: 24px; }
   body[data-device="mobile"] .nbranches { grid-template-columns: 1fr; }
   body[data-device="mobile"] .ndetail { padding: 26px 20px 22px; } body[data-device="mobile"] .ndetail h4 { font-size: 20px; }
   .ncard h4 { font: 800 17px/1.2 var(--display); } .ncard span { display: inline-block; margin-top: 8px; font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mid-muted); }
@@ -602,7 +620,7 @@
     D.querySelectorAll('.phase').forEach(function (c) { var on = +c.dataset.phase === n; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     renderPanel();
     var nd = ensureDetail(), inn = nd.querySelector('.nd-in'), br = D.querySelector('.nbranches');
-    clearTimeout(typeTimer); if (br) br.remove(); shown.nbr = false;
+    clearTimeout(typeTimer); if (br) br.remove(); if ($('nloop')) $('nloop').remove(); shown.nbr = false; shown.nlp = false;
     inn.classList.add('out');                                      // se va el texto; la ficha, el punto y las líneas se quedan
     var isNew = true; reached[n] = true; shown['nx' + n] = false; draw();
     return wait(fresh ? 30 : 170).then(function () {
@@ -619,10 +637,20 @@
       return new Promise(function (res) { typeIt(nd.querySelector('.nd-txt'), p.nx, res); });
     }).then(function () {
       if (tok !== selTok || p.branches !== 4) return;
-      var nx = $('next'); nx.insertAdjacentHTML('beforeend', '<div class="nbranches">' + [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + i + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join('') + '</div>');
+      var OBJ = ['No me cuadra el precio, buscaba algo más económico.', 'No es lo que buscaba, necesito otras condiciones.', 'Ahora no puedo, mejor más adelante.', 'Necesitamos un paquete completo, no solo una parte.'];
+      var OIC = [                                            // precio (€), otras condiciones (ajustes), más adelante (reloj), paquete completo (flechas hacia arriba)
+        '<svg viewBox="0 0 24 24"><path d="M17.5 6.2A7 7 0 1 0 17.5 17.8"/><path d="M4.5 10h9M4.5 14h9"/></svg>',
+        '<svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+        '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.8 2M9.5 2.5h5"/></svg>',
+        '<svg viewBox="0 0 24 24"><path d="M7 11l5-5 5 5M7 18l5-5 5 5"/></svg>'];
+      var nx = $('next'); nx.insertAdjacentHTML('beforeend', '<div class="nbranches">' + OBJ.map(function (o, i) { return '<article class="ncard obj" style="--i:' + i + '"><span class="dotb"></span><span class="o-head"><span class="o-ico">' + OIC[i] + '</span><span class="o-k">Objeción 0' + (i + 1) + '</span></span><p class="wa">' + o + '<small>ahora</small></p></article>'; }).join('') + '</div>' +
+        '<article class="nloop" id="nloop"><span class="dotb"></span><span class="nd-ai" aria-label="Lo hace la IA"><svg class="aimorph" viewBox="-11 -11 22 22" aria-hidden="true"><path></path></svg>IA</span>' +
+        '<span class="nd-eye">Si no cierra</span><h4>Vuelve al proceso</h4><p>La objeción queda registrada en su ficha y se activa un embudo automatizado para resolverla. Cuando el cliente está listo, la conversación se retoma.</p></article>');
       nx.style.minHeight = Math.max(parseFloat(nx.style.minHeight) || 0, nx.offsetHeight) + 'px';
       draw(); shown.nbr = true; applyShown();
-      return wait(STILL ? 0 : 450).then(function () { var b2 = D.querySelector('.nbranches'); if (b2) b2.classList.add('show'); draw(); });
+      return wait(STILL ? 0 : 450).then(function () { var b2 = D.querySelector('.nbranches'); if (b2) b2.classList.add('show'); draw(); return wait(STILL ? 0 : 900); })
+        .then(function () { if (tok !== selTok) return; shown.nlp = true; applyShown(); return wait(STILL ? 0 : 450); })
+        .then(function () { var l = $('nloop'); if (l && tok === selTok) l.classList.add('show'); });
     });
   }
 
@@ -704,6 +732,8 @@
         list.push({ k: 'nx' + n, ai: !PH[n - 1].hum, d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.cy) });
       });
       Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var t = rel(n.querySelector('.dotb'), dr, s); list.push({ k: 'nbr', d: vEl(nd.cx, nd.b, t.cx, t.t) }); });
+      var lp = $('nloop');
+      if (lp) { var lt = rel(lp.querySelector('.dotb'), dr, s); Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var c = rel(n, dr, s); list.push({ k: 'nlp', ai: true, d: vEl(c.cx, c.b, lt.cx, lt.cy) }); }); }
     }
     if (paths.length) {                                      // las líneas que siguen no se vuelven a crear (no parpadean); las nuevas se dibujan y las que sobran se apagan
       var NS = 'http://www.w3.org/2000/svg', byKey = {}, cnt = {}, next = [];
@@ -723,7 +753,7 @@
         r.setAttribute('class', 'f-rail' + (p.ai ? ' ai' : '')); e.setAttribute('class', 'f-dash' + (p.ai ? ' ai' : ''));
         r.setAttribute('d', p.d); e.setAttribute('d', p.d); $('rails').appendChild(r); $('dashes').appendChild(e);
         var L0 = 0; try { L0 = r.getTotalLength(); } catch (x) {}
-        r.style.strokeDasharray = L0; r.style.strokeDashoffset = L0; if (/^(nx|nbr)/.test(p.k)) r.style.transition = 'stroke-dashoffset .42s var(--ease)';
+        r.style.strokeDasharray = L0; r.style.strokeDashoffset = L0; if (/^(nx|nbr|nlp)/.test(p.k)) r.style.transition = 'stroke-dashoffset .42s var(--ease)';
         next.push({ k: p.k, key: key, i: i, el: e, len: L0, drawn: false, rail: r });
       });
       Object.keys(byKey).forEach(function (k) { var it = byKey[k]; [it.rail, it.el].forEach(function (n) { n.style.transition = 'opacity .25s'; n.style.opacity = 0; setTimeout(function () { n.remove(); }, 300); }); });
@@ -736,7 +766,7 @@
     list.forEach(function (p, i) {
       var r = rails[i], L = 0; try { L = r.getTotalLength(); } catch (e) {}
       cnt0[p.k] = (cnt0[p.k] || 0) + 1; var item = { k: p.k, key: p.k + '#' + cnt0[p.k], i: i, el: dashes[i], len: L, drawn: !!old[p.k + i] };
-      r.style.strokeDasharray = L; r.style.strokeDashoffset = item.drawn ? 0 : L; if (/^(nx|nbr)/.test(p.k)) r.style.transition = 'stroke-dashoffset .42s var(--ease)';
+      r.style.strokeDasharray = L; r.style.strokeDashoffset = item.drawn ? 0 : L; if (/^(nx|nbr|nlp)/.test(p.k)) r.style.transition = 'stroke-dashoffset .42s var(--ease)';
       if (item.drawn) dashes[i].classList.add('on');
       item.rail = r; paths.push(item);
     });
@@ -771,6 +801,7 @@
     for (var i = 0; i < cards.length; i++) {
       if (userPick) return;
       shown['ph' + (i + 1)] = true; applyShown(); await wait(i ? 260 : 160);
+      if (userPick) return;
       reveal(cards[i]); cards[i].classList.add('jump');
       var done = selectPhase(i + 1);                         // la fase, su línea y la ficha a la vez
       await wait(380); cards[i].classList.remove('jump');
