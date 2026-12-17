@@ -520,6 +520,7 @@
 
   html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body.rush .phase, body.rush .ndetail, body.rush .nd-in, body.rush .ncard, body.rush .nbranches, body.rush .nloop, body.rush .nclose, body.rush .mdet, body.rush [data-k], body.rush path { transition-duration: .15s !important; transition-delay: 0s !important; animation-delay: 0s !important; }
 </style>
 </head>
 <body data-device="desktop" data-crm="a">
@@ -951,6 +952,14 @@
   /* ---------- chat + timeline ---------- */
   var chat = $('chat'), tl = $('timeline'), paused = false;
   function wait(ms) { return new Promise(function (r) { setTimeout(r, STILL ? 0 : ms); }); }
+  /* si se baja muy rápido hasta el final del diagrama, la secuencia de fases se completa de golpe (sin huecos vacíos) */
+  var RUSH = false, seqDone = false, pend = [];
+  function qwait(ms) { return new Promise(function (r) { if (STILL || RUSH || !ms) return r(); var o = { r: r }; o.t = setTimeout(function () { var k = pend.indexOf(o); if (k > -1) pend.splice(k, 1); r(); }, ms); pend.push(o); }); }
+  function rush() {
+    if (RUSH || seqDone || STILL) return; RUSH = true; D.body.classList.add('rush');
+    pend.splice(0).forEach(function (o) { clearTimeout(o.t); o.r(); });
+    setTimeout(function () { D.body.classList.remove('rush'); draw(); }, 1400);
+  }
   function scroll() { requestAnimationFrame(function () { chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }); }); }
   function msg(kind, who, text) {
     var w = D.createElement('div'); w.className = 'msg ' + (kind === 'in' ? 'in' : 'out ' + kind);
@@ -1171,7 +1180,7 @@
         (p.hum ? '' : '<article class="ndetail is-ai mdet" data-m="' + p.n + '"><span class="dotb"></span><span class="nd-ai" aria-label="Lo hace la IA"><svg class="aimorph" viewBox="-11 -11 22 22" aria-hidden="true"><path></path></svg>IA</span>' +
           '<div class="nd-in"><span class="nd-eye">Fase 0' + p.n + '</span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></div></article>');
     }).join('');
-    D.querySelectorAll('.phase').forEach(function (c) { c.addEventListener('click', function () { userPick = true; PH.forEach(function (q, k) { shown['ph' + (k + 1)] = true; }); D.querySelectorAll('.phase').forEach(reveal); applyShown(); if (D.body.dataset.device === 'mobile') [1, 2, 3].forEach(function (k) { mobDet(k, true); }); selectPhase(+c.dataset.phase); }); });
+    D.querySelectorAll('.phase').forEach(function (c) { c.addEventListener('click', function () { userPick = true; seqDone = true; RUSH = false; PH.forEach(function (q, k) { shown['ph' + (k + 1)] = true; }); D.querySelectorAll('.phase').forEach(reveal); applyShown(); if (D.body.dataset.device === 'mobile') [1, 2, 3].forEach(function (k) { mobDet(k, true); }); selectPhase(+c.dataset.phase); }); });
   }
   var selTok = 0, userPick = false, reached = {};
   function ensureDetail() {                                 // la ficha ancha se crea una vez y se queda
@@ -1186,10 +1195,10 @@
     var tx = m.querySelector('.nd-txt'), full = PH[n - 1].nx;
     if (m.classList.contains('show')) return Promise.resolve();
     m.classList.add('show'); shown['md' + n] = true; draw(); applyShown();
-    return wait(instant || STILL ? 0 : 430).then(function () {
+    return qwait(instant || STILL ? 0 : 430).then(function () {
       m.classList.add('linked');
-      if (instant || STILL) { tx.textContent = full; return; }
-      return new Promise(function (res) { var i = 0; (function step() { i = Math.min(full.length, i + 3); tx.textContent = full.slice(0, i); if (i < full.length) setTimeout(step, 15); else res(); })(); });
+      if (instant || STILL || RUSH) { tx.textContent = full; return; }
+      return new Promise(function (res) { var i = 0; (function step() { i = RUSH ? full.length : Math.min(full.length, i + 3); tx.textContent = full.slice(0, i); if (i < full.length) setTimeout(step, 15); else res(); })(); });
     });
   }
   function selectPhase(n) {
@@ -1205,14 +1214,14 @@
     clearTimeout(typeTimer); if (br) br.remove(); if ($('nloop')) $('nloop').remove(); if ($('nclose')) $('nclose').remove(); shown.nbr = false; shown.nlp = false; shown.ncl = false;
     inn.classList.add('out');                                      // se va el texto; la ficha, el punto y las líneas se quedan
     var isNew = true; reached[n] = true; shown['nx' + n] = false; draw();
-    return wait(fresh ? 30 : 170).then(function () {
+    return qwait(fresh ? 30 : 170).then(function () {
       if (tok !== selTok) return;
       nd.classList.toggle('is-ai', !p.hum);
       nd.querySelector('.nd-eye').textContent = 'Fase 0' + p.n + (p.hum ? ' · ' + p.tag : '');
       nd.querySelector('h4').textContent = p.nt; nd.querySelector('.nd-txt').textContent = '';
       if (!isNew) return;
       draw(); shown['nx' + n] = true; applyShown();                // la línea de esta fase baja hasta la ficha (solo la primera vez)
-      return wait(STILL ? 0 : 430);
+      return qwait(STILL ? 0 : 430);
     }).then(function () {
       if (tok !== selTok) return;
       nd.classList.add('linked'); inn.classList.remove('out');    // llega: aparece el punto que las une y se escribe
@@ -1241,10 +1250,10 @@
         '<div class="nclose" id="nclose">' + CL.end + '</div>');
       nx.style.minHeight = Math.max(parseFloat(nx.style.minHeight) || 0, nx.offsetHeight) + 'px';
       draw(); shown.nbr = true; applyShown();
-      return wait(STILL ? 0 : 450).then(function () { var b2 = D.querySelector('.nbranches'); if (b2) b2.classList.add('show'); draw(); return wait(STILL ? 0 : 900); })
-        .then(function () { if (tok !== selTok) return; shown.nlp = true; applyShown(); return wait(STILL ? 0 : 450); })
-        .then(function () { var l = $('nloop'); if (l && tok === selTok) l.classList.add('show'); return wait(STILL ? 0 : 700); })
-        .then(function () { if (tok !== selTok) return; shown.ncl = true; applyShown(); return wait(STILL ? 0 : 450); })
+      return qwait(STILL ? 0 : 450).then(function () { var b2 = D.querySelector('.nbranches'); if (b2) b2.classList.add('show'); draw(); return qwait(STILL ? 0 : 900); })
+        .then(function () { if (tok !== selTok) return; shown.nlp = true; applyShown(); return qwait(STILL ? 0 : 450); })
+        .then(function () { var l = $('nloop'); if (l && tok === selTok) l.classList.add('show'); return qwait(STILL ? 0 : 700); })
+        .then(function () { if (tok !== selTok) return; shown.ncl = true; applyShown(); return qwait(STILL ? 0 : 450); })
         .then(function () { var c = $('nclose'); if (c && tok === selTok) c.classList.add('show'); });
     });
   }
@@ -1280,8 +1289,8 @@
   })();
   var typeTimer = 0;                                         // el texto se va escribiendo, como si alguien lo redactara en ese momento
   function typeIt(el, txt, done) {
-    clearTimeout(typeTimer); if (STILL) { el.textContent = txt; if (done) done(); return; }
-    var i = 0; (function step() { i = Math.min(txt.length, i + 3); el.textContent = txt.slice(0, i); if (i < txt.length) typeTimer = setTimeout(step, 15); else if (done) done(); })();
+    clearTimeout(typeTimer); if (STILL || RUSH) { el.textContent = txt; if (done) done(); return; }
+    var i = 0; (function step() { i = RUSH ? txt.length : Math.min(txt.length, i + 3); el.textContent = txt.slice(0, i); if (i < txt.length) typeTimer = setTimeout(step, 15); else if (done) done(); })();
   }
   /* ---------- la línea: un solo camino, de etapa en etapa, que aparece al revelarse ---------- */
   var freshNext = false, shown = {}, paths = [], dot = $('fdot'), fT = 0;
@@ -1415,6 +1424,10 @@
     if (shown.ficha) $('fview').classList.add('in');
     if (shown.ficha && !convoStarted) { convoStarted = true; renderPanel(); conversation(); }
     if (shown.ficha && !morphT && D.body.dataset.device === 'mobile') morphT = setTimeout(morph, STILL ? 0 : 3800);
+    if (!seqDone && !RUSH) {                 // ¿ya se ve el final del diagrama y la secuencia no ha acabado? → todo de golpe
+      var nr = $('next').getBoundingClientRect(), yb = (inFrame ? view.top : 0) + nr.bottom, ym = (inFrame ? view.top : 0) + nr.top + nr.height * .5;
+      if (yb < view.vh * 1.04 || ym < view.vh * .5) { ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el) reveal(el); }); rush(); }
+    }
     var p1 = D.querySelector('.phase'); if (p1 && !seqStarted && (STILL || seen(p1))) { seqStarted = true; sequence(); }
     applyShown();
   }
@@ -1422,14 +1435,15 @@
     var cards = D.querySelectorAll('.phase');
     for (var i = 0; i < cards.length; i++) {
       if (userPick) return;
-      shown['ph' + (i + 1)] = true; applyShown(); await wait(i ? 260 : 160);
+      shown['ph' + (i + 1)] = true; applyShown(); await qwait(i ? 260 : 160);
       if (userPick) return;
       reveal(cards[i]); cards[i].classList.add('jump');
       var done = selectPhase(i + 1);                         // la fase, su línea y la ficha a la vez
-      await wait(380); cards[i].classList.remove('jump');
+      await qwait(380); cards[i].classList.remove('jump');
       await done; if (userPick) return;
-      if (i < cards.length - 1) await wait(STILL ? 0 : 1300);
+      if (i < cards.length - 1) await qwait(STILL ? 0 : 1300);
     }
+    seqDone = true; RUSH = false;
   }
 
   /* ---------- alto para el marco de la página de IA ---------- */
