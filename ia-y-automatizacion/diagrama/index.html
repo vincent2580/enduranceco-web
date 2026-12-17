@@ -379,17 +379,18 @@
   function buildWeb() {
     dpr = Math.min(W.devicePixelRatio || 1, 2); WW = web.clientWidth; WH = web.clientHeight; if (!WW) return;
     cv.width = WW * dpr; cv.height = WH * dpr; R = Math.min(WH / 2 - 40, 160);
-    var N = D.body.dataset.device === 'mobile' ? 60 : 78; nodes = [];
-    for (var i = 0; i < N; i++) {                          // reparto uniforme (girasol) dentro del círculo, sin tocar el botón del centro
-      var r = R * 1.02 * Math.sqrt((i + .5) / N) + rnd(-6, 6), a = i * 2.39996 + rnd(-.12, .12), x = Math.cos(a) * r, y = Math.sin(a) * r;
+    var N = D.body.dataset.device === 'mobile' ? 38 : 50; nodes = [];
+    for (var i = 0; i < N; i++) {                          // reparto inicial uniforme; luego cada punto se mueve libre dentro del contorno
+      var r = R * Math.sqrt((i + .5) / N) + rnd(-8, 8), a = i * 2.39996 + rnd(-.2, .2), x = Math.cos(a) * r, y = Math.sin(a) * r;
       if ((x * x) / (112 * 112) + (y * y) / (44 * 44) <= 1) continue;
-      nodes.push({ r: r, a: a, ph: rnd(0, 6.3), sp: rnd(.4, .9), z: rnd(.6, 1), fire: 0 });
+      nodes.push({ lx: x, ly: y, vx: rnd(-14, 14), vy: rnd(-14, 14), z: rnd(.6, 1), fire: 0 });
     }
     CH.forEach(function (c, i) { c.r = R; c.a = -Math.PI / 2 + i * 2 * Math.PI / CH.length; });
     place(); makeRoute();
   }
   function place() {
-    nodes.forEach(function (n) { var p = polar(n.r + Math.sin(T * n.sp + n.ph) * 4, n.a + ROT); n.x = p.x; n.y = p.y; });
+    var C0 = conv(), cr = Math.cos(ROT), sr = Math.sin(ROT);
+    nodes.forEach(function (n) { n.x = C0.x + n.lx * cr - n.ly * sr; n.y = C0.y + n.lx * sr + n.ly * cr; });
     CH.forEach(function (c, k) { var p = polar(c.r, c.a + ROT); c.x = p.x; c.y = p.y; chanEls[k].style.left = p.x + 'px'; chanEls[k].style.top = p.y + 'px'; });
   }
   function endPt(c) {                                       // punto del borde del botón donde entra el camino (arriba o por un lado, nunca por debajo)
@@ -410,16 +411,27 @@
   function drawWeb(dt) {
     if (!WW) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, WW, WH);
     if (!STILL) ROT += dt * .21;                            // una vuelta cada ~30 s
+    if (!STILL) nodes.forEach(function (n) {                 // cada punto fluctúa; el borde lo marcan los puntos, no un círculo exacto
+      n.vx = Math.max(-22, Math.min(22, n.vx + rnd(-40, 40) * dt)); n.vy = Math.max(-22, Math.min(22, n.vy + rnd(-40, 40) * dt));
+      n.lx += n.vx * dt; n.ly += n.vy * dt;
+      var a = Math.atan2(n.ly, n.lx), r = Math.hypot(n.lx, n.ly), lim = R * (.92 + .1 * Math.sin(3 * a + T * .35) + .05 * Math.sin(5 * a - T * .5));
+      if (r > lim) { n.lx -= Math.cos(a) * (r - lim) * .2; n.ly -= Math.sin(a) * (r - lim) * .2; n.vx -= Math.cos(a) * 8; n.vy -= Math.sin(a) * 8; }
+      var e = (n.lx * n.lx) / (118 * 118) + (n.ly * n.ly) / (48 * 48);
+      if (e < 1) { n.vx += n.lx * .8 * dt * 20 / 118; n.vy += (n.ly >= 0 ? 1 : -1) * 30 * dt; n.ly += (n.ly >= 0 ? 1 : -1) * 1.2; }
+    });
+    if (!STILL) for (var ii = 0; ii < nodes.length; ii++) for (var jj = ii + 1; jj < nodes.length; jj++) {   // se separan un poco: la red no se amontona
+      var na = nodes[ii], nb = nodes[jj], dx = na.lx - nb.lx, dy = na.ly - nb.ly, dd = dx * dx + dy * dy;
+      if (dd < 1600 && dd > .01) { var k = (40 - Math.sqrt(dd)) * dt * 1.5 / Math.sqrt(dd); na.lx += dx * k; na.ly += dy * k; nb.lx -= dx * k; nb.ly -= dy * k; }
+    }
     place(); makeRoute();
     var C = conv(), i, j, a, b, d;
     nodes.forEach(function (n) { n.fire = Math.max(0, n.fire - dt * 1.4); });
     // anillo del círculo
-    ctx.strokeStyle = 'rgba(63,208,255,.18)'; ctx.setLineDash([3, 6]); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(C.x, C.y, R, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
     ctx.lineWidth = 1;
     var all = nodes.concat(CH);
     for (i = 0; i < all.length; i++) for (j = i + 1; j < all.length; j++) {
-      a = all[i]; b = all[j]; d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 78) continue;
-      ctx.strokeStyle = 'rgba(80,190,240,' + ((1 - d / 78) * .28).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      a = all[i]; b = all[j]; d = Math.hypot(a.x - b.x, a.y - b.y); if (d > 92) continue;
+      ctx.strokeStyle = 'rgba(80,190,240,' + ((1 - d / 92) * .34).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
     // el camino activo: la misma línea discontinua y en movimiento que recorre el diagrama
     routeA = Math.min(1, routeA + dt * 2);
