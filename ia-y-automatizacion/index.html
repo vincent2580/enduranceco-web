@@ -63,16 +63,17 @@
   .ia-flow > section > canvas.net-bg, .ia-flow #como-funciona > .net-bg { display: none; }   /* «De la primera señal…» usa el mismo fondo que lo de arriba */
   .ia-flow > canvas { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; }
   /* versión con «De la primera señal…» en blanco (?fondo=blanco): mismo dibujo, sincronizado, en azul sobre claro */
-  .ia-flow > #como-funciona.cf-light { background: #F4F7FB; color: var(--ink); }
+  /* franja «De la primera señal…»: el blanco azulado, un 60 % más oscuro (#686E78); textos en blanco para que contraste */
+  .ia-flow > #como-funciona.cf-light { background: #686E78; color: #fff; }
   .cf-light > .cf-light-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
   .cf-light > .wrap { position: relative; z-index: 1; }
-  .cf-light .h2 { color: var(--ink); } .cf-light .lead { color: var(--muted); }
-  .cf-light .cfx-ic { background: #fff; border-color: #CFD9E6; color: var(--data); box-shadow: 0 8px 20px -12px rgba(11, 18, 32, .35); }
-  .cf-light .cfx-s:hover .cfx-ic, .cf-light .cfx-s.on .cfx-ic { background: var(--mid); border-color: var(--mid); color: var(--cyan); }
-  .cf-light .cfx-h h3 { color: var(--ink); } .cf-light .cfx[data-v] .cfx-s.on h3 { color: var(--data); } .cf-light .cfx-n { color: var(--muted); }
-  .cf-light .cfx-steps::before { border-color: rgba(0, 114, 163, .35) !important; }
-  .cf-light .cfx-detail p { color: #2E3A4D; } .cf-light .cfx-detail .cfx-w { color: var(--muted); } .cf-light .cfx-w b { color: var(--ink); }
-  .cf-light .cfx-res { background: #fff; border-color: rgba(0, 114, 163, .45); box-shadow: 0 24px 50px -30px rgba(11, 18, 32, .45); }
+  .cf-light .h2 { color: #fff; } .cf-light .lead { color: #E6ECF4; }
+  .cf-light .cfx-ic { background: #545B66; border-color: rgba(255, 255, 255, .28); color: #9BE8FF; box-shadow: 0 10px 22px -12px rgba(11, 18, 32, .6); }
+  .cf-light .cfx-s:hover .cfx-ic, .cf-light .cfx-s.on .cfx-ic { background: var(--cyan); border-color: var(--cyan); color: var(--mid); }
+  .cf-light .cfx-h h3 { color: #fff; } .cf-light .cfx[data-v] .cfx-s.on h3 { color: #9BE8FF; } .cf-light .cfx-n { color: #D5DCE6; }
+  .cf-light .cfx-steps::before { border-color: rgba(155, 232, 255, .55) !important; }
+  .cf-light .cfx-detail p { color: #fff; } .cf-light .cfx-detail .cfx-w { color: #E6ECF4; } .cf-light .cfx-w b { color: #fff; }
+  .cf-light .cfx-res { background: #fff; border-color: rgba(63, 208, 255, .6); box-shadow: 0 24px 50px -28px rgba(11, 18, 32, .7); }
   .cf-light .cfx-res-ic { background: var(--mid); } .cf-light .cfx-res-h { color: var(--ink); }
   .cf-light .cfx-chips li { color: var(--data); background: rgba(0, 114, 163, .08); } .cf-light .cfx-cta small { color: var(--muted); }
   .ia-dev { display: block; width: 100%; max-width: 600px; margin: 0 auto; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
@@ -105,7 +106,7 @@
       if (lc) {                                              // franja blanca: la misma ola, a la vez, en azul oscuro
         var lw = ls.clientWidth, lh = ls.clientHeight; if (lc.width !== Math.round(lw * dpr) || lc.height !== Math.round(lh * dpr)) { lc.width = Math.round(lw * dpr); lc.height = Math.round(lh * dpr); }
         var lr = ls.getBoundingClientRect(); if (lr.bottom < 0 || lr.top > W.innerHeight) return;
-        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, lw, lh); grid(lx, lw, lh, ls.offsetTop, T, '0,92,135', .88);   // puntos un 60 % más marcados
+        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, lw, lh); grid(lx, lw, lh, ls.offsetTop, T, '175,228,250', .62);   // la misma ola, en cian claro sobre el gris azulado
       }
     }
     size(); W.addEventListener('resize', size);
