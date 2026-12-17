@@ -115,11 +115,15 @@
   <iframe class="diagram-frame" src="/ia-y-automatizacion/diagrama/" title="Diagrama de flujo interactivo del CRM" loading="eager" style="display:block;width:100%;height:2600px;border:0"></iframe>
 </section>
 <script>
-  /* el diagrama avisa de su alto y el marco se ajusta (sin barra de desplazamiento propia) */
-  window.addEventListener('message', function (e) {
-    var f = document.querySelector('.diagram-frame');
-    if (f && e.source === f.contentWindow && e.data && e.data.ecDiagramH) f.style.height = Math.ceil(e.data.ecDiagramH) + 'px';
-  });
+  /* el diagrama avisa de su alto (el marco se ajusta) y recibe la posición en pantalla para irse revelando al bajar */
+  (function () {
+    var f = document.querySelector('.diagram-frame'); if (!f) return;
+    function send() { var r = f.getBoundingClientRect(); if (f.contentWindow) f.contentWindow.postMessage({ ecView: { top: r.top, vh: window.innerHeight } }, location.origin); }
+    window.addEventListener('message', function (e) {
+      if (e.source === f.contentWindow && e.data && e.data.ecDiagramH) { f.style.height = Math.ceil(e.data.ecDiagramH) + 'px'; send(); }
+    });
+    window.addEventListener('scroll', send, { passive: true }); window.addEventListener('resize', send); f.addEventListener('load', send); setInterval(send, 500);
+  })();
 </script>
 <section class="sec dark cf-sec" id="como-funciona" aria-labelledby="j-title">
   <svg class="cf-rose" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="62"/><path d="M100 4 L112 100 L100 196 L88 100 Z M4 100 L100 88 L196 100 L100 112 Z"/><path d="M32 32 L104 96 L168 168 M168 32 L96 104 L32 168"/><text x="100" y="26" text-anchor="middle">N</text></svg>
