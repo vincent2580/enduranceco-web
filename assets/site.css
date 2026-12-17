@@ -2052,7 +2052,7 @@ html.still .qh-sonar i { animation: none !important; }
 .qh-list li:nth-child(4) .qh-img { background-position: 50% 45%; }
 .qh-list li:nth-child(5) .qh-img { background-position: 50% 62%; }
 .qh-list li:nth-child(6) .qh-img { background-position: 50% 45%; }
-.qh-go { opacity: 1 !important; transform: none !important; background: color-mix(in srgb, var(--fill) 80%, transparent); color: #fff;
+.qh-go { opacity: 1 !important; transform: none !important; background: color-mix(in srgb, var(--fill) 50%, transparent); color: #fff;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: none; transition: background-color .3s, box-shadow .3s; }
 .qh-row:hover .qh-go, .qh-row:focus-visible .qh-go { background: var(--fill); box-shadow: 0 10px 22px -12px var(--fill); }
 .qh-row:hover .qh-go span, .qh-row:focus-visible .qh-go span { display: inline-block; animation: qh-arrow 1s ease-in-out infinite; }
@@ -2079,4 +2079,9 @@ html.still .qh-sonar i { animation: none !important; }
   .qh-go { justify-self: end; }
   .qh-list li:nth-child(4) .qh-media { width: 46%; }
   .qh-list li:nth-child(4) .qh-img { background-size: cover; background-position: 50% 50%; }
+}
+/* botones al 50 % de transparencia (también CRM, Curso y Ebook); sin transparencia al pasar el cursor */
+@media (min-width: 861px) {
+  .qh-row .qh-go, .qh-row.is-crm .qh-go, .qh-row.is-soon .qh-go { background: color-mix(in srgb, var(--fill) 50%, transparent); box-shadow: none; }
+  .qh-row:hover .qh-go, .qh-row:focus-visible .qh-go { background: var(--fill) !important; box-shadow: 0 10px 22px -12px var(--fill); }
 }
