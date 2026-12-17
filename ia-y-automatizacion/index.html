@@ -92,7 +92,7 @@
         c.fillStyle = 'rgba(' + rgb + ',' + (Math.min(.75, .05 + .42 * lift * lift) * k).toFixed(3) + ')'; c.beginPath(); c.arc(px, py, .5 + 1.5 * lift, 0, 6.283); c.fill();
       }
     }
-    var LIGHT = /[?&]fondo=blanco\b/.test(location.search), ls = null, lc = null, lx = null;
+    var LIGHT = true, ls = null, lc = null, lx = null;
     function lightInit() {                                   // la franja aún no existe cuando corre este código: se prepara en cuanto está
       ls = document.getElementById('como-funciona'); if (!ls) return;
       ls.classList.remove('dark'); ls.classList.add('cf-light'); lc = document.createElement('canvas'); lc.className = 'cf-light-bg'; lc.setAttribute('aria-hidden', 'true'); ls.insertBefore(lc, ls.firstChild); lx = lc.getContext('2d');
@@ -105,7 +105,7 @@
       if (lc) {                                              // franja blanca: la misma ola, a la vez, en azul oscuro
         var lw = ls.clientWidth, lh = ls.clientHeight; if (lc.width !== Math.round(lw * dpr) || lc.height !== Math.round(lh * dpr)) { lc.width = Math.round(lw * dpr); lc.height = Math.round(lh * dpr); }
         var lr = ls.getBoundingClientRect(); if (lr.bottom < 0 || lr.top > W.innerHeight) return;
-        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, lw, lh); grid(lx, lw, lh, ls.offsetTop, T, '0,114,163', .55);
+        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, lw, lh); grid(lx, lw, lh, ls.offsetTop, T, '0,92,135', .88);   // puntos un 60 % más marcados
       }
     }
     size(); W.addEventListener('resize', size);
