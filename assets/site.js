@@ -852,10 +852,27 @@
     var l = $('[data-qh-list]'); if (!l) return; var v = (location.search.match(/[?&]lista=([abc])\b/) || [])[1] || l.getAttribute('data-v') || 'a'; l.setAttribute('data-v', v);
   }
 
+  // ------------------------------------------------------------------------------------------------ contacto · formulario corto (sin servicios externos: abre el correo con los datos)
+  function leadForm() {
+    var f = $('[data-lead-form]'); if (!f) return;
+    var msg = $('.lf-msg', f);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = null;
+      $$('input', f).forEach(function (i) { var ok = i.checkValidity() && (i.type === 'checkbox' || i.value.trim() !== ''); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
+      if (bad) { msg.className = 'lf-msg is-err'; msg.textContent = bad.type === 'checkbox' ? 'Para contactarte necesitamos que aceptes la política de privacidad.' : 'Revisa el campo marcado, por favor.'; bad.focus(); return; }
+      var v = function (n) { return f.elements[n].value.trim(); };
+      var body = 'Hola, quiero que me contactéis.\n\nNombre: ' + v('nombre') + '\nCorreo: ' + v('correo') + '\nTeléfono: ' + v('telefono') + '\n';
+      location.href = 'mailto:info@enduranceco.es?subject=' + encodeURIComponent('Contacto desde la web: ' + v('nombre')) + '&body=' + encodeURIComponent(body);
+      msg.className = 'lf-msg'; msg.textContent = 'Se ha abierto tu correo con tus datos: solo falta pulsar «Enviar».';
+    });
+    $$('input', f).forEach(function (i) { i.addEventListener('input', function () { i.removeAttribute('aria-invalid'); }); });
+  }
+
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-index')) { netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-index')) { netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();

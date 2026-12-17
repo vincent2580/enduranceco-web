@@ -2085,3 +2085,43 @@ html.still .qh-sonar i { animation: none !important; }
   .qh-row .qh-go, .qh-row.is-crm .qh-go, .qh-row.is-soon .qh-go { background: color-mix(in srgb, var(--fill) 30%, transparent); box-shadow: none; }
   .qh-row:hover .qh-go, .qh-row:focus-visible .qh-go { background: var(--fill) !important; box-shadow: 0 10px 22px -12px var(--fill); }
 }
+
+/* Contacto (17 dic): formulario corto (nombre, correo, teléfono) a la derecha, bajo «Me interesa».
+   Sin servicios externos: al enviar se abre el correo del visitante con los datos escritos. */
+.lead-form { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.lf-h { font: 800 22px/1.1 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.lf-sub { font-size: 15px; color: var(--muted); margin-top: -6px; }
+.lf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.lf-f { display: grid; gap: 6px; font: 500 11px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lf-f input { font: 400 16px/1.3 var(--body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%; min-width: 0;
+  transition: border-color .2s, box-shadow .2s; }
+.lf-f input:focus { outline: none; border-color: var(--data); box-shadow: 0 0 0 3px rgba(0, 114, 163, .15); }
+.lf-f input[aria-invalid="true"] { border-color: #C2410C; box-shadow: 0 0 0 3px rgba(194, 65, 12, .12); }
+.lf-ok { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+.lf-ok input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--data); flex: none; }
+.lf-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.lf-msg { font-size: 14px; color: var(--data); min-height: 1.2em; }
+.lf-msg.is-err { color: #C2410C; }
+@media (max-width: 1100px) { .lf-grid { grid-template-columns: minmax(0, 1fr); } }
+/* formulario (17 dic, 2): campos uno encima de otro, con el nombre dentro del recuadro (sube al escribir), más redondeados;
+   botones lado a lado: «Quiero que me contactéis» (cian) y «Escríbenos» (como «¿Hablamos 15 minutos?» del menú); sin línea */
+.lf-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+.lf-f { position: relative; display: block; text-transform: none; letter-spacing: 0; }
+.lf-f input { border-radius: 16px; padding: 24px 18px 10px; font-size: 16px; background: #F7F9FC; border-color: #DCE3EC; }
+.lf-f input:focus { background: #fff; }
+.lf-f span { position: absolute; left: 19px; top: 50%; transform: translateY(-50%); font: 400 16px/1 var(--body); color: var(--muted); pointer-events: none;
+  transition: top .2s var(--ease-out), font-size .2s, color .2s, transform .2s; }
+.lf-f input:focus + span, .lf-f input:not(:placeholder-shown) + span { top: 15px; transform: none; font: 600 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--data); }
+.lf-actions { gap: 12px; }
+.btn-write { background: #E3ECFD; color: #005F8A; border: 1px solid transparent; font-weight: 600; }
+.btn-write:hover, .btn-write:focus-visible { background: #D2E1FB; color: #004A6B; }
+.lf-msg { flex-basis: 100%; }
+.contact-r .form-foot { border-top: 0; padding-top: 4px; }
+/* «Me interesa» (17 dic): cuatro temas como botones tipo etiqueta (misma lógica que «A dos voces», «Venta en directo»…), más grandes, en dos filas */
+.mpicks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mpick { justify-content: flex-start; gap: 12px; padding: 16px 22px; border-radius: 999px; border: 1px solid #C9D8F2; background: #F2F6FD; color: #005F8A;
+  font: 600 17px/1.1 var(--body); box-shadow: 0 1px 0 rgba(11, 18, 32, .03); }
+.mpick i { width: 10px; height: 10px; border-radius: 50%; background: var(--data); flex: none; box-shadow: 0 0 0 4px rgba(0, 114, 163, .12); transition: transform .3s var(--ease-out); }
+.mpick:hover, .mpick:focus-visible { background: #E3ECFD; border-color: var(--data); transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(0, 114, 163, .6); }
+.mpick:hover i, .mpick:focus-visible i { transform: scale(1.25); }
+@media (max-width: 600px) { .mpicks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mpick { padding: 14px 16px; font-size: 16px; } }
