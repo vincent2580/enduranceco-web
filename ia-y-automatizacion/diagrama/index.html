@@ -1703,7 +1703,7 @@
   $$('[data-version-btn]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(paint, 30); }); });
   if (W.ResizeObserver) { var lastH = 0; new ResizeObserver(function () { var h = stage.offsetHeight; if (Math.abs(h - lastH) > 4) { lastH = h; W.dispatchEvent(new Event('r3:layout')); } }).observe(stage); }
   /* alto para el marco de la página de IA */
-  function report() { if (W.parent !== W) W.parent.postMessage({ ecDiagramH: H.scrollHeight }, location.origin); }
+  function report() { if (W.parent !== W) W.parent.postMessage({ ecDiagramH: stage.getBoundingClientRect().height }, location.origin); }
   W.addEventListener('load', report); W.addEventListener('resize', report);
   if (W.ResizeObserver) new ResizeObserver(report).observe(D.body);
   setTimeout(report, 400);
