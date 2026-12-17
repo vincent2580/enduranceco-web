@@ -588,7 +588,7 @@
     }).join('');
     D.querySelectorAll('.phase').forEach(function (c) { c.addEventListener('click', function () { userPick = true; PH.forEach(function (q, k) { shown['ph' + (k + 1)] = true; }); D.querySelectorAll('.phase').forEach(reveal); applyShown(); selectPhase(+c.dataset.phase); }); });
   }
-  var selTok = 0, userPick = false;
+  var selTok = 0, userPick = false, reached = {};
   function ensureDetail() {                                 // la ficha ancha se crea una vez y se queda
     var nd = $('ndetail'); if (nd) return nd;
     var nx = $('next'); nx.className = 'next wide';
@@ -602,14 +602,15 @@
     renderPanel();
     var nd = ensureDetail(), inn = nd.querySelector('.nd-in'), br = D.querySelector('.nbranches');
     clearTimeout(typeTimer); if (br) br.remove(); shown.nbr = false;
-    nd.classList.remove('linked'); inn.classList.add('out');       // se va el texto; la ficha se queda
-    freshNext = true; shown.next = false; draw();                  // la línea vieja se recoge
+    inn.classList.add('out');                                      // se va el texto; la ficha, el punto y las líneas se quedan
+    var isNew = !reached[n]; reached[n] = true; if (isNew) draw();
     return wait(fresh ? 30 : 170).then(function () {
       if (tok !== selTok) return;
       nd.classList.toggle('is-ai', !p.hum);
       nd.querySelector('.nd-eye').textContent = 'Fase 0' + p.n + (p.hum ? ' · ' + p.tag : '');
       nd.querySelector('h4').textContent = p.nt; nd.querySelector('.nd-txt').textContent = '';
-      draw(); shown.next = true; applyShown();                     // la línea baja desde la fase hasta la ficha
+      if (!isNew) return;
+      draw(); shown['nx' + n] = true; applyShown();                // la línea de esta fase baja hasta la ficha (solo la primera vez)
       return wait(STILL ? 0 : 430);
     }).then(function () {
       if (tok !== selTok) return;
@@ -695,10 +696,33 @@
     }
     var ndl = $('ndetail');
     if (sel && ndl) {
-      var sr2 = rel(sel, dr, s), dt2 = rel(ndl.querySelector('.dotb'), dr, s), nd = rel(ndl, dr, s);
-      if (mob) sr2 = rel(cards[cards.length - 1], dr, s);
-      list.push({ k: 'next', ai: ndl.classList.contains('is-ai'), d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.cy) });
+      var dt2 = rel(ndl.querySelector('.dotb'), dr, s), nd = rel(ndl, dr, s);
+      [1, 2, 3, 4].forEach(function (n) {
+        if (!reached[n]) return;
+        var sr2 = rel(mob ? cards[cards.length - 1] : cards[n - 1], dr, s);
+        list.push({ k: 'nx' + n, ai: !PH[n - 1].hum, d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.cy) });
+      });
       Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var t = rel(n.querySelector('.dotb'), dr, s); list.push({ k: 'nbr', d: vEl(nd.cx, nd.b, t.cx, t.t) }); });
+    }
+    var same = paths.length <= list.length && paths.length > 0 && paths.every(function (p, i) { return list[i].k === p.k; });
+    if (same) {                                              // las líneas que ya están no se vuelven a crear (no parpadean): se ajustan y se añaden las nuevas
+      var NS = 'http://www.w3.org/2000/svg';
+      list.forEach(function (p, i) {
+        var it = paths[i];
+        if (!it) {
+          var r = D.createElementNS(NS, 'path'), e = D.createElementNS(NS, 'path');
+          r.setAttribute('class', 'f-rail' + (p.ai ? ' ai' : '')); e.setAttribute('class', 'f-dash' + (p.ai ? ' ai' : ''));
+          r.setAttribute('d', p.d); e.setAttribute('d', p.d); $('rails').appendChild(r); $('dashes').appendChild(e);
+          var L0 = 0; try { L0 = r.getTotalLength(); } catch (x) {}
+          r.style.strokeDasharray = L0; r.style.strokeDashoffset = L0; if (/^(nx|nbr)/.test(p.k)) r.style.transition = 'stroke-dashoffset .42s var(--ease)';
+          paths.push({ k: p.k, i: i, el: e, len: L0, drawn: false, rail: r }); return;
+        }
+        if (it.rail.getAttribute('d') === p.d) return;
+        it.rail.setAttribute('d', p.d); it.el.setAttribute('d', p.d); var L = 0; try { L = it.rail.getTotalLength(); } catch (x) {}
+        it.len = L; it.rail.style.strokeDasharray = L;
+        if (it.drawn) { it.rail.style.transition = 'none'; it.rail.style.strokeDashoffset = 0; it.rail.getBoundingClientRect(); it.rail.style.transition = ''; } else it.rail.style.strokeDashoffset = L;
+      });
+      applyShown(); return;
     }
     var old = {}; paths.forEach(function (p) { old[p.k + p.i] = p.drawn; }); if (freshNext) { freshNext = false; for (var o in old) if (/^(next|nbr)/.test(o)) old[o] = false; }
     $('rails').innerHTML = list.map(function (p) { return '<path class="f-rail' + (p.ai ? ' ai' : '') + '" d="' + p.d + '"></path>'; }).join('');
@@ -707,7 +731,7 @@
     list.forEach(function (p, i) {
       var r = rails[i], L = 0; try { L = r.getTotalLength(); } catch (e) {}
       var item = { k: p.k, i: i, el: dashes[i], len: L, drawn: !!old[p.k + i] };
-      r.style.strokeDasharray = L; r.style.strokeDashoffset = item.drawn ? 0 : L; if (p.k === 'next' || p.k === 'nbr') r.style.transition = 'stroke-dashoffset .42s var(--ease)';
+      r.style.strokeDasharray = L; r.style.strokeDashoffset = item.drawn ? 0 : L; if (/^(nx|nbr)/.test(p.k)) r.style.transition = 'stroke-dashoffset .42s var(--ease)';
       if (item.drawn) dashes[i].classList.add('on');
       item.rail = r; paths.push(item);
     });
