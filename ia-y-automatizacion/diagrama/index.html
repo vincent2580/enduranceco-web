@@ -200,11 +200,15 @@
   .ncard .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cyan); }
   .ndetail { position: relative; margin: 48px auto 0; max-width: 760px; width: 100%; text-align: left; border: 1.5px solid var(--cyan); border-radius: 16px; padding: 30px 30px 26px;
     background: rgba(19, 28, 46, .94); box-shadow: 0 0 0 4px rgba(63, 208, 255, .1), 0 26px 50px -30px rgba(63, 208, 255, .5);
-    opacity: 0; clip-path: inset(-20px -60px 100% -60px); transition: opacity .35s, clip-path .6s var(--ease); }
+    opacity: 0; clip-path: inset(-20px -60px 100% -60px); transition: opacity .35s, clip-path .6s var(--ease), border-color .4s, box-shadow .4s; }
   .ndetail.show { opacity: 1; clip-path: inset(-20px -60px -80px -60px); }
   .nbranches { opacity: 0; transition: opacity .4s; } .nbranches.show { opacity: 1; }
   .nbranches:not(.show) .ncard { animation: none; }
-  .ndetail .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--cyan); }
+  .ndetail .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%) scale(0); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--cyan);
+    transition: transform .32s cubic-bezier(.3, 1.7, .5, 1), border-color .3s; }
+  .ndetail.linked .dotb { transform: translate(-50%, -50%) scale(1); }
+  .ndetail:not(.is-ai) .nd-ai { display: none; }
+  .nd-in { transition: opacity .25s; } .nd-in.out { opacity: 0; transition-duration: .16s; }
   .ndetail .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cyan); }
   .ndetail .nd-eye { display: block; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
   /* fases hechas por IA: todo en morado (borde, rótulo, brillo) y la marca «IA» con su punto arriba a la derecha */
@@ -585,31 +589,38 @@
     D.querySelectorAll('.phase').forEach(function (c) { c.addEventListener('click', function () { userPick = true; PH.forEach(function (q, k) { shown['ph' + (k + 1)] = true; }); D.querySelectorAll('.phase').forEach(reveal); applyShown(); selectPhase(+c.dataset.phase); }); });
   }
   var selTok = 0, userPick = false;
-  function clearNext() {                                    // se quita la ficha anterior (y su línea)
-    var nd = $('ndetail'); if (!nd) return Promise.resolve();
-    nd.classList.remove('show'); var br = D.querySelector('.nbranches'); if (br) br.classList.remove('show');
-    return wait(STILL ? 0 : 320).then(function () { $('next').innerHTML = ''; shown.next = false; shown.nbr = false; draw(); });
+  function ensureDetail() {                                 // la ficha ancha se crea una vez y se queda
+    var nd = $('ndetail'); if (nd) return nd;
+    var nx = $('next'); nx.className = 'next wide';
+    nx.innerHTML = '<article class="ndetail" id="ndetail"><span class="dotb"></span><span class="nd-ai" aria-label="Lo hace la IA"><svg class="aimorph" viewBox="-11 -11 22 22" aria-hidden="true"><path></path></svg>IA</span>' +
+      '<div class="nd-in out"><span class="nd-eye"></span><h4></h4><p><span class="nd-txt"></span><span class="caret"></span></p></div></article>';
+    nd = $('ndetail'); nd.getBoundingClientRect(); nd.classList.add('show'); return nd;
   }
   function selectPhase(n) {
-    var tok = ++selTok; st.phase = n; var p = PH[n - 1];
+    var tok = ++selTok; st.phase = n; var p = PH[n - 1], fresh = !$('ndetail');
     D.querySelectorAll('.phase').forEach(function (c) { var on = +c.dataset.phase === n; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     renderPanel();
-    return clearNext().then(function () {
+    var nd = ensureDetail(), inn = nd.querySelector('.nd-in'), br = D.querySelector('.nbranches');
+    clearTimeout(typeTimer); if (br) br.remove(); shown.nbr = false;
+    nd.classList.remove('linked'); inn.classList.add('out');       // se va el texto; la ficha se queda
+    freshNext = true; shown.next = false; draw();                  // la línea vieja se recoge
+    return wait(fresh ? 30 : 170).then(function () {
       if (tok !== selTok) return;
-      var nx = $('next'); nx.className = 'next wide';
-      nx.innerHTML = '<article class="ndetail' + (p.hum ? '' : ' is-ai') + '" id="ndetail"><span class="dotb"></span>' + (p.hum ? '' : '<span class="nd-ai" aria-label="Lo hace la IA"><svg class="aimorph" viewBox="-11 -11 22 22" aria-hidden="true"><path></path></svg>IA</span>') + '<span class="nd-eye">Fase 0' + p.n + (p.hum ? ' · ' + p.tag : '') + '</span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></article>' +
-        (p.branches === 4 ? '<div class="nbranches">' + [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + i + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join('') + '</div>' : '');
-      freshNext = true; draw();                              // 1) la línea baja hasta la ficha
-      return wait(STILL ? 0 : 60).then(function () { shown.next = true; applyShown(); return wait(STILL ? 0 : 750); });
+      nd.classList.toggle('is-ai', !p.hum);
+      nd.querySelector('.nd-eye').textContent = 'Fase 0' + p.n + (p.hum ? ' · ' + p.tag : '');
+      nd.querySelector('h4').textContent = p.nt; nd.querySelector('.nd-txt').textContent = '';
+      draw(); shown.next = true; applyShown();                     // la línea baja desde la fase hasta la ficha
+      return wait(STILL ? 0 : 430);
     }).then(function () {
       if (tok !== selTok) return;
-      var nx2 = $('next'); nx2.style.minHeight = Math.max(parseFloat(nx2.style.minHeight) || 0, nx2.offsetHeight) + 'px';
-      var nd = $('ndetail'); nd.classList.add('show');      // 2) se despliega la ficha y se escribe
+      nd.classList.add('linked'); inn.classList.remove('out');    // llega: aparece el punto que las une y se escribe
       return new Promise(function (res) { typeIt(nd.querySelector('.nd-txt'), p.nx, res); });
     }).then(function () {
-      if (tok !== selTok) return;
-      var br = D.querySelector('.nbranches'); if (!br) return;   // 3) en la fase 4, las ramas al final
-      shown.nbr = true; applyShown(); return wait(STILL ? 0 : 700).then(function () { br.classList.add('show'); draw(); });
+      if (tok !== selTok || p.branches !== 4) return;
+      var nx = $('next'); nx.insertAdjacentHTML('beforeend', '<div class="nbranches">' + [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + i + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join('') + '</div>');
+      nx.style.minHeight = Math.max(parseFloat(nx.style.minHeight) || 0, nx.offsetHeight) + 'px';
+      draw(); shown.nbr = true; applyShown();
+      return wait(STILL ? 0 : 450).then(function () { var b2 = D.querySelector('.nbranches'); if (b2) b2.classList.add('show'); draw(); });
     });
   }
 
@@ -645,7 +656,7 @@
   var typeTimer = 0;                                         // el texto se va escribiendo, como si alguien lo redactara en ese momento
   function typeIt(el, txt, done) {
     clearTimeout(typeTimer); if (STILL) { el.textContent = txt; if (done) done(); return; }
-    var i = 0; (function step() { i = Math.min(txt.length, i + 2); el.textContent = txt.slice(0, i); if (i < txt.length) typeTimer = setTimeout(step, 22); else if (done) done(); })();
+    var i = 0; (function step() { i = Math.min(txt.length, i + 3); el.textContent = txt.slice(0, i); if (i < txt.length) typeTimer = setTimeout(step, 15); else if (done) done(); })();
   }
   /* ---------- la línea: un solo camino, de etapa en etapa, que aparece al revelarse ---------- */
   var freshNext = false, shown = {}, paths = [], dot = $('fdot'), fT = 0;
@@ -686,7 +697,7 @@
     if (sel && ndl) {
       var sr2 = rel(sel, dr, s), dt2 = rel(ndl.querySelector('.dotb'), dr, s), nd = rel(ndl, dr, s);
       if (mob) sr2 = rel(cards[cards.length - 1], dr, s);
-      list.push({ k: 'next', ai: ndl.classList.contains('is-ai'), d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.t) });
+      list.push({ k: 'next', ai: ndl.classList.contains('is-ai'), d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.cy) });
       Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard')).forEach(function (n) { var t = rel(n.querySelector('.dotb'), dr, s); list.push({ k: 'nbr', d: vEl(nd.cx, nd.b, t.cx, t.t) }); });
     }
     var old = {}; paths.forEach(function (p) { old[p.k + p.i] = p.drawn; }); if (freshNext) { freshNext = false; for (var o in old) if (/^(next|nbr)/.test(o)) old[o] = false; }
@@ -696,7 +707,7 @@
     list.forEach(function (p, i) {
       var r = rails[i], L = 0; try { L = r.getTotalLength(); } catch (e) {}
       var item = { k: p.k, i: i, el: dashes[i], len: L, drawn: !!old[p.k + i] };
-      r.style.strokeDasharray = L; r.style.strokeDashoffset = item.drawn ? 0 : L;
+      r.style.strokeDasharray = L; r.style.strokeDashoffset = item.drawn ? 0 : L; if (p.k === 'next' || p.k === 'nbr') r.style.transition = 'stroke-dashoffset .42s var(--ease)';
       if (item.drawn) dashes[i].classList.add('on');
       item.rail = r; paths.push(item);
     });
@@ -709,7 +720,7 @@
   }
   function dotLoop(dt) {
     var act = paths.filter(function (p) { return p.drawn && p.len; }); if (!act.length) { dot.setAttribute('opacity', 0); return; }
-    var tot = act.reduce(function (a, p) { return a + p.len; }, 0); fT += dt; var dd = (fT * 140) % tot, rem = dd;
+    var tot = act.reduce(function (a, p) { return a + p.len; }, 0); fT += dt; var dd = (fT * 230) % tot, rem = dd;
     for (var i = 0; i < act.length; i++) { if (rem <= act[i].len || i === act.length - 1) { var pt = act[i].el.getPointAtLength(Math.min(rem, act[i].len)); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); break; } rem -= act[i].len; }
     dot.setAttribute('opacity', Math.max(0, Math.min(1, dd / 30, (tot - dd) / 30)));
   }
@@ -730,13 +741,12 @@
     var cards = D.querySelectorAll('.phase');
     for (var i = 0; i < cards.length; i++) {
       if (userPick) return;
-      if (i) await clearNext();                              // se quita la ficha anterior
-      if (userPick) return;
-      shown['ph' + (i + 1)] = true; applyShown(); await wait(i ? 325 : 225);
-      reveal(cards[i]); cards[i].classList.add('jump'); await wait(400); cards[i].classList.remove('jump'); await wait(75);
-      if (userPick) return;
-      await selectPhase(i + 1);                              // su línea y su ficha
-      if (i < cards.length - 1) await wait(STILL ? 0 : 1800);
+      shown['ph' + (i + 1)] = true; applyShown(); await wait(i ? 260 : 160);
+      reveal(cards[i]); cards[i].classList.add('jump');
+      var done = selectPhase(i + 1);                         // la fase, su línea y la ficha a la vez
+      await wait(380); cards[i].classList.remove('jump');
+      await done; if (userPick) return;
+      if (i < cards.length - 1) await wait(STILL ? 0 : 1300);
     }
   }
 
