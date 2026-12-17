@@ -202,6 +202,15 @@
   .ndetail .dotb { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: var(--mid); border: 1.5px solid var(--cyan); }
   .ndetail .dotb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cyan); }
   .ndetail .nd-eye { display: block; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 12px; }
+  /* fases hechas por IA: todo en morado (borde, rótulo, brillo) y la marca «IA» con su punto arriba a la derecha */
+  .ndetail.is-ai { border-color: var(--ai); box-shadow: 0 0 0 4px rgba(142, 120, 240, .12), 0 26px 50px -30px rgba(142, 120, 240, .6); }
+  .ndetail.is-ai .nd-eye { color: var(--ai); }
+  .ndetail.is-ai .caret { background: var(--ai); }
+  .ndetail.is-ai .dotb { border-color: var(--ai); } .ndetail.is-ai .dotb::after { background: var(--ai); }
+  .nd-ai { position: absolute; top: 30px; right: 30px; display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--mono); letter-spacing: .16em; color: var(--ai); }
+  .nd-ai i { width: 8px; height: 8px; border-radius: 50%; background: var(--ai); box-shadow: 0 0 0 0 rgba(142, 120, 240, .6); animation: aiblink 1.6s ease-in-out infinite; }
+  @keyframes aiblink { 0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(142, 120, 240, .55); } 50% { opacity: .35; box-shadow: 0 0 0 6px rgba(142, 120, 240, 0); } }
+  body[data-device="mobile"] .nd-ai { top: 26px; right: 20px; }
   .ndetail .nd-tag { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; padding: 5px 10px; border-radius: 999px; vertical-align: middle;
     background: rgba(107, 79, 216, .22); border: 1px solid rgba(150, 125, 245, .55); color: #C9BCFF; font: 500 10.5px/1 var(--mono); letter-spacing: .12em; }
   .ndetail .nd-tag.hum { background: rgba(63, 208, 255, .1); border-color: rgba(63, 208, 255, .45); color: var(--cyan); }
@@ -575,7 +584,7 @@
     renderPanel();
     var nx = $('next');
     nx.className = 'next wide';
-    nx.innerHTML = '<article class="ndetail" id="ndetail"><span class="dotb"></span><span class="nd-eye">Fase 0' + p.n + ' · Qué pasa aquí<span class="nd-tag' + (p.hum ? ' hum' : '') + '">' + (p.hum ? I.phone : '&#10022;') + ' ' + p.tag + '</span></span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></article>' +
+    nx.innerHTML = '<article class="ndetail' + (p.hum ? '' : ' is-ai') + '" id="ndetail"><span class="dotb"></span>' + (p.hum ? '' : '<span class="nd-ai" aria-label="Lo hace la IA"><i></i>IA</span>') + '<span class="nd-eye">Fase 0' + p.n + ' · Qué pasa aquí<span class="nd-tag' + (p.hum ? ' hum' : '') + '">' + (p.hum ? I.phone : '&#10022;') + ' ' + p.tag + '</span></span><h4>' + p.nt + '</h4><p><span class="nd-txt"></span><span class="caret"></span></p></article>' +
       (p.branches === 4 ? '<div class="nbranches">' + [1, 2, 3, 4].map(function (b, i) { return '<article class="ncard" style="--i:' + (i + 2) + '"><span class="dotb"></span><h4>Por definir</h4><span>Rama 4.' + b + '</span></article>'; }).join('') + '</div>' : '');
     typeIt(nx.querySelector('.nd-txt'), p.nx);
     shown.next = true; draw(); setTimeout(draw, 700);
