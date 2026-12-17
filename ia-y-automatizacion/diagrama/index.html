@@ -536,34 +536,6 @@
       <button type="button" class="lead-btn" id="leadBtn" aria-label="Nuevo lead: ver el siguiente canal"><i></i>Nuevo lead</button>
     </section>
 
-    <!-- 2 · CRM -->
-    <section class="crm" id="crm" data-rv data-k="crm" aria-label="El CRM">
-      <!-- a · línea: ordenador y móvil dibujados con trazo fino -->
-      <div class="crm-alt crm-a" id="crmA">
-        <svg class="dev-a" id="devA" viewBox="0 0 300 186" aria-hidden="true">
-          <rect x="34" y="12" width="196" height="126" rx="11" class="l"/>
-          <rect x="43" y="21" width="178" height="106" rx="5" class="l t"/>
-          <circle cx="132" cy="16.5" r="1.6" class="dotf"/>
-          <path d="M14 152h236l-16-14H30z" class="l"/>
-          <path d="M14 152v3.5a4 4 0 0 0 4 4h228a4 4 0 0 0 4-4V152" class="l"/>
-          <path d="M112 152l3 3.5h34l3-3.5" class="l t"/>
-          <path d="M42 142.5h180M46 146.5h172" class="l k"/>
-          <path class="chart" d="M56 108 L86 92 L108 99 L138 70 L162 79 L198 46"/>
-          <circle class="cdot" cx="198" cy="46" r="4"/>
-          <path d="M56 117h56M56 122h34" class="l s"/>
-          <rect x="222" y="54" width="64" height="122" rx="13" class="l fillm"/>
-          <rect x="228" y="62" width="52" height="106" rx="8" class="l t"/>
-          <path d="M248 66.5h12" class="l s"/>
-          <path d="M286.5 78v14" class="l"/>
-          <rect class="bub b1" x="234" y="86" width="32" height="11" rx="5.5"/>
-          <rect class="bub b2" x="242" y="103" width="32" height="11" rx="5.5"/>
-          <rect class="bub b3" x="234" y="120" width="25" height="11" rx="5.5"/>
-          <path d="M246 160h20" class="l s"/>
-        </svg>
-        <span class="crm-word"><em>CRM</em></span>
-      </div>
-    </section>
-
     <!-- 3 · ficha del cliente -->
     <div class="fview" id="fview" role="group" aria-label="Ver la ficha como">
       <button type="button" data-v="desk" aria-label="Ver como en el ordenador" title="Ordenador"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M1.5 19.5h21"/></svg>Ordenador</button>
@@ -753,6 +725,7 @@
   var D = document, W = window;
   var STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
   W.ecGrid = function (sec) {
+    if (W.parent !== W) { D.documentElement.style.background = 'transparent'; D.body.style.background = 'transparent'; return; }
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
     var ctx = cv.getContext('2d'), w = 0, h = 0, dpr = 1, t0 = 0;
     function size() { dpr = Math.min(W.devicePixelRatio || 1, 1.5); w = sec.clientWidth; h = sec.clientHeight; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
@@ -1346,13 +1319,9 @@
   function draw() {
     var dg = $('diagram'), svg = $('flow'); var dr = dg.getBoundingClientRect(), s = dg.offsetWidth ? dr.width / dg.offsetWidth : 1;
     svg.setAttribute('viewBox', '0 0 ' + dg.offsetWidth + ' ' + dg.offsetHeight);
-    var list = [], C = conv(), wb = rel(web, dr, s), crm = rel($('crm'), dr, s), fi = rel($('ficha'), dr, s);
-    var sv = rel($('devA'), dr, s), sw = sv.r - sv.l, sh = sv.b - sv.t, word = rel($('crm').querySelector('.crm-word'), dr, s);
-    var scrX = sv.l + sw * 132 / 300, scrTop = sv.t + sh * 12 / 186, kbBot = sv.t + sh * 159.5 / 186;
+    var list = [], C = conv(), wb = rel(web, dr, s), fi = rel($('ficha'), dr, s);
     var lb = rel($('leadBtn'), dr, s);
-    list.push({ k: 'crm', d: vEl(lb.cx, lb.b, scrX, scrTop) });
-    list.push({ k: 'crm', d: vEl(scrX, kbBot, word.cx, word.t + 4) });
-    list.push({ k: 'ficha', d: vEl(word.cx, word.b, fi.cx, fi.t) });
+    list.push({ k: 'ficha', d: vEl(lb.cx, lb.b, fi.cx, fi.t) });          // de «Nuevo lead» directo a la ficha
     var cards = Array.prototype.slice.call(D.querySelectorAll('.phase'));
     var mob = D.body.dataset.device === 'mobile';
     cards.forEach(function (c, i) {

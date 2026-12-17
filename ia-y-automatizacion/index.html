@@ -34,6 +34,7 @@
 </div></header>
 <main id="main">
 <!-- ============================================================ 0 · Qué hace (franja oscura: alterna claro/oscuro) -->
+<div class="ia-flow" id="iaFlow">
 <section class="phero dark ai-hero" id="inicio" aria-labelledby="a-h">
   <div class="wrap phero-in wide">
     <div>
@@ -45,66 +46,7 @@
       <ul class="chips"><li class="chip"><i></i>Nada sale sin tu clic</li><li class="chip"><i></i>Con «Deshacer»</li><li class="chip"><i></i>Tú decides</li></ul>
     </div>
     <div>
-      <div class="stage-box j-stage ia-echo" data-stage="0" data-echo><svg class="j-svg" viewBox="0 0 1000 640" role="img" aria-labelledby="ia-svg-t">
-              <title id="ia-svg-t">Esquema: los contactos entran por los canales, se identifican, se automatizan, se optimizan, el sistema escala y todo queda bajo control.</title>
-              <defs>
-                <linearGradient id="g-best" gradientUnits="userSpaceOnUse" x1="680" y1="0" x2="820" y2="0"><stop offset="0" stop-color="#FFFFFF" /><stop offset="1" stop-color="#3FD0FF" /></linearGradient>
-                <pattern id="p-dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="dot" /></pattern>
-                <g id="core-shape">
-                  <rect x="520" y="172" width="160" height="56" rx="12" /><rect x="520" y="292" width="160" height="56" rx="12" /><rect x="520" y="412" width="160" height="56" rx="12" /><rect x="820" y="280" width="150" height="80" rx="14" />
-                </g>
-              </defs>
-              <rect x="0" y="0" width="1000" height="640" fill="url(#p-dots)" class="j-dots" />
-              <g class="l-scale">
-                <use href="#core-shape" class="ghost g2" transform="translate(44 -40)" />
-                <use href="#core-shape" class="ghost g1" transform="translate(22 -20)" />
-                <text x="872" y="226" class="lbl lbl-ghost" data-short="+ equipos">+ equipos · canales · mercados</text>
-              </g>
-              <g class="l-channels">
-                <g class="ch" transform="translate(30 150)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">WhatsApp</text></g>
-                <g class="ch" transform="translate(30 250)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Correo</text></g>
-                <g class="ch" transform="translate(30 350)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Web</text></g>
-                <g class="ch" transform="translate(30 450)"><rect width="140" height="40" rx="20" /><circle cx="22" cy="20" r="5" class="ch-dot" /><text x="38" y="26" class="lbl">Llamada</text></g>
-                <text x="100" y="128" class="cap" text-anchor="middle">Entran contactos</text>
-              </g>
-              <g class="l-ident">
-                <rect x="380" y="150" width="20" height="340" rx="6" class="gate" />
-                <path d="M372 150 h-10 v18 M372 490 h-10 v-18 M408 150 h10 v18 M408 490 h10 v-18" class="gate-br" />
-                <text x="390" y="128" class="cap cap-data" text-anchor="middle">Identificar</text>
-                <g class="tag" transform="translate(406 160)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Empresa · urgente</text></g>
-                <g class="tag" transform="translate(406 280)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Particular · precio</text></g>
-                <g class="tag" transform="translate(406 400)"><rect width="110" height="26" rx="13" /><text x="55" y="17.5" text-anchor="middle" class="tg">Renovación</text></g>
-              </g>
-              <g class="l-auto">
-                <path d="M400 200 H520 M400 320 H520 M400 440 H520" class="lane" />
-                <g class="node" transform="translate(520 172)"><rect width="160" height="56" rx="12" /><path d="M18 22 h16 v10 h-9 l-5 4 v-4 h-2 z" class="ico" /><text x="44" y="33" class="lbl" data-short="Respuesta">Respuesta sugerida</text></g>
-                <g class="node" transform="translate(520 292)"><rect width="160" height="56" rx="12" /><path d="M18 20 h16 v16 h-16 z M22 28 l3 3 l6 -7" class="ico" /><text x="44" y="33" class="lbl" data-short="Tarea">Próxima tarea</text></g>
-                <g class="node" transform="translate(520 412)"><rect width="160" height="56" rx="12" /><path d="M26 18 c-5 0 -7 4 -7 9 v5 l-2 3 h18 l-2 -3 v-5 c0 -5 -2 -9 -7 -9 z M24 38 h4" class="ico" /><text x="44" y="33" class="lbl" data-short="Aviso">Aviso al equipo</text></g>
-                <g class="gear" transform="translate(600 120)"><g class="gear-r"><circle r="12" class="gear-c" /><path d="M0 -18 V-13 M0 13 V18 M-18 0 H-13 M13 0 H18 M-12.7 -12.7 L-9.2 -9.2 M9.2 9.2 L12.7 12.7 M-12.7 12.7 L-9.2 9.2 M9.2 -9.2 L12.7 -12.7" class="gear-t" /></g></g>
-                <text x="600" y="92" class="cap cap-data" text-anchor="middle">Automatizar</text>
-              </g>
-              <g class="l-opt">
-                <path d="M680 200 C 750 200, 760 300, 820 312" class="edge e-top" />
-                <path d="M680 320 C 740 320, 770 320, 820 320" class="edge e-best" />
-                <path d="M680 440 C 750 440, 760 340, 820 328" class="edge e-bot" />
-                <g class="close" transform="translate(820 280)"><rect width="150" height="80" rx="14" /><text x="75" y="35" text-anchor="middle" class="lbl lbl-strong">Venta</text><text x="75" y="58" text-anchor="middle" class="tg tg-muted">y siguiente paso</text></g>
-                <g class="spark" transform="translate(830 400)">
-                  <path d="M0 60 L26 52 L52 56 L78 36 L104 30 L130 10" class="spark-l" />
-                  <text x="0" y="84" class="tg tg-muted">Optimizar · ejemplo</text>
-                </g>
-              </g>
-              <g class="l-ctrl">
-                <rect x="12" y="20" width="976" height="600" rx="20" class="frame" />
-                <text x="40" y="58" class="lbl lbl-strong">Panel de control</text>
-                <text x="210" y="58" class="tg tg-muted">ejemplo</text>
-                <g class="st" transform="translate(440 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Identificado</text></g>
-                <g class="st" transform="translate(576 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Automatizado</text></g>
-                <g class="st" transform="translate(712 38)"><rect width="128" height="28" rx="14" /><text x="64" y="19" text-anchor="middle" class="tg">✓ Optimizado</text></g>
-                <g class="st" transform="translate(848 38)"><rect width="120" height="28" rx="14" /><text x="60" y="19" text-anchor="middle" class="tg">✓ Escalable</text></g>
-                <text x="500" y="600" text-anchor="middle" class="cap">Controlar todo: cada contacto, cada tarea y cada resultado en un mismo sitio</text>
-              </g>
-            </svg></div>
-      <p class="shot-cap" style="color:var(--mid-muted);margin-top:10px"><span>Identificar · automatizar · optimizar · escalar · controlar</span><span>esquema</span></p>
+      <img class="ia-dev" src="/shared/img/ia-crm-ordenador-movil-900.webp" srcset="/shared/img/ia-crm-ordenador-movil-900.webp 900w, /shared/img/ia-crm-ordenador-movil-1500.webp 1500w" sizes="(max-width: 900px) 92vw, 52vw" width="1500" height="927" alt="El CRM en un portátil y en un móvil: gráficas, clientes y menú de la app" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -112,8 +54,39 @@
 <!-- ============================================================ 25 · Qué hace por tu equipo -->
 <!-- ============================================================ Diagrama de flujo interactivo del CRM (en preparación: solo vista previa) -->
 <section class="sec" id="diagrama" aria-label="Diagrama de flujo interactivo del CRM" style="padding:0">
-  <iframe class="diagram-frame" src="/ia-y-automatizacion/diagrama/" title="Diagrama de flujo interactivo del CRM" loading="eager" style="display:block;width:100%;height:2600px;border:0"></iframe>
+  <iframe class="diagram-frame" src="/ia-y-automatizacion/diagrama/" title="Diagrama de flujo interactivo del CRM" loading="eager" style="display:block;width:100%;height:2600px;border:0;background:transparent;color-scheme:dark"></iframe>
 </section>
+</div>
+<style>
+  /* el principio de la página y el diagrama comparten un solo fondo: la retícula de puntos que ondula */
+  .ia-flow { position: relative; background: var(--mid); overflow: hidden; isolation: isolate; }
+  .ia-flow > section { position: relative; z-index: 1; background: transparent; }
+  .ia-flow > canvas { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; }
+  .ia-dev { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
+</style>
+<script>
+  (function () {                                            /* el mismo dibujo que el diagrama, en un lienzo que sigue a la pantalla */
+    var box = document.getElementById('iaFlow'); if (!box) return;
+    var W = window, STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.insertBefore(cv, box.firstChild);
+    var ctx = cv.getContext('2d'), dpr = 1, w = 0, h = 0, t0 = 0;
+    function size() { dpr = Math.min(W.devicePixelRatio || 1, 1.5); w = box.clientWidth; h = W.innerHeight + 60; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
+    function draw(T) {
+      var r = box.getBoundingClientRect(), off = Math.max(0, Math.min(-r.top, box.clientHeight - h)); cv.style.transform = 'translateY(' + off + 'px)';
+      if (r.bottom < 0 || r.top > W.innerHeight) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      var g = 26, y0 = Math.floor(off / g) * g;
+      for (var gx = -g; gx < w + g; gx += g) for (var gy = y0 - g * 2; gy < off + h + g * 2; gy += g) {
+        var p1 = gx * .011 + T * .7, p2 = gy * .016 - T * .55, p3 = (gx + gy) * .006 + T * .4, zh = Math.sin(p1) + Math.sin(p2) + Math.sin(p3);
+        var px = gx + Math.cos(p1) * 19 + Math.cos(p3) * 12, py = gy + Math.cos(p2) * 17 + Math.cos(p3) * 12 + zh * 5 - off, lift = (zh + 3) / 6;
+        ctx.fillStyle = 'rgba(110,210,250,' + Math.min(.75, .05 + .42 * lift * lift).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(px, py, .5 + 1.5 * lift, 0, 6.283); ctx.fill();
+      }
+    }
+    size(); W.addEventListener('resize', size);
+    if (STILL) { draw(4); W.addEventListener('scroll', function () { draw(4); }, { passive: true }); return; }
+    (function f(now) { if (!t0) t0 = now; draw((now - t0) / 1000 + 4); requestAnimationFrame(f); })(performance.now());
+  })();
+</script>
 <script>
   /* el diagrama avisa de su alto (el marco se ajusta) y recibe la posición en pantalla para irse revelando al bajar */
   (function () {
