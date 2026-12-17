@@ -56,11 +56,11 @@
 <section class="sec" id="diagrama" aria-label="Diagrama de flujo interactivo del CRM" style="padding:0">
   <iframe class="diagram-frame" src="/ia-y-automatizacion/diagrama/" title="Diagrama de flujo interactivo del CRM" loading="eager" style="display:block;width:100%;height:2600px;border:0;background:transparent;color-scheme:dark"></iframe>
 </section>
-</div>
 <style>
   /* el principio de la página y el diagrama comparten un solo fondo: la retícula de puntos que ondula */
   .ia-flow { position: relative; background: var(--mid); overflow: hidden; isolation: isolate; }
   .ia-flow > section { position: relative; z-index: 1; background: transparent; }
+  .ia-flow > section > canvas.net-bg, .ia-flow #como-funciona > .net-bg { display: none; }   /* «De la primera señal…» usa el mismo fondo que lo de arriba */
   .ia-flow > canvas { position: absolute; left: 0; top: 0; width: 100%; z-index: 0; pointer-events: none; }
   .ia-dev { display: block; width: 100%; max-width: 600px; margin: 0 auto; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
 </style>
@@ -131,6 +131,7 @@
     </div>
   </div>
 </section>
+</div>
 
 <style>
   /* «De la primera señal al control de todo»: de izquierda a derecha (?cf=1 ruta · 2 tarjetas · 3 mínima) */
