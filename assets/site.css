@@ -2430,3 +2430,20 @@ html.still .mg path { transition: none; } html.still .mg b { transition: none; }
 @media (max-width: 900px) { .ch { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .ch-hub .ln path, .ch-hub .pulse { animation: none; } }
 #perfiles.bw-sec, #versiones.bw-sec { border-top: 0; }
+
+/* CRM a medida (18 dic): en «Para quién», el visual a la izquierda y el texto a la derecha */
+#versiones .bw-p { grid-template-columns: minmax(0, 1.3fr) minmax(0, .82fr); } #versiones .bw-vis { order: -1; }
+/* «Cada uno ve lo suyo»: el texto fuera de la ventana, sobre la ola de fondo; la ventana solo con el panel de cada perfil */
+.pf-grid { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 56px; align-items: center; }
+.pf-txts { position: relative; }
+.pf-t[hidden] { display: none; }
+.pf-t.in > * { animation: bwUp .5s var(--ease-out) both; } .pf-t.in > :nth-child(2) { animation-delay: .04s; } .pf-t.in > :nth-child(3) { animation-delay: .08s; } .pf-t.in > :nth-child(4) { animation-delay: .12s; } .pf-t.in > :nth-child(5) { animation-delay: .16s; }
+.pf-ic { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 22px; border-radius: 18px; color: var(--cyan);
+  background: linear-gradient(135deg, rgba(63, 208, 255, .16), rgba(142, 120, 240, .14)); border: 1px solid rgba(63, 208, 255, .3); box-shadow: 0 0 40px -12px rgba(63, 208, 255, .55); }
+.pf-ic svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pf-t .bw-k { font-size: 12.5px; } .pf-t h3 { font: 800 clamp(30px, 3vw, 40px)/1.02 var(--display); letter-spacing: -.02em; color: #fff; margin: 0 0 14px; }
+.pf-t .bw-lead { font-size: 17px; color: #C9D3E0; } .pf-t .bw-ticks li { font-size: 15.5px; }
+#perfiles .bw-body { padding: 22px; } #perfiles .bw-p { grid-template-columns: minmax(0, 1fr); } #perfiles .bw-vis { min-height: 430px; }
+@media (max-width: 980px) { .pf-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } #versiones .bw-p { grid-template-columns: minmax(0, 1fr); } #versiones .bw-vis { order: 0; } }
+@media (max-width: 640px) { #perfiles .bw-body { padding: 12px; } #perfiles .bw-vis { min-height: 0; } .pf-ic { width: 54px; height: 54px; margin-bottom: 16px; } }
+#perfiles .bw-tab { flex: 0 0 auto; padding-left: 13px; padding-right: 13px; }
