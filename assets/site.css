@@ -2606,3 +2606,36 @@ html.still .mg path { transition: none; } html.still .mg b { transition: none; }
 #tipos .ex-folder .ex-tab[aria-selected="true"] .ex-ico-f:not(.ex-ico-solid) .ico-f { opacity: .5; }
 .car3d .car-stage, #perfiles .car3d .car-stage, #versiones .car3d .car-stage { height: auto !important; min-height: 0 !important; }
 @media (min-width: 981px) { #perfiles .car-track { height: 500px; min-height: 500px; } }
+
+/* Portada (18 dic): «Tu forma de vender» más pegada a «De 0 a 100» (sin hueco arriba) */
+body.p-index .crm-ia { min-height: 0; align-items: flex-start; padding-top: 56px; padding-bottom: 72px; }
+
+/* CRM «El mismo motor» (18 dic): la lista con los iconos a la derecha y el carrusel a la izquierda; textos breves */
+@media (min-width: 981px) { .car3d.car-rev { grid-template-columns: minmax(0, 1.38fr) minmax(250px, .62fr); } .car3d.car-rev .car-stage { order: -1; } }
+.car-det p { margin: 0; }
+body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padding-top: 24px; }
+
+/* Talleres (18 dic, c): iconos de las pestañas solo con relleno (sin contorno); personalizado = pieza de puzle */
+#tipos .ex-folder .ex-tab .ex-ico-s .ico { width: 24px; height: 24px; background: var(--muted); }
+#tipos .ex-folder .ex-tab[aria-selected="true"] .ex-ico-s .ico { background: var(--cyan); }
+@media (max-width: 640px) { #tipos .ex-folder .ex-tab .ex-ico-s .ico { width: 18px; height: 18px; } }
+/* «Grabación»: punto rojo que parpadea como el de una grabadora */
+.rec-chip i.rec-dot { background: #FF3B30 !important; box-shadow: 0 0 0 0 rgba(255, 59, 48, .55); animation: recBlink 1.2s steps(1, end) infinite, recGlow 1.2s ease-out infinite; }
+@keyframes recBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .15; } }
+@keyframes recGlow { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, .5); } 55% { box-shadow: 0 0 0 5px rgba(255, 59, 48, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); } }
+@media (prefers-reduced-motion: reduce) { .rec-chip i.rec-dot { animation: none; } }
+
+/* Consultorías (18 dic, c): la ficha «Todo el proceso, con lupa» vuelve a claro, translúcida y con desenfoque; la foto de «Primeros pilotos» pegada al borde, sin línea */
+.cs-col.cs-mid { background: rgba(255, 255, 255, .74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .85); color: var(--ink); }
+.cs-col.cs-mid .cs-vis { border-bottom-color: rgba(11, 18, 32, .07); } .cs-col.cs-mid h3 { color: var(--ink); } .cs-col.cs-mid .ch-k { color: var(--data); } .cs-col.cs-mid .ch-l li { color: var(--ink2, #2E3A4D); } .cs-col.cs-mid .ch-l svg { stroke: var(--data); }
+.cs-col.cs-mid .cs-scan .ln path { stroke: #C3CDD9; } .cs-col.cs-mid .cs-scan .nd circle { fill: #fff; stroke: var(--data); } .cs-col.cs-mid .cs-scan .nd circle.bad { stroke: #D2584A; } .cs-col.cs-mid .cs-scan .lens { stroke: var(--mid); fill: rgba(63, 208, 255, .1); }
+.cs-col .cs-vis.cs-photo { margin: -1px -25px 18px; border-bottom: 0; border-radius: 14px 14px 0 0; }
+
+/* Pie (18 dic): el símbolo grande y tenue a la derecha, cortado a propósito por la punta de arriba y la última franja */
+.foot { position: relative; overflow: hidden; isolation: isolate; }
+.foot > .wrap { position: relative; z-index: 1; }
+.foot-mark { position: absolute; z-index: 0; pointer-events: none; width: 440px; height: 440px; right: -34px; bottom: -78px; opacity: .065; }
+.foot-mark path { fill: var(--data); }
+@media (max-width: 760px) { .foot-mark { width: 300px; height: 300px; right: -26px; bottom: -54px; } }
+/* En Formación el pie ya lleva el símbolo: «¿Lo hacemos en tu oficina?» queda limpia encima */
+#oficina.cta-light .proa-bg { display: none; }
