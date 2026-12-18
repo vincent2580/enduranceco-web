@@ -2677,3 +2677,10 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .car3d.car-mob .car-sc { transform-origin: 0 0; flex: none; }
 .crm-ficha-sc { position: relative; overflow: hidden; }
 .crm-ficha-sc > .crm-ficha-fr { transform-origin: 0 0; max-width: none; }
+
+/* Pie (18 dic, b): la punta de arriba del símbolo entera (solo se corta la última franja); en las franjas claras de contacto antes del pie no se repite el símbolo */
+.foot-mark { right: 12px; }
+@media (max-width: 760px) { .foot-mark { right: 8px; } }
+.cta-light .proa-bg { display: none; }
+.foot-mark { width: 380px; height: 380px; top: 10px; bottom: auto; right: 24px; }
+@media (max-width: 760px) { .foot-mark { width: 260px; height: 260px; top: auto; bottom: -40px; right: 10px; } }
