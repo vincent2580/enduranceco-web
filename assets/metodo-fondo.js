@@ -65,7 +65,9 @@
       // estados: destellos al alcanzar cada etapa, tramos A · B · C y ondas al final
       items.forEach(function (li, k) { var on = li.classList.contains('on'); if (on && !wasOn[k] && !REDUCED && T > .3) rings.push({ i: k, t: T, big: k === N - 1 }); wasOn[k] = on; });
       groups.forEach(function (g) { var it = items[+g.dataset.on]; g.classList.toggle('on', !!it && it.classList.contains('on')); });
-      var tgt = items[N - 1].classList.contains('on') ? 1 : 0; waveK = REDUCED ? tgt : waveK + (tgt - waveK) * Math.min(1, dt * (tgt ? .9 : 2.5));
+      var tgt = items[N - 1].classList.contains('on') ? 1 : 0, ola = W.__metodoOla;
+      if (typeof ola === 'number' && ola >= 0) { tgt = tgt ? Math.max(.04, ola) : 0; waveK = REDUCED ? tgt : waveK + (tgt - waveK) * Math.min(1, dt * 7); }   // fijado: las ondas avanzan con el scroll y hasta tocar el borde no sigue la página
+      else waveK = REDUCED ? tgt : waveK + (tgt - waveK) * Math.min(1, dt * (tgt ? .9 : 2.5));
       // 1 · la red: puntos rectos que se unen en «Mentalidad»
       for (i = 0; i < P.length; i++) {
         p = P[i]; var dx = P0.x - p.x, dy = P0.y - p.y, dd = Math.hypot(dx, dy) || 1;
@@ -103,7 +105,7 @@
         function at(si, u) { var o = wv(si, u); return vert ? [PN.x + o, PN.y + u] : [PN.x + u, PN.y + o]; }
         ctx.lineWidth = 1.1;
         for (var s = 0; s < S; s++) {
-          ctx.strokeStyle = 'rgba(80,190,240,' + (.26 * waveK).toFixed(3) + ')'; ctx.beginPath();
+          ctx.strokeStyle = 'rgba(80,190,240,' + (.26 * Math.min(1, waveK * 3)).toFixed(3) + ')'; ctx.beginPath();
           for (var u = 0; u <= reach; u += 6) { var pt = at(s, u); if (u === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); }
           ctx.stroke();
           var R = SEED[s] || (SEED[s] = (function () { var a = []; for (var q = 0; q < 5; q++) a.push({ ph: Math.random(), v: 24 + Math.random() * 60, r: 1.4 + Math.random() * 1.2 }); return a; })());
