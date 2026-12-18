@@ -2778,3 +2778,12 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 }
 @media (min-width: 561px) and (max-width: 1300px) { .px-card.px-rev .px-img img { height: 70%; top: 15%; right: -20%; } }
 @media (min-width: 561px) and (max-width: 980px) { .px-card.px-rev .px-img img { height: 90%; top: 5%; right: -6%; } }
+/* «1 to 100» (18 dic, g): el ponente con el público, a la derecha */
+#charla.sec-foto .sec-photo { height: 100%; object-fit: cover; object-position: 60% 42%; }
+@media (max-width: 760px) { #charla.sec-foto .sec-photo { object-position: 74% 40%; } }
+@media (min-width: 761px) {
+  #charla.sec-foto .sec-photo { left: auto; right: 0; width: auto; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; aspect-ratio: 4 / 3; transform: none !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+  #charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .96) 0%, rgba(11, 18, 32, .9) 40%, rgba(11, 18, 32, .3) 62%, rgba(11, 18, 32, .12) 100%); }
+}
+@media (min-width: 761px) { #charla.sec-foto .sec-photo { top: 0; bottom: 0; } }
