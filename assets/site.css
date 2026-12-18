@@ -2769,3 +2769,12 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 }
 #consultoria.cs-dark .cs-col.cs-mid { background: rgba(255, 255, 255, .9); }
 @media (min-width: 561px) { .px-card.px-rev .px-img img { right: -12%; } }
+/* Ebook (18 dic, c): la tableta entera a la derecha, junto a la capa de texto */
+@media (min-width: 561px) {
+  .px-card.px-rev .px-img { left: 0; right: 0; width: auto; }
+  .px-card.px-rev .px-img img { right: -24%; height: 86%; top: 7%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%, #000 85%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent 0, #000 30%, #000 85%, transparent 100%), linear-gradient(180deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
+}
+@media (min-width: 561px) and (max-width: 1300px) { .px-card.px-rev .px-img img { height: 70%; top: 15%; right: -20%; } }
+@media (min-width: 561px) and (max-width: 980px) { .px-card.px-rev .px-img img { height: 90%; top: 5%; right: -6%; } }
