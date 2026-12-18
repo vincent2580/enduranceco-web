@@ -3037,3 +3037,14 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .ia-top .topbar.scrolled .brandlink::before { opacity: 1; }
 @media (max-width: 560px) { .ia-top .topbar .lk-ico { display: none; } .ia-top .topbar .brandlink::before { width: 52px; height: 52px; left: -6px; } }
 .ia-top .topbar .brandlink { isolation: isolate; } .ia-top .topbar .brandlink::before { z-index: -1; }
+
+/* IA y CRM (18 dic, d): sin cápsula; sobre lo claro, el símbolo pasa a oscuro con la franja de arriba en azul (logo-tono.js) */
+.ia-top .topbar .brandlink::before { content: none; }
+.lk-tono { display: none; }
+.ia-top .topbar .lk-tono { display: block; position: absolute; left: 0; top: 50%; width: 54px; height: 57px; transform: translateY(-50%); pointer-events: none; clip-path: inset(100% 0 0 0);
+  background: linear-gradient(180deg, var(--data) 0 44.5%, var(--ink) 44.5% 100%);
+  -webkit-mask: url(/shared/brand/proa-lockup-horizontal-dark.svg) left center / auto 57px no-repeat; mask: url(/shared/brand/proa-lockup-horizontal-dark.svg) left center / auto 57px no-repeat; }
+@media (max-width: 560px) {
+  .ia-top .topbar .lk-tono { width: 34px; height: 34px; background: linear-gradient(180deg, var(--data) 0 41%, var(--ink) 41% 100%);
+    -webkit-mask: url(/shared/brand/proa-mark-white.svg) center / 34px 34px no-repeat; mask: url(/shared/brand/proa-mark-white.svg) center / 34px 34px no-repeat; }
+}
