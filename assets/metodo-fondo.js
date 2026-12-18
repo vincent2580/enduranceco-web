@@ -27,28 +27,9 @@
       if (any) { var P0 = dots.length ? dpos(0) : { x: w * .1, y: h * .4 }, k = Math.random() * .92; p.x += (P0.x - p.x) * k; p.y += (P0.y - p.y) * k; p.age = 2; }
       return p;
     }
-    var crm = D.getElementById('crm'), cc = null, cx2 = null;            // «Tu forma de vender», justo debajo: la misma ola de puntos, continuada
-    if (crm) { cc = D.createElement('canvas'); cc.className = 'crm-bg'; cc.setAttribute('aria-hidden', 'true'); crm.insertBefore(cc, crm.firstChild); cx2 = cc.getContext('2d'); }
-    function drawCrm() {
-      if (!cc) return; var r = crm.getBoundingClientRect(); if (r.bottom < 0 || r.top > W.innerHeight) return;
-      var cw = crm.clientWidth, ch = crm.clientHeight; if (cc.width !== Math.round(cw * dpr) || cc.height !== Math.round(ch * dpr)) { cc.width = Math.round(cw * dpr); cc.height = Math.round(ch * dpr); }
-      cx2.setTransform(dpr, 0, 0, dpr, 0, 0); cx2.clearRect(0, 0, cw, ch); gridOn(cx2, cw, ch, h, T + 4);
-    }
-    function gridOn(c, cw, ch, off, T) {
-      var g = 26, y0 = Math.floor(off / g) * g;
-      for (var gx = -g; gx < cw + g; gx += g) for (var gy = y0 - g * 2; gy < off + ch + g * 2; gy += g) {
-        var p1 = gx * .011 + T * .7, p2 = gy * .016 - T * .55, p3 = (gx + gy) * .006 + T * .4, zh = Math.sin(p1) + Math.sin(p2) + Math.sin(p3);
-        var px = gx + Math.cos(p1) * 19 + Math.cos(p3) * 12, py = gy + Math.cos(p2) * 17 + Math.cos(p3) * 12 + zh * 5 - off, lift = (zh + 3) / 6;
-        c.fillStyle = 'rgba(110,210,250,' + (Math.min(.75, .05 + .42 * lift * lift) * .5).toFixed(3) + ')'; c.beginPath(); c.arc(px, py, .5 + 1.5 * lift, 0, 6.283); c.fill();
-      }
-    }
-    function grid(T) {                                        // la misma ola de puntos que el resto de la web, discreta
-      var g = 26;
-      for (var gx = -g; gx < w + g; gx += g) for (var gy = -g * 2; gy < h + g * 2; gy += g) {
-        var p1 = gx * .011 + T * .7, p2 = gy * .016 - T * .55, p3 = (gx + gy) * .006 + T * .4, zh = Math.sin(p1) + Math.sin(p2) + Math.sin(p3);
-        var px = gx + Math.cos(p1) * 19 + Math.cos(p3) * 12, py = gy + Math.cos(p2) * 17 + Math.cos(p3) * 12 + zh * 5, lift = (zh + 3) / 6;
-        ctx.fillStyle = 'rgba(110,210,250,' + (Math.min(.75, .05 + .42 * lift * lift) * .5).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(px, py, .5 + 1.5 * lift, 0, 6.283); ctx.fill();
-      }
+    function grid(T) {                                        // la ola de puntos de toda la portada: fija en la pantalla (no se mueve al bajar)
+      var top = cv.getBoundingClientRect().top;
+      if (W.__olaFija) W.__olaFija(ctx, w, h, top, '110,210,250', .72);
     }
     function layoutGroups() {                                 // los tramos A · B · C: corchete sobre la línea (o a la derecha, en columna)
       if (!groups.length) return;
@@ -59,9 +40,9 @@
         var A = at(+g.dataset.a), B = at(+g.dataset.b), L = at(+g.dataset.at), path = g.querySelector('path'), d, lx, ly, ax, ay, rr = 9;
         g.classList.toggle('v', vert);
         if (!vert) {                                          // líneas verticales que suben desde los puntos que separan los tramos (sin línea horizontal)
-          var y0 = A.y - A.r - 6, y1 = y0 - 44;
+          var y0 = A.y - A.r - 6, y1 = y0 - 22;
           d = 'M' + A.x + ' ' + y0 + 'V' + y1 + 'M' + B.x + ' ' + y0 + 'V' + y1;
-          ax = L.x; ay = y0 - 22; lx = L.x; ly = y0 - 22;
+          ax = L.x; ay = y0 - 16; lx = L.x; ly = y0 - 16;
         } else {
           var x0 = wr.width - 46, x1 = wr.width - 8;
           d = 'M' + x0 + ' ' + A.y + 'H' + x1 + 'M' + x0 + ' ' + B.y + 'H' + x1;
@@ -111,39 +92,41 @@
       });
       ctx.lineWidth = 1;
       // 3 · al llegar a 100: las ondas, en orden, como en la portada
-      if (waveK > .01) {
-        var S = 15, Lmax = Math.hypot(Math.max(w - PN.x, PN.x), Math.max(h - PN.y, PN.y)) + 60, vert = Math.abs(dpos(1).x - P0.x) < 4;
-        var a0 = vert ? .25 : -.32, a1 = vert ? 1.35 : 1.25;
+      if (waveK > .01) {                                      // al llegar a 100: ondas hacia la derecha, como junto al barco de la portada
+        var S = 14, fx0 = PN.x, ex0 = w + 40, vert = Math.abs(dpos(1).x - P0.x) < 4;
+        var span = vert ? h - PN.y + 40 : ex0 - fx0, dirx = vert ? 0 : 1, diry = vert ? 1 : 0, reach = span * waveK;
+        function wv(si, u) {                                  // desplazamiento lateral de la hebra si a la distancia u del 100
+          var v = Math.min(1, u / 520), lb = -1 + 2 * si / (S - 1);
+          return lb * 120 * Math.pow(v, 1.35) + Math.sin(u * .016 - T * 1.3 + si * 6.283 / S) * 70 * Math.pow(v, 1.15) + Math.sin(u * .045 - T * 2.4 + si) * 5 * v;
+        }
+        function at(si, u) { var o = wv(si, u); return vert ? [PN.x + o, PN.y + u] : [PN.x + u, PN.y + o]; }
+        ctx.lineWidth = 1.1;
         for (var s = 0; s < S; s++) {
-          var th = a0 + (a1 - a0) * s / (S - 1), cx = Math.cos(th), cy = Math.sin(th), len = Lmax * waveK;
-          ctx.beginPath();
-          for (var u = 0; u <= len; u += 8) {
-            var amp = 13 * Math.min(1, u / 120), off = Math.sin(u * .03 - T * 2 + s * .55) * amp, x = PN.x + cx * u - cy * off, y = PN.y + cy * u + cx * off;
-            if (u === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          }
-          ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(63,208,255,' + (.3 * waveK).toFixed(3) + ')'; ctx.stroke(); ctx.lineWidth = 1;
-          var R = SEED[s] || (SEED[s] = (function () { var a = []; for (var q = 0; q < 9; q++) a.push({ ph: Math.random(), v: 28 + Math.random() * 70, r: 1.4 + Math.random() * 1.1 }); return a; })());
-          for (var q = 0; q < R.length; q++) {                 // los puntos avanzan por su onda, cada uno a su ritmo, del 100 hacia el borde
-            var dd = R[q]; u = ((T * dd.v + dd.ph * Lmax) % Lmax); if (u > len) continue;
-            amp = 13 * Math.min(1, u / 120); off = Math.sin(u * .03 - T * 2 + s * .55) * amp; x = PN.x + cx * u - cy * off; y = PN.y + cy * u + cx * off;
-            var fa = Math.min(1, u / 40) * (1 - u / Lmax) * waveK;
-            if (fa > .02) { ctx.fillStyle = 'rgba(140,222,255,' + fa.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(x, y, dd.r, 0, 6.283); ctx.fill(); }
+          ctx.strokeStyle = 'rgba(80,190,240,' + (.26 * waveK).toFixed(3) + ')'; ctx.beginPath();
+          for (var u = 0; u <= reach; u += 6) { var pt = at(s, u); if (u === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); }
+          ctx.stroke();
+          var R = SEED[s] || (SEED[s] = (function () { var a = []; for (var q = 0; q < 5; q++) a.push({ ph: Math.random(), v: 24 + Math.random() * 60, r: 1.4 + Math.random() * 1.2 }); return a; })());
+          for (var q = 0; q < R.length; q++) {                 // los puntos avanzan por su onda, cada uno a su ritmo
+            var dd = R[q], uu = (T * dd.v + dd.ph * span) % span; if (uu > reach) continue;
+            var pp = at(s, uu), fa = Math.min(1, uu / 30) * Math.min(1, (span - uu) / 60) * waveK;
+            if (fa > .02) { var gg = ctx.createRadialGradient(pp[0], pp[1], 0, pp[0], pp[1], 6); gg.addColorStop(0, 'rgba(63,208,255,' + (.35 * fa).toFixed(3) + ')'); gg.addColorStop(1, 'rgba(63,208,255,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(pp[0], pp[1], 6, 0, 6.283); ctx.fill();
+              ctx.fillStyle = 'rgba(140,222,255,' + fa.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(pp[0], pp[1], dd.r, 0, 6.283); ctx.fill(); }
           }
         }
+        ctx.lineWidth = 1;
       }
       // abajo, la red y las ondas se difuminan hacia «Tu forma de vender»; la ola de puntos sigue, detrás
       ctx.globalCompositeOperation = 'destination-out';
       var fg = ctx.createLinearGradient(0, h * .72, 0, h); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(1, 'rgba(0,0,0,1)');
       ctx.fillStyle = fg; ctx.fillRect(0, h * .72, w, h * .28);
       ctx.globalCompositeOperation = 'destination-over'; grid(T + 4); ctx.globalCompositeOperation = 'source-over';
-      drawCrm();
     }
     function go() { if (!raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
     size(); draw(0);
     W.addEventListener('resize', function () { size(); draw(0); });
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { layoutGroups(); });
     W.addEventListener('scroll', function () { if (REDUCED) draw(0); }, { passive: true });
-    if ('IntersectionObserver' in W) { var seen = new Map(), io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.isIntersecting); }); vis = false; seen.forEach(function (v) { vis = vis || v; }); go(); }); io.observe(sec); if (crm) io.observe(crm); } else { vis = true; go(); }
+    if ('IntersectionObserver' in W) { var seen = new Map(), io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.isIntersecting); }); vis = false; seen.forEach(function (v) { vis = vis || v; }); go(); }); io.observe(sec); } else { vis = true; go(); }
     D.addEventListener('visibilitychange', go);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
