@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261218zr">
+<link rel="stylesheet" href="/assets/site.css?v=20261218zs">
 </head>
 <body class="p-ia hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -480,8 +480,8 @@
   /* el diagrama avisa de su alto (el marco se ajusta) y recibe la posición en pantalla para irse revelando al bajar */
   (function () {
     var f = document.querySelector('.diagram-frame'); if (!f) return;
-    var cv = /[?&]cierre=([1-3])/.exec(location.search), bv = /[?&]botones=([1-3])/.exec(location.search), qs = [];   // para comparar opciones
-    if (cv) qs.push('cierre=' + cv[1]); if (bv) qs.push('botones=' + bv[1]); if (qs.length) f.src = '/ia-y-automatizacion/diagrama/?' + qs.join('&');
+    var cv = /[?&]cierre=([1-3])/.exec(location.search), qs = [];   // para comparar opciones
+    if (cv) qs.push('cierre=' + cv[1]); if (qs.length) f.src = '/ia-y-automatizacion/diagrama/?' + qs.join('&');
     function send() { var r = f.getBoundingClientRect(); if (f.contentWindow) f.contentWindow.postMessage({ ecView: { top: r.top, vh: window.innerHeight } }, location.origin); }
     window.addEventListener('message', function (e) {
       if (e.source === f.contentWindow && e.data && e.data.ecDiagramH) { f.style.height = Math.ceil(e.data.ecDiagramH) + 'px'; send(); }
