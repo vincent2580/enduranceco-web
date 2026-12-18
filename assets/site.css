@@ -3076,3 +3076,6 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 /* (18 dic, g) el símbolo, tras desaparecer el nombre, se desplaza hasta guardar el mismo margen que el botón al otro lado */
 .ia-top .topbar .lk-ico, .ia-top .topbar .lk-tono { transition: transform .6s cubic-bezier(.6, 0, .2, 1) .25s; }
 .ia-top .topbar.scrolled .lk-ico, .ia-top .topbar.scrolled .lk-tono { transform: translate(var(--ico-x, 0px), -50%); }
+/* IA · frases bajo la forma (18 dic, b): una línea, se escribe y se desvanece entera */
+.ia-orb-txt { white-space: nowrap; max-width: none; }
+.ia-orb-txt [data-ia-orb-txt] { transition: opacity .45s ease; }
