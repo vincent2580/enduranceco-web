@@ -488,18 +488,18 @@
       BANDS.forEach(function (B) {
         var er = B.s.getBoundingClientRect(); if (er.bottom < 0 || er.top > W.innerHeight) return;
         var ew = B.s.clientWidth, eh = B.s.clientHeight; if (B.c.width !== Math.round(ew * dpr) || B.c.height !== Math.round(eh * dpr)) { B.c.width = Math.round(ew * dpr); B.c.height = Math.round(eh * dpr); }
-        B.x.setTransform(dpr, 0, 0, dpr, 0, 0); B.x.clearRect(0, 0, ew, eh); grid(B.x, ew, eh, Math.round(er.top - top0), T, B.rgb, B.k);
+        B.x.setTransform(dpr, 0, 0, dpr, 0, 0); B.x.clearRect(0, 0, ew, eh); grid(B.x, ew, eh, Math.round(er.top), T, B.rgb, B.k);
       });
     }
     function draw(T) {
       drawEc(T);
       var r = box.getBoundingClientRect(), off = Math.max(0, Math.min(-r.top, box.clientHeight - h)); cv.style.transform = 'translateY(' + off + 'px)';
       if (r.bottom < 0 || r.top > W.innerHeight) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); grid(ctx, w, h, off, T, '110,210,250', 1);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); grid(ctx, w, h, Math.round(r.top + off), T, '110,210,250', 1);   // ola fija en la pantalla
       if (lc) {                                              // franja blanca: la misma ola, a la vez, en azul oscuro
         var lw = ls.clientWidth, lh = ls.clientHeight; if (lc.width !== Math.round(lw * dpr) || lc.height !== Math.round(lh * dpr)) { lc.width = Math.round(lw * dpr); lc.height = Math.round(lh * dpr); }
         var lr = ls.getBoundingClientRect(); if (lr.bottom < 0 || lr.top > W.innerHeight) return;
-        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, lw, lh); grid(lx, lw, lh, ls.offsetTop, T, '0,92,135', MODE === '2' ? .7 : .88);   // la misma ola, en azul oscuro sobre el claro
+        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, lw, lh); grid(lx, lw, lh, Math.round(lr.top), T, '0,92,135', MODE === '2' ? .7 : .88);   // la misma ola, en azul oscuro sobre el claro
       }
     }
     size(); W.addEventListener('resize', size);
