@@ -72,7 +72,7 @@
   .lead-btn.pop { animation: pop .7s var(--ease); }
   @keyframes pop { 30% { transform: translate(-50%, -50%) scale(1.08); } 100% { transform: translate(-50%, -50%) scale(1); } }
 
-  /* ---------- 2 · CRM (tres ejemplos) ---------- */
+  /* ---------- 2 · CRM (tres casos) ---------- */
   .crm { display: flex; flex-direction: column; align-items: center; margin-top: 64px; }
   .crm-card { position: relative; border-radius: 18px; background: linear-gradient(180deg, rgba(26, 36, 57, .92), rgba(19, 28, 46, .92)); border: 1.5px solid var(--cyan);
     box-shadow: 0 0 0 6px rgba(63, 208, 255, .08), 0 30px 60px -30px rgba(0, 0, 0, .8); }
@@ -590,14 +590,14 @@
         <section class="ap" data-p="inicio" aria-label="Inicio">
           <div class="kpis"><div class="kpi"><small>Ganados</small><b>28</b><em>este mes</em></div><div class="kpi"><small>Abiertos</small><b>41</b><em>en curso</em></div><div class="kpi"><small>Conversión</small><b>32 %</b><em>leads → clientes</em></div></div>
           <div class="ch-row">
-            <div class="chc"><h4>Clientes por canal<span class="ap-ej">Ejemplo</span></h4>
+            <div class="chc"><h4>Clientes por canal</h4>
               <svg class="donut" viewBox="0 0 100 100"><circle r="34" cx="50" cy="50" class="dn-bg"/>
                 <circle r="34" cx="50" cy="50" class="dn" style="--c:#3FD0FF;--a:64;--o:0"/><circle r="34" cx="50" cy="50" class="dn" style="--c:#8E78F0;--a:53;--o:-64"/>
                 <circle r="34" cx="50" cy="50" class="dn" style="--c:#5B8DEF;--a:43;--o:-117"/><circle r="34" cx="50" cy="50" class="dn" style="--c:#F5C451;--a:32;--o:-160"/><circle r="34" cx="50" cy="50" class="dn" style="--c:#77DAFF;--a:22;--o:-192"/>
                 <text x="50" y="49" class="dn-n">69</text><text x="50" y="61" class="dn-l">leads</text></svg>
               <ul class="lg"><li><i style="background:#3FD0FF"></i>Web</li><li><i style="background:#8E78F0"></i>WhatsApp</li><li><i style="background:#5B8DEF"></i>LinkedIn</li><li><i style="background:#F5C451"></i>Instagram</li><li><i style="background:#77DAFF"></i>Facebook</li></ul>
             </div>
-            <div class="chc"><h4>Ganados y perdidos<span class="ap-ej">Ejemplo</span></h4>
+            <div class="chc"><h4>Ganados y perdidos</h4>
               <svg class="bars" viewBox="0 0 120 84"><path class="gl" d="M0 70.5h120M0 47.5h120M0 24.5h120"/>
                 <rect x="8" y="34" width="9" height="36" class="bw"/><rect x="18" y="52" width="9" height="18" class="bl"/>
                 <rect x="38" y="22" width="9" height="48" class="bw"/><rect x="48" y="58" width="9" height="12" class="bl"/>
@@ -607,7 +607,7 @@
               <ul class="lg row"><li><i style="background:#3FD0FF"></i>Ganados</li><li><i style="background:#8E78F0"></i>Perdidos</li></ul>
             </div>
           </div>
-          <div class="chc wide"><h4>Proyección del mes<span class="ap-ej">Ejemplo</span></h4>
+          <div class="chc wide"><h4>Proyección del mes</h4>
             <div class="pj-n"><b>38</b><span>cierres previstos · objetivo 35</span></div>
             <svg class="pjline" viewBox="0 0 300 96"><path class="gl" d="M0 86.5h300M0 56.5h300M0 26.5h300"/><path class="tg" d="M0 30H300"/>
               <path class="ar" d="M0 86 L30 80 L60 74 L90 66 L120 60 L150 50 L165 46 L165 86Z"/><path class="ln" d="M0 86 L30 80 L60 74 L90 66 L120 60 L150 50 L165 46"/>
@@ -699,7 +699,7 @@
           <div class="ai-top"><span class="av" id="iAv">LM</span><span><b id="iName2">Lucía Martín</b><small id="iRole">Responsable comercial</small></span></div>
           <div class="ai-tags"><span>Lead cualificado</span><span>Interés alto</span><span class="ia">Gestionado con IA</span></div>
           <h5>Contacto</h5>
-          <dl><dt>Correo</dt><dd id="iMail">lucia.martin@ejemplo.es</dd><dt>Teléfono</dt><dd>+34 600 000 000</dd><dt>Ciudad</dt><dd id="iCity">Madrid</dd><dt>Origen</dt><dd id="infoOrigin">Web</dd></dl>
+          <dl><dt>Correo</dt><dd id="iMail">lucia.martin@empresa.es</dd><dt>Teléfono</dt><dd>+34 600 000 000</dd><dt>Ciudad</dt><dd id="iCity">Madrid</dd><dt>Origen</dt><dd id="infoOrigin">Web</dd></dl>
           <h5>Oportunidad</h5>
           <dl><dt>Interés</dt><dd id="iInt">CRM para su equipo</dd><dt>Etapa</dt><dd id="infoStage">Contacto</dd><dt>Responsable</dt><dd>María</dd></dl>
           <h5>Documentos enviados</h5>
@@ -1061,7 +1061,7 @@
     { n: 'Álvaro Romero', c: 'Murcia', st: 'Precualificado', col: '#FF9C8A', note: 'Busca coche nuevo y vender el suyo.', sc: [{ k: 'part', sub: 'Particular · Murcia', rel: [P('Álvaro', 'Titular'), P('Pilar', 'Madre')], tpl: 'coche' }] }
   ];
   CONTACTS.forEach(function (k) { var w = k.n.split(' '); k.f = w[0]; k.ini = w[0][0] + w[1][0];
-    k.mail = (w[0] + '.' + w[1]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '@ejemplo.es'; });
+    k.mail = (w[0] + '.' + w[1]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') + '@empresa.es'; });
   var CUR = CONTACTS[0], SCI = 0, OSEL = null, pinned = false, appK = 0;
   function sc() { return CUR.sc[SCI]; }
   function ops() { return TPL[sc().tpl]; }
