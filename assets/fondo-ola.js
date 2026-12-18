@@ -1,4 +1,4 @@
-/* Portada (Alejandro, 18 dic): la ola de puntos de fondo, fija en la pantalla.
+/* Portada y resto de páginas con [data-ola] (Alejandro, 18 dic): la ola de puntos de fondo, fija en la pantalla.
    La ola no se desplaza al bajar: siempre está en el mismo sitio de la pantalla; lo que cambia es la franja que hay debajo
    (en las oscuras, puntos claros; en las claras, puntos azul oscuro). Cada franja la dibuja en su propio lienzo. */
 (function () {
@@ -21,7 +21,9 @@
   var LIST = [['servicios', '0,92,135', .42], ['crm', '110,210,250', .72], ['como', '110,210,250', .72], ['para-quien', '0,92,135', .42], ['hablamos', '110,210,250', .72]];
   var B = [];
   function init() {
-    LIST.forEach(function (it) {
+    var list = D.body.classList.contains('p-index') ? LIST.slice() : [];
+    [].forEach.call(D.querySelectorAll('[data-ola]'), function (s) { var dk = s.getAttribute('data-ola') !== 'light'; if (!s.id) s.id = 'ola-' + Math.random().toString(36).slice(2, 7); list.push([s.id, dk ? '110,210,250' : '0,92,135', dk ? .72 : .42]); });
+    list.forEach(function (it) {
       var s = D.getElementById(it[0]); if (!s) return;
       var c = D.createElement('canvas'); c.className = 'ola-bg'; c.setAttribute('aria-hidden', 'true'); s.insertBefore(c, s.firstChild);
       if (getComputedStyle(s).position === 'static') s.style.position = 'relative';

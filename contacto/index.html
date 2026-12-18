@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261218e">
+<link rel="stylesheet" href="/assets/site.css?v=20261218f">
 </head>
 <body class="p-contacto">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -75,9 +75,8 @@
 </section>
 
 <!-- ============================================================ lista de espera + legal -->
-<section class="sec prox-dark px-sec" id="proximamente" aria-labelledby="le-h">
-  <canvas class="px-bg" aria-hidden="true"></canvas>
-  <div class="wrap">
+<section class="sec prox-dark px-sec" id="proximamente" data-ola="dark" aria-labelledby="le-h">
+    <div class="wrap">
     <div class="sec-head px-head">
       <div><h2 class="h2" id="le-h">Próximamente.</h2><p class="eyebrow eyebrow-below">Curso y ebook</p></div>
       <p class="lead">Todavía no están disponibles. Escríbenos y te avisamos por correo cuando lo estén.</p>
@@ -121,27 +120,7 @@
   </div>
   <div class="foot-base"><span><b>Built to endure.</b> &nbsp;© 2026 Endurance &amp; Co</span></div>
 </div></footer>
-<script src="/assets/site.js?v=20261217f"></script>
-<script>
-  /* Próximamente: el fondo con la ola de puntos (la misma de toda la web) */
-  (function () {
-    var sec = document.getElementById('proximamente'), cv = sec && sec.querySelector('.px-bg'); if (!cv) return;
-    var W = window, ctx = cv.getContext('2d'), dpr = 1, w = 0, h = 0, t0 = 0, vis = false, raf = 0;
-    var STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    function size() { dpr = Math.min(W.devicePixelRatio || 1, 1.5); w = sec.clientWidth; h = sec.clientHeight; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-    function draw(T) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      for (var gx = -26; gx < w + 26; gx += 26) for (var gy = -52; gy < h + 52; gy += 26) {
-        var p1 = gx * .011 + T * .7, p2 = gy * .016 - T * .55, p3 = (gx + gy) * .006 + T * .4, zh = Math.sin(p1) + Math.sin(p2) + Math.sin(p3);
-        var px = gx + Math.cos(p1) * 19 + Math.cos(p3) * 12, py = gy + Math.cos(p2) * 17 + Math.cos(p3) * 12 + zh * 5, lift = (zh + 3) / 6;
-        ctx.fillStyle = 'rgba(110,210,250,' + Math.min(.75, .05 + .42 * lift * lift).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(px, py, .5 + 1.5 * lift, 0, 6.283); ctx.fill();
-      }
-    }
-    function f(now) { if (!t0) t0 = now; draw((now - t0) / 1000 + 4); raf = vis ? requestAnimationFrame(f) : 0; }
-    size(); draw(4); W.addEventListener('resize', function () { size(); draw(4); });
-    if (STILL) return;
-    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis && !raf) raf = requestAnimationFrame(f); }).observe(sec); else { vis = true; raf = requestAnimationFrame(f); }
-  })();
-</script>
+<script src="/assets/site.js?v=20261218f"></script>
+<script src="/assets/fondo-ola.js?v=20261218e"></script>
 </body>
 </html>
