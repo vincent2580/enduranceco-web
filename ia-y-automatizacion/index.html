@@ -375,6 +375,31 @@
     .df { padding: 12px 8px 8px; } .df-case { margin-left: 0; }
     .dd-ai { width: 88%; }
   }
+  /* ventana de «Cuatro ayudas», más fina (18 dic): bordes y sombras suaves, pestañas ligeras, cabecera del chat compacta */
+  .ecw { border-radius: 12px; background: #1A1F29; border-color: rgba(255, 255, 255, .07); box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .75), 0 0 0 1px rgba(63, 208, 255, .03); }
+  .ecw-tabs { padding: 8px 10px 0; background: #12161E; gap: 0; }
+  .ecw-dots { gap: 6px; padding: 0 12px 11px 4px; } .ecw-dots i { width: 9px; height: 9px; opacity: .85; }
+  .ecw-tab { flex: 0 1 200px; gap: 8px; padding: 9px 16px 10px; border-radius: 8px 8px 0 0; font: 500 13px/1 var(--body); color: #7D889A; }
+  .ecw-tab svg { width: 15px; height: 15px; stroke-width: 1.6; }
+  .ecw-tab + .ecw-tab::before { top: 10px; bottom: 10px; background: #262C38; }
+  .ecw-tab[aria-selected="true"] { background: #1F2531; }
+  .ecw-tab[aria-selected="true"]::after { left: 16px; right: 16px; height: 1.5px; }
+  .ecw-bar { gap: 10px; padding: 7px 12px; background: #1F2531; border-bottom-color: rgba(255, 255, 255, .05); }
+  .ecw-nav { gap: 4px; color: #5A6475; } .ecw-nav svg { width: 15px; height: 15px; stroke-width: 1.6; }
+  .ecw-url { padding: 6px 12px; font-size: 11.5px; background: #151920; color: #7D889A; } .ecw-url b { color: #C9D2DE; }
+  .ecw-body { padding: 34px 36px; }
+  .ecp { gap: 40px; }
+  .ecp-txt h3 { font-size: clamp(24px, 2.3vw, 30px); }
+  .ecp-lead { font-size: 15.5px; color: #B9C4D3; }
+  .ecp-ticks li { font-size: 14.5px; color: #D6DEE9; }
+  .ecp-demo { height: 450px; border-radius: 10px; background: #141820; border-color: rgba(255, 255, 255, .05); }
+  .dc-h { gap: 10px; padding: 11px 14px; background: #191E28; border-bottom-color: rgba(255, 255, 255, .05); }
+  .dc-av { width: 32px; height: 32px; font-size: 12px; }
+  .dc-h > div { display: flex; flex-direction: column; gap: 1px; }
+  .dc-h b { font-size: 13.5px; line-height: 1.15; } .dc-h small { font-size: 11.5px; line-height: 1.15; }
+  .dc-in { margin: 0 10px 10px; padding: 8px 8px 8px 14px; background: #191E28; font-size: 12.5px; } .dc-in i { width: 28px; height: 28px; }
+  .dc-m { font-size: 13px; }
+  @media (max-width: 640px) { .ecw-body { padding: 20px 14px; } .ecw-tab { flex: 0 0 auto; padding: 10px 12px 11px; } }
 </style>
 <script>
   (function () {                                            /* el mismo dibujo que el diagrama, en un lienzo que sigue a la pantalla */
@@ -559,7 +584,6 @@
       <div class="ecw-bar" aria-hidden="true">
         <span class="ecw-nav"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></span>
         <span class="ecw-url"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tu CRM <i>/</i> <b id="ecUrl">sugerencias</b></span>
-        <span class="ecw-ex">Ejemplo</span>
       </div>
       <div class="ecw-body">
 
@@ -572,7 +596,7 @@
           </div>
           <div class="ecp-demo" data-demo="0" aria-hidden="true">
             <div class="dc">
-              <div class="dc-h"><span class="dc-av">LM</span><div><b>Lucía Martín</b><small>en línea</small></div><span class="dc-ch"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp</span></div>
+              <div class="dc-h"><span class="dc-av">LM</span><div><b>Lucía Martín</b><small>en línea</small></div></div>
               <div class="dc-body"></div>
               <div class="dc-in"><span>Escribe un mensaje…</span><i><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></i></div>
             </div>
