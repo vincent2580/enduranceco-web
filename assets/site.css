@@ -2718,3 +2718,54 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 }
 @media (min-width: 561px) { .px-card.px-rev .px-img img { right: -9%; } }
 @media (max-width: 560px) { .px-card .px-img img { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent), linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 70%, transparent), linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-composite: intersect; } }
+
+/* Formación (18 dic, f) */
+/* Consultorías: fondo oscuro con la ola de puntos (sin foto); mismos títulos grandes */
+#consultoria.cs-dark { background: var(--mid); position: relative; overflow: hidden; isolation: isolate; }
+#consultoria.cs-dark > .wrap { position: relative; z-index: 1; }
+#consultoria.cs-dark .h2 { color: #fff; font-size: clamp(52px, 6.4vw, 96px); line-height: 1; }
+#consultoria.cs-dark .h2-sub { font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: var(--cyan); margin-top: 10px; }
+#consultoria.cs-dark .lead { color: #C9D3E0; }
+/* «1 to 100»: la imagen de la portada, con el ponente a la derecha */
+#charla.sec-foto .sec-photo { height: 100%; object-fit: cover; object-position: 22% 40%; }
+#charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .95) 0%, rgba(11, 18, 32, .86) 36%, rgba(11, 18, 32, .35) 62%, rgba(11, 18, 32, .2) 100%), linear-gradient(180deg, rgba(11, 18, 32, .3), transparent 30%, transparent 70%, rgba(11, 18, 32, .5)); }
+/* «Taller personalizado»: botones separados (no pestañas), ficha con todas las esquinas redondeadas y anillo de carga alrededor del icono */
+#tipos .ex-folder .ex-tabs { gap: 10px; padding: 0; margin-bottom: 14px; align-items: stretch; }
+#tipos .ex-folder .ex-tab { margin: 0; border-radius: 12px; padding: 10px 20px 10px 12px; }
+#tipos .ex-folder .ex-tab[aria-selected="true"]::before, #tipos .ex-folder .ex-tab[aria-selected="true"]::after { content: none; display: none; }
+#tipos .ex-folder .ex-tab[aria-selected="true"] { box-shadow: 0 14px 28px -18px rgba(11, 18, 32, .8); }
+#tipos .ex-folder .ex-panel { border-radius: 12px; }
+#tipos .ex-folder .ex-tab .ex-bar { display: none !important; }
+#tipos .ex-folder .ex-tab .ex-ico { position: relative; display: grid; place-items: center; width: 42px; height: 42px; }
+#tipos .ex-folder .ex-tab .ex-ico .ico { grid-area: 1 / 1; }
+.ex-ring { grid-area: 1 / 1; width: 42px; height: 42px; transform: rotate(-90deg); }
+.ex-ring circle { fill: none; stroke-width: 2; }
+.ex-ring .bg { stroke: rgba(86, 98, 117, .18); }
+.ex-ring .fg { stroke: var(--cyan); stroke-linecap: round; stroke-dasharray: 125.7; stroke-dashoffset: 125.7; filter: drop-shadow(0 0 3px rgba(63, 208, 255, .6)); }
+#tipos .ex-folder .ex-tab[aria-selected="true"] .ex-ring .bg { stroke: rgba(255, 255, 255, .12); }
+#tipos .ex-folder .ex-tab[aria-selected="true"] .ex-ring .fg { animation: exRing var(--auto, 7s) linear both; }
+#tipos .ex-folder.paused .ex-tab .ex-ring .fg { animation-play-state: paused; }
+@keyframes exRing { from { stroke-dashoffset: 125.7; } to { stroke-dashoffset: 0; } }
+@media (max-width: 640px) {
+  #tipos .ex-folder .ex-tabs { gap: 6px; }
+  #tipos .ex-folder .ex-tab { border-radius: 10px; padding: 8px 8px; gap: 6px; }
+  #tipos .ex-folder .ex-tab .ex-ico, .ex-ring { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .ex-ring .fg { animation: none !important; } }
+
+/* Contacto · Curso y Ebook (18 dic, b): fichas iguales de alto, imagen con su encuadre y fundida en el blanco de su fondo */
+.px-card, .px-card.px-rev { display: flex; }
+.px-card .px-txt { align-self: stretch; }
+.px-card .px-img img { mix-blend-mode: normal; }
+.px-card:not(.px-rev) { background: #F9FAFB; }
+.px-card.px-rev { background: #F3F4F8; }
+@media (min-width: 561px) {
+  .px-card:not(.px-rev) .px-img { right: auto; width: 50%; }
+  .px-card:not(.px-rev) .px-img img { left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%;
+    -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, #000 70%, transparent 100%); }
+  .px-card.px-rev .px-img { left: auto; width: 54%; }
+  .px-card.px-rev .px-img img { right: -4%; left: auto; width: auto; height: 86%; top: 7%; bottom: auto;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
+}
+#consultoria.cs-dark .cs-col.cs-mid { background: rgba(255, 255, 255, .9); }
+@media (min-width: 561px) { .px-card.px-rev .px-img img { right: -12%; } }
