@@ -2507,3 +2507,102 @@ html.still .mg path { transition: none; } html.still .mg b { transition: none; }
 .cta-light .proa-bg path { fill: var(--data); } .cta-light .proa-bg { opacity: .07; }
 .cta-light .cta-mail, .cta-light .cta-mail b { color: var(--muted); } .cta-light .cta-mail b { color: var(--data); }
 .foot-ola { position: relative; overflow: hidden; isolation: isolate; border-top: 0; }
+
+/* Talleres (18 dic, b): iconos de las pestañas con relleno cian (personalizado: relleno sólido y líneas blancas) */
+#tipos .ex-folder .ex-tab .ex-ico-f { position: relative; display: grid; }
+#tipos .ex-folder .ex-tab .ex-ico-f .ico { grid-area: 1 / 1; }
+#tipos .ex-folder .ex-tab .ex-ico-f .ico-f { background: var(--data); opacity: .28; }
+#tipos .ex-folder .ex-tab[aria-selected="true"] .ex-ico-f .ico-f { background: var(--cyan); opacity: .42; }
+#tipos .ex-folder .ex-tab .ex-ico-solid .ico-f { opacity: 1; }
+#tipos .ex-folder .ex-tab .ex-ico-solid .ico:not(.ico-f) { background: #fff; }
+#tipos .ex-folder .ex-tab[aria-selected="true"] .ex-ico-solid .ico-f { opacity: 1; }
+#tipos .ex-folder .ex-tab .ex-ico-f .ico { width: 26px; height: 26px; }
+@media (max-width: 640px) { #tipos .ex-folder .ex-tab .ex-ico-f .ico { width: 20px; height: 20px; } }
+
+/* «Uno vende. El otro hace de cliente.»: dos versiones para comparar (?voces=2) */
+#dos-voces { position: relative; overflow: hidden; isolation: isolate; background: var(--mist); }
+#dos-voces > .wrap { position: relative; z-index: 1; }
+#dos-voces .fmt-ic, #dos-voces .fmt-n { display: none; }
+/* A · cristal: fichas translúcidas con desenfoque, como los formatos de antes pero de vidrio */
+.dv-a .voice, .dv-a .fmt { background: rgba(255, 255, 255, .5); -webkit-backdrop-filter: blur(12px) saturate(1.2); backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, .9); border-radius: 14px; box-shadow: 0 22px 44px -34px rgba(11, 18, 32, .45), inset 0 1px 0 rgba(255, 255, 255, .7); }
+.dv-a .fmt b { background: linear-gradient(120deg, var(--data), #2AA9D8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dv-a .fmt-note { padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, .4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .8); }
+/* B · como «Seis cosas»: fichas de cristal con icono y número */
+.dv-b .fmt-ic, .dv-b .fmt-n { display: grid !important; }
+.dv-b .fmt-n { display: block !important; }
+.dv-b .fmt { position: relative; padding: 22px; border-radius: 14px; background: rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 22px 44px -34px rgba(11, 18, 32, .45); transition: transform .35s var(--ease-out), box-shadow .35s; }
+.dv-b .fmt:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -30px rgba(0, 114, 163, .45); }
+.dv-b .fmt .tk-ic { margin-bottom: 14px; }
+.dv-b .fmt b { font-size: 30px; margin-bottom: 2px; } .dv-b .fmt b[style] { font-size: 26px !important; }
+.dv-b .fmt:nth-child(3) { background: var(--mid); border-color: var(--mid); } .dv-b .fmt:nth-child(3) h3 { color: #fff; } .dv-b .fmt:nth-child(3) p { color: #C9D3E0; }
+.dv-b .fmt:nth-child(3) b, .dv-b .fmt:nth-child(3) .tk-n { color: var(--cyan); } .dv-b .fmt:nth-child(3) .tk-ic { color: var(--cyan); background: rgba(63, 208, 255, .12); border-color: rgba(63, 208, 255, .3); }
+.dv-b .voice { position: relative; padding: 20px; border-radius: 14px; background: rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, .85); box-shadow: 0 22px 44px -34px rgba(11, 18, 32, .45); }
+.dv-b .voice .mono-av { border-radius: 13px; }
+.dv-b .fmt-note { padding: 12px 16px; border-radius: 12px; background: rgba(255, 255, 255, .5); border: 1px solid rgba(255, 255, 255, .85); }
+
+/* «¿Lo hacemos en tu oficina?»: el logo tenue entero, sin cortarse */
+#oficina.cta-light .proa-bg { right: max(16px, 4vw); top: 50%; transform: translateY(-50%); width: auto; height: 84%; max-height: 300px; aspect-ratio: 1; }
+@media (max-width: 760px) { #oficina.cta-light .proa-bg { height: 56%; right: 12px; top: 22px; transform: none; } }
+
+/* CRM a medida (18 dic): carrusel 3D de pantallas; a la izquierda la lista con icono relleno y anillo de carga */
+.car3d { display: grid; grid-template-columns: minmax(250px, .62fr) minmax(0, 1.38fr); gap: 44px; align-items: center; margin-top: 8px; }
+.car-nav { display: grid; gap: 6px; }
+.car-it { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; padding: 10px 12px; border: 0; border-radius: 14px; background: none; color: #fff; cursor: pointer; font: inherit; transition: background .3s; }
+.car-it:hover { background: rgba(255, 255, 255, .04); }
+.car-it:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.car-ring { position: relative; width: 64px; height: 64px; display: grid; place-items: center; flex: none; }
+.car-prog { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.car-prog circle { fill: none; stroke-width: 2; }
+.car-prog .bg { stroke: rgba(255, 255, 255, .1); }
+.car-prog .fg { stroke: var(--cyan); stroke-linecap: round; stroke-dasharray: 182.2; stroke-dashoffset: 182.2; filter: drop-shadow(0 0 4px rgba(63, 208, 255, .6)); }
+.car-it[aria-selected="true"] .car-prog .fg { stroke-dashoffset: 0; transition: stroke-dashoffset .5s var(--ease-out); }
+.car-it.run .car-prog .fg { animation: carRing var(--auto, 6.5s) linear both; transition: none; }
+.car3d.paused .car-it.run .car-prog .fg { animation-play-state: paused; }
+@keyframes carRing { from { stroke-dashoffset: 182.2; } to { stroke-dashoffset: 0; } }
+.car-ic { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(63, 208, 255, .08); color: rgba(255, 255, 255, .55); transition: background .35s, color .35s, transform .35s var(--ease-out); }
+.car-ic svg { width: 26px; height: 26px; fill: rgba(63, 208, 255, .16); stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: fill .35s; }
+.car-it[aria-selected="true"] .car-ic { background: rgba(63, 208, 255, .14); color: var(--cyan); transform: scale(1.04); }
+.car-it[aria-selected="true"] .car-ic svg { fill: rgba(63, 208, 255, .42); }
+.car-name b { display: block; font: 800 19px/1.15 var(--display); color: rgba(255, 255, 255, .6); transition: color .3s; }
+.car-name small { display: block; margin-top: 3px; font-size: 13.5px; color: rgba(201, 211, 224, .55); }
+.car-it[aria-selected="true"] .car-name b { color: #fff; } .car-it[aria-selected="true"] .car-name small { color: var(--cyan); }
+.car-det { padding: 0 12px 10px 92px; }
+.car-det.in .car-det-in { animation: bwUp .5s var(--ease-out) both; }
+.car-det p { color: #C9D3E0; font-size: 15px; line-height: 1.55; margin: 0 0 10px; }
+.car-det ul { margin: 0 0 10px; } .car-det li { color: #D6DEE9; font-size: 14.5px; }
+.car-det .btn { margin-top: 6px; }
+.car-stage { position: relative; perspective: 1500px; perspective-origin: 50% 40%; min-height: 470px; }
+.car-track { position: relative; height: 470px; transform-style: preserve-3d; transition: transform 1.1s cubic-bezier(.65, 0, .25, 1); }
+.car-card { position: absolute; inset: 0; margin: 0 auto; width: 100%; min-height: 0; height: 100%; border-radius: 14px; background: #141820; border: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(63, 208, 255, .04); overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 1.1s cubic-bezier(.65, 0, .25, 1), opacity .9s ease; backface-visibility: hidden; -webkit-backface-visibility: hidden; cursor: pointer; }
+.car-card.on { cursor: default; box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .85), 0 0 40px -12px rgba(63, 208, 255, .22); }
+.car-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, rgba(255, 255, 255, .06), transparent 40%); }
+.car3d.m2 .car-card { width: 86%; left: 7%; inset: 0 auto; }
+.car3d.m3 .car-card { transition-duration: .9s; }
+.car3d.m4 .car-card { transition: transform 1s cubic-bezier(.65, 0, .25, 1), opacity .5s ease .25s; }
+.car3d.m4 .car-card:not(.on) { transition: transform 1s cubic-bezier(.65, 0, .25, 1), opacity .4s ease; }
+#perfiles .car-stage, #perfiles .car-track { min-height: 450px; height: 450px; }
+@media (max-width: 980px) {
+  .car3d { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .car-stage { order: -1; } .car-track, .car-stage, #perfiles .car-stage, #perfiles .car-track { height: 420px; min-height: 420px; }
+  .car-nav { grid-auto-flow: row; }
+}
+@media (max-width: 640px) {
+  .car-track, .car-stage, #perfiles .car-stage, #perfiles .car-track { height: 380px; min-height: 380px; }
+  .car-ring { width: 54px; height: 54px; } .car-ic { width: 40px; height: 40px; } .car-ic svg { width: 22px; height: 22px; }
+  .car-det { padding-left: 82px; } .car-name b { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { .car-track, .car-card { transition: none; } }
+.car-nav { position: relative; z-index: 3; }
+.car-card:not(.on) { pointer-events: none; }
+.car-stage { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); padding: 30px 0; margin: -30px 0; }
+.car-track { margin: 0 6%; }
+#perfiles .car-stage, #perfiles .car-track { min-height: 540px; height: 540px; }
+@media (max-width: 980px) { #perfiles .car-stage, #perfiles .car-track { height: 520px; min-height: 520px; } }
+@media (max-width: 640px) { #perfiles .car-stage, #perfiles .car-track { height: 500px; min-height: 500px; } #versiones .car-stage, #versiones .car-track { height: 430px; min-height: 430px; } }
+#tipos .ex-folder .ex-tab[aria-selected="true"] .ex-ico-f:not(.ex-ico-solid) .ico-f { opacity: .5; }
+.car3d .car-stage, #perfiles .car3d .car-stage, #versiones .car3d .car-stage { height: auto !important; min-height: 0 !important; }
+@media (min-width: 981px) { #perfiles .car-track { height: 500px; min-height: 500px; } }
