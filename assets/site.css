@@ -3314,3 +3314,58 @@ html, body { overflow-x: clip; }
   #consigue .verbs5.tl-js .verb5.in .v5-ico { opacity: 1; border-color: rgba(63, 208, 255, .7); background: #0E2233; box-shadow: 0 0 0 4px rgba(63, 208, 255, .1), 0 0 18px rgba(63, 208, 255, .35); }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) { #consigue .verbs5.tl-js .verb5 > * { opacity: 1 !important; transform: none !important; transition: none !important; } #consigue .verbs5::after { transform: none; } }
+/* ==================== (18 dic) Revisión móvil completa ==================== */
+@media (max-width: 760px) {
+  /* menos aire entre el título de sección y su contenido */
+  .sec-head { margin-bottom: 22px; gap: 12px; }
+  /* Portada · cabecera: barco más pequeño (se ven los botones y el principio de lo siguiente); la palabra que rota, alineada con el título */
+  .hero-red .hero-ship { width: min(62%, 300px); margin-top: -8px; }
+  .r3 .hero-title .cycler { justify-content: flex-start; margin: .35em 0 0; font-size: 17px; }
+  /* Portada · ¿Qué hacemos?: carrusel que se desliza, se ve el borde de la siguiente */
+  .qh-list { display: flex !important; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -18px; padding: 4px 18px 14px; scroll-padding: 0 18px; }
+  .qh-list::-webkit-scrollbar { display: none; }
+  .qh-list > li { flex: 0 0 84%; scroll-snap-align: start; display: flex; }
+  .qh-list > li > .qh-row { width: 100%; }
+  .qh-hint { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .qh-hint i { display: block; height: 3px; flex: 1; max-width: 120px; border-radius: 3px; background: var(--line); overflow: hidden; position: relative; }
+  .qh-hint i::after { content: ""; position: absolute; inset: 0; width: var(--qp, 20%); left: var(--qx, 0%); border-radius: 3px; background: var(--data); transition: left .2s; }
+  /* Portada · ¿Quién eres?: que se vea que son botones */
+  .qe-card { background: rgba(255, 255, 255, .7); border: 1px solid var(--line); border-radius: 14px; padding-bottom: 12px !important; }
+  .qe-card::after { content: "Toca para ver"; display: block; text-align: center; font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--data); }
+  .qe-card[aria-selected="true"] { border-color: var(--data); background: #fff; }
+  .qe-card[aria-selected="true"]::after { content: "Abierto"; color: var(--muted); }
+  /* Formación · pestañas de taller: título entero, icono arriba */
+  #tipos .ex-folder .ex-tabs { gap: 0; }
+  #tipos .ex-folder .ex-tab { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 4px 11px; margin-right: 3px; text-align: center; }
+  #tipos .ex-folder .ex-tab .ex-t { font-size: 13px; line-height: 1.15; white-space: normal; overflow: visible; text-overflow: clip; }
+  /* Formación · dinámicas y «Seis cosas»: tarjetas compactas de dos en dos */
+  .dyn3 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .dyn3 .dcard { padding: 14px 12px 16px !important; min-height: 0 !important; grid-column: auto !important; grid-row: auto !important; }
+  .dyn3 .dvis { display: none !important; }
+  .dyn3 .dcard h3 { font-size: 18px !important; margin: 6px 0 4px !important; }
+  .dyn3 .dcard .dn { font-size: 10px !important; }
+  .dyn3 .dcard .dres { font-size: 13px !important; line-height: 1.4 !important; }
+  .dyn3 .dico { width: 40px !important; height: 40px !important; margin-bottom: 10px !important; }
+  .tk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .tk-grid .tk { padding: 14px 12px 16px !important; }
+  .tk-grid .tk-ic { width: 38px !important; height: 38px !important; margin-bottom: 10px !important; }
+  .tk-grid .tk h3 { font-size: 16.5px !important; margin: 6px 0 4px !important; line-height: 1.15 !important; }
+  .tk-grid .tk p { font-size: 13px !important; line-height: 1.4 !important; }
+  /* IA · la burbuja «Hola.»: más pequeña y pegada a su frase */
+  .ia-orb { gap: 12px; padding: 4px 0 0; }
+  .ia-orb-art { width: 132px; }
+  .ia-orb-txt { font-size: 17px; }
+  /* IA · «¿Hablamos 15 minutos?» con menos relleno */
+  body #hablamos.ct-sec { padding-top: 40px; padding-bottom: 40px; }
+  /* Portada · franja del CRM */
+  #crm.sec { padding-top: 32px; padding-bottom: 36px; }
+}
+.qh-hint { display: none; }
+/* CRM · carruseles en móvil: el escenario mide lo que la tarjeta (sin hueco debajo) */
+@media (max-width: 640px) {
+  .car3d .car-stage, #perfiles .car3d .car-stage { height: auto !important; min-height: 0 !important; }
+  #versiones.car-sec { padding-bottom: 34px; }
+}
+@media (max-width: 760px) { .dyn3 .dcard { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; } .dyn3 .dcard .dres { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; } }
+.dico-m { display: none !important; }
+@media (max-width: 760px) { .dyn3 .dico-m { display: grid !important; place-items: center; color: var(--cyan); } .dyn3 .dico-m svg { width: 24px; height: 24px; } }
