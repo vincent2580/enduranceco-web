@@ -2639,3 +2639,23 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 @media (max-width: 760px) { .foot-mark { width: 300px; height: 300px; right: -26px; bottom: -54px; } }
 /* En Formación el pie ya lleva el símbolo: «¿Lo hacemos en tu oficina?» queda limpia encima */
 #oficina.cta-light .proa-bg { display: none; }
+
+/* CRM carruseles (18 dic, d): el texto pegado a su selección; «Cada uno ve lo suyo» = tres pantallas superpuestas que giran */
+.car-det { padding: 0 12px 14px 92px; margin-top: -12px; }
+.car-det p { font-size: 14.5px; line-height: 1.5; color: #C9D3E0; }
+@media (max-width: 640px) { .car-det { padding-left: 82px; margin-top: -10px; } }
+.car3d.m5 .car-card { width: 66%; left: 17%; right: auto; transition: transform 1.4s cubic-bezier(.45, 0, .2, 1), opacity 1s ease, filter 1.2s ease; }
+.car3d.m5 .car-card.on { z-index: 20 !important; }
+@media (max-width: 640px) { .car3d.m5 .car-card { width: 80%; left: 10%; } }
+.car3d.m5 .car-card { width: 62%; left: 19%; }
+
+/* Consultorías (18 dic, d): lupa que amplía de verdad; línea oscura, checks verdes y X rojas */
+.cs-col.cs-mid .cs-scan .ln, .cs-scan .ln { stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; }
+.cs-scan .mk { fill: none; stroke: #1E9E5A; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.cs-scan .mx { fill: none; stroke: #D93B30; stroke-width: 3.2; stroke-linecap: round; }
+.cs-scan .lupa-bg { fill: #fff; }
+.cs-scan .lupa-glint { fill: url(#none); fill: rgba(63, 208, 255, .08); }
+.cs-scan .lupa-zoom .ln { stroke-width: 1.4; } .cs-scan .lupa-zoom .mk, .cs-scan .lupa-zoom .mx { stroke-width: 2.2; }
+.cs-col.cs-mid .cs-scan .lens, .cs-scan .lens { animation: none !important; fill: none; stroke: var(--mid); stroke-width: 3.2; stroke-linecap: round; filter: drop-shadow(0 4px 6px rgba(11, 18, 32, .25)); }
+.cs-scan .lens path { stroke-width: 5; }
+@media (max-width: 640px) { .car3d.m5 .car-card { width: 80%; left: 10%; } }
