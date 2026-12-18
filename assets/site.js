@@ -316,7 +316,7 @@
   function metodo() {
     var sec = $('[data-metodo]'); if (!sec) return;
     var track = $('.m-track', sec), content = $('.m-content', sec), mj = $('[data-mj]', sec), items = $$('li', mj), anchor = $('.m-anchor', sec), cv = $('[data-sea]', sec);
-    var N = items.length, OBJ = 5, pinned = false, s = 0, sScene = 0, pinH = 0, Dist = 0, lastNow = -1;
+    var N = items.length, OBJ = 5, pinned = false, s = 0, sScene = 0, pinH = 0, Dist = 0, Extra = 0, lastNow = -1;
     function layout() {
       var vw = W.innerWidth, vh = W.innerHeight, off = bars();
       pinH = vh - off;
@@ -325,7 +325,7 @@
       if (want && content.offsetHeight > pinH) want = false;
       sec.classList.toggle('pinned', want);
       pinned = want;
-      if (pinned) { Dist = Math.round((N - 1) * .26 * vh); track.style.setProperty('--track-h', (pinH + Dist) + 'px'); }
+      if (pinned) { Dist = Math.round((N - 1) * .26 * vh); Extra = Math.round(.9 * vh); track.style.setProperty('--track-h', (pinH + Dist + Extra) + 'px'); }   // Extra: tramo final fijado mientras las ondas del 100 llegan al borde derecho
       else track.style.removeProperty('--track-h');
       sizeCanvas(); update();
     }
@@ -342,7 +342,8 @@
     };
     function compute() {
       if (REDUCED) return N - 1;
-      if (pinned) { var r = track.getBoundingClientRect(); return clamp((bars() - r.top) / Math.max(1, Dist), 0, 1) * (N - 1); }
+      if (pinned) { var r = track.getBoundingClientRect(); W.__metodoOla = clamp((bars() - r.top - Dist) / Math.max(1, Extra), 0, 1); return clamp((bars() - r.top) / Math.max(1, Dist), 0, 1) * (N - 1); }
+      W.__metodoOla = -1;
       var lineY = W.innerHeight * .62, tops = items.map(function (li) { return li.getBoundingClientRect().top; });
       if (tops[0] > lineY) return clamp(-(tops[0] - lineY) / 400, -1, 0);
       var k = 0; for (var j = 0; j < N; j++) if (tops[j] <= lineY) k = j;
@@ -612,7 +613,7 @@
       }
     }
     function draw(t, dt) {
-      var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
+      var r = sec.getBoundingClientRect(); OFF = 0; T = t;   // (18 dic) sin parallax: la red no se desplaza al bajar
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
       if (!RECTA) background(dt); else waveGrid(OFF * .35, 0);
       var i, j, p, q, F = [fx, fy + OFF];
@@ -744,7 +745,7 @@
     }
     function glow(x, y, r, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + GLOW + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + GLOW + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
     function draw(t, dt) {
-      var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
+      var r = sec.getBoundingClientRect(); OFF = 0; T = t;   // (18 dic) sin parallax: la red no se desplaza al bajar
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
       var i, e, n, p;
       for (i = 0; i < edges.length; i++) { e = edges[i]; e.heat = Math.max(0, e.heat - dt * .9); edge(e, .13 + .1 * e.a.z * (e.a.L / 10)); }
@@ -800,6 +801,7 @@
   // (Alejandro, 15 dic) <img data-parallax> dentro de una cabecera: al bajar, la foto baja más despacio que la página,
   // sin pasar del margen que le sobra a la foto (así nunca se ve un hueco).
   function parallaxBg() {
+    return;                                                   // (Alejandro, 18 dic) sin efecto parallax: las fotos de fondo quedan quietas
     if (REDUCED) return;
     $$('img[data-parallax]').forEach(function (img) {
       var sec = img.parentNode, ticking = false;
