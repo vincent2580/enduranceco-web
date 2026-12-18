@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261218zd">
+<link rel="stylesheet" href="/assets/site.css?v=20261218zf">
 </head>
 <body class="p-ia hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -414,6 +414,10 @@
   .ecw-fit.fit-on > .ecw { transform-origin: 0 0; max-width: none; margin: 0; }
   #pie > .ec-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
   #pie { position: relative; overflow: hidden; isolation: isolate; } #pie > .wrap { position: relative; z-index: 1; }
+  /* (18 dic) ola fija: lienzos a pantalla completa, cada franja los recorta */
+  #iaFlow, #en-el-crm, #hablamos, #pie, #como-funciona { clip-path: inset(0); }
+  #iaFlow > canvas, #en-el-crm > .ec-bg, #hablamos > .ec-bg, #pie > .ec-bg, #como-funciona > .cf-light-bg { position: fixed !important; left: 0 !important; top: 0 !important; right: auto !important; bottom: auto !important; width: 100vw !important; height: 100vh !important; transform: none !important; }
+  #hablamos.ct-sec { margin-top: -2px; }
 </style>
 <script>
   (function () {                                            /* el mismo dibujo que el diagrama, en un lienzo que sigue a la pantalla */
@@ -421,7 +425,7 @@
     var W = window, STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.insertBefore(cv, box.firstChild);
     var ctx = cv.getContext('2d'), dpr = 1, w = 0, h = 0, t0 = 0;
-    function size() { dpr = Math.min(W.devicePixelRatio || 1, 1.5); w = box.clientWidth; h = W.innerHeight + 60; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
+    function size() { dpr = Math.min(W.devicePixelRatio || 1, 1.5); w = document.documentElement.clientWidth; h = W.innerHeight; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }   // (18 dic) lienzos fijos a pantalla completa, recortados por su franja: la ola no se arrastra al bajar
     function grid(c, cw, ch, off, T, rgb, k) {             // la misma ola en cualquier lienzo: off = dónde empieza dentro del conjunto
       var g = 26, y0 = Math.floor(off / g) * g;
       for (var gx = -g; gx < cw + g; gx += g) for (var gy = y0 - g * 2; gy < off + ch + g * 2; gy += g) {
@@ -450,19 +454,19 @@
       var top0 = box.getBoundingClientRect().top;
       BANDS.forEach(function (B) {
         var er = B.s.getBoundingClientRect(); if (er.bottom < 0 || er.top > W.innerHeight) return;
-        var ew = B.s.clientWidth, eh = B.s.clientHeight; if (B.c.width !== Math.round(ew * dpr) || B.c.height !== Math.round(eh * dpr)) { B.c.width = Math.round(ew * dpr); B.c.height = Math.round(eh * dpr); }
-        B.x.setTransform(dpr, 0, 0, dpr, 0, 0); B.x.clearRect(0, 0, ew, eh); grid(B.x, ew, eh, Math.round(er.top), T, B.rgb, B.k);
+        if (B.c.width !== Math.round(w * dpr) || B.c.height !== Math.round(h * dpr)) { B.c.width = Math.round(w * dpr); B.c.height = Math.round(h * dpr); }
+        B.x.setTransform(dpr, 0, 0, dpr, 0, 0); B.x.clearRect(0, 0, w, h); grid(B.x, w, h, 0, T, B.rgb, B.k);
       });
     }
     function draw(T) {
       drawEc(T);
-      var r = box.getBoundingClientRect(), off = Math.max(0, Math.min(-r.top, box.clientHeight - h)); cv.style.transform = 'translateY(' + off + 'px)';
+      var r = box.getBoundingClientRect();
       if (r.bottom < 0 || r.top > W.innerHeight) return;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); grid(ctx, w, h, Math.round(r.top + off), T, '110,210,250', 1);   // ola fija en la pantalla
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); grid(ctx, w, h, 0, T, '110,210,250', 1);   // ola fija en la pantalla
       if (lc) {                                              // franja blanca: la misma ola, a la vez, en azul oscuro
-        var lw = ls.clientWidth, lh = ls.clientHeight; if (lc.width !== Math.round(lw * dpr) || lc.height !== Math.round(lh * dpr)) { lc.width = Math.round(lw * dpr); lc.height = Math.round(lh * dpr); }
+        if (lc.width !== Math.round(w * dpr) || lc.height !== Math.round(h * dpr)) { lc.width = Math.round(w * dpr); lc.height = Math.round(h * dpr); }
         var lr = ls.getBoundingClientRect(); if (lr.bottom < 0 || lr.top > W.innerHeight) return;
-        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, lw, lh); grid(lx, lw, lh, Math.round(lr.top), T, '0,92,135', MODE === '2' ? .7 : .88);   // la misma ola, en azul oscuro sobre el claro
+        lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, w, h); grid(lx, w, h, 0, T, '0,92,135', MODE === '2' ? .7 : .88);   // la misma ola, en azul oscuro sobre el claro
       }
     }
     size(); W.addEventListener('resize', size);

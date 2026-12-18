@@ -27,17 +27,19 @@
       var s = D.getElementById(it[0]); if (!s) return;
       var c = D.createElement('canvas'); c.className = 'ola-bg'; c.setAttribute('aria-hidden', 'true'); s.insertBefore(c, s.firstChild);
       if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
+      s.classList.add('ola-clip');
       B.push({ s: s, c: c, x: c.getContext('2d'), rgb: it[1], k: it[2] });
     });
     tick();
   }
+  // (18 dic, b) cada lienzo es fijo y del tamaño de la pantalla; la franja lo recorta (clip-path). Así la ola no depende del scroll:
+  // se queda quieta como un vídeo de fondo y lo demás pasa por encima, sin arrastre.
   function tick() {
-    var dpr = Math.min(W.devicePixelRatio || 1, 1.5), vh = W.innerHeight;
+    var dpr = Math.min(W.devicePixelRatio || 1, 1.5), vh = W.innerHeight, vw = D.documentElement.clientWidth;
     B.forEach(function (b) {
       var r = b.s.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
-      var cw = b.s.clientWidth, ch = b.s.clientHeight;
-      if (b.c.width !== Math.round(cw * dpr) || b.c.height !== Math.round(ch * dpr)) { b.c.width = Math.round(cw * dpr); b.c.height = Math.round(ch * dpr); }
-      b.x.setTransform(dpr, 0, 0, dpr, 0, 0); b.x.clearRect(0, 0, cw, ch); ola(b.x, cw, ch, r.top, b.rgb, b.k);
+      if (b.c.width !== Math.round(vw * dpr) || b.c.height !== Math.round(vh * dpr)) { b.c.width = Math.round(vw * dpr); b.c.height = Math.round(vh * dpr); }
+      b.x.setTransform(dpr, 0, 0, dpr, 0, 0); b.x.clearRect(0, 0, vw, vh); ola(b.x, vw, vh, 0, b.rgb, b.k);
     });
     if (!STILL) requestAnimationFrame(tick);
   }

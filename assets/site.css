@@ -2979,3 +2979,45 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .dr-dn > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
 .dr-dn > div small { grid-column: 1 / -1; } .dr-dn > div i { grid-column: 1 / -1; }
 .dr-dn svg { width: 46px; height: 46px; }
+
+/* Ola de puntos (18 dic, b): lienzo fijo a pantalla completa recortado por su franja: sin arrastre al bajar */
+.ola-bg { position: fixed; inset: auto; left: 0; top: 0; width: 100vw; height: 100vh; }
+.ola-clip { clip-path: inset(0); }
+
+/* IA (18 dic, b): al bajar se queda el símbolo (se puede pulsar para volver al inicio) y el nombre se esconde detrás de él */
+.ia-top .topbar.scrolled .brandlink { opacity: 1; pointer-events: auto; transform: none; }
+.ia-top .topbar .lk-d.lk-full { clip-path: inset(0 0 0 0); transition: clip-path .6s cubic-bezier(.6, 0, .2, 1), opacity .5s ease .1s; }
+.ia-top .topbar.scrolled .lk-d.lk-full { clip-path: inset(0 80.5% 0 0); }
+
+/* «1 to 100» (18 dic, i): cristal desenfocado en lugar del degradado oscuro, que llega más a la derecha; sin líneas entre los puntos */
+#charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .62) 0%, rgba(11, 18, 32, .52) 48%, rgba(11, 18, 32, .22) 70%, rgba(11, 18, 32, 0) 86%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 56%, rgba(0, 0, 0, .6) 70%, transparent 84%); mask-image: linear-gradient(90deg, #000 0%, #000 56%, rgba(0, 0, 0, .6) 70%, transparent 84%); }
+@media (max-width: 760px) { #charla.sec-foto .sec-shade { background: rgba(11, 18, 32, .55); -webkit-mask-image: none; mask-image: none; } }
+#charla .ticks li, #charla .ticks li + li { border: 0 !important; box-shadow: none; }
+#charla .ticks { border: 0 !important; }
+/* gráficas escalonadas y de columnas en los paneles */
+.dr-mini { flex-direction: column !important; justify-content: center; gap: 8px; padding: 10px 12px; }
+.dr-mini svg { width: 100%; height: 46px; overflow: visible; }
+.dr-step .ar { fill: rgba(63, 208, 255, .14); } .dr-step .ln { fill: none; stroke: var(--cyan); stroke-width: 1.8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.dr-step.alt .ar { fill: rgba(167, 146, 255, .16); } .dr-step.alt .ln { stroke: #A792FF; }
+.dr-step svg { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s var(--ease-out) .2s; }
+.car-card.on .dr-step svg, .car3d.car-mob .dr-step svg { clip-path: inset(0 0 0 0); }
+.dr-cols rect { fill: var(--cyan); transform-box: fill-box; transform-origin: bottom; transform: scaleY(0); transition: transform .8s var(--ease-out); transition-delay: var(--d, 0ms); }
+.car-card.on .dr-cols rect, .car3d.car-mob .dr-cols rect { transform: scaleY(1); }
+.dr-mini > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.dr-mini > div small, .dr-mini > div i { grid-column: 1 / -1; }
+.dr-mini b { display: block; font: 800 16px/1.1 var(--display); color: #fff; } .dr-mini small { font-size: 11px; color: #C9D3E0; line-height: 1.25; margin-top: 2px; } .dr-mini i { font-style: normal; font-size: 10px; color: #8E99AB; margin-top: 2px; }
+.dr-view:has(.dr-dns) .dr-line { height: 104px; }
+.dr-view:has(.dr-dns) .dr-ag { padding: 6px 9px; }
+#charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .74) 0%, rgba(11, 18, 32, .64) 48%, rgba(11, 18, 32, .28) 70%, rgba(11, 18, 32, 0) 86%); }
+.dr-view:has(.dr-dns) .dr-line { height: 84px; }
+/* el símbolo, al quedarse solo, lleva una cápsula de cristal oscuro para verse también sobre las franjas claras */
+.ia-top .topbar .brandlink { border-radius: 14px; transition: opacity .45s ease, background-color .45s, padding .45s, box-shadow .45s; }
+.ia-top .topbar.scrolled .brandlink { background: rgba(11, 18, 32, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .6); padding: 6px 8px; margin-left: -8px; }
+.ia-top .topbar .brandlink { display: block; overflow: hidden; max-width: 300px; transition: max-width .6s cubic-bezier(.6, 0, .2, 1), opacity .45s ease, background-color .45s, padding .45s, box-shadow .45s; }
+.ia-top .topbar.scrolled .brandlink { max-width: 72px; }
+@media (max-width: 560px) { .ia-top .topbar.scrolled .brandlink { max-width: 60px; } }
+.ia-top .topbar .brandlink img { max-width: none; flex: none; }
+.ia-top .topbar .brandlink .lk-d.lk-full { width: auto; height: 57px; }
+@media (max-width: 560px) { .ia-top .topbar .brandlink .lk-d.lk-full { height: 46px; } }
