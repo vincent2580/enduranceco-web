@@ -531,7 +531,7 @@
     var qv = (location.search.match(/[?&]red=([a-d1])\b/) || [])[1], V = qv || sec.getAttribute('data-net-variant') || 'b';
     if (V === '1') return netBgA(sec, tone);
     var RECTA = !sec.hasAttribute('data-net-focus');   // resto de franjas: solo la lógica recta (sin resultado ni ondas)
-    var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
+    var LINE = tone === 'dark' ? '80,190,240' : tone === 'mid' ? '45,160,215' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : tone === 'mid' ? '60,175,228' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
@@ -692,7 +692,7 @@
   // Foco opcional por sección: data-net-focus="x,y" (0–1). Por defecto, 0.82,0.5.
   function netBgA(sec, tone) {
     if (!sec) return;
-    var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
+    var LINE = tone === 'dark' ? '80,190,240' : tone === 'mid' ? '45,160,215' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : tone === 'mid' ? '60,175,228' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
@@ -873,7 +873,7 @@
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-index')) { netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); $$('[data-net-bg]').forEach(function (s) { netBg(s, s.getAttribute('data-net-bg')); }); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); if (!$('#duo')) netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-index')) { if ($('#duo')) { netBg($('#duo'), 'mid'); var dn = $('#duo > .net-bg'); if (dn) $('#duo').appendChild(dn); } else netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); $$('[data-net-bg]').forEach(function (s) { netBg(s, s.getAttribute('data-net-bg')); }); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
