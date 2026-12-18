@@ -437,6 +437,8 @@
   @media (max-width: 640px) {.ecw-fit:not(.fit-on) .dr { padding: 12px; }.ecw-fit:not(.fit-on) .dr-kpis b { font-size: 16px; }.ecw-fit:not(.fit-on) .dr-kpis > div { padding: 8px; }.ecw-fit:not(.fit-on) .dr-bar { grid-template-columns: 62px minmax(0, 1fr) 30px; } }
   .ecw-fit.fit-on { overflow: hidden; }
   .ecw-fit.fit-on > .ecw { transform-origin: 0 0; max-width: none; margin: 0; }
+  #pie > .ec-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  #pie { position: relative; overflow: hidden; isolation: isolate; } #pie > .wrap { position: relative; z-index: 1; }
 </style>
 <script>
   (function () {                                            /* el mismo dibujo que el diagrama, en un lienzo que sigue a la pantalla */
@@ -463,7 +465,7 @@
     if (LIGHT) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lightInit); else lightInit(); }
     var BANDS = [];                                        // franjas de más abajo con la misma ola, sincronizadas con la de arriba
     function bandsInit() {
-      [['en-el-crm', '110,210,250', 1], ['hablamos', '0,92,135', .8]].forEach(function (b) {
+      [['en-el-crm', '110,210,250', 1], ['hablamos', '0,92,135', .8], ['pie', '0,92,135', .55]].forEach(function (b) {
         var s = document.getElementById(b[0]); if (!s) return; var c = document.createElement('canvas'); c.className = 'ec-bg'; c.setAttribute('aria-hidden', 'true'); s.insertBefore(c, s.firstChild);
         BANDS.push({ s: s, c: c, x: c.getContext('2d'), rgb: b[1], k: b[2] });
       });
@@ -818,7 +820,7 @@
   </div>
 </section>
 </main>
-<footer class="foot"><div class="wrap">
+<footer class="foot foot-ola" id="pie"><svg class="foot-mark" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg><div class="wrap">
   <div class="foot-in">
     <div><img class="foot-logo" src="/shared/brand/proa-lockup-horizontal-light.svg" width="617" height="124" alt="Endurance &amp; Co · Build to Endure"></div>
     <div><h4>Servicios</h4><ul><li><a href="/talleres/">Talleres y charla</a></li><li><a href="/talleres/#consultoria">Consultoría</a></li><li><a href="/crm-a-medida/">CRM a medida</a></li></ul></div>
