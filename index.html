@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261218za">
+<link rel="stylesheet" href="/assets/site.css?v=20261218zd">
 </head>
 <body class="p-index r3 hf">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -297,10 +297,10 @@
     function frame(q, title) { var f = document.createElement('iframe'); f.className = 'crm-ficha-fr'; f.src = '/shared/ficha-crm/?solo=ficha' + q; f.title = title; f.setAttribute('loading', 'lazy'); f.setAttribute('scrolling', 'no'); return f; }
     function build() {
       var m = mq.matches ? 'm' : 'd'; if (m === mode) return; mode = m; box.innerHTML = '';
-      if (m === 'd') box.appendChild(frame('', 'Ejemplo de ficha de cliente del CRM: pasa de la vista de ordenador a la de móvil'));
+      if (m === 'd') box.appendChild(frame('', 'Ficha de cliente del CRM: pasa de la vista de ordenador a la de móvil'));
       else {                                                // en el móvil, la vista de ordenador se pinta a 1.000 px y se escala al ancho
-        var sc = document.createElement('div'); sc.className = 'crm-ficha-sc'; var fd = frame('&vista=desk', 'Ejemplo de ficha de cliente del CRM en el ordenador'); sc.appendChild(fd); box.appendChild(sc);
-        box.appendChild(frame('&vista=app', 'Ejemplo de ficha de cliente del CRM en el móvil')); fit();
+        var sc = document.createElement('div'); sc.className = 'crm-ficha-sc'; var fd = frame('&vista=desk', 'Ficha de cliente del CRM en el ordenador'); sc.appendChild(fd); box.appendChild(sc);
+        box.appendChild(frame('&vista=app', 'Ficha de cliente del CRM en el móvil')); fit();
       }
     }
     function fit() {

@@ -2957,3 +2957,25 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .ia-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -.15em; background: #A894FF; animation: iaCaret 1s steps(1) infinite; }
 @keyframes iaCaret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ia-orb-glow, .ia-caret { animation: none; } }
+
+/* CRM · «Cada uno ve lo suyo» (18 dic): dos gráficas redondas bajo las barras en Captación y Analítica */
+.dr-dns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dr-dn { flex: none; flex-direction: row !important; align-items: center; gap: 12px; padding: 10px 12px; }
+.dr-dn svg { width: 54px; height: 54px; flex: none; transform: rotate(-90deg); }
+.dr-dn circle { fill: none; stroke-width: 5; }
+.dr-dn .t { stroke: #262D3A; }
+.dr-dn .v { stroke: var(--cyan); stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray 1.2s var(--ease-out) .2s; filter: drop-shadow(0 0 3px rgba(63, 208, 255, .45)); }
+.dr-dn.alt .v { stroke: #A792FF; filter: drop-shadow(0 0 3px rgba(167, 146, 255, .45)); }
+.car-card.on .dr-dn .v, .car3d.car-mob .dr-dn .v { stroke-dasharray: var(--p) 100; }
+.dr-dn b { display: block; font: 800 18px/1.1 var(--display); color: #fff; }
+.dr-dn small { display: block; font-size: 11px; color: #C9D3E0; line-height: 1.25; margin-top: 2px; }
+.dr-dn i { display: block; font-style: normal; font-size: 10px; color: #8E99AB; margin-top: 2px; }
+.car-card .dr-bar u i { width: var(--w); transition: width 1s var(--ease-out) .15s; }
+.car-card:not(.on) .dr-bar u i { width: 0; transition-duration: .2s; }
+.car3d.car-mob .car-card .dr-bar u i { width: var(--w); }
+.dr-view:has(.dr-dns) > .dr-w:not(.dr-dn) { flex: none; }
+.dr-view:has(.dr-dns) .dr-dns { flex: 1; min-height: 0; }
+.dr-dn { flex-direction: column !important; justify-content: center; align-items: flex-start; gap: 8px; }
+.dr-dn > div { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-items: baseline; }
+.dr-dn > div small { grid-column: 1 / -1; } .dr-dn > div i { grid-column: 1 / -1; }
+.dr-dn svg { width: 46px; height: 46px; }
