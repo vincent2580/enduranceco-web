@@ -3073,3 +3073,6 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
   #quienes.qs-v2 .qs-exp { margin-top: 10px; gap: 6px; } #quienes.qs-v2 .qs-exp li { padding: 7px 11px; }
   #quienes.qs-v2 .qs-foot { margin-top: 48px; }
 }
+/* (18 dic, g) el símbolo, tras desaparecer el nombre, se desplaza hasta guardar el mismo margen que el botón al otro lado */
+.ia-top .topbar .lk-ico, .ia-top .topbar .lk-tono { transition: transform .6s cubic-bezier(.6, 0, .2, 1) .25s; }
+.ia-top .topbar.scrolled .lk-ico, .ia-top .topbar.scrolled .lk-tono { transform: translate(var(--ico-x, 0px), -50%); }
