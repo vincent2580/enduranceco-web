@@ -3249,3 +3249,17 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
   .tal-ola .phero-in > div:first-child { padding-bottom: 8px; }
   .tal-duo { height: clamp(360px, 62vh, 480px); margin: 8px auto 0; }
 }
+/* (18 dic, b) ponentes: el de la derecha un 15 % más bajo y delante; la franja siguiente los corta a la altura de las rodillas */
+.tal-ola .phero-in { padding-bottom: 0; }
+.tal-ola .phero-in > div:first-child { padding-bottom: clamp(40px, 5vw, 64px); }
+.tal-duo { --h: clamp(560px, 92vh, 860px); height: calc(var(--h) * .71); width: calc(var(--h) * .445); aspect-ratio: auto; align-self: end; }
+.tal-duo::before { display: none; }
+.tal-duo img { top: auto; bottom: calc(var(--h) * -.29); }
+.tal-duo .td-izq { left: 0; height: var(--h); z-index: 1; filter: none; }
+.tal-duo .td-der { left: calc(var(--h) * .214); right: auto; height: calc(var(--h) * .85); z-index: 2; filter: drop-shadow(-10px 0 18px rgba(0, 0, 0, .4)); }
+@media (max-width: 900px) {
+  .tal-ola .phero-in > div:first-child { padding-bottom: 8px; }
+  .tal-duo { --h: clamp(440px, 72vh, 600px); margin: 8px auto 0; }
+}
+.tal-duo { height: calc(var(--h) * .765); }
+.tal-duo img { bottom: calc(var(--h) * -.235); }
