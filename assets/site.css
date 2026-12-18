@@ -3254,3 +3254,17 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 @keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-24px) rotate(-.8deg); } }
 .crm-flota .cf-port { animation-duration: 8s; }
 .crm-flota .cf-movil { animation-duration: 5.6s; }
+/* (18 dic) Formación, cabecera: sin foto, fondo de puntos fijo (data-ola) y los dos ponentes, solapados un poco */
+.tal-ola .phero-in { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 64px); align-items: end; padding-bottom: clamp(40px, 5vw, 64px); }
+.tal-ola .phero-in > div:first-child { align-self: center; }
+.tal-ola .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+.tal-duo { position: relative; height: clamp(440px, 72vh, 640px); aspect-ratio: .485; margin-right: clamp(0px, 3vw, 40px); }
+.tal-duo::before { content: ""; position: absolute; left: -4%; right: -6%; bottom: -10px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0)); filter: blur(4px); }
+.tal-duo img { position: absolute; bottom: 0; height: 100%; width: auto; max-width: none; display: block; }
+.tal-duo .td-izq { left: 0; z-index: 2; filter: drop-shadow(10px 0 18px rgba(0, 0, 0, .35)); }
+.tal-duo .td-der { right: 0; z-index: 1; }
+@media (max-width: 900px) {
+  .tal-ola .phero-in { grid-template-columns: minmax(0, 1fr); }
+  .tal-ola .phero-in > div:first-child { padding-bottom: 8px; }
+  .tal-duo { height: clamp(360px, 62vh, 480px); margin: 8px auto 0; }
+}
