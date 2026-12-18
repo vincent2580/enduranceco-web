@@ -20,9 +20,19 @@
     mark.style.clipPath = 'inset(' + top.toFixed(1) + 'px 0 ' + Math.min(h, bot).toFixed(1) + 'px 0)';
   }
   function req() { if (!ticking) { ticking = true; W.requestAnimationFrame(set); } }
-  function init() { collect(); set(); }
+  // al quedarse solo, el símbolo se desplaza para guardar con el contenido el mismo margen que «¿Hablamos 15 minutos?» al otro lado
+  var link = D.querySelector('.ia-top .brandlink'), btn = D.querySelector('.ia-top .topbar-in > .btn'), ico = D.querySelector('.ia-top .lk-ico');
+  function place() {
+    if (!link || !btn || !ico) return;
+    var wr = D.querySelector('main .wrap'); if (!wr || W.innerWidth <= 1060) { link.style.setProperty('--ico-x', '0px'); return; }
+    var cs = getComputedStyle(wr), r = wr.getBoundingClientRect(), L = r.left + parseFloat(cs.paddingLeft), R = r.right - parseFloat(cs.paddingRight);
+    var b = btn.getBoundingClientRect(), i0 = link.getBoundingClientRect().left, iw = ico.getBoundingClientRect().width * .195 || 54, target;
+    if (b.left >= R) target = L - (b.left - R) - iw; else target = L - (b.right - R);
+    link.style.setProperty('--ico-x', Math.max(0, target - i0).toFixed(1) + 'px');
+  }
+  function init() { collect(); place(); set(); }
   W.addEventListener('scroll', req, { passive: true });
-  W.addEventListener('resize', function () { collect(); req(); });
+  W.addEventListener('resize', function () { collect(); place(); req(); });
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();
   W.addEventListener('load', init);
 })();
