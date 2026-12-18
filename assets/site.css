@@ -2684,3 +2684,37 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .cta-light .proa-bg { display: none; }
 .foot-mark { width: 380px; height: 380px; top: 10px; bottom: auto; right: 24px; }
 @media (max-width: 760px) { .foot-mark { width: 260px; height: 260px; top: auto; bottom: -40px; right: 10px; } }
+
+/* Contacto · Curso y Ebook (18 dic): la imagen llena la ficha (fundida con el beige) y el texto va en una capa translúcida con desenfoque; formulario de aviso */
+.px-card, .px-card.px-rev { position: relative; display: block; min-height: 400px; background: #F3EEE5; }
+.px-card .px-img { position: absolute; inset: 0; min-height: 0; background: none; z-index: 0; }
+.px-card .px-img img { inset: auto; top: 0; bottom: 0; width: auto; height: 100%; max-width: none; object-fit: contain;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%); }
+.px-card:not(.px-rev) .px-img img { left: 7%; }
+.px-card.px-rev .px-img img { right: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+.px-card .px-txt { position: relative; z-index: 1; width: 62%; margin: 14px; padding: 22px 22px 20px; gap: 10px;
+  background: rgba(243, 238, 229, .62); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); border: 1px solid rgba(255, 255, 255, .55); box-shadow: 0 18px 40px -30px rgba(11, 18, 32, .45); }
+.px-card:not(.px-rev) .px-txt { margin-left: auto; }
+.px-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; flex-wrap: wrap; }
+.px-txt .px-top h3 { margin: 0; }
+.px-form { display: grid; gap: 8px; width: 100%; margin-top: 4px; }
+.px-f input { width: 100%; height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(138, 106, 53, .28); background: rgba(255, 255, 255, .75); font: 15px/1 var(--body); color: var(--ink); }
+.px-f input::placeholder { color: #8A8F98; }
+.px-f input:focus { outline: 2px solid var(--data); outline-offset: 1px; border-color: transparent; }
+.px-f input[aria-invalid="true"] { border-color: #D93B30; }
+.px-form .btn { justify-self: start; margin-top: 2px; }
+.px-note { font-size: 12.5px !important; color: var(--muted) !important; } .px-note a { color: var(--data); }
+.px-msg { font-size: 13px !important; color: var(--data) !important; min-height: 0; } .px-msg:empty { display: none; }
+@media (max-width: 560px) {
+  .px-card, .px-card.px-rev { min-height: 0; padding-top: 220px; }
+  .px-card .px-img { bottom: auto; height: 240px; }
+  .px-card .px-img img { left: 50% !important; right: auto !important; transform: translateX(-50%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .px-card .px-txt { width: auto; margin: 10px; }
+}
+@media (min-width: 561px) {
+  .px-card .px-txt { width: 56%; padding: 20px 18px 18px; }
+  .px-card.px-rev .px-img img { right: -2%; }
+  .px-top .chip { font-size: 11px; padding: 5px 9px; }
+}
+@media (min-width: 561px) { .px-card.px-rev .px-img img { right: -9%; } }
+@media (max-width: 560px) { .px-card .px-img img { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent), linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(180deg, #000 70%, transparent), linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-composite: intersect; } }
