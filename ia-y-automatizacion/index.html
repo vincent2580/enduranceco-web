@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261218zl">
+<link rel="stylesheet" href="/assets/site.css?v=20261218zm">
 </head>
 <body class="p-ia hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -53,7 +53,7 @@
       
       <div class="ia-orb" data-ia-orb>
         <div class="ia-orb-art" aria-hidden="true"><span class="ia-orb-glow"></span><svg viewBox="-12 -12 24 24"><path d="M0 -5A5 5 0 1 1 0 5A5 5 0 1 1 0 -5Z"/></svg></div>
-        <p class="ia-orb-txt" aria-live="off"><span data-ia-orb-txt>Hola, ¿en qué puedo ayudarte hoy?</span><i class="ia-caret" aria-hidden="true"></i></p>
+        <p class="ia-orb-txt" aria-live="off"><span data-ia-orb-txt>Hola.</span><i class="ia-caret" aria-hidden="true"></i></p>
       </div>
     </div>
   </div>
@@ -1007,7 +1007,7 @@
     var root = document.querySelector('[data-ia-orb]'); if (!root) return;
     var path = root.querySelector('path'), txt = root.querySelector('[data-ia-orb-txt]'), NP = 120, t0 = performance.now();
     var STILL = /[?&]still=1\b/.test(location.search) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var F = ['Hola, ¿en qué puedo ayudarte hoy?', '¿Cómo te gustaría avanzar a partir de aquí?', '¿Preparo la respuesta para tu cliente?', '¿Te recuerdo la próxima tarea del día?', '¿Quieres un resumen de cómo va tu equipo?'];
+    var F = ['Hola.', '¿En qué puedo ayudarte?', '¿Preparo la respuesta?', '¿Te recuerdo la próxima tarea?', '¿Cómo seguimos?'];
     function sm(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
     function rad(k, a, t) {
       if (k === 0) return 5.2 * (1 + .04 * Math.sin(t * 3));
@@ -1028,10 +1028,11 @@
     if (STILL) { frame(t0 + 2600); return; }
     requestAnimationFrame(frame);
     var n = 0, tm = 0;
-    function write(str, cb) { var c = 0; (function step() { c++; txt.textContent = str.slice(0, c); tm = setTimeout(c < str.length ? step : cb, c < str.length ? 34 + Math.random() * 40 : 2600); })(); }
-    function erase(cb) { var s0 = txt.textContent; (function step() { s0 = s0.slice(0, -1); txt.textContent = s0; tm = setTimeout(s0.length ? step : cb, s0.length ? 16 : 300); })(); }
-    function loop() { write(F[n], function () { erase(function () { n = (n + 1) % F.length; loop(); }); }); }
-    tm = setTimeout(function () { erase(loop); }, 2200);
+    // se escribe la frase, se queda un momento, se desvanece entera y se escribe la siguiente
+    function write(str, cb) { var c = 0; txt.style.opacity = '1'; (function step() { c++; txt.textContent = str.slice(0, c); tm = setTimeout(c < str.length ? step : cb, c < str.length ? 45 + Math.random() * 45 : 1800); })(); }
+    function fade(cb) { txt.style.opacity = '0'; tm = setTimeout(function () { txt.textContent = ''; cb(); }, 450); }
+    function loop() { write(F[n], function () { fade(function () { n = (n + 1) % F.length; loop(); }); }); }
+    txt.textContent = ''; tm = setTimeout(loop, 600);
   })();
 </script>
 <script src="/assets/logo-tono.js?v=20261218zl"></script>
