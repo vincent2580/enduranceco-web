@@ -3244,3 +3244,8 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 @keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(-.6deg); } }
 @media (max-width: 900px) { .crm-flota { max-width: min(340px, 88%); } }
 @media (prefers-reduced-motion: reduce) { .crm-flota, .crm-flota img { animation: none; } }
+/* (18 dic, d) levitación algo más visible: el móvil sube más y el portátil baja; sigue siendo lenta y suave */
+@keyframes cfFlota { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(14px); } }
+@keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-24px) rotate(-.8deg); } }
+.crm-flota .cf-port { animation-duration: 8s; }
+.crm-flota .cf-movil { animation-duration: 5.6s; }
