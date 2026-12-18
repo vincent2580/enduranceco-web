@@ -800,6 +800,7 @@
   // (Alejandro, 15 dic) <img data-parallax> dentro de una cabecera: al bajar, la foto baja más despacio que la página,
   // sin pasar del margen que le sobra a la foto (así nunca se ve un hueco).
   function parallaxBg() {
+    return;                                                   // (Alejandro, 18 dic) sin efecto parallax: las fotos de fondo quedan quietas
     if (REDUCED) return;
     $$('img[data-parallax]').forEach(function (img) {
       var sec = img.parentNode, ticking = false;
