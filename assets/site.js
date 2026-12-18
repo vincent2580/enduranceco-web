@@ -615,7 +615,7 @@
     function draw(t, dt) {
       var r = sec.getBoundingClientRect(); OFF = 0; T = t;   // (18 dic) sin parallax: la red no se desplaza al bajar
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      if (!RECTA) background(dt); else waveGrid(OFF * .35, 0);
+      if (!RECTA) background(dt); else if (!(sec.hasAttribute('data-ola') || sec.classList.contains('ola-clip') || sec.querySelector('.ola-clip'))) waveGrid(OFF * .35, 0);   // con data-ola, la retícula ya la pone la ola fija (sin dos retículas que no casan)
       var i, j, p, q, F = [fx, fy + OFF];
       for (i = 0; i < pts.length; i++) {
         p = pts[i]; p.fire = Math.max(0, p.fire - dt * 1.3);
