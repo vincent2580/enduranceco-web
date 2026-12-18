@@ -2659,3 +2659,12 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .cs-col.cs-mid .cs-scan .lens, .cs-scan .lens { animation: none !important; fill: none; stroke: var(--mid); stroke-width: 3.2; stroke-linecap: round; filter: drop-shadow(0 4px 6px rgba(11, 18, 32, .25)); }
 .cs-scan .lens path { stroke-width: 5; }
 @media (max-width: 640px) { .car3d.m5 .car-card { width: 80%; left: 10%; } }
+
+/* Portada (18 dic, e): la ficha del CRM centrada con el texto */
+@media (min-width: 901px) { body.p-index .crm-ficha { margin-top: -140px; margin-bottom: -120px; } }
+
+/* «¿Qué hacemos?» (18 dic): todas las filas translúcidas como la del CRM; el CRM con todo el contorno morado y sin franja */
+.qh-row:not(.is-crm):not(.is-soon) { background: rgba(0, 114, 163, .045); border-color: rgba(0, 114, 163, .22); }
+.qh-row.is-soon { background: rgba(214, 196, 160, .16); border-color: rgba(138, 106, 53, .26); }
+.qh-row.is-crm, .qh-list[data-v="b"] .qh-row.is-crm { background: rgba(107, 79, 216, .07); border-color: var(--ai); box-shadow: 0 0 0 1px var(--ai); }
+.qh-row.is-crm:hover, .qh-row.is-crm:focus-visible { box-shadow: 0 0 0 1px var(--ai), 0 24px 44px -30px rgba(107, 79, 216, .7); }
