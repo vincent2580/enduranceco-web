@@ -3199,3 +3199,33 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .crm-ic3d .sc { fill: #EEF3F9; } .crm-ic3d .ui { fill: #C9D3E0; } .crm-ic3d .ar { fill: rgba(0, 114, 163, .18); }
 .crm-ic3d .c { stroke: #0072A3; stroke-width: 2.4; } .crm-ic3d .b { fill: var(--cyan); } .crm-ic3d .dn { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-dasharray: 34 50; }
 @media (prefers-reduced-motion: reduce) { .chv-trend .tl { animation: none; stroke-dashoffset: 0; } .chv-trend circle { animation: none; opacity: 1; } }
+
+/* CRM · cabecera: el portátil y móvil en 3D solo con líneas. ?icono=w1 (por defecto) · w2 · w3 */
+.chv-vw1 .chv-w1, .chv-vw2 .chv-w2, .chv-vw3 .chv-w3 { display: grid; }
+/* w1 · el mismo 3D del portátil y móvil, hueco: solo aristas blancas y cian */
+.dv-wire .dv-lid, .dv-wire .dv-base, .dv-wire .dv-phone { background: rgba(11, 18, 32, .35) !important; box-shadow: inset 0 0 0 .14em rgba(230, 236, 243, .9), 0 0 2em -0.6em rgba(63, 208, 255, .5) !important; }
+.dv-wire .dv-base::before { background: none; box-shadow: inset 0 0 0 .1em rgba(230, 236, 243, .6); }
+.dv-wire .dv-scr, .dv-wire .dv-pscr { background: transparent !important; box-shadow: inset 0 0 0 .1em rgba(63, 208, 255, .55) !important; }
+.dv-wire .dv-scr::after, .dv-wire .dv-pscr::after { display: none; }
+.dv-wire .dv-scr *, .dv-wire .dv-pscr *, .dv-wire .dv-keys i, .dv-wire .dv-pad, .dv-wire .dv-isl { background: transparent !important; background-image: none !important; box-shadow: inset 0 0 0 .08em rgba(63, 208, 255, .5) !important; border-color: rgba(63, 208, 255, .5) !important; color: transparent !important; }
+.dv-wire .dv-scr svg *, .dv-wire .dv-pscr svg * { fill: none !important; stroke: var(--cyan) !important; }
+.dv-wire { filter: drop-shadow(0 0 6px rgba(63, 208, 255, .25)); }
+/* w2 y w3 · dibujo isométrico de línea */
+.iso-wrap { width: min(100%, 620px); }
+.iso { width: 100%; height: auto; overflow: visible; }
+.iso path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.iso .w path { stroke: #E6ECF3; stroke-width: 2; fill: rgba(11, 18, 32, .55); }
+.iso .w .f { fill: rgba(63, 208, 255, .05); }
+.iso .w2 path { stroke: rgba(63, 208, 255, .45); stroke-width: 1; }
+.iso .c path { stroke: var(--cyan); stroke-width: 2; filter: drop-shadow(0 0 5px rgba(63, 208, 255, .7)); }
+.iso .c .tr { stroke-width: 3; stroke-dasharray: 400; stroke-dashoffset: 400; animation: chvDraw2 2.2s .5s var(--ease-out) forwards; }
+.iso .sh ellipse { fill: rgba(63, 208, 255, .07); }
+.iso .ly { stroke: rgba(63, 208, 255, .6); stroke-width: 1.4; fill: rgba(63, 208, 255, .05); }
+.iso .dl { stroke: rgba(63, 208, 255, .35); stroke-width: 1; stroke-dasharray: 4 5; }
+.iso-b .ly, .iso-b .c, .iso-b .dl { animation: isoFloat 5s ease-in-out infinite; }
+.iso-b .l1 { animation-delay: -.6s; }
+@keyframes isoFloat { 50% { transform: translateY(-8px); } }
+.iso-b .c path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: chvDraw2 2.2s .6s var(--ease-out) forwards; }
+@media (prefers-reduced-motion: reduce) { .iso .c .tr, .iso-b .c path { animation: none; stroke-dashoffset: 0; } .iso-b .ly, .iso-b .c, .iso-b .dl { animation: none; } }
+.dv-wire .dv-keys { background: transparent !important; background-image: none !important; box-shadow: inset 0 0 0 .08em rgba(63, 208, 255, .45) !important; }
+.chv-w2 .iso-wrap, .chv-w3 .iso-wrap { width: min(118%, 720px); margin: -40px -6% -30px 0; }
