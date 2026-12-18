@@ -3026,3 +3026,14 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .ia-top .topbar .brandlink img { max-width: none; flex: none; }
 .ia-top .topbar .brandlink .lk-d.lk-full { width: auto; height: 57px; }
 @media (max-width: 560px) { .ia-top .topbar .brandlink .lk-d.lk-full { height: 46px; } }
+
+/* IA y CRM (18 dic, c): el nombre sube y desaparece; el símbolo se queda a la izquierda del todo (con su cápsula sobre lo claro) */
+.ia-top .topbar .brandlink, .ia-top .topbar.scrolled .brandlink { position: relative; max-width: none; overflow: visible; background: none !important; box-shadow: none !important; padding: 0; margin-left: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ia-top .topbar .brandlink .lk-d.lk-full { clip-path: inset(-20px -4px -20px 19.4%) !important; transition: transform .55s cubic-bezier(.6, 0, .2, 1), opacity .45s ease; }
+.ia-top .topbar.scrolled .brandlink .lk-d.lk-full { transform: translateY(-34px); opacity: 0; }
+.lk-ico { display: none; }
+.ia-top .topbar .lk-ico { display: block; position: absolute; left: 0; top: 50%; height: 57px; width: auto; max-width: none; transform: translateY(-50%); clip-path: inset(0 80.6% 0 0 round 0); pointer-events: none; }
+.ia-top .topbar .brandlink::before { content: ""; position: absolute; left: -8px; top: 50%; width: 72px; height: 70px; transform: translateY(-50%); border-radius: 14px; background: rgba(11, 18, 32, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .6); opacity: 0; transition: opacity .45s; }
+.ia-top .topbar.scrolled .brandlink::before { opacity: 1; }
+@media (max-width: 560px) { .ia-top .topbar .lk-ico { display: none; } .ia-top .topbar .brandlink::before { width: 52px; height: 52px; left: -6px; } }
+.ia-top .topbar .brandlink { isolation: isolate; } .ia-top .topbar .brandlink::before { z-index: -1; }
