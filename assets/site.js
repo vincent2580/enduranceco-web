@@ -613,7 +613,7 @@
       }
     }
     function draw(t, dt) {
-      var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
+      var r = sec.getBoundingClientRect(); OFF = 0; T = t;   // (18 dic) sin parallax: la red no se desplaza al bajar
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
       if (!RECTA) background(dt); else waveGrid(OFF * .35, 0);
       var i, j, p, q, F = [fx, fy + OFF];
@@ -745,7 +745,7 @@
     }
     function glow(x, y, r, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + GLOW + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + GLOW + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
     function draw(t, dt) {
-      var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
+      var r = sec.getBoundingClientRect(); OFF = 0; T = t;   // (18 dic) sin parallax: la red no se desplaza al bajar
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
       var i, e, n, p;
       for (i = 0; i < edges.length; i++) { e = edges[i]; e.heat = Math.max(0, e.heat - dt * .9); edge(e, .13 + .1 * e.a.z * (e.a.L / 10)); }
