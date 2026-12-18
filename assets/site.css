@@ -2477,8 +2477,9 @@ html.still .mg path { transition: none; } html.still .mg b { transition: none; }
 .cs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
 .cs-col { position: relative; display: flex; flex-direction: column; padding: 0 24px 24px; border-radius: 14px; overflow: hidden; }
 .cs-lead { background: rgba(11, 18, 32, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .1); color: #fff; }
-.cs-mid { background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--ink); }
-.cs-good { background: var(--mid); color: #fff; border: 1px solid rgba(63, 208, 255, .25); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8); }
+.cs-mid, .cs-good { background: rgba(11, 18, 32, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .1); color: #fff; }   /* las tres, translúcidas y con desenfoque */
+.cs-mid .cs-vis { border-bottom-color: rgba(255, 255, 255, .08); } .cs-mid h3 { color: #fff; } .cs-mid .ch-k { color: var(--cyan); } .cs-mid .ch-l li { color: #D6DEE9; } .cs-mid .ch-l svg { stroke: var(--cyan); }
+.cs-mid .cs-scan .ln path { stroke: rgba(255, 255, 255, .25); } .cs-mid .cs-scan .nd circle { fill: #1F2531; stroke: var(--cyan); } .cs-mid .cs-scan .nd circle.bad { stroke: #E26D5C; } .cs-mid .cs-scan .lens { stroke: #fff; fill: rgba(63, 208, 255, .12); }
 .cs-vis { position: relative; height: 150px; margin: 0 -24px 18px; border-bottom: 1px solid rgba(11, 18, 32, .07); }
 .cs-lead .cs-vis, .cs-good .cs-vis { border-bottom-color: rgba(255, 255, 255, .08); }
 .cs-good .cs-vis { background: radial-gradient(60% 90% at 50% 50%, rgba(63, 208, 255, .12), transparent 70%); }
@@ -2497,3 +2498,12 @@ html.still .mg path { transition: none; } html.still .mg b { transition: none; }
 .cs-lead .btn { align-self: flex-start; margin-top: 18px; }
 @media (max-width: 980px) { .cs { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .cs-scan .lens { animation: none; transform: translate(200px, 65px); } }
+
+/* Talleres (18 dic): «1 to 100» con el ponente bien encuadrado; «¿Lo hacemos en tu oficina?» y el pie con el mismo fondo claro */
+#charla.sec-foto .sec-photo { height: 112%; object-position: 56% 36%; }
+#charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .94) 0%, rgba(11, 18, 32, .74) 38%, rgba(11, 18, 32, .14) 64%, rgba(11, 18, 32, .3) 100%), linear-gradient(180deg, rgba(11, 18, 32, .35), transparent 30%, transparent 70%, rgba(11, 18, 32, .45)); }
+.cta-light { background: #fff; color: var(--ink); }
+.cta-light .h2 { color: var(--ink); } .cta-light .lead { color: var(--muted); } .cta-light .eyebrow { color: var(--data); } .cta-light .eyebrow .num { color: var(--ink); }
+.cta-light .proa-bg path { fill: var(--data); } .cta-light .proa-bg { opacity: .07; }
+.cta-light .cta-mail, .cta-light .cta-mail b { color: var(--muted); } .cta-light .cta-mail b { color: var(--data); }
+.foot-ola { position: relative; overflow: hidden; isolation: isolate; border-top: 0; }
