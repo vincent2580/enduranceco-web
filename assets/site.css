@@ -3264,5 +3264,5 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .tal-duo { height: calc(var(--h) * .765); }
 .tal-duo img { bottom: calc(var(--h) * -.235); }
 /* (18 dic, c) el de la derecha llega a la altura de las gafas del de la izquierda */
-.tal-duo .td-der { height: calc(var(--h) * .93); }
-.tal-duo { width: calc(var(--h) * .46); }
+.tal-duo .td-der { height: calc(var(--h) * .96); }
+.tal-duo { width: calc(var(--h) * .47); }
