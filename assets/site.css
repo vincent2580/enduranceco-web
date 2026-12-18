@@ -3048,3 +3048,7 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
   .ia-top .topbar .lk-tono { width: 34px; height: 34px; background: linear-gradient(180deg, var(--data) 0 41%, var(--ink) 41% 100%);
     -webkit-mask: url(/shared/brand/proa-mark-white.svg) center / 34px 34px no-repeat; mask: url(/shared/brand/proa-mark-white.svg) center / 34px 34px no-repeat; }
 }
+
+/* IA y CRM (18 dic, e): sobre lo claro, el mismo símbolo con la paleta de la marca: franja de arriba cian y las dos de abajo Midnight */
+.ia-top .topbar .lk-tono { background: url(/shared/brand/proa-icono-claro.svg) left center / auto 57px no-repeat; -webkit-mask: none; mask: none; }
+@media (max-width: 560px) { .ia-top .topbar .lk-tono { background: url(/shared/brand/proa-mark-claro.svg) center / 34px 34px no-repeat; -webkit-mask: none; mask: none; } }
