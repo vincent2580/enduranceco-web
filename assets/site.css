@@ -2129,3 +2129,46 @@ html.still .qh-sonar i { animation: none !important; }
 .mpick.is-crm { background: rgba(107, 79, 216, .08); border-color: rgba(107, 79, 216, .35); color: var(--ai); }
 .mpick.is-crm i { background: var(--ai); box-shadow: 0 0 0 4px rgba(107, 79, 216, .14); }
 .mpick.is-crm:hover, .mpick.is-crm:focus-visible { background: rgba(107, 79, 216, .14); border-color: var(--ai); box-shadow: 0 10px 20px -14px rgba(107, 79, 216, .7); }
+
+/* ¿Quién eres? sin recuadro oscuro (Alejandro, 18 dic): solo los iconos, en oscuro, con su título y subtítulo.
+   Misma dinámica: el icono se resalta al pasar el cursor y sale el sonar. */
+.qe[data-flip="none"] .qe-card { color: var(--ink); }
+.qe[data-flip="none"] .qe-face { background: none; overflow: visible; }
+.qe[data-flip="none"] .qe-front, .qe[data-flip="none"] .qe-card[aria-selected="true"] .qe-front, .qe[data-flip="none"][data-hover] .qe-card.is-hot .qe-front { background: none; border-color: transparent; box-shadow: none; }
+.qe[data-flip="none"] .qe-in { aspect-ratio: 1 / .78; }
+.qe[data-flip="none"] .qe-cap b { color: var(--ink); } .qe[data-flip="none"] .qe-cap em { color: var(--muted); }
+.qe[data-flip="none"] .qe-icon { color: var(--mid); opacity: .72; }
+.qe[data-flip="none"] .qe-icon svg [stroke^="var(--cyan"] { stroke: var(--data); }
+.qe[data-flip="none"] .qe-card:hover .qe-icon, .qe[data-flip="none"] .qe-card:focus-visible .qe-icon, .qe[data-flip="none"] .qe-card[aria-selected="true"] .qe-icon { opacity: 1; color: var(--mid); }
+.qe[data-flip="none"] .qe-card[aria-selected="true"] .qe-cap b { color: var(--data); }
+.qe[data-flip="none"] .qe-sonar i { border-color: rgba(0, 114, 163, .75); }
+.qe[data-flip="none"][data-chosen] .qe-card[aria-selected="false"] .qe-icon { opacity: .4; }
+@media (max-width: 760px) { .qe[data-flip="none"] .qe-in { aspect-ratio: 3 / 3.3; } }
+
+/* El método sin barco (Alejandro, 18 dic): fondo de red + ondas (canvas de la página) y los tres tramos A · B · C sobre la línea */
+.m-net { display: block; width: 100%; height: 100%; }
+.mj-wrap { position: relative; padding-top: 78px; }
+.mj-groups { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.mg { position: absolute; inset: 0; }
+.mg svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.mg path { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--L, 600); stroke-dashoffset: var(--L, 600); transition: stroke-dashoffset .9s var(--ease-out); }
+.mg.on path { stroke-dashoffset: 0; }
+.mg b { position: absolute; left: var(--lx, 0); top: var(--ly, 0); display: flex; align-items: center; gap: 9px; white-space: nowrap; font: 800 23px/1 var(--display); letter-spacing: -.015em; color: #fff;
+  text-shadow: 0 0 22px rgba(63, 208, 255, .45); opacity: 0; transform: translate(-50%, -50%) translateY(16px) scale(.8); transition: opacity .45s .3s, transform .7s .3s cubic-bezier(.3, 1.45, .5, 1); }
+.mg b i { width: 21px; height: 21px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--mono); font-style: normal; color: var(--mid); background: var(--cyan); box-shadow: 0 0 14px rgba(63, 208, 255, .7); text-shadow: none; }
+.mg.on b { opacity: 1; transform: translate(-50%, -50%); }
+.mg u { position: absolute; left: var(--ax, 0); top: var(--ay, 0); width: 0; height: 0; }
+.mg u::before, .mg u::after { content: ""; position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border-radius: 50%; border: 1.5px solid rgba(63, 208, 255, .85); opacity: 0; transform: scale(.1); }
+.mg.on u::before { animation: mgPing 1.5s .3s ease-out both; } .mg.on u::after { animation: mgPing 1.5s .6s ease-out both; }
+@keyframes mgPing { 0% { opacity: .95; transform: scale(.1); } 100% { opacity: 0; transform: scale(1.5); } }
+.mg.v b { font-size: 17px; transform: translate(-50%, -50%) rotate(90deg) translateY(-10px) scale(.8); } .mg.v.on b { transform: translate(-50%, -50%) rotate(90deg); }
+html.still .mg path { transition: none; } html.still .mg b { transition: none; } html.still .mg u::before, html.still .mg u::after { animation: none; }
+@media (max-width: 1060px) {
+  .mj-wrap { padding-top: 0; }
+  .metodo .mj li { padding-right: 56px; }
+}
+
+/* «Tu forma de vender, en un CRM» (18 dic): la ficha del CRM del diagrama, incrustada; sin contorno azul, con destello de color */
+.crm-ficha { position: relative; min-width: 0; }
+.crm-ficha-fr { display: block; width: 100%; height: 860px; border: 0; background: transparent; color-scheme: dark; }
+@media (max-width: 900px) { .crm-ficha { margin: 0 -14px; } }
