@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261218s">
+<link rel="stylesheet" href="/assets/site.css?v=20261218u">
 </head>
 <body class="p-formacion hf">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -124,8 +124,8 @@
 
 <!-- ============================================================ 29 · Charla «1 to 100» (a todo el ancho, fondo de conexiones) -->
 <section class="sec dark charla-sec sec-foto" id="charla" aria-labelledby="charla-h">
-  <!-- Fondo: ponente en un escenario ante el público (banco de imágenes realistas). Decorativa: alt vacío. -->
-  <img class="sec-photo" data-parallax src="/shared/img/realista-charla-escenario-1280.webp" srcset="/shared/img/realista-charla-escenario-640.webp 640w, /shared/img/realista-charla-escenario-1280.webp 1280w, /shared/img/realista-charla-escenario-1920.webp 1920w, /shared/img/realista-charla-escenario-2560.webp 2560w" sizes="100vw" width="1280" height="853" alt="" loading="lazy" decoding="async">
+  <!-- Fondo: el ponente a la derecha ante el público (la misma imagen que la portada). Decorativa: alt vacío. -->
+  <img class="sec-photo" data-parallax src="/shared/img/servicio-charla-b-1800.webp" srcset="/shared/img/servicio-charla-b-900.webp 900w, /shared/img/servicio-charla-b-1800.webp 1800w" sizes="100vw" width="1800" height="473" alt="" loading="lazy" decoding="async">
   <div class="sec-shade" aria-hidden="true"></div>
   
   <div class="wrap charla-in">
@@ -152,10 +152,7 @@
 </section>
 
 <!-- ============================================================ Consultoría (servicio hermano, de /final/ 02) -->
-<section class="sec sec-foto" id="consultoria" aria-labelledby="co-h">
-  <!-- Fondo: apretón de manos sobre un contrato (banco de imágenes realistas). Decorativa: alt vacío. -->
-  <img class="sec-photo" data-parallax src="/shared/img/realista-apreton-de-manos-1280.webp" srcset="/shared/img/realista-apreton-de-manos-640.webp 640w, /shared/img/realista-apreton-de-manos-1280.webp 1280w, /shared/img/realista-apreton-de-manos-1920.webp 1920w, /shared/img/realista-apreton-de-manos-2560.webp 2560w" sizes="100vw" width="1280" height="853" alt="" loading="lazy" decoding="async">
-  <div class="sec-shade" aria-hidden="true"></div>
+<section class="sec dark cs-dark" id="consultoria" data-ola="dark" aria-labelledby="co-h">
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h2" id="co-h">Consultorías</h2><p class="h2-sub">De 3 a 5 días con tu equipo</p></div>
@@ -224,10 +221,10 @@
     if (/[?&]still=1\b/.test(location.search) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     var tabs = [].slice.call(ex.querySelectorAll('[role="tab"]')), ms = +ex.getAttribute('data-autotab') || 7000, t = 0, vis = false, auto = false;
     ex.style.setProperty('--auto', (ms / 1000) + 's');
-    tabs.forEach(function (b) { b.insertAdjacentHTML('beforeend', '<span class="ex-bar" aria-hidden="true"><i></i></span>'); });
+    tabs.forEach(function (b) { var ic = b.querySelector('.ex-ico'); if (ic) ic.insertAdjacentHTML('afterbegin', '<svg class="ex-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="20"/><circle class="fg" cx="22" cy="22" r="20"/></svg>'); });
     function cur() { for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute('aria-selected') === 'true') return i; return 0; }
     function arm() { clearTimeout(t); ex.classList.toggle('paused', !vis); if (vis && !document.hidden) t = setTimeout(function () { auto = true; tabs[(cur() + 1) % tabs.length].click(); auto = false; arm(); }, ms); }
-    tabs.forEach(function (b) { b.addEventListener('click', function () { if (!auto) { var i = b.querySelector('.ex-bar i'); if (i) { i.style.animation = 'none'; i.offsetWidth; i.style.animation = ''; } } arm(); }); });
+    tabs.forEach(function (b) { b.addEventListener('click', function () { if (!auto) { var i = b.querySelector('.ex-ring .fg'); if (i) { i.style.animation = 'none'; i.offsetWidth; i.style.animation = ''; } } arm(); }); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; arm(); }, { threshold: .35 }).observe(ex); else { vis = true; arm(); }
     document.addEventListener('visibilitychange', arm);
   })();
