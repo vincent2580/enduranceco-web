@@ -3280,3 +3280,7 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 @keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-24px) rotate(-.8deg); } }
 .crm-flota .cf-port { animation-duration: 8s; }
 .crm-flota .cf-movil { animation-duration: 5.6s; }
+/* (18 dic) móvil: el menú cerrado no ocupa sitio y nada puede ensanchar la página (franja blanca a la derecha) */
+.mnav:not([open]) > nav { display: none; }
+.mnav nav { max-width: calc(100vw - 28px); }
+html, body { overflow-x: clip; }
