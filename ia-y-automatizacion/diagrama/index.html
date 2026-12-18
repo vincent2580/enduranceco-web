@@ -95,8 +95,13 @@
   @keyframes bub { 0%, 10% { opacity: 0; transform: translateY(4px); } 22%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
   .dev-a .bub { transform-box: fill-box; }
   /* ---------- 3 · ficha del cliente ---------- */
-  .ficha { margin-top: 64px; border-radius: 18px; background: #1C222D; border: 1.5px solid var(--cyan); overflow: hidden;
-    box-shadow: 0 0 0 6px rgba(63, 208, 255, .07), 0 40px 80px -40px rgba(0, 0, 0, .9); }
+  .ficha { margin-top: 64px; border-radius: 18px; background: #1C222D; overflow: hidden;            /* sin contorno azul: un destello de color la separa del fondo */
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 0 70px -12px rgba(63, 208, 255, .45), 0 0 120px -30px rgba(142, 120, 240, .45), 0 40px 80px -40px rgba(0, 0, 0, .9); }
+  /* ?solo=ficha: solo la ventana del CRM (para incrustarla en otras páginas); alterna ordenador y móvil */
+  html.solo #flow, html.solo .d-head, html.solo #web, html.solo section[aria-label="Fases del proceso"], html.solo section[aria-label="Siguiente etapa"] { display: none !important; }
+  html.solo body[data-device] .dwrap { width: 100%; padding: 60px 30px 60px; min-height: 860px; display: flex; flex-direction: column; justify-content: center; }
+  html.solo .fview { padding-left: 0; justify-content: center; margin-top: 0; }
+  html.solo .ficha { margin-top: 0; } html.solo .ficha.m-app { max-width: 340px; }
   .f-bar { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid rgba(255, 255, 255, .08); background: #262D3A; }
   .f-bar .dots { display: inline-flex; gap: 6px; } .f-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--mid-line); } .f-bar .dots i:first-child { background: var(--cyan); }
   .f-bar b { font: 600 15px/1 var(--display); letter-spacing: -.01em; }
@@ -794,7 +799,8 @@
   var st = { ch: 0, phase: 0, timer: 0 };
 
   /* ---------- dispositivo y escala (sin botones: según la pantalla) ---------- */
-  function device() { return W.innerWidth >= 900 ? 'desktop' : 'mobile'; }
+  var SOLO = /[?&]solo=ficha\b/.test(location.search); if (SOLO) D.documentElement.classList.add('solo');
+  function device() { return !SOLO && W.innerWidth >= 900 ? 'desktop' : 'mobile'; }
   function fit() {
     var fc0 = $('ficha'); if (fc0 && fc0.classList.contains('m-desk')) fichaMode();   // la pantalla de ordenador escalada se ajusta a su contenido
     var stage = $('stage'), wrap = $('wrap'); if (!stage || !wrap) return;
@@ -1212,8 +1218,7 @@
     renderPanel();
     var nd = ensureDetail(), inn = nd.querySelector('.nd-in'), br = D.querySelector('.nbranches');
     clearTimeout(typeTimer);
-    if (KEEPBR && n < 4) shown.nbr = false;                   // tras bajar rápido: las objeciones se quedan, sin conectarse a las fases 01–03
-    else { if (br) br.remove(); if ($('nloop')) $('nloop').remove(); if ($('nclose')) $('nclose').remove(); shown.nbr = false; shown.nlp = false; shown.ncl = false; }
+    shown.nbr = false;                                        // las objeciones, una vez han salido, se quedan: solo se quita/pone la línea que las une a la ficha
     inn.classList.add('out');                                      // se va el texto; la ficha, el punto y las líneas se quedan
     var isNew = true; reached[n] = true; shown['nx' + n] = false; draw();
     return qwait(fresh ? 30 : 170).then(function () {
@@ -1230,6 +1235,7 @@
       return new Promise(function (res) { typeIt(nd.querySelector('.nd-txt'), p.nx, res); });
     }).then(function () {
       if (tok !== selTok || p.branches !== 4) return;
+      if (D.querySelector('.nbranches')) { draw(); shown.nbr = true; applyShown(); return; }   // ya estaban: solo vuelve la conexión
       var CV = +((/[?&]cierre=([1-3])/.exec(location.search) || [0, 2])[1]);   // elegida: la 2   // 3 opciones para el final
       var LI = { re: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3.5M4 4v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14.9 3.5M20 20v-3.5h-3.5"/></svg>',
         inf: '<svg viewBox="0 0 24 24"><path d="M7.5 15.5C5.6 15.5 4 13.9 4 12s1.6-3.5 3.5-3.5c3.5 0 5.5 7 9 7 1.9 0 3.5-1.6 3.5-3.5s-1.6-3.5-3.5-3.5c-3.5 0-5.5 7-9 7z"/></svg>',
@@ -1360,7 +1366,7 @@
         list.push({ k: 'nx' + n, ai: !PH[n - 1].hum, d: vEl(sr2.cx, sr2.b, dt2.cx, dt2.cy) });
       });
       var obs = Array.prototype.slice.call(D.querySelectorAll('.nbranches .ncard'));
-      if (obs.length && !(KEEPBR && st.phase < 4)) list = list.concat(split('nbr', nd.cx, nd.b, obs.map(function (n) { var t = rel(n.querySelector('.dotb'), dr, s), c = rel(n, dr, s); return { x: t.cx, y: t.t, b: c.b }; }), false));
+      if (obs.length && st.phase === 4) list = list.concat(split('nbr', nd.cx, nd.b, obs.map(function (n) { var t = rel(n.querySelector('.dotb'), dr, s), c = rel(n, dr, s); return { x: t.cx, y: t.t, b: c.b }; }), false));
       var lp = $('nloop');
       if (lp && obs.length) { var lt = rel(lp.querySelector('.dotb'), dr, s); list = list.concat(merge('nlp', obs.map(function (n) { var c = rel(n, dr, s); return { x: c.cx, y: c.b }; }), lt.cx, lt.cy, true)); }
       var li = $('loopIco'), ce = $('nclose');
@@ -1422,10 +1428,12 @@
   function seen(el) { var r = el.getBoundingClientRect(), y = (inFrame ? view.top + r.top : r.top); return y < view.vh * .84; }
   function reveal(el) { if (el.classList.contains('in')) return; el.classList.add('in'); shown[el.dataset.k] = true; setTimeout(draw, 950); setTimeout(draw, 1600); }
   function check() {
-    ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el && (STILL || seen(el))) reveal(el); });
+    ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el && (STILL || SOLO || seen(el))) reveal(el); });
     if (shown.ficha) $('fview').classList.add('in');
     if (shown.ficha && !convoStarted) { convoStarted = true; renderPanel(); conversation(); }
-    if (shown.ficha && !morphT && D.body.dataset.device === 'mobile') morphT = setTimeout(morph, STILL ? 0 : 3800);
+    if (SOLO) { if (!morphT && !STILL) morphT = setInterval(function () { if (!viewPicked) setView(fv === 'app' ? 'desk' : 'app'); }, 11000); }   // incrustada: alterna portátil y móvil
+    else if (shown.ficha && !morphT && D.body.dataset.device === 'mobile') morphT = setTimeout(morph, STILL ? 0 : 3800);
+    if (SOLO) { seqStarted = seqDone = true; }
     if (!seqDone && !RUSH) {                 // ¿ya se ve el final del diagrama y la secuencia no ha acabado? → todo de golpe
       var nr = $('next').getBoundingClientRect(), yb = (inFrame ? view.top : 0) + nr.bottom, ym = (inFrame ? view.top : 0) + nr.top + nr.height * .5;
       if (yb < view.vh * 1.04 || ym < view.vh * .5) { ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el) reveal(el); }); rush(); }

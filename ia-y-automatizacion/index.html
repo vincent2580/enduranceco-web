@@ -42,7 +42,7 @@
       <h1 class="h1" id="a-h">La IA trabaja dentro de tu método. Tú decides.</h1>
       <p class="eyebrow eyebrow-below"><span class="num">00</span>· IA y automatización</p>
       <p class="lead">Sugerencias de respuesta, próxima tarea, automatizaciones y un asistente para dirección, dentro del CRM y del proceso que entrenamos en los talleres.</p>
-      <div class="hero-cta"><a class="btn btn-primary shine" href="/contacto/">¿Hablamos 15 minutos? <span class="arr">→</span></a><a class="btn btn-line" href="#real">Qué es real hoy</a></div>
+      <div class="hero-cta"><a class="btn btn-primary shine" href="/contacto/">¿Hablamos 15 minutos? <span class="arr">→</span></a><a class="btn btn-line" href="#diagrama">Ver cómo funciona</a></div>
       <ul class="chips"><li class="chip"><i></i>Nada sale sin tu clic</li><li class="chip"><i></i>Con «Deshacer»</li><li class="chip"><i></i>Tú decides</li></ul>
     </div>
     <div>
@@ -174,6 +174,14 @@
   .dv-pnav { flex: none; display: flex; justify-content: space-around; padding: .6em .4em .1em; border-top: .1em solid #DCE4EE; margin-top: auto; }
   .dv-pnav i { width: 1.3em; height: 1.3em; border-radius: .35em; border: .16em solid #8A9BB3; } .dv-pnav i.on { border: 0; background: linear-gradient(135deg, #3FD0FF, #1F6FD6); box-shadow: 0 0 0 .35em rgba(63, 208, 255, .2); }
   @supports not (aspect-ratio: 1 / 1) { .dv { height: 0; padding-top: 83.333%; } }
+  /* 100 · Hablamos: fondo de contacto (claro) con la ola de puntos sincronizada y la red digital, que no llega al borde de arriba */
+  #hablamos.ct-sec { position: relative; background: var(--mist); overflow: hidden; isolation: isolate; padding-top: 96px; padding-bottom: 96px; }
+  #hablamos.ct-sec > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; z-index: 0; }
+  #hablamos.ct-sec > .net-bg { -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 14%, #000 46%); mask-image: linear-gradient(180deg, transparent 0, transparent 14%, #000 46%); }
+  #hablamos.ct-sec > .wrap { position: relative; z-index: 1; }
+  .ct-box { max-width: 1060px; margin: 0 auto; }
+  .ct-box .contact-l { gap: 18px; } .ct-box .contact-l .h2 { color: #fff; } .ct-box .contact-r { justify-content: center; }
+  .ct-form { margin-top: 0; padding-top: 0; border-top: 0; }
   .ia-dev { display: block; width: 100%; max-width: 600px; margin: 0 auto; height: auto; filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)); }
   /* ===== 50 · Cuatro ayudas: fondo oscuro con la ola de puntos + ventana de navegador con pestañas ===== */
   #en-el-crm.ec-sec { position: relative; background: var(--mid); color: #fff; overflow: hidden; isolation: isolate; }
@@ -367,6 +375,31 @@
     .df { padding: 12px 8px 8px; } .df-case { margin-left: 0; }
     .dd-ai { width: 88%; }
   }
+  /* ventana de «Cuatro ayudas», más fina (18 dic): bordes y sombras suaves, pestañas ligeras, cabecera del chat compacta */
+  .ecw { border-radius: 12px; background: #1A1F29; border-color: rgba(255, 255, 255, .07); box-shadow: 0 30px 70px -40px rgba(0, 0, 0, .75), 0 0 0 1px rgba(63, 208, 255, .03); }
+  .ecw-tabs { padding: 8px 10px 0; background: #12161E; gap: 0; }
+  .ecw-dots { gap: 6px; padding: 0 12px 11px 4px; } .ecw-dots i { width: 9px; height: 9px; opacity: .85; }
+  .ecw-tab { flex: 0 1 200px; gap: 8px; padding: 9px 16px 10px; border-radius: 8px 8px 0 0; font: 500 13px/1 var(--body); color: #7D889A; }
+  .ecw-tab svg { width: 15px; height: 15px; stroke-width: 1.6; }
+  .ecw-tab + .ecw-tab::before { top: 10px; bottom: 10px; background: #262C38; }
+  .ecw-tab[aria-selected="true"] { background: #1F2531; }
+  .ecw-tab[aria-selected="true"]::after { left: 16px; right: 16px; height: 1.5px; }
+  .ecw-bar { gap: 10px; padding: 7px 12px; background: #1F2531; border-bottom-color: rgba(255, 255, 255, .05); }
+  .ecw-nav { gap: 4px; color: #5A6475; } .ecw-nav svg { width: 15px; height: 15px; stroke-width: 1.6; }
+  .ecw-url { padding: 6px 12px; font-size: 11.5px; background: #151920; color: #7D889A; } .ecw-url b { color: #C9D2DE; }
+  .ecw-body { padding: 34px 36px; }
+  .ecp { gap: 40px; }
+  .ecp-txt h3 { font-size: clamp(24px, 2.3vw, 30px); }
+  .ecp-lead { font-size: 15.5px; color: #B9C4D3; }
+  .ecp-ticks li { font-size: 14.5px; color: #D6DEE9; }
+  .ecp-demo { height: 450px; border-radius: 10px; background: #141820; border-color: rgba(255, 255, 255, .05); }
+  .dc-h { gap: 10px; padding: 11px 14px; background: #191E28; border-bottom-color: rgba(255, 255, 255, .05); }
+  .dc-av { width: 32px; height: 32px; font-size: 12px; }
+  .dc-h > div { display: flex; flex-direction: column; gap: 1px; }
+  .dc-h b { font-size: 13.5px; line-height: 1.15; } .dc-h small { font-size: 11.5px; line-height: 1.15; }
+  .dc-in { margin: 0 10px 10px; padding: 8px 8px 8px 14px; background: #191E28; font-size: 12.5px; } .dc-in i { width: 28px; height: 28px; }
+  .dc-m { font-size: 13px; }
+  @media (max-width: 640px) { .ecw-body { padding: 20px 14px; } .ecw-tab { flex: 0 0 auto; padding: 10px 12px 11px; } }
 </style>
 <script>
   (function () {                                            /* el mismo dibujo que el diagrama, en un lienzo que sigue a la pantalla */
@@ -391,13 +424,21 @@
       ls.classList.remove('dark'); ls.classList.add('cf-light', 'cf-v' + MODE); lc = document.createElement('canvas'); lc.className = 'cf-light-bg'; lc.setAttribute('aria-hidden', 'true'); ls.insertBefore(lc, ls.firstChild); lx = lc.getContext('2d');
     }
     if (LIGHT) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lightInit); else lightInit(); }
-    var es = null, ec = null, ex = null;                    // «Cuatro ayudas»: el mismo fondo oscuro con la misma ola
-    function ecInit() { es = document.getElementById('en-el-crm'); if (!es) return; ec = document.createElement('canvas'); ec.className = 'ec-bg'; ec.setAttribute('aria-hidden', 'true'); es.insertBefore(ec, es.firstChild); ex = ec.getContext('2d'); }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ecInit); else ecInit();
+    var BANDS = [];                                        // franjas de más abajo con la misma ola, sincronizadas con la de arriba
+    function bandsInit() {
+      [['en-el-crm', '110,210,250', 1], ['hablamos', '0,92,135', .8]].forEach(function (b) {
+        var s = document.getElementById(b[0]); if (!s) return; var c = document.createElement('canvas'); c.className = 'ec-bg'; c.setAttribute('aria-hidden', 'true'); s.insertBefore(c, s.firstChild);
+        BANDS.push({ s: s, c: c, x: c.getContext('2d'), rgb: b[1], k: b[2] });
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bandsInit); else bandsInit();
     function drawEc(T) {
-      if (!ec) return; var er = es.getBoundingClientRect(); if (er.bottom < 0 || er.top > W.innerHeight) return;
-      var ew = es.clientWidth, eh = es.clientHeight; if (ec.width !== Math.round(ew * dpr) || ec.height !== Math.round(eh * dpr)) { ec.width = Math.round(ew * dpr); ec.height = Math.round(eh * dpr); }
-      ex.setTransform(dpr, 0, 0, dpr, 0, 0); ex.clearRect(0, 0, ew, eh); grid(ex, ew, eh, 0, T, '110,210,250', 1);
+      var top0 = box.getBoundingClientRect().top;
+      BANDS.forEach(function (B) {
+        var er = B.s.getBoundingClientRect(); if (er.bottom < 0 || er.top > W.innerHeight) return;
+        var ew = B.s.clientWidth, eh = B.s.clientHeight; if (B.c.width !== Math.round(ew * dpr) || B.c.height !== Math.round(eh * dpr)) { B.c.width = Math.round(ew * dpr); B.c.height = Math.round(eh * dpr); }
+        B.x.setTransform(dpr, 0, 0, dpr, 0, 0); B.x.clearRect(0, 0, ew, eh); grid(B.x, ew, eh, Math.round(er.top - top0), T, B.rgb, B.k);
+      });
     }
     function draw(T) {
       drawEc(T);
@@ -543,7 +584,6 @@
       <div class="ecw-bar" aria-hidden="true">
         <span class="ecw-nav"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg></span>
         <span class="ecw-url"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Tu CRM <i>/</i> <b id="ecUrl">sugerencias</b></span>
-        <span class="ecw-ex">Ejemplo</span>
       </div>
       <div class="ecw-body">
 
@@ -556,7 +596,7 @@
           </div>
           <div class="ecp-demo" data-demo="0" aria-hidden="true">
             <div class="dc">
-              <div class="dc-h"><span class="dc-av">LM</span><div><b>Lucía Martín</b><small>en línea</small></div><span class="dc-ch"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp</span></div>
+              <div class="dc-h"><span class="dc-av">LM</span><div><b>Lucía Martín</b><small>en línea</small></div></div>
               <div class="dc-body"></div>
               <div class="dc-in"><span>Escribe un mensaje…</span><i><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></i></div>
             </div>
@@ -670,27 +710,35 @@
   </div>
 </section>
 
-<!-- ============================================================ 75 · Qué es real hoy (sin marcadores) -->
-<section class="sec mist" id="real" aria-labelledby="r-h">
+<!-- ============================================================ 100 · Hablamos: resumen + formulario corto -->
+<section class="sec ct-sec" id="hablamos" data-net-bg="light" aria-labelledby="h-h">
   <div class="wrap">
-    <div class="sec-head">
-      <div><h2 class="h2" id="r-h">Sin humo: lo que hay y lo que no.</h2><p class="eyebrow eyebrow-below"><span class="num">75</span>· Qué es real hoy</p></div>
-      <p class="lead">Preferimos decirlo claro. La IA ayuda al comercial; no lo sustituye.</p>
+    <div class="contact ct-box">
+      <div class="contact-l dark">
+        <svg class="proa-bg" viewBox="0 0 512 512" aria-hidden="true" style="position:absolute;right:-60px;bottom:-70px;width:300px;opacity:.08"><path fill="#3FD0FF" d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path fill="#3FD0FF" d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path fill="#3FD0FF" d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg>
+        <div><h2 class="h2" id="h-h">¿Hablamos 15 minutos?</h2>
+        <p class="eyebrow eyebrow-below"><span class="num">100</span>· Contacto</p></div>
+        <p class="lead" style="color:#D3DBE6">Te enseñamos el CRM con IA con datos de ejemplo y vemos juntos qué encaja en tu equipo.</p>
+        <ol class="next">
+          <li><span class="n">1</span><span><b>Te respondemos</b><span>Por correo, para buscar un hueco.</span></span></li>
+          <li><span class="n">2</span><span><b>Hablamos 15 minutos</b><span>Cómo vende tu equipo y qué te preocupa.</span></span></li>
+          <li><span class="n">3</span><span><b>Te enviamos la propuesta</b><span>Con lo que tiene sentido para ti.</span></span></li>
+        </ol>
+      </div>
+      <div class="contact-r">
+        <form class="lead-form ct-form" data-lead-form novalidate aria-labelledby="lf-h">
+          <p class="lf-h" id="lf-h">¿Te llamamos?</p>
+          <p class="lf-sub">Déjanos tus datos y nos ponemos en contacto contigo.</p>
+          <div class="lf-grid">
+            <label class="lf-f"><input type="text" name="nombre" autocomplete="name" placeholder=" " required><span>Nombre</span></label>
+            <label class="lf-f"><input type="tel" name="telefono" autocomplete="tel" inputmode="tel" placeholder=" " required><span>Teléfono</span></label>
+            <label class="lf-f"><input type="email" name="correo" autocomplete="email" inputmode="email" placeholder=" " required><span>Correo electrónico</span></label>
+          </div>
+          <label class="lf-ok"><input type="checkbox" name="acepto" required><span>He leído la <a class="link" href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a> y acepto que me contactéis.</span></label>
+          <div class="lf-actions"><button class="btn btn-primary shine" type="submit">Quiero que me contactéis</button><a class="btn btn-write" href="mailto:info@enduranceco.es?subject=Demo%3A%20IA%20y%20automatizaci%C3%B3n">Escríbenos</a><p class="lf-msg" aria-live="polite"></p></div>
+        </form>
+      </div>
     </div>
-    <div class="honest">
-      <div class="card"><span class="chip chip-sim">Hoy</span><h3>Un prototipo que funciona</h3><ul><li>Lo enseñamos en una demo, con datos de ejemplo.</li><li>Nada se envía sin que una persona lo apruebe.</li><li>Todo cambio se puede deshacer.</li></ul></div>
-      <div class="card"><span class="chip"><i></i>Con tu equipo</span><h3>Lo decidimos juntos</h3><ul><li>Qué canales y herramientas se conectan.</li><li>Qué se automatiza y qué no.</li><li>Cómo se tratan y dónde se guardan tus datos.</li></ul></div>
-      <div class="card no"><span class="chip" style="color:#A12A1F;border-color:#F0C2BC;background:#FFF1EF">Lo que no prometemos</span><h3>Ni magia ni cifras</h3><ul><li>Resultados de ventas garantizados.</li><li>Que la IA venda por ti.</li><li>Datos o casos de clientes que no tenemos.</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ 100 · Hablamos -->
-<section class="sec-tight dark cta-band" id="hablamos" aria-labelledby="h-h">
-  <svg class="proa-bg" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg>
-  <div class="wrap cta-in">
-    <div><h2 class="h2" id="h-h">¿Lo vemos con tu equipo?</h2><p class="eyebrow eyebrow-below"><span class="num">100</span>· Built to endure.</p><p class="lead">Una conversación con tu proceso comercial: identificar, automatizar, optimizar y escalar.</p></div>
-    <div class="cta-acts"><a class="btn btn-primary" href="mailto:info@enduranceco.es?subject=Demo%3A%20IA%20y%20automatizaci%C3%B3n">Agenda una demo <span class="arr">→</span></a><a class="cta-mail" href="mailto:info@enduranceco.es">o a <b>info@enduranceco.es</b></a></div>
   </div>
 </section>
 </main>
