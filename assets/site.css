@@ -3224,3 +3224,10 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 @media (prefers-reduced-motion: reduce) { .iso .c .tr, .iso-b .c path { animation: none; stroke-dashoffset: 0; } .iso-b .ly, .iso-b .c, .iso-b .dl { animation: none; } }
 .dv-wire .dv-keys { background: transparent !important; background-image: none !important; box-shadow: inset 0 0 0 .08em rgba(63, 208, 255, .45) !important; }
 .chv-w2 .iso-wrap, .chv-w3 .iso-wrap { width: min(118%, 720px); margin: -40px -6% -30px 0; }
+/* CRM cabecera: portátil y móvil (imagen) */
+.crm-hero-img { min-height: 0; padding: clamp(8px, 2vw, 24px) 0 clamp(8px, 2vw, 20px); }
+.crm-hero-img::before { content: ""; position: absolute; left: 12%; right: 6%; bottom: 6%; height: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(63,208,255,.22), rgba(63,208,255,0)); filter: blur(18px); z-index: 0; }
+.crm-hero-img img { position: relative; z-index: 1; display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; filter: drop-shadow(0 28px 36px rgba(0,0,0,.45)); animation: crmImgIn .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes crmImgIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .crm-hero-img img { animation: none; } }
+@media (max-width: 900px) { .crm-hero-img img { max-width: min(340px, 88%); } }
