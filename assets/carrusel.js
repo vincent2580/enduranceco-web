@@ -5,7 +5,7 @@
   'use strict';
   var W = window, D = document;
   var STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var QM = +((/[?&]carrusel=([1-4])/.exec(location.search) || [])[1] || 0);
+  var QM = +((/[?&]carrusel=([1-5])/.exec(location.search) || [])[1] || 0);
   function setup(root) {
     var items = [].slice.call(root.querySelectorAll('.car-it')), cards = [].slice.call(root.querySelectorAll('.car-card')), track = root.querySelector('.car-track');
     var N = cards.length, ms = +root.getAttribute('data-auto') || 6500, mode = QM || +root.getAttribute('data-mode') || 1, cur = 0, pos = 0, t = 0, vis = false;
@@ -22,6 +22,10 @@
         else if (mode === 3) {
           if (d >= 0) { tr = 'translateY(' + (-d * 26) + 'px) translateZ(' + (-d * 120) + 'px) scale(' + (1 - d * .03) + ')'; op = d === 0 ? 1 : d < 3 ? .55 - d * .15 : 0; }
           else { tr = 'translateX(-115%) translateZ(60px) rotateY(32deg)'; op = 0; }
+        } else if (mode === 5) {
+          if (ad <= 1) { tr = 'translateX(' + (d * 56) + '%) translateZ(' + (-ad * 220) + 'px) rotateY(' + (-d * 24) + 'deg) scale(' + (ad ? .8 : 1) + ')'; op = 1; }
+          else { tr = 'translateX(' + (d > 0 ? 18 : -18) + '%) translateZ(-460px) scale(.7)'; op = 0; }
+          c.style.filter = ad ? 'brightness(.55) saturate(.8)' : '';
         } else { tr = d === 0 ? 'rotateY(0deg)' : 'rotateY(' + (d > 0 ? 180 : -180) + 'deg)'; op = d === 0 ? 1 : 0; }
         c.style.transform = tr; c.style.opacity = op; c.style.zIndex = z; c.classList.toggle('on', d === 0);
       });

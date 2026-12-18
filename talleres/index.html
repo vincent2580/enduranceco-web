@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261218m">
+<link rel="stylesheet" href="/assets/site.css?v=20261218n">
 </head>
 <body class="p-formacion hf">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -170,7 +170,7 @@
         <a class="btn btn-primary btn-sm" href="mailto:info@enduranceco.es?subject=Piloto%3A%20Consultor%C3%ADa">Pide una consultoría <span class="arr">→</span></a>
       </div>
       <div class="cs-col cs-mid">
-        <div class="cs-vis" aria-hidden="true"><svg class="cs-scan" viewBox="0 0 400 150"><g class="ln"><path d="M40 75H360"/></g><g class="nd"><circle cx="60" cy="75" r="7"/><circle cx="130" cy="75" r="7"/><circle cx="200" cy="75" r="7" class="bad"/><circle cx="270" cy="75" r="7"/><circle cx="340" cy="75" r="7" class="bad"/></g><g class="lens"><circle cx="0" cy="0" r="30"/><path d="M21 21l16 16"/></g></svg></div>
+        <div class="cs-vis" aria-hidden="true"><svg class="cs-scan" viewBox="0 0 400 150" data-lupa><defs><clipPath id="lupa-clip"><circle class="lupa-c" cx="70" cy="75" r="28"/></clipPath></defs><g class="sc"><path class="ln" d="M40 75H360"/><path class="mk" d="M52 75.5l5 5.5 10-12"/><path class="mk" d="M122 75.5l5 5.5 10-12"/><path class="mx" d="M193 68l14 14M193 82l14-14"/><path class="mk" d="M262 75.5l5 5.5 10-12"/><path class="mx" d="M333 68l14 14M333 82l14-14"/></g><g clip-path="url(#lupa-clip)"><circle class="lupa-bg lupa-c" cx="70" cy="75" r="28"/><g class="lupa-zoom"><g class="sc"><path class="ln" d="M40 75H360"/><path class="mk" d="M52 75.5l5 5.5 10-12"/><path class="mk" d="M122 75.5l5 5.5 10-12"/><path class="mx" d="M193 68l14 14M193 82l14-14"/><path class="mk" d="M262 75.5l5 5.5 10-12"/><path class="mx" d="M333 68l14 14M333 82l14-14"/></g></g><circle class="lupa-glint lupa-c" cx="70" cy="75" r="28"/></g><g class="lens"><circle cx="0" cy="0" r="30"/><path d="M21 21l16 16"/></g></svg></div>
         <p class="ch-k">Qué analizamos</p>
         <h3>Todo el proceso, con lupa</h3>
         <ul class="ch-l"><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El proceso de venta, de principio a fin.</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>La estructura de la empresa.</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>La formación de los comerciales.</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Los errores que se repiten y los puntos fuertes.</li><li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Tu producto, tu venta y tus objetivos.</li></ul>
@@ -204,6 +204,18 @@
   <div class="foot-base"><span><b>Built to endure.</b> &nbsp;© 2026 Endurance &amp; Co</span></div>
 </div></footer>
 <script src="/assets/site.js?v=20261218f"></script>
+<script>
+  /* Consultorías: la lupa recorre el proceso y amplía lo que tiene debajo */
+  (function () {
+    var sv = document.querySelector('[data-lupa]'); if (!sv) return;
+    var cs = sv.querySelectorAll('.lupa-c'), z = sv.querySelector('.lupa-zoom'), ln = sv.querySelector('.lens'), K = 1.9, T = 6500, vis = true;
+    var still = /[?&]still=1\b/.test(location.search) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function put(x) { for (var i = 0; i < cs.length; i++) cs[i].setAttribute('cx', x); z.setAttribute('transform', 'translate(' + x + ' 75) scale(' + K + ') translate(' + (-x) + ' -75)'); ln.setAttribute('transform', 'translate(' + x + ' 75)'); }
+    if (still) { put(200); return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(sv);
+    (function f(t) { if (vis) put(70 + 270 * (.5 - .5 * Math.cos(2 * Math.PI * t / T))); requestAnimationFrame(f); })(0);
+  })();
+</script>
 <script src="/assets/fondo-ola.js?v=20261218h"></script>
 <script>
   /* «Taller personalizado»: las pestañas del fichero cambian solas (y al pulsarlas); se paran si no se ve la sección */
