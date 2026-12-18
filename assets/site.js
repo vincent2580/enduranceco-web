@@ -363,11 +363,12 @@
     W.addEventListener('resize', layout); W.addEventListener('r3:layout', function () { setTimeout(update, 30); });
 
     // ---- escena (canvas 2D): mar en perspectiva (líneas), barco a vela de trazo fino, tormenta, cielo despejado, iceberg
-    var ctx = cv.getContext('2d'), dpr = 1, CW = 0, CH = 0, small = false, t0 = performance.now(), flash = 0, nextFlash = 2;
+    var ctx = cv ? cv.getContext('2d') : null, dpr = 1, CW = 0, CH = 0, small = false, t0 = performance.now(), flash = 0, nextFlash = 2;
     var STARS = []; for (var q = 0; q < 70; q++) STARS.push([Math.random(), Math.random() * .42, Math.random() * 6.28, .5 + Math.random()]);
     var DROPS = []; for (var q2 = 0; q2 < 140; q2++) DROPS.push([Math.random(), Math.random(), .7 + Math.random() * .6]);
     var CLOUDS = []; for (var q3 = 0; q3 < 9; q3++) CLOUDS.push([Math.random(), .04 + Math.random() * .22, .12 + Math.random() * .16, Math.random()]);
     function sizeCanvas() {
+      if (!cv) return;                                    // sin barco (portada 18 dic): el fondo lo dibuja la propia página
       var r = cv.getBoundingClientRect(); small = r.width < 760;
       dpr = Math.min(W.devicePixelRatio || 1, small ? 1.5 : 2);
       CW = Math.max(1, r.width); CH = Math.max(1, r.height);
@@ -506,7 +507,7 @@
       drawScene((now - t0) / 1000);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
     }
-    function go() { if (!raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
+    function go() { if (cv && !raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
     if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec); else { vis = true; }
     D.addEventListener('visibilitychange', go);
     layout(); sScene = Math.max(0, s); drawScene(0); go();
