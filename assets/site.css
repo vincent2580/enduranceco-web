@@ -2675,3 +2675,5 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .car3d.car-mob .car-track { margin: 0; min-height: 0 !important; }
 .car3d.car-mob .car-card { width: 100% !important; left: 0 !important; height: 100%; border-radius: 10px; }
 .car3d.car-mob .car-sc { transform-origin: 0 0; flex: none; }
+.crm-ficha-sc { position: relative; overflow: hidden; }
+.crm-ficha-sc > .crm-ficha-fr { transform-origin: 0 0; max-width: none; }
