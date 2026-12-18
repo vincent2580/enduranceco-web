@@ -527,6 +527,18 @@
   html.still *, html.still *::before, html.still *::after { animation: none !important; transition: none !important; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   body.rush .phase, body.rush .ndetail, body.rush .nd-in, body.rush .ncard, body.rush .nbranches, body.rush .nloop, body.rush .nclose, body.rush .mdet, body.rush [data-k], body.rush path { transition-duration: .15s !important; transition-delay: 0s !important; animation-delay: 0s !important; }
+  /* (18 dic) botones de vista: solo iconos, uno a cada lado de la línea central. Opciones: ?botones=1 (por defecto) · 2 · 3 */
+  .fview.fv-split { padding-left: 0; justify-content: center; gap: 0; position: relative; }
+  .fv-split button { width: 46px; height: 40px; border: 0; background: none; color: #5A6475; border-radius: 10px; transition: color .25s, background .25s, transform .25s; }
+  .fv-split button:first-child { margin-right: 22px; } .fv-split button:last-child { margin-left: 22px; }
+  .fv-split button:hover { color: #C9D3E0; border: 0; }
+  .fv-split button.on { background: none; color: var(--cyan); filter: drop-shadow(0 0 6px rgba(63, 208, 255, .65)); }
+  .fv-split svg { width: 24px; height: 24px; }
+  .fv-b2 button { position: relative; } .fv-b2 button::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--cyan); transform: scaleX(0); transition: transform .3s; }
+  .fv-b2 button.on { filter: none; } .fv-b2 button.on::after { transform: scaleX(1); }
+  .fv-b3 button { width: 44px; height: 44px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .fv-b3 button:hover { border: 1px solid rgba(63, 208, 255, .4); }
+  .fv-b3 button.on { background: rgba(63, 208, 255, .12); border: 1px solid rgba(63, 208, 255, .55); filter: none; box-shadow: 0 0 18px -4px rgba(63, 208, 255, .6); }
 </style>
 </head>
 <body data-device="desktop" data-crm="a">
@@ -544,7 +556,7 @@
     </section>
 
     <!-- 3 · ficha del cliente -->
-    <div class="fview" id="fview" role="group" aria-label="Ver la ficha como">
+    <div class="fview fv-split" id="fview" role="group" aria-label="Ver la ficha como">
       <button type="button" data-v="desk" aria-label="Ver como en el ordenador" title="Ordenador"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.8"/><path d="M1.5 19.5h21"/></svg>Ordenador</button>
       <button type="button" data-v="app" aria-label="Ver como en el móvil" title="Móvil"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Móvil</button>
     </div>
@@ -1480,5 +1492,6 @@
   setInterval(check, 400);
 })();
 </script>
+<script>(function(){var m=/[?&]botones=([1-3])/.exec(location.search),v=m?m[1]:'1',e=document.getElementById('fview');if(e)e.classList.add('fv-b'+v);})();</script>
 </body>
 </html>
