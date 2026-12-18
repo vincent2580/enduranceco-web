@@ -542,7 +542,7 @@
     function spawn(p, anywhere) {
       p.x = anywhere ? rnd(-40, ex) : rnd(-80, -10); p.fy0 = rnd(-30, h + 30); p.vy = rnd(-14, 14); p.vx = rnd(16, 30);
       p.lane = rnd(-1, 1); p.z = [.6, .8, 1][Math.floor(Math.random() * 3)]; p.ph = rnd(0, 6.3); p.born = anywhere ? -9 : T;
-      p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
+      p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; p.sp = rnd(.4, 1.8); if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
     }
     function size() {
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
@@ -624,7 +624,7 @@
           p.vy = clamp(p.vy + rnd(-30, 30) * dt * (1 - u0), -22, 22); p.fy0 += p.vy * dt * (1 - u0);
           if (p.fy0 < -40) p.fy0 = h + 40; else if (p.fy0 > h + 40) p.fy0 = -40;
           if (p.x > fx) { fire = 1; if (rings.length < 5) rings.push({ t: 0 }); } }
-        else { p.x += (V === 'd' ? 46 : 38) * dt * (.75 + .25 * p.z); if (p.x > ex) spawn(p, false); }
+        else { p.x += (V === 'd' ? 46 : 50) * dt * (p.sp || 1); if (p.x > ex) spawn(p, false); }   // por las ondas: cada punto a su ritmo
         place(p);
       }
       if (!RECTA) strands();

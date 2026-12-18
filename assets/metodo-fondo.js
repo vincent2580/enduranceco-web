@@ -12,7 +12,7 @@
     var ctx = cv.getContext('2d'), items = [].slice.call(sec.querySelectorAll('.mj li')), dots = items.map(function (li) { return li.querySelector('.dot') || li; });
     var groups = [].slice.call(sec.querySelectorAll('.mg')), N = items.length;
     var REDUCED = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var dpr = 1, w = 0, h = 0, P = [], rings = [], wasOn = items.map(function () { return false; }), waveK = 0, T = 0, last = 0, vis = false, raf = 0, fr = 0;
+    var SEED = [], dpr = 1, w = 0, h = 0, P = [], rings = [], wasOn = items.map(function () { return false; }), waveK = 0, T = 0, last = 0, vis = false, raf = 0, fr = 0;
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function size() {
       var r = cv.getBoundingClientRect(); dpr = Math.min(W.devicePixelRatio || 1, 2); w = Math.max(1, r.width); h = Math.max(1, r.height);
@@ -26,6 +26,21 @@
       p.v = rnd(20, 44); p.r = rnd(.9, 2.1); p.age = 0;
       if (any) { var P0 = dots.length ? dpos(0) : { x: w * .1, y: h * .4 }, k = Math.random() * .92; p.x += (P0.x - p.x) * k; p.y += (P0.y - p.y) * k; p.age = 2; }
       return p;
+    }
+    var crm = D.getElementById('crm'), cc = null, cx2 = null;            // «Tu forma de vender», justo debajo: la misma ola de puntos, continuada
+    if (crm) { cc = D.createElement('canvas'); cc.className = 'crm-bg'; cc.setAttribute('aria-hidden', 'true'); crm.insertBefore(cc, crm.firstChild); cx2 = cc.getContext('2d'); }
+    function drawCrm() {
+      if (!cc) return; var r = crm.getBoundingClientRect(); if (r.bottom < 0 || r.top > W.innerHeight) return;
+      var cw = crm.clientWidth, ch = crm.clientHeight; if (cc.width !== Math.round(cw * dpr) || cc.height !== Math.round(ch * dpr)) { cc.width = Math.round(cw * dpr); cc.height = Math.round(ch * dpr); }
+      cx2.setTransform(dpr, 0, 0, dpr, 0, 0); cx2.clearRect(0, 0, cw, ch); gridOn(cx2, cw, ch, h, T + 4);
+    }
+    function gridOn(c, cw, ch, off, T) {
+      var g = 26, y0 = Math.floor(off / g) * g;
+      for (var gx = -g; gx < cw + g; gx += g) for (var gy = y0 - g * 2; gy < off + ch + g * 2; gy += g) {
+        var p1 = gx * .011 + T * .7, p2 = gy * .016 - T * .55, p3 = (gx + gy) * .006 + T * .4, zh = Math.sin(p1) + Math.sin(p2) + Math.sin(p3);
+        var px = gx + Math.cos(p1) * 19 + Math.cos(p3) * 12, py = gy + Math.cos(p2) * 17 + Math.cos(p3) * 12 + zh * 5 - off, lift = (zh + 3) / 6;
+        c.fillStyle = 'rgba(110,210,250,' + (Math.min(.75, .05 + .42 * lift * lift) * .5).toFixed(3) + ')'; c.beginPath(); c.arc(px, py, .5 + 1.5 * lift, 0, 6.283); c.fill();
+      }
     }
     function grid(T) {                                        // la misma ola de puntos que el resto de la web, discreta
       var g = 26;
@@ -43,14 +58,14 @@
       groups.forEach(function (g) {
         var A = at(+g.dataset.a), B = at(+g.dataset.b), L = at(+g.dataset.at), path = g.querySelector('path'), d, lx, ly, ax, ay, rr = 9;
         g.classList.toggle('v', vert);
-        if (!vert) {
-          var y0 = A.y - A.r - 8, y1 = y0 - 22, xa = A.x + (+g.dataset.a ? 6 : 0), xb = B.x - 6;
-          d = 'M' + xa + ' ' + y0 + 'V' + (y1 + rr) + 'Q' + xa + ' ' + y1 + ' ' + (xa + rr) + ' ' + y1 + 'H' + (xb - rr) + 'Q' + xb + ' ' + y1 + ' ' + xb + ' ' + (y1 + rr) + 'V' + y0;
-          ax = L.x; ay = y1; lx = L.x; ly = y1 - 24;
+        if (!vert) {                                          // líneas verticales que suben desde los puntos que separan los tramos (sin línea horizontal)
+          var y0 = A.y - A.r - 6, y1 = y0 - 44;
+          d = 'M' + A.x + ' ' + y0 + 'V' + y1 + 'M' + B.x + ' ' + y0 + 'V' + y1;
+          ax = L.x; ay = y0 - 22; lx = L.x; ly = y0 - 22;
         } else {
-          var x0 = wr.width - 34, x1 = x0 + 14, ya = A.y + 4, yb = B.y - 4;
-          d = 'M' + x0 + ' ' + ya + 'H' + (x1 - rr) + 'Q' + x1 + ' ' + ya + ' ' + x1 + ' ' + (ya + rr) + 'V' + (yb - rr) + 'Q' + x1 + ' ' + yb + ' ' + (x1 - rr) + ' ' + yb + 'H' + x0;
-          ax = x1; ay = L.y; lx = x1 + 14; ly = L.y;
+          var x0 = wr.width - 46, x1 = wr.width - 8;
+          d = 'M' + x0 + ' ' + A.y + 'H' + x1 + 'M' + x0 + ' ' + B.y + 'H' + x1;
+          ax = x1 - 10; ay = L.y; lx = x1 - 10; ly = L.y;
         }
         path.setAttribute('d', d); var len = Math.ceil(path.getTotalLength()) + 2; g.style.setProperty('--L', len);
         g.style.setProperty('--lx', lx + 'px'); g.style.setProperty('--ly', ly + 'px'); g.style.setProperty('--ax', ax + 'px'); g.style.setProperty('--ay', ay + 'px');
@@ -64,7 +79,6 @@
     }
     function draw(dt) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      grid(T + 4);
       var P0 = dpos(0), PN = dpos(N - 1), i, j, p, q;
       // estados: destellos al alcanzar cada etapa, tramos A · B · C y ondas al final
       items.forEach(function (li, k) { var on = li.classList.contains('on'); if (on && !wasOn[k] && !REDUCED && T > .3) rings.push({ i: k, t: T, big: k === N - 1 }); wasOn[k] = on; });
@@ -108,20 +122,28 @@
             if (u === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
           ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(63,208,255,' + (.3 * waveK).toFixed(3) + ')'; ctx.stroke(); ctx.lineWidth = 1;
-          for (u = 14; u <= len; u += 18) {
+          var R = SEED[s] || (SEED[s] = (function () { var a = []; for (var q = 0; q < 9; q++) a.push({ ph: Math.random(), v: 28 + Math.random() * 70, r: 1.4 + Math.random() * 1.1 }); return a; })());
+          for (var q = 0; q < R.length; q++) {                 // los puntos avanzan por su onda, cada uno a su ritmo, del 100 hacia el borde
+            var dd = R[q]; u = ((T * dd.v + dd.ph * Lmax) % Lmax); if (u > len) continue;
             amp = 13 * Math.min(1, u / 120); off = Math.sin(u * .03 - T * 2 + s * .55) * amp; x = PN.x + cx * u - cy * off; y = PN.y + cy * u + cx * off;
-            var fa = (1 - u / Lmax) * waveK * (.55 + .45 * Math.sin(u * .02 - T * 3 + s));
-            if (fa > .02) { ctx.fillStyle = 'rgba(110,210,250,' + fa.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(x, y, 2, 0, 6.283); ctx.fill(); }
+            var fa = Math.min(1, u / 40) * (1 - u / Lmax) * waveK;
+            if (fa > .02) { ctx.fillStyle = 'rgba(140,222,255,' + fa.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(x, y, dd.r, 0, 6.283); ctx.fill(); }
           }
         }
       }
+      // abajo, la red y las ondas se difuminan hacia «Tu forma de vender»; la ola de puntos sigue, detrás
+      ctx.globalCompositeOperation = 'destination-out';
+      var fg = ctx.createLinearGradient(0, h * .72, 0, h); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(1, 'rgba(0,0,0,1)');
+      ctx.fillStyle = fg; ctx.fillRect(0, h * .72, w, h * .28);
+      ctx.globalCompositeOperation = 'destination-over'; grid(T + 4); ctx.globalCompositeOperation = 'source-over';
+      drawCrm();
     }
     function go() { if (!raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
     size(); draw(0);
     W.addEventListener('resize', function () { size(); draw(0); });
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { layoutGroups(); });
     W.addEventListener('scroll', function () { if (REDUCED) draw(0); }, { passive: true });
-    if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec); else { vis = true; go(); }
+    if ('IntersectionObserver' in W) { var seen = new Map(), io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.isIntersecting); }); vis = false; seen.forEach(function (v) { vis = vis || v; }); go(); }); io.observe(sec); if (crm) io.observe(crm); } else { vis = true; go(); }
     D.addEventListener('visibilitychange', go);
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();

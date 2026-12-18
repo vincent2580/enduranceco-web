@@ -2214,3 +2214,48 @@ html.still .mg path { transition: none; } html.still .mg b { transition: none; }
   #tipos .ex-folder .ex-tab .ex-bar { left: 10px; right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { #tipos .ex-folder .ex-tab .ex-bar { display: none; } }
+
+/* Contacto · Próximamente (18 dic): dos fichas en beige pálido (curso y ebook) con la imagen a su lado, enlaces legales en claro y ola de puntos de fondo */
+.px-sec { position: relative; overflow: hidden; isolation: isolate; background: var(--mid); }
+.px-sec > .px-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.px-sec > .wrap { position: relative; z-index: 1; }
+.px-head .h2 { color: #fff; } .px-head .lead { color: #C9D3E0; } .px-head .eyebrow { color: var(--cyan); }
+.px-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.px-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); border-radius: 14px; overflow: hidden; background: #F3EEE5; box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8); }
+.px-card.px-rev { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); } .px-card.px-rev .px-img { order: 2; }
+.px-img { position: relative; min-height: 300px; background: #F7F4EE; }
+.px-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.px-txt { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 14px; padding: 22px 22px 20px; border-radius: 10px;
+  background: rgba(255, 255, 255, .45); border: 1px solid rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--ink); }
+.px-txt h3 { margin: 0; font: 800 30px/1.05 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.px-txt p { margin: 0; color: var(--ink2, #2E3A4D); font-size: 15.5px; line-height: 1.5; }
+.px-txt .chips { margin: 2px 0 4px; } .px-txt .btn { margin-top: auto; }
+.px-legal { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 34px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .12); }
+.px-legal a { flex: 1 1 220px; display: block; color: #fff; text-decoration: none; }
+.px-legal a b { display: block; font: 600 16px/1.2 var(--display); color: #fff; }
+.px-legal a small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: #B9C4D3; }
+.px-legal a:hover b { color: var(--cyan); }
+@media (max-width: 1000px) { .px-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .px-card, .px-card.px-rev { grid-template-columns: minmax(0, 1fr); } .px-card.px-rev .px-img { order: 0; } .px-img { min-height: 200px; } .px-txt { margin: 10px; padding: 18px; } }
+
+/* «Tu forma de vender» justo debajo de «De 0 a 100» (18 dic): mismo fondo y la misma ola de puntos, continuada */
+.crm-ia { background: var(--mid); margin-top: -2px; }
+.crm-ia > .crm-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* «De la primera señal al control de todo» (portada): versiones para comparar con ?como=2/3/4 (la 1 es la actual) */
+#como.cv2 .verb5 { background: rgba(255, 255, 255, .42); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); border: 1px solid rgba(255, 255, 255, .75); border-top: 3px solid var(--data); box-shadow: 0 20px 40px -30px rgba(11, 18, 32, .45); }
+#como.cv2 .verb5:last-child { background: rgba(11, 18, 32, .82); border-color: rgba(11, 18, 32, .9); border-top-color: var(--cyan); }
+#como.cv3 { background: var(--mid); color: #fff; }
+#como.cv3 > .net-bg { filter: invert(1) hue-rotate(180deg); opacity: .8; }
+#como.cv3 .h2 { color: #fff; } #como.cv3 .lead { color: #C9D3E0; } #como.cv3 .eyebrow { color: var(--cyan); } #como.cv3 .eyebrow .num { color: #fff; }
+#como.cv3 .verb5 { background: rgba(255, 255, 255, .05); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .1); border-top: 2px solid rgba(63, 208, 255, .7); color: #fff; }
+#como.cv3 .verb5 .n { color: var(--cyan); } #como.cv3 .verb5 p { color: #C9D3E0; }
+#como.cv3 .verb5:last-child { background: rgba(63, 208, 255, .12); border-color: rgba(63, 208, 255, .4); border-top-color: var(--cyan); }
+#como.cv4 .verbs5 { position: relative; gap: 28px; padding-top: 34px; }
+#como.cv4 .verbs5::before { content: ""; position: absolute; left: 6px; right: 6px; top: 8px; height: 2px; background: linear-gradient(90deg, var(--data), var(--cyan)); border-radius: 2px; opacity: .6; }
+#como.cv4 .verb5 { position: relative; padding: 0; background: none; border: 0; border-radius: 0; }
+#como.cv4 .verb5::before { content: ""; position: absolute; left: 0; top: -34px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--data); box-shadow: 0 0 0 5px rgba(0, 114, 163, .12); }
+#como.cv4 .verb5:last-child { background: none; color: var(--ink); } #como.cv4 .verb5:last-child::before { background: var(--cyan); border-color: var(--mid); }
+#como.cv4 .verb5:last-child p { color: var(--ink2); } #como.cv4 .verb5:last-child .n { color: var(--data); }
+#como.cv4 .verb5 h3 { font-size: 24px; }
+@media (max-width: 1060px) { #como.cv4 .verbs5::before { display: none; } #como.cv4 .verb5::before { display: none; } #como.cv4 .verbs5 { padding-top: 0; } }
