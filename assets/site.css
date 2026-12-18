@@ -2922,3 +2922,38 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 @media (max-width: 900px) { #quienes.qs-v2 .thought { padding: 16px 0; } #quienes.qs-v2 .thought + .thought { border-left: 0; border-top: 1px solid rgba(11, 18, 32, .18); } }
 .qs-sec .motto blockquote p { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 400; letter-spacing: 0; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; }
 @media (max-width: 900px) { .qs-v2 .qs-tag { display: none; } }
+
+/* IA y automatización (18 dic): menú siempre transparente; al empezar a bajar, los enlaces se deslizan detrás de «¿Hablamos 15 minutos?»
+   y el logo se desvanece (no se pueden pulsar), para dejar ver el diagrama */
+.ia-top .topbar, .ia-top .topbar.scrolled { background: transparent !important; border-bottom-color: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.ia-top .topbar .lk-l { display: none !important; }
+.ia-top .topbar .lk-d.lk-full { display: block; }
+@media (max-width: 560px) { .ia-top .topbar .lk-d.lk-full { display: none; } .ia-top .topbar .lk-d.lk-mark { display: block; } }
+.ia-top .topbar .topnav a { color: rgba(255, 255, 255, .9); }
+.ia-top .topbar .topnav a:hover { color: #fff; background-color: rgba(255, 255, 255, .12); }
+.ia-top .topbar .topnav a[aria-current="page"] { color: var(--cyan); }
+.ia-top .topbar .brandlink { transition: opacity .45s ease, transform .45s var(--ease-out); }
+.ia-top .topbar .topnav { position: relative; z-index: 1; }
+.ia-top .topbar .topbar-in > .btn { position: relative; z-index: 2; box-shadow: 0 10px 30px -12px rgba(63, 208, 255, .6); }
+.ia-top .topbar .topnav a { transition: transform .55s cubic-bezier(.6, 0, .2, 1), opacity .4s ease, color .2s, background-color .2s; }
+.ia-top .topbar.scrolled .topnav a { opacity: 0; pointer-events: none; transform: translateX(var(--slide, 200px)) scale(.7); }
+.ia-top .topbar.scrolled .topnav a:nth-child(1) { --slide: 520px; transition-delay: .12s; } .ia-top .topbar.scrolled .topnav a:nth-child(2) { --slide: 420px; transition-delay: .09s; }
+.ia-top .topbar.scrolled .topnav a:nth-child(3) { --slide: 340px; transition-delay: .06s; } .ia-top .topbar.scrolled .topnav a:nth-child(4) { --slide: 250px; transition-delay: .03s; }
+.ia-top .topbar.scrolled .topnav a:nth-child(5) { --slide: 140px; }
+.ia-top .topbar.scrolled .brandlink { opacity: 0; pointer-events: none; transform: translateY(-6px); }
+.ia-top .topbar .menu-btn { background: rgba(11, 18, 32, .5); border-color: rgba(255, 255, 255, .35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ia-top .topbar .menu-btn span { background: #fff; box-shadow: 0 -6px 0 #fff, 0 6px 0 #fff; }
+.ia-top .ai-hero { padding-top: calc(76px + clamp(24px, 4vw, 48px)); }
+@media (prefers-reduced-motion: reduce) { .ia-top .topbar .topnav a, .ia-top .topbar .brandlink { transition: opacity .2s; } .ia-top .topbar.scrolled .topnav a { transform: none; } }
+
+/* La forma de la IA en grande, en morado, con frases que se escriben debajo */
+.ia-orb { display: grid; justify-items: center; gap: 26px; padding: 20px 0; }
+.ia-orb-art { position: relative; width: clamp(220px, 26vw, 340px); aspect-ratio: 1; display: grid; place-items: center; }
+.ia-orb-glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(142, 120, 240, .5), rgba(107, 79, 216, .18) 45%, transparent 70%); filter: blur(18px); animation: iaGlow 4s ease-in-out infinite; }
+@keyframes iaGlow { 50% { transform: scale(1.12); opacity: .75; } }
+.ia-orb-art svg { position: relative; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 18px rgba(142, 120, 240, .8)) drop-shadow(0 0 40px rgba(107, 79, 216, .5)); }
+.ia-orb-art path { fill: url(#none); fill: #8E78F0; }
+.ia-orb-txt { margin: 0; min-height: 1.5em; font: 600 clamp(18px, 1.7vw, 24px)/1.35 var(--display); color: #E7E1FF; text-align: center; max-width: 26ch; }
+.ia-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -.15em; background: #A894FF; animation: iaCaret 1s steps(1) infinite; }
+@keyframes iaCaret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ia-orb-glow, .ia-caret { animation: none; } }
