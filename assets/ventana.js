@@ -10,7 +10,7 @@
     function panel(b) { return D.getElementById(b.getAttribute('aria-controls')); }
     function sel(i, focus) {
       cur = i;
-      tabs.forEach(function (b, k) { var on = k === i, p = panel(b); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; b.classList.remove('run'); if (p) { p.hidden = !on; p.classList.toggle('in', on); } });
+      tabs.forEach(function (b, k) { var on = k === i, p = panel(b); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; b.classList.remove('run'); if (p) { p.hidden = !on; p.classList.toggle('in', on); [].forEach.call(D.querySelectorAll('[data-bw-for="' + p.id + '"]'), function (t) { t.hidden = !on; t.classList.toggle('in', on); }); } });
       void tabs[i].offsetWidth; if (vis && !STILL) tabs[i].classList.add('run');
       if (slug) slug.textContent = tabs[i].getAttribute('data-slug') || '';
       if (focus) tabs[i].focus();
