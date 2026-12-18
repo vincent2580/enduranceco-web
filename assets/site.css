@@ -2897,11 +2897,6 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .qs-v3 .thought, .qs-v4 .thought { display: flex; align-items: center; }
 #quienes.qs-v2 .thought { color: var(--ink); border-color: rgba(255, 255, 255, .9); }
 #quienes.qs-v1 .thought, #quienes.qs-v3 .thought, #quienes.qs-v4 .thought { color: #fff; border-color: rgba(255, 255, 255, .1); }
-/* «1 to 100» (18 dic, h): franja panorámica a todo el ancho, el ponente a la derecha */
-#charla.sec-foto .sec-photo { left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; object-position: 78% 60%; transform: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
-#charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .95) 0%, rgba(11, 18, 32, .86) 38%, rgba(11, 18, 32, .3) 64%, rgba(11, 18, 32, .1) 100%), linear-gradient(180deg, rgba(11, 18, 32, .25), transparent 35%); }
-@media (max-width: 760px) { #charla.sec-foto .sec-photo { object-position: 92% 60%; } #charla.sec-foto .sec-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .82), rgba(11, 18, 32, .7)); } }
-@media (min-width: 761px) { #charla.sec-foto .sec-photo { object-position: 100% 60%; } }
 
 /* Quiénes somos (18 dic, b): versión 2 elegida. Fotos escalonadas: Vincent arriba a la izquierda (texto a su derecha, al ras de arriba de la foto),
    Alejandro más abajo a la derecha (texto a su izquierda, al ras de abajo de la foto). Frases separadas solo por dos líneas. «Nadie se queda atrás» en letra clásica. */
@@ -3240,20 +3235,6 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .crm-hero-img { padding-bottom: clamp(48px, 6vw, 72px); }
 .crm-hero-img img { filter: drop-shadow(0 16px 22px rgba(0,0,0,.4)); }
 .crm-hero-img::before { bottom: calc(clamp(48px, 6vw, 72px) + 4%); }
-/* (18 dic, c) cabecera CRM: portátil y móvil por separado, solapados como en la imagen, levitando lento a ritmos distintos */
-.crm-flota { position: relative; z-index: 1; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 894 / 846; animation: crmImgIn .9s cubic-bezier(.2,.7,.2,1) both; }
-.crm-flota img { position: absolute; display: block; height: auto; max-width: none; }
-.crm-flota .cf-port { left: 0; top: 0; width: 99.5%; filter: drop-shadow(0 16px 22px rgba(0,0,0,.4)); animation: cfFlota 7.5s ease-in-out infinite; }
-.crm-flota .cf-movil { left: 1.6%; bottom: 0; width: 35%; z-index: 2; filter: drop-shadow(0 14px 20px rgba(0,0,0,.45)); animation: cfFlota2 5.2s ease-in-out -1.8s infinite; }
-@keyframes cfFlota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
-@keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(-.6deg); } }
-@media (max-width: 900px) { .crm-flota { max-width: min(340px, 88%); } }
-@media (prefers-reduced-motion: reduce) { .crm-flota, .crm-flota img { animation: none; } }
-/* (18 dic, d) levitación algo más visible: el móvil sube más y el portátil baja; sigue siendo lenta y suave */
-@keyframes cfFlota { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(14px); } }
-@keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-24px) rotate(-.8deg); } }
-.crm-flota .cf-port { animation-duration: 8s; }
-.crm-flota .cf-movil { animation-duration: 5.6s; }
 /* (18 dic) Formación, cabecera: sin foto, fondo de puntos fijo (data-ola) y los dos ponentes, solapados un poco */
 .tal-ola .phero-in { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 64px); align-items: end; padding-bottom: clamp(40px, 5vw, 64px); }
 .tal-ola .phero-in > div:first-child { align-self: center; }
@@ -3283,5 +3264,23 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .tal-duo { height: calc(var(--h) * .765); }
 .tal-duo img { bottom: calc(var(--h) * -.235); }
 /* (18 dic, c) el de la derecha llega a la altura de las gafas del de la izquierda */
-.tal-duo .td-der { height: calc(var(--h) * .93); }
-.tal-duo { width: calc(var(--h) * .46); }
+.tal-duo .td-der { height: calc(var(--h) * .96); }
+.tal-duo { width: calc(var(--h) * .47); }
+/* (18 dic, c) cabecera CRM: portátil y móvil por separado, solapados como en la imagen, levitando lento a ritmos distintos */
+.crm-flota { position: relative; z-index: 1; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 894 / 846; animation: crmImgIn .9s cubic-bezier(.2,.7,.2,1) both; }
+.crm-flota img { position: absolute; display: block; height: auto; max-width: none; }
+.crm-flota .cf-port { left: 0; top: 0; width: 99.5%; filter: drop-shadow(0 16px 22px rgba(0,0,0,.4)); animation: cfFlota 7.5s ease-in-out infinite; }
+.crm-flota .cf-movil { left: 1.6%; bottom: 0; width: 35%; z-index: 2; filter: drop-shadow(0 14px 20px rgba(0,0,0,.45)); animation: cfFlota2 5.2s ease-in-out -1.8s infinite; }
+@keyframes cfFlota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(-.6deg); } }
+@media (max-width: 900px) { .crm-flota { max-width: min(340px, 88%); } }
+@media (prefers-reduced-motion: reduce) { .crm-flota, .crm-flota img { animation: none; } }
+/* (18 dic, d) levitación algo más visible: el móvil sube más y el portátil baja; sigue siendo lenta y suave */
+@keyframes cfFlota { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(14px); } }
+@keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-24px) rotate(-.8deg); } }
+.crm-flota .cf-port { animation-duration: 8s; }
+.crm-flota .cf-movil { animation-duration: 5.6s; }
+/* (18 dic) móvil: el menú cerrado no ocupa sitio y nada puede ensanchar la página (franja blanca a la derecha) */
+.mnav:not([open]) > nav { display: none; }
+.mnav nav { max-width: calc(100vw - 28px); }
+html, body { overflow-x: clip; }
