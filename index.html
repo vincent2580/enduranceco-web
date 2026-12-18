@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261218o">
+<link rel="stylesheet" href="/assets/site.css?v=20261218q">
 </head>
 <body class="p-index r3 hf">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -316,12 +316,21 @@
     function build() {
       var m = mq.matches ? 'm' : 'd'; if (m === mode) return; mode = m; box.innerHTML = '';
       if (m === 'd') box.appendChild(frame('', 'Ejemplo de ficha de cliente del CRM: pasa de la vista de ordenador a la de móvil'));
-      else { box.appendChild(frame('&vista=desk', 'Ejemplo de ficha de cliente del CRM en el ordenador')); box.appendChild(frame('&vista=app', 'Ejemplo de ficha de cliente del CRM en el móvil')); }
+      else {                                                // en el móvil, la vista de ordenador se pinta a 1.000 px y se escala al ancho
+        var sc = document.createElement('div'); sc.className = 'crm-ficha-sc'; var fd = frame('&vista=desk', 'Ejemplo de ficha de cliente del CRM en el ordenador'); sc.appendChild(fd); box.appendChild(sc);
+        box.appendChild(frame('&vista=app', 'Ejemplo de ficha de cliente del CRM en el móvil')); fit();
+      }
     }
+    function fit() {
+      var sc = box.querySelector('.crm-ficha-sc'); if (!sc) return; var f = sc.firstChild, k = sc.clientWidth / 1000;
+      f.style.width = '1000px'; f.style.transform = 'scale(' + k + ')'; sc.style.height = Math.ceil((parseFloat(f.style.height) || 860) * k) + 'px';
+    }
+    window.addEventListener('resize', fit);
     build(); if (mq.addEventListener) mq.addEventListener('change', build); else if (mq.addListener) mq.addListener(build);
     window.addEventListener('message', function (e) {
       if (e.origin !== location.origin || !e.data || !e.data.ecDiagramH) return;
       box.querySelectorAll('iframe').forEach(function (f) { if (f.contentWindow === e.source) f.style.height = Math.ceil(e.data.ecDiagramH) + 'px'; });
+      fit();
     });
   })();
 </script>

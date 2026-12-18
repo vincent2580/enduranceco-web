@@ -4,12 +4,24 @@
 (function () {
   'use strict';
   var W = window, D = document;
+  var MOVIL_A = /[?&]movil=a\b/.test(location.search);
   var STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var QM = +((/[?&]carrusel=([1-5])/.exec(location.search) || [])[1] || 0);
   function setup(root) {
     var items = [].slice.call(root.querySelectorAll('.car-it')), cards = [].slice.call(root.querySelectorAll('.car-card')), track = root.querySelector('.car-track');
-    var N = cards.length, ms = +root.getAttribute('data-auto') || 6500, mode = QM || +root.getAttribute('data-mode') || 1, cur = 0, pos = 0, t = 0, vis = false;
-    root.classList.add('m' + mode); root.style.setProperty('--auto', (ms / 1000) + 's');
+    var N = cards.length, ms = +root.getAttribute('data-auto') || 6500, mode0 = QM || +root.getAttribute('data-mode') || 1, mode = mode0, cur = 0, pos = 0, t = 0, vis = false;
+    /* En el móvil (salvo ?movil=a): cada pantalla se pinta a tamaño de ordenador y se escala al ancho, y cambian con volteo */
+    var SW = 680, SH = +root.getAttribute('data-h') || 470;
+    cards.forEach(function (c) { var w = D.createElement('div'); w.className = 'car-sc'; while (c.firstChild) w.appendChild(c.firstChild); c.appendChild(w); });
+    function scale() {
+      var mob = !MOVIL_A && W.innerWidth <= 640;
+      root.classList.toggle('car-mob', mob);
+      var nm = mob ? 4 : mode0; if (nm !== mode) { root.classList.remove('m' + mode); mode = nm; } root.classList.add('m' + mode);
+      var cw = track.offsetWidth, k = mob ? cw / SW : 1;
+      cards.forEach(function (c) { var w = c.firstChild; w.style.width = mob ? SW + 'px' : ''; w.style.height = mob ? SH + 'px' : ''; w.style.transform = mob ? 'scale(' + k + ')' : ''; });
+      track.style.height = mob ? Math.round(SH * k) + 'px' : '';
+    }
+    scale(); root.style.setProperty('--auto', (ms / 1000) + 's');
     function rel(i) { var d = ((i - cur) % N + N) % N; if (d > N / 2) d -= N; return d; }
     function place() {
       var stepA = 360 / N, R = 0;
@@ -48,7 +60,7 @@
     });
     cards.forEach(function (c, i) { c.addEventListener('click', function () { if (i !== cur) { sel(i); arm(); } }); });
     sel(0);
-    W.addEventListener('resize', place);
+    W.addEventListener('resize', function () { scale(); place(); });
     if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; arm(); }, { threshold: .3 }).observe(root); else { vis = true; arm(); }
     D.addEventListener('visibilitychange', arm);
   }
