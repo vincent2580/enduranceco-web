@@ -3236,3 +3236,7 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 @keyframes crmImgIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .crm-hero-img img { animation: none; } }
 @media (max-width: 900px) { .crm-hero-img img { max-width: min(340px, 88%); } }
+/* (18 dic) la sombra de la imagen ya no llega al borde de la franja: sin línea entre la cabecera y «El mismo motor» */
+.crm-hero-img { padding-bottom: clamp(48px, 6vw, 72px); }
+.crm-hero-img img { filter: drop-shadow(0 16px 22px rgba(0,0,0,.4)); }
+.crm-hero-img::before { bottom: calc(clamp(48px, 6vw, 72px) + 4%); }
