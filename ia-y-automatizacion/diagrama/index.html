@@ -540,6 +540,15 @@
   .fv-b3 button:hover { border: 1px solid rgba(63, 208, 255, .4); }
   .fv-b3 button.on { background: rgba(63, 208, 255, .12); border: 1px solid rgba(63, 208, 255, .55); filter: none; box-shadow: 0 0 18px -4px rgba(63, 208, 255, .6); }
 </style>
+<style>
+  /* (18 dic) móvil: las fichas largas de la IA se ven en 3 líneas; al tocarlas se abren enteras */
+  body[data-device="mobile"] .mdet .nd-in p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  body[data-device="mobile"] .mdet.open .nd-in p { -webkit-line-clamp: unset; display: block; }
+  body[data-device="mobile"] .mdet.show { cursor: pointer; }
+  body[data-device="mobile"] .mdet.show .nd-in::after { content: "Leer más ▾"; display: block; margin-top: 8px; font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #A996FF; }
+  body[data-device="mobile"] .mdet.open .nd-in::after { content: "Leer menos ▴"; }
+</style>
+<script>document.addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('.mdet');if(m&&document.body.dataset.device==='mobile'&&m.classList.contains('show'))m.classList.toggle('open')});</script>
 </head>
 <body data-device="desktop" data-crm="a">
 <div class="stage" id="stage">
