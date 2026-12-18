@@ -3285,32 +3285,32 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .mnav nav { max-width: calc(100vw - 28px); }
 html, body { overflow-x: clip; }
 /* (18 dic) CRM, «El mismo motor» y «Cada uno ve lo suyo» en móvil/tableta: los selectores van ARRIBA del carrusel, solo con el título.
-   Tres opciones para elegir: ?nav=a (círculos en fila, por defecto) · ?nav=b (pastillas) · ?nav=c (pestañas con barra) */
+   Círculos en fila con el título debajo. */
 @media (max-width: 980px) {
   .car3d .car-nav { order: -2; }
   .car3d .car-stage { order: 0; }
   .car3d .car-det, .car3d .car-name small { display: none !important; }
   .car3d { gap: 18px; }
-  /* A · círculos en fila */
-  .cn-a .car3d .car-nav { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
-  .cn-a .car3d .car-it { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 6px; padding: 6px 2px; }
-  .cn-a .car3d .car-ring { width: 52px; height: 52px; } .cn-a .car3d .car-ic { width: 38px; height: 38px; } .cn-a .car3d .car-ic svg { width: 20px; height: 20px; }
-  .cn-a .car3d .car-name b { font-size: 13px; line-height: 1.2; }
-  /* B · pastillas que se deslizan */
-  .cn-b .car3d .car-nav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; margin: 0 -2px; scroll-snap-type: x proximity; }
-  .cn-b .car3d .car-nav::-webkit-scrollbar { display: none; }
-  .cn-b .car3d .car-it { display: inline-flex; flex: none; align-items: center; gap: 8px; padding: 4px 16px 4px 4px; border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); scroll-snap-align: start; }
-  .cn-b .car3d .car-it[aria-selected="true"] { background: rgba(63, 208, 255, .12); border-color: rgba(63, 208, 255, .55); }
-  .cn-b .car3d .car-ring { width: 36px; height: 36px; } .cn-b .car3d .car-ic { width: 26px; height: 26px; } .cn-b .car3d .car-ic svg { width: 15px; height: 15px; }
-  .cn-b .car3d .car-name b { font-size: 14.5px; white-space: nowrap; }
-  /* C · pestañas con barra de progreso */
-  .cn-c .car3d .car-nav { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
-  .cn-c .car3d .car-ring { display: none; }
-  .cn-c .car3d .car-it { position: relative; display: block; text-align: center; padding: 12px 2px 13px; border-radius: 0; }
-  .cn-c .car3d .car-name b { font-size: 14px; line-height: 1.2; }
-  .cn-c .car3d .car-it::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -1px; height: 2px; border-radius: 2px; background: var(--cyan); transform: scaleX(0); transform-origin: left; }
-  .cn-c .car3d .car-it[aria-selected="true"]::after { transform: scaleX(1); transition: transform .4s; }
-  .cn-c .car3d .car-it.run::after { animation: cnBar var(--auto, 6.5s) linear both; transition: none; }
-  .cn-c .car3d.paused .car-it.run::after { animation-play-state: paused; }
+  .car3d .car-nav { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; }
+  .car3d .car-it { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 6px; padding: 6px 2px; }
+  .car3d .car-ring { width: 52px; height: 52px; } .car3d .car-ic { width: 38px; height: 38px; } .car3d .car-ic svg { width: 20px; height: 20px; }
+  .car3d .car-name b { font-size: 13px; line-height: 1.2; }
 }
-@keyframes cnBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* (18 dic) «Cuatro verbos» en móvil: línea de tiempo vertical; cada paso aparece al llegar y la línea se llena al bajar */
+@media (max-width: 760px) {
+  #consigue .verbs5 { --p: 0; position: relative; grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 0; }
+  #consigue .verbs5::before, #consigue .verbs5::after { content: ""; position: absolute; left: 22px; top: 24px; bottom: 40px; width: 2px; border-radius: 2px; background: rgba(255, 255, 255, .12); }
+  #consigue .verbs5::after { background: linear-gradient(180deg, var(--cyan), rgba(63, 208, 255, .5)); transform-origin: top; transform: scaleY(var(--p)); box-shadow: 0 0 12px rgba(63, 208, 255, .5); }
+  #consigue .verb5 { position: relative; z-index: 1; display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 0 0 26px; background: none; border: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #consigue .verb5 .v5-ico { grid-row: 1 / span 3; margin: 0; background: var(--mid); border-color: rgba(255, 255, 255, .14); transition: border-color .5s, box-shadow .5s, background .5s; }
+  #consigue .verb5 .n { grid-column: 2; padding-top: 4px; }
+  #consigue .verb5 h3 { grid-column: 2; font-size: 24px; margin: 6px 0 6px; }
+  #consigue .verb5 p { grid-column: 2; margin: 0; font-size: 15px; }
+  #consigue .verb5:last-child { padding: 16px 16px 18px; margin-left: -8px; border-radius: 14px; background: rgba(63, 208, 255, .1); border: 1px solid rgba(63, 208, 255, .35); }
+  #consigue .verb5:last-child .v5-ico { margin-left: 0; }
+  #consigue .verbs5.tl-js .verb5 > :not(.v5-ico) { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  #consigue .verbs5.tl-js .verb5 .v5-ico { opacity: .35; transition: opacity .5s, border-color .5s, box-shadow .5s, background .5s; }
+  #consigue .verbs5.tl-js .verb5.in > * { opacity: 1; transform: none; }
+  #consigue .verbs5.tl-js .verb5.in .v5-ico { opacity: 1; border-color: rgba(63, 208, 255, .7); background: #0E2233; box-shadow: 0 0 0 4px rgba(63, 208, 255, .1), 0 0 18px rgba(63, 208, 255, .35); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { #consigue .verbs5.tl-js .verb5 > * { opacity: 1 !important; transform: none !important; transition: none !important; } #consigue .verbs5::after { transform: none; } }
