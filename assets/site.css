@@ -3240,3 +3240,12 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .crm-hero-img { padding-bottom: clamp(48px, 6vw, 72px); }
 .crm-hero-img img { filter: drop-shadow(0 16px 22px rgba(0,0,0,.4)); }
 .crm-hero-img::before { bottom: calc(clamp(48px, 6vw, 72px) + 4%); }
+/* (18 dic, c) cabecera CRM: portátil y móvil por separado, solapados como en la imagen, levitando lento a ritmos distintos */
+.crm-flota { position: relative; z-index: 1; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 894 / 846; animation: crmImgIn .9s cubic-bezier(.2,.7,.2,1) both; }
+.crm-flota img { position: absolute; display: block; height: auto; max-width: none; }
+.crm-flota .cf-port { left: 0; top: 0; width: 99.5%; filter: drop-shadow(0 16px 22px rgba(0,0,0,.4)); animation: cfFlota 7.5s ease-in-out infinite; }
+.crm-flota .cf-movil { left: 1.6%; bottom: 0; width: 35%; z-index: 2; filter: drop-shadow(0 14px 20px rgba(0,0,0,.45)); animation: cfFlota2 5.2s ease-in-out -1.8s infinite; }
+@keyframes cfFlota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes cfFlota2 { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-14px) rotate(-.6deg); } }
+@media (max-width: 900px) { .crm-flota { max-width: min(340px, 88%); } }
+@media (prefers-reduced-motion: reduce) { .crm-flota, .crm-flota img { animation: none; } }
