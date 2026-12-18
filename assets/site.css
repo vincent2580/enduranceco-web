@@ -2892,3 +2892,8 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 .qs-v3 .thought, .qs-v4 .thought { display: flex; align-items: center; }
 #quienes.qs-v2 .thought { color: var(--ink); border-color: rgba(255, 255, 255, .9); }
 #quienes.qs-v1 .thought, #quienes.qs-v3 .thought, #quienes.qs-v4 .thought { color: #fff; border-color: rgba(255, 255, 255, .1); }
+/* «1 to 100» (18 dic, h): franja panorámica a todo el ancho, el ponente a la derecha */
+#charla.sec-foto .sec-photo { left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; object-position: 78% 60%; transform: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+#charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .95) 0%, rgba(11, 18, 32, .86) 38%, rgba(11, 18, 32, .3) 64%, rgba(11, 18, 32, .1) 100%), linear-gradient(180deg, rgba(11, 18, 32, .25), transparent 35%); }
+@media (max-width: 760px) { #charla.sec-foto .sec-photo { object-position: 92% 60%; } #charla.sec-foto .sec-shade { background: linear-gradient(180deg, rgba(11, 18, 32, .82), rgba(11, 18, 32, .7)); } }
+@media (min-width: 761px) { #charla.sec-foto .sec-photo { object-position: 100% 60%; } }
