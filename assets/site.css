@@ -2171,4 +2171,43 @@ html.still .mg path { transition: none; } html.still .mg b { transition: none; }
 /* «Tu forma de vender, en un CRM» (18 dic): la ficha del CRM del diagrama, incrustada; sin contorno azul, con destello de color */
 .crm-ficha { position: relative; min-width: 0; }
 .crm-ficha-fr { display: block; width: 100%; height: 860px; border: 0; background: transparent; color-scheme: dark; }
+.crm-ficha-fr + .crm-ficha-fr { margin-top: -10px; }
+@media (max-width: 900px) { .crm-ficha-fr { height: 420px; } }
 @media (max-width: 900px) { .crm-ficha { margin: 0 -14px; } }
+.lk-full { height: 57px; }
+
+/* Talleres · «Taller personalizado» como fichero con pestañas (Alejandro, 18 dic): arriba las pestañas (icono suelto + título),
+   abajo la ficha del taller; cambian solas y también al pulsarlas */
+#tipos .ex-folder { display: block; }
+#tipos .ex-folder .ex-tabs { display: flex; align-items: flex-end; gap: 0; padding: 0 0 0 2px; overflow: visible; position: relative; z-index: 1; }
+#tipos .ex-folder .ex-tab { position: relative; display: flex; align-items: center; gap: 11px; flex: 0 1 auto; min-width: 0; margin-right: -14px; padding: 15px 44px 14px 22px;
+  border: 0; border-radius: 12px 0 0 0; background: linear-gradient(180deg, #E4EBF3, #D8E1EB); color: #5B6B80; box-shadow: none;
+  clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 100%, 0 100%); transition: background .3s, color .3s, padding .3s; }
+#tipos .ex-folder .ex-tab:nth-child(1) { z-index: 3; } #tipos .ex-folder .ex-tab:nth-child(2) { z-index: 2; } #tipos .ex-folder .ex-tab:nth-child(3) { z-index: 1; }
+#tipos .ex-folder .ex-tab::after { content: none; }
+#tipos .ex-folder .ex-tab:hover { background: linear-gradient(180deg, #EDF2F8, #E1E8F0); color: var(--ink); box-shadow: none; }
+#tipos .ex-folder .ex-tab:active { transform: none; }
+#tipos .ex-folder .ex-tab[aria-selected="true"] { z-index: 4; background: var(--mid); color: #fff; padding-top: 18px; }
+#tipos .ex-folder .ex-tab[aria-selected="true"]:hover { background: var(--mid); box-shadow: none; }
+#tipos .ex-folder .ex-tab .ex-ico { width: auto; height: auto; background: none; border-radius: 0; color: currentColor; grid-row: auto; }
+#tipos .ex-folder .ex-tab .ex-ico .ico { width: 22px; height: 22px; }
+#tipos .ex-folder .ex-tab[aria-selected="true"] .ex-ico { background: none; color: var(--cyan); }
+#tipos .ex-folder .ex-tab .ex-t { font: 700 16px/1 var(--display); letter-spacing: -.005em; white-space: nowrap; }
+#tipos .ex-folder .ex-tab .ex-s { display: none; }
+#tipos .ex-folder .ex-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; }
+#tipos .ex-folder .ex-panels { position: relative; }
+#tipos .ex-folder .ex-panel { border-radius: 0 14px 14px 14px; border: 0; box-shadow: 0 34px 70px -42px rgba(11, 18, 32, .85); }
+#tipos .ex-folder .ex-tab .ex-bar { position: absolute; left: 22px; right: 46px; bottom: 7px; height: 2px; border-radius: 2px; background: rgba(63, 208, 255, .18); overflow: hidden; }
+#tipos .ex-folder .ex-tab .ex-bar i { display: block; height: 100%; width: 0; background: var(--cyan); }
+#tipos .ex-folder .ex-tab[aria-selected="true"] .ex-bar i { animation: exBar var(--auto, 7s) linear both; }
+#tipos .ex-folder.paused .ex-tab .ex-bar i { animation: none; width: 0; }
+#tipos .ex-folder .ex-tab:not([aria-selected="true"]) .ex-bar { display: none; }
+@keyframes exBar { to { width: 100%; } }
+@media (max-width: 760px) {
+  #tipos .ex-folder .ex-tabs { overflow: visible; padding: 0; }
+  #tipos .ex-folder .ex-tab { flex: 1 1 0; min-width: 0; justify-content: center; gap: 5px; margin-right: -10px; padding: 13px 18px 12px 10px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%); }
+  #tipos .ex-folder .ex-tab .ex-t { font-size: 12.5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #tipos .ex-folder .ex-tab .ex-ico .ico { width: 16px; height: 16px; }
+  #tipos .ex-folder .ex-tab .ex-bar { left: 12px; right: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { #tipos .ex-folder .ex-tab .ex-bar { display: none; } }

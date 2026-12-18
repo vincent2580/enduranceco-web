@@ -96,11 +96,12 @@
   .dev-a .bub { transform-box: fill-box; }
   /* ---------- 3 · ficha del cliente ---------- */
   .ficha { margin-top: 64px; border-radius: 18px; background: #1C222D; overflow: hidden;            /* sin contorno azul: un destello de color la separa del fondo */
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 0 70px -12px rgba(63, 208, 255, .45), 0 0 120px -30px rgba(142, 120, 240, .45), 0 40px 80px -40px rgba(0, 0, 0, .9); }
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .07), 0 0 34px -12px rgba(63, 208, 255, .34), 0 0 64px -28px rgba(142, 120, 240, .32), 0 30px 60px -38px rgba(0, 0, 0, .8); }
   /* ?solo=ficha: solo la ventana del CRM (para incrustarla en otras páginas); alterna ordenador y móvil */
   html.solo #flow, html.solo .d-head, html.solo #web, html.solo section[aria-label="Fases del proceso"], html.solo section[aria-label="Siguiente etapa"] { display: none !important; }
   html.solo body[data-device] .dwrap { width: 100%; padding: 60px 30px 60px; min-height: 860px; display: flex; flex-direction: column; justify-content: center; }
-  html.solo .fview { padding-left: 0; justify-content: center; margin-top: 0; }
+  html.solo .fview { display: none !important; }
+  html.solo-fixed body[data-device] .dwrap { min-height: 0; padding-top: 34px; padding-bottom: 34px; }
   html.solo .ficha { margin-top: 0; } html.solo .ficha.m-app { max-width: 340px; }
   .f-bar { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid rgba(255, 255, 255, .08); background: #262D3A; }
   .f-bar .dots { display: inline-flex; gap: 6px; } .f-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--mid-line); } .f-bar .dots i:first-child { background: var(--cyan); }
@@ -799,7 +800,8 @@
   var st = { ch: 0, phase: 0, timer: 0 };
 
   /* ---------- dispositivo y escala (sin botones: según la pantalla) ---------- */
-  var SOLO = /[?&]solo=ficha\b/.test(location.search); if (SOLO) D.documentElement.classList.add('solo');
+  var SOLO = /[?&]solo=ficha\b/.test(location.search), VISTA = SOLO && (/[?&]vista=(desk|app)\b/.exec(location.search) || [])[1];
+  if (SOLO) D.documentElement.classList.add('solo'); if (VISTA) D.documentElement.classList.add('solo-fixed');
   function device() { return !SOLO && W.innerWidth >= 900 ? 'desktop' : 'mobile'; }
   function fit() {
     var fc0 = $('ficha'); if (fc0 && fc0.classList.contains('m-desk')) fichaMode();   // la pantalla de ordenador escalada se ajusta a su contenido
@@ -808,7 +810,7 @@
     var s = Math.min(1, avail / w); wrap.style.transform = 'scale(' + s + ')';
     wrap.style.marginLeft = Math.max(0, (avail - w * s) / 2) + 'px'; stage.style.height = (h * s) + 'px';
   }
-  var fv = 'desk', viewPicked = false, morphT = 0;
+  var fv = VISTA || 'desk', viewPicked = !!VISTA, morphT = 0;
   function fichaMode() {                                     // vista «Ordenador» o «Móvil» de la ficha, en cualquier dispositivo
     var fc = $('ficha'), sc = $('fScreen'); if (!fc || !sc) return;
     D.querySelectorAll('#fview button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === fv); b.setAttribute('aria-pressed', b.dataset.v === fv ? 'true' : 'false'); });
@@ -1013,7 +1015,7 @@
       t = typing('human', 'María escribe'); await cw(1400); t.remove(); msg('human', 'María · Persona', '¡Hecho! Queda todo en tu ficha. Nos vemos el viernes.');
       if (STILL) return; await cw(4600);
       chat.classList.add('fading'); tl.querySelectorAll('li').forEach(function (li) { li.classList.add('out'); }); await cw(500); chat.classList.remove('fading');
-      nextScene(); await cw(400);
+      nextScene(); if (SOLO && !viewPicked) setView(fv === 'app' ? 'desk' : 'app'); await cw(400);
     } } catch (e) { if (e !== ABORT) throw e; }
   }
 
@@ -1431,7 +1433,7 @@
     ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el && (STILL || SOLO || seen(el))) reveal(el); });
     if (shown.ficha) $('fview').classList.add('in');
     if (shown.ficha && !convoStarted) { convoStarted = true; renderPanel(); conversation(); }
-    if (SOLO) { if (!morphT && !STILL) morphT = setInterval(function () { if (!viewPicked) setView(fv === 'app' ? 'desk' : 'app'); }, 11000); }   // incrustada: alterna portátil y móvil
+    if (SOLO) { }                                           // incrustada: alterna al terminar cada conversación (ver conversation) o se queda fija con ?vista=
     else if (shown.ficha && !morphT && D.body.dataset.device === 'mobile') morphT = setTimeout(morph, STILL ? 0 : 3800);
     if (SOLO) { seqStarted = seqDone = true; }
     if (!seqDone && !RUSH) {                 // ¿ya se ve el final del diagrama y la secuencia no ha acabado? → todo de golpe
