@@ -17,12 +17,13 @@
     function size() {
       var r = cv.getBoundingClientRect(); dpr = Math.min(W.devicePixelRatio || 1, 2); w = Math.max(1, r.width); h = Math.max(1, r.height);
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      var n = Math.round(Math.max(40, Math.min(110, w * h / 9000))); P = []; for (var i = 0; i < n; i++) P.push(spawn({}, true));
+      var n = Math.round(Math.max(40, Math.min(110, w * h / 7000))); P = []; for (var i = 0; i < n; i++) P.push(spawn({}, true));
       layoutGroups();
     }
     function dpos(i) { var r = dots[i].getBoundingClientRect(), c = cv.getBoundingClientRect(); return { x: r.left + r.width / 2 - c.left, y: r.top + r.height / 2 - c.top }; }
     function spawn(p, any) {                                  // nace en el borde izquierdo o en el de abajo (mitad izquierda) y va recto hacia «Mentalidad»
-      if (Math.random() < .55) { p.x = -20; p.y = rnd(0, h); } else { p.x = rnd(0, w * .5); p.y = h + 20; }
+      var rr = Math.random();                                 // abanico: desde la izquierda, desde abajo y, en espejo, desde arriba
+      if (rr < .34) { p.x = -20; p.y = rnd(0, h); } else if (rr < .67) { p.x = rnd(0, w * .5); p.y = h + 20; } else { p.x = rnd(0, w * .5); p.y = -20; }
       p.v = rnd(20, 44); p.r = rnd(.9, 2.1); p.age = 0;
       if (any) { var P0 = dots.length ? dpos(0) : { x: w * .1, y: h * .4 }, k = Math.random() * .92; p.x += (P0.x - p.x) * k; p.y += (P0.y - p.y) * k; p.age = 2; }
       return p;

@@ -2268,3 +2268,11 @@ html.still .mg path { transition: none; } html.still .mg b { transition: none; }
 .mg b::before { content: ""; position: absolute; left: 50%; top: 50%; width: 230px; height: 84px; transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(63, 208, 255, .2), rgba(63, 208, 255, .06) 55%, transparent); }
 .mg.v b::before { width: 84px; height: 200px; }
+
+/* Portada (18 dic): «De la primera señal» y «¿Quién eres?» comparten una sola red de conexiones (un lienzo para las dos) */
+#duo { position: relative; }
+#duo > .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 170px); mask-image: linear-gradient(180deg, transparent 0, #000 170px); }
+#duo > section { position: relative; }
+#duo #para-quien { overflow: visible; }
+#como > .wrap, #para-quien > .wrap { position: relative; z-index: 1; }
+#duo #para-quien { border-top: 0; }
