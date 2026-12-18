@@ -3171,3 +3171,26 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 @media (prefers-reduced-motion: reduce) { .crm-ic2 .c { animation: none; stroke-dashoffset: 0; } }
 .crm-hero-ola::after, .crm-hero-ola::before { display: none; }
 .ola-clip { clip-path: inset(-1px 0 -1px 0); }
+
+/* CRM · cabecera: fusiones del portátil y móvil (1) con el dibujo de línea (2). ?icono=f1 (por defecto) · f2 · f3 */
+.chv-vf1 .chv-f1, .chv-vf2 .chv-f2, .chv-vf3 .chv-f3 { display: grid; }
+/* f1 · neón: el mismo portátil y móvil, en oscuro y con los bordes dibujados en línea */
+.dv-neon .dv-lid { background: #111A2A !important; box-shadow: inset 0 0 0 .16em rgba(230, 236, 243, .85), 0 0 2.4em -0.4em rgba(63, 208, 255, .45) !important; }
+.dv-neon .dv-base { background: #0F1726 !important; box-shadow: inset 0 0 0 .16em rgba(230, 236, 243, .8), 0 0 3em -1em rgba(63, 208, 255, .4) !important; }
+.dv-neon .dv-base::before { background: rgba(230, 236, 243, .5); }
+.dv-neon .dv-keys i { background: rgba(255, 255, 255, .05) !important; box-shadow: inset 0 0 0 .08em rgba(63, 208, 255, .25) !important; }
+.dv-neon .dv-phone { background: #111A2A !important; box-shadow: inset 0 0 0 .16em rgba(230, 236, 243, .85), 0 0 2.4em -0.4em rgba(63, 208, 255, .45) !important; }
+.dv-neon .dv-scr, .dv-neon .dv-pscr { background: #0B1220 !important; box-shadow: inset 0 0 0 .1em rgba(63, 208, 255, .35) !important; }
+.dv-neon .dv-scr::after, .dv-neon .dv-pscr::after { opacity: .25; }
+.dv-neon .dv-scr *, .dv-neon .dv-pscr * { border-color: rgba(63, 208, 255, .25) !important; }
+.dv-neon .dv-side, .dv-neon .dv-top, .dv-neon .dv-kp b, .dv-neon .dv-c, .dv-neon .dv-pk, .dv-neon .dv-pnav, .dv-neon .dv-pad { background-color: rgba(255, 255, 255, .05) !important; }
+/* f2 · el portátil y móvil reales con la línea de tendencia cian que se dibuja por encima */
+.chv-stack { position: relative; width: 100%; }
+.chv-trend { position: absolute; inset: -4% -2% auto; width: 104%; height: auto; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 10px rgba(63, 208, 255, .7)); }
+.chv-trend .tl { fill: none; stroke: var(--cyan); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 800; stroke-dashoffset: 800; animation: chvDraw2 2.6s .5s var(--ease-out) forwards; }
+.chv-trend circle { fill: var(--mid); stroke: var(--cyan); stroke-width: 3; opacity: 0; animation: chvPop .4s forwards; } .chv-trend circle:nth-of-type(1) { animation-delay: 1.1s; } .chv-trend circle:nth-of-type(2) { animation-delay: 1.9s; } .chv-trend circle.end { fill: var(--cyan); animation-delay: 2.9s; }
+@keyframes chvDraw2 { to { stroke-dashoffset: 0; } } @keyframes chvPop { to { opacity: 1; } }
+/* f3 · el dibujo de línea con las pantallas rellenas como las del portátil real */
+.crm-ic3d .sc { fill: #EEF3F9; } .crm-ic3d .ui { fill: #C9D3E0; } .crm-ic3d .ar { fill: rgba(0, 114, 163, .18); }
+.crm-ic3d .c { stroke: #0072A3; stroke-width: 2.4; } .crm-ic3d .b { fill: var(--cyan); } .crm-ic3d .dn { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-dasharray: 34 50; }
+@media (prefers-reduced-motion: reduce) { .chv-trend .tl { animation: none; stroke-dashoffset: 0; } .chv-trend circle { animation: none; opacity: 1; } }
