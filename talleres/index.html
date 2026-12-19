@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261219u">
+<link rel="stylesheet" href="/assets/site.css?v=20261219w">
 <script>document.documentElement.classList.add('txv-b');</script>
 <script>
 /* (19 dic) Formación: números de marca de agua por servicio (01 talleres, 02 charla, 03 consultoría) */
@@ -45,8 +45,8 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
   <div class="wrap phero-in">
     <div>
       <p class="crumb"><a href="/">Inicio</a> / Formación</p>
-      <h1 class="h1" id="t-h">Talleres prácticos</h1>
-      <p class="t-sub">A dos voces</p>
+      <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/taller.svg)"></span><div><h1 class="h1" id="t-h">Talleres prácticos</h1>
+      <p class="t-sub">A dos voces</p></div></div>
       <p class="eyebrow eyebrow-below"><span class="num">00</span>· Formación · Talleres</p>
       <p class="lead">Menos teoría y más práctica. Tu equipo sale sabiendo distinguir una objeción real de una excusa y cerrar sin presionar.</p>
       <div class="hero-cta"><a class="btn btn-primary shine" href="mailto:info@enduranceco.es?subject=Piloto%3A%20Talleres">Pide un taller <span class="arr">→</span></a><a class="btn btn-line" href="#consultoria">Ver la consultoría</a></div>
@@ -103,10 +103,9 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
 <!-- ============================================================ 29 · Charla «1 to 100» (a todo el ancho, fondo de conexiones) -->
 <section class="sec charla-sec charla-light" id="charla" data-ola="light" aria-labelledby="charla-h">
   <div class="wrap charla-in">
-    <div class="cr-k"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/charla.svg)"></span></span><span class="n">1–2 h</span></div>
     <div class="cr-body">
-      <h2 class="h2" id="charla-h">1 to 100</h2>
-      <p class="cr-sub">Charla de 1 a 2 horas</p>
+      <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/charla.svg)"></span><div><h2 class="h2" id="charla-h">1 to 100</h2>
+      <p class="cr-sub">Charla de 1 a 2 horas</p></div></div>
       <p class="q">Cómo presentarse, gestionar y cerrar clientes.</p>
       <ul class="ticks"><li>Siempre que contactes al cliente, ofrécele algo nuevo.</li><li>Entender que cada producto es diferente.</li><li>Estoicismo aplicado a ser comercial.</li></ul>
       <a class="btn btn-primary" href="mailto:info@enduranceco.es?subject=Piloto%3A%20Charla%20de%201%20a%202%20horas">Pide la charla <span class="arr">→</span></a>
@@ -154,7 +153,7 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
 <section class="sec dark cs-dark" id="consultoria" data-ola="dark" aria-labelledby="co-h">
   <div class="wrap">
     <div class="sec-head">
-      <div><h2 class="h2" id="co-h">Consultorías</h2><p class="h2-sub">De 3 a 5 días con tu equipo</p></div>
+      <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/consultoria.svg)"></span><div><h2 class="h2" id="co-h">Consultorías</h2><p class="h2-sub">De 3 a 5 días con tu equipo</p></div></div>
       <p class="lead">Analizamos tu proceso de venta para corregir errores y explotar los puntos fuertes: la estructura de la empresa y la formación de los comerciales.</p>
     </div>
     <div class="cs">
@@ -227,6 +226,10 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; arm(); }, { threshold: .35 }).observe(ex); else { vis = true; arm(); }
     document.addEventListener('visibilitychange', arm);
   })();
+</script>
+<script>
+/* (19 dic) icono del título: tan alto como el título y su subtítulo juntos */
+(function(){function f(){document.querySelectorAll('.ttl-row').forEach(function(r){var t=r.lastElementChild;r.style.setProperty('--ih',t.offsetHeight+'px')})}addEventListener('resize',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);f()})();
 </script>
 </body>
 </html>
