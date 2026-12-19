@@ -3401,14 +3401,28 @@ html, body { overflow-x: clip; }
 .ch-dark .ch-bad .ch-l li { color: #2E3A4D; } .ch-dark .ch-bad .ch-l svg { stroke: #C9473A; }
 .ch-dark .ch-bad .ch-mess .ln path { stroke: #A9B6C6; }
 .ch-dark .ch-bad .ch-chip { background: #fff; color: #5B6B80; border-color: #DCE3EC; box-shadow: 0 6px 14px -10px rgba(11, 18, 32, .5); }
-/* (19 dic, c) «Datos sueltos»: cristal menos claro y más transparente; las líneas de arriba en negro. Opciones: ?cristal=a|b|c */
+/* (19 dic, c) «Datos sueltos»: cristal menos claro y más transparente; las líneas de arriba en negro. Elegida: lámina de vidrio */
 .ch-dark .ch-bad .ch-mess .ln path { stroke: #0B1220; stroke-opacity: .75; stroke-width: 1.6; }
 .ch-dark .ch-bad .ch-l li { color: #0E1726; } .ch-dark .ch-bad .ch-g { color: #2E3B4F; }
-/* A · cristal esmerilado */
-.cr-a .ch-dark .ch-bad { background: rgba(214, 223, 235, .56); border: 1px solid rgba(255, 255, 255, .28); -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15); }
-/* B · humo: más transparente; arriba un poco más claro (donde van las líneas) y se oscurece hacia abajo */
-.cr-b .ch-dark .ch-bad { background: linear-gradient(180deg, rgba(222, 230, 240, .6) 0%, rgba(205, 215, 228, .46) 100%); border: 1px solid rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); }
-.cr-b .ch-dark .ch-bad .ch-l li { font-weight: 500; }
 /* C · cristal con canto: transparente, canto blanco y brillo arriba, como una lámina de vidrio */
-.cr-c .ch-dark .ch-bad { background: linear-gradient(160deg, rgba(235, 241, 248, .62) 0%, rgba(210, 220, 233, .48) 45%, rgba(200, 211, 226, .5) 100%); border: 1px solid rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px -36px rgba(0, 0, 0, .8); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
+.ch-dark .ch-bad { background: linear-gradient(160deg, rgba(235, 241, 248, .62) 0%, rgba(210, 220, 233, .48) 45%, rgba(200, 211, 226, .5) 100%); border: 1px solid rgba(255, 255, 255, .5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px -36px rgba(0, 0, 0, .8); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); }
 .ch-dark .ch-bad .ch-k { color: #8E2416; } .ch-dark .ch-bad .ch-l svg, .ch-dark .ch-bad .ch-mess .x path { stroke: #B8231A; }
+
+/* (19 dic) Quiénes somos: nuestras fotos de traje sobre fondo oscuro, sin nombre ni cargo dentro de la imagen */
+#quienes .qs-ph { background: radial-gradient(70% 60% at 50% 30%, #1C3552 0%, var(--mid) 70%); }
+#quienes .qs-ph img { object-fit: cover; object-position: 50% 3%; }
+#quienes .qs-tag { display: none !important; }
+#quienes .qs-v2 .qs-ph, #quienes.qs-v2 .qs-ph { box-shadow: 0 40px 70px -40px rgba(11, 18, 32, .75); }
+/* (19 dic) «Todo el mundo participa»: los iconos, de fondo en cada ficha como marca de agua; «Ideas que entrenamos» sin recuadro blanco */
+#dinamicas .dcard { position: relative; overflow: hidden; isolation: isolate; }
+#dinamicas .dcard > :not(.dico):not(.dvis) { position: relative; z-index: 1; }
+#dinamicas .dcard .dvis { display: none !important; }
+#dinamicas .dcard .dico, #dinamicas .dcard .dico-m { display: grid !important; position: absolute !important; z-index: 0; right: -18px; bottom: -22px; width: 170px !important; height: 170px !important; margin: 0 !important; padding: 0; background: none !important; border: 0; opacity: .13; color: var(--cyan); pointer-events: none; }
+#dinamicas .dcard .dico svg, #dinamicas .dcard .dico-m svg { width: 150px !important; height: 150px !important; }
+#dinamicas .dcard .dico .dsonar { display: none; }
+#dinamicas .dcard .dico-m svg { stroke-width: 1.2; }
+#dinamicas .dfeat h3 { font-size: 28px; }
+#dinamicas .idea-row { background: none !important; color: #fff; padding: 22px 0 0; border-radius: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+#dinamicas .idea-row .card-k { color: var(--cyan) !important; }
+#dinamicas .idea-row q { color: #fff; border-left-color: var(--cyan); }
+@media (max-width: 760px) { #dinamicas .dcard .dico, #dinamicas .dcard .dico-m { width: 120px !important; height: 120px !important; right: -16px; bottom: -18px; } #dinamicas .dcard .dico svg, #dinamicas .dcard .dico-m svg { width: 104px !important; height: 104px !important; } }
