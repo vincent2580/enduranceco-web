@@ -18,7 +18,7 @@
     }
   }
   W.__olaFija = ola;
-  var LIST = [['inicio', '110,210,250', .72], ['servicios', '0,92,135', .42], ['crm', '110,210,250', .72], ['como', '110,210,250', .72], ['para-quien', '0,92,135', .42]];
+  var LIST = [['inicio', '110,210,250', .72], ['metodo', '110,210,250', .72], ['servicios', '0,92,135', .42], ['crm', '110,210,250', .72], ['como', '110,210,250', .72], ['para-quien', '0,92,135', .42]];
   var B = [];
   function init() {
     var list = D.body.classList.contains('p-index') ? LIST.slice() : [];
