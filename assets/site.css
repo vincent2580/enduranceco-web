@@ -3429,3 +3429,91 @@ html, body { overflow-x: clip; }
 /* (19 dic, b) Quiénes somos: encuadre de retrato con aire sobre la cabeza; corte por debajo de los brazos cruzados (no en una articulación) */
 #quienes .qs-ph img { position: absolute; left: 50%; top: 7%; width: auto !important; height: 190% !important; max-width: none; object-fit: contain; transform: translateX(-50%); }
 #quienes .qs-vincent .qs-ph img { height: 198% !important; top: 6%; }
+/* ==================== (19 dic) Formación: los tres talleres dentro de «Todo el mundo participa», sin fotos ====================
+   Elegida: tres fichas a la vez, debajo del texto de «Todo el mundo participa» */
+.tx-anchor { display: block; position: relative; top: -90px; height: 0; }
+#dinamicas .tx { margin: 0 0 24px; color: #fff; }
+#dinamicas .tx .ex-tab { position: relative; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); color: #fff; box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+#dinamicas .tx .ex-tab::after { content: none; }
+#dinamicas .tx .ex-tab:hover { border-color: rgba(63, 208, 255, .5); background: rgba(255, 255, 255, .07); }
+#dinamicas .tx .ex-tab[aria-selected="true"] { border-color: rgba(63, 208, 255, .7); background: rgba(63, 208, 255, .1); box-shadow: 0 0 0 1px rgba(63, 208, 255, .25), 0 20px 40px -26px rgba(63, 208, 255, .5); }
+#dinamicas .tx .ex-ico { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(63, 208, 255, .08); }
+#dinamicas .tx .ex-ico > * { grid-area: 1 / 1; }
+#dinamicas .tx .ex-ico .ico { width: 22px; height: 22px; background: #9FB0C4; }
+#dinamicas .tx .ex-tab[aria-selected="true"] .ex-ico .ico { background: var(--cyan); }
+#dinamicas .tx .ex-ring { width: 44px; height: 44px; }
+#dinamicas .tx .ex-ring .bg { stroke: rgba(255, 255, 255, .1); }
+#dinamicas .tx .ex-tab[aria-selected="true"] .ex-ring .fg { animation: exRing var(--auto, 7s) linear both; }
+#dinamicas .tx.paused .ex-ring .fg { animation-play-state: paused; }
+#dinamicas .tx .ex-t { font: 800 19px/1.15 var(--display); color: #fff; }
+#dinamicas .tx .ex-s { color: #9FB0C4; }
+#dinamicas .tx .ex-tab[aria-selected="true"] .ex-s { color: #CFE9F6; }
+#dinamicas .tx .ex-panel { position: relative; overflow: visible; min-height: 0; padding: 28px 30px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#dinamicas .tx .ex-panel::after, #dinamicas .tx .ex-panel::before { content: none; }
+#dinamicas .tx .ex-panel > * { padding: 0; text-shadow: none; }
+#dinamicas .tx .ex-panel .ex-k { color: var(--cyan); }
+#dinamicas .tx .ex-panel h3 { color: #fff; margin: 0; }
+#dinamicas .tx .ex-panel .q { color: var(--cyan) !important; margin: 0; }
+#dinamicas .tx .ex-panel .ex-lead { color: #C9D3E0; margin: 0; }
+#dinamicas .tx .ex-panel .ticks { margin: 0; }
+#dinamicas .tx .ex-panel .ticks li { color: #E1E7EF; border-color: rgba(255, 255, 255, .12); }
+
+/* A · pestañas arriba (tres iguales) y la ficha en dos columnas: la pregunta a la izquierda, lo que se lleva a la derecha */
+
+/* B · las tres fichas a la vez: cada botón encabeza su ficha; la que toca se ilumina */
+.txv-b #dinamicas .tx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 0; align-items: stretch; }
+.txv-b #dinamicas .tx .ex-tabs, .txv-b #dinamicas .tx .ex-panels { display: contents; }
+.txv-b #dinamicas .tx .ex-tab { grid-row: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; align-items: center; padding: 18px 20px 14px; border-radius: 16px 16px 0 0; border-bottom: 0; text-align: left; }
+.txv-b #dinamicas .tx .ex-ico { grid-row: span 2; }
+.txv-b #dinamicas .tx .ex-tab .ex-s { display: none; }
+.txv-b #dinamicas .tx .ex-tab:nth-child(1), .txv-b #dinamicas .tx .ex-panel:nth-child(1) { grid-column: 1; }
+.txv-b #dinamicas .tx .ex-tab:nth-child(2), .txv-b #dinamicas .tx .ex-panel:nth-child(2) { grid-column: 2; }
+.txv-b #dinamicas .tx .ex-tab:nth-child(3), .txv-b #dinamicas .tx .ex-panel:nth-child(3) { grid-column: 3; }
+.txv-b #dinamicas .tx .ex-panel, .txv-b #dinamicas .tx .ex-panel[hidden] { grid-row: 2; display: flex !important; flex-direction: column; gap: 10px; padding: 6px 20px 22px; border-radius: 0 0 16px 16px; border-top: 0; transition: background .4s, border-color .4s, box-shadow .4s; }
+.txv-b #dinamicas .tx .ex-panel h3 { display: none; }
+.txv-b #dinamicas .tx .ex-panel .q { font: 700 20px/1.25 var(--display) !important; }
+.txv-b #dinamicas .tx .ex-panel .ex-lead { font-size: 14.5px; }
+.txv-b #dinamicas .tx .ex-panel .ticks li { font-size: 14px; }
+.txv-b #dinamicas .tx .ex-panel .ex-act { margin-top: auto; padding-top: 6px; }
+.txv-b #dinamicas .tx .ex-panel:not([hidden]) { border-color: rgba(63, 208, 255, .7); background: rgba(63, 208, 255, .1); box-shadow: 0 0 0 1px rgba(63, 208, 255, .25), 0 30px 50px -30px rgba(63, 208, 255, .45); }
+.txv-b #dinamicas .tx .ex-panel[hidden] .btn-primary { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .2); box-shadow: none; }
+.txv-b #dinamicas .tx .ex-tab[aria-selected="true"] { box-shadow: none; }
+
+/* C · lista a la izquierda (botón, nombre y su pregunta) y, a la derecha, la pregunta en grande */
+
+@media (max-width: 900px) {
+  .txv-b #dinamicas .tx { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .txv-b #dinamicas .tx .ex-tab, .txv-b #dinamicas .tx .ex-panel { grid-column: 1 !important; grid-row: auto !important; }
+  .txv-b #dinamicas .tx .ex-tab:nth-child(1) { order: 1; } .txv-b #dinamicas .tx .ex-panel:nth-child(1) { order: 2; margin-bottom: 12px; }
+  .txv-b #dinamicas .tx .ex-tab:nth-child(2) { order: 3; } .txv-b #dinamicas .tx .ex-panel:nth-child(2) { order: 4; margin-bottom: 12px; }
+  .txv-b #dinamicas .tx .ex-tab:nth-child(3) { order: 5; } .txv-b #dinamicas .tx .ex-panel:nth-child(3) { order: 6; }
+}
+#dinamicas .tx .ex-panel .ticks li::before { background-color: rgba(63, 208, 255, .12); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%233FD0FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* (19 dic) «Todo el mundo participa» en claro: la franja entera blanca con la ola de puntos azul */
+#dinamicas.dyn-light { background: var(--mist); color: var(--ink); }
+#dinamicas.dyn-light .h2 { color: var(--ink); } #dinamicas.dyn-light .lead { color: var(--muted); } #dinamicas.dyn-light .eyebrow { color: var(--data); } #dinamicas.dyn-light .eyebrow .num { color: var(--ink); }
+.dyn-light .tx { color: var(--ink) !important; }
+.dyn-light .tx .ex-tab, .dyn-light .tx .ex-panel, .dyn-light .tx .ex-panel[hidden] { background: rgba(255, 255, 255, .72) !important; border-color: rgba(11, 18, 32, .1) !important; color: var(--ink) !important; box-shadow: 0 20px 40px -32px rgba(11, 18, 32, .45) !important; }
+.dyn-light .tx .ex-tab:hover { background: #fff !important; }
+.dyn-light .tx .ex-tab[aria-selected="true"], .dyn-light .tx .ex-panel:not([hidden]) { background: #fff !important; border-color: rgba(0, 114, 163, .55) !important; }
+.dyn-light .tx .ex-panel:not([hidden]) { box-shadow: 0 0 0 1px rgba(0, 114, 163, .18), 0 30px 50px -30px rgba(0, 114, 163, .45) !important; }
+.dyn-light .tx .ex-t { color: var(--ink) !important; }
+.dyn-light .tx .ex-ico { background: rgba(0, 114, 163, .08) !important; }
+.dyn-light .tx .ex-ico .ico { background: #7C8BA0 !important; }
+.dyn-light .tx .ex-tab[aria-selected="true"] .ex-ico .ico { background: var(--data) !important; }
+.dyn-light .tx .ex-ring .bg { stroke: rgba(11, 18, 32, .1) !important; }
+.dyn-light .tx .ex-ring .fg { stroke: var(--data) !important; filter: none !important; }
+.dyn-light .tx .ex-panel .ex-k { color: var(--data) !important; }
+.dyn-light .tx .ex-panel .q { color: var(--data) !important; }
+.dyn-light .tx .ex-panel .ex-lead { color: var(--muted) !important; }
+.dyn-light .tx .ex-panel .ticks li { color: #2E3A4D !important; border-color: var(--line) !important; }
+.dyn-light .tx .ex-panel .ticks li::before { background-color: var(--data-soft) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230072A3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
+.dyn-light .tx .ex-panel[hidden] .btn-primary { background: #fff !important; color: var(--ink) !important; border-color: var(--line) !important; }
+#dinamicas.dyn-light .dcard, #dinamicas.dyn-light .dfeat { background: rgba(255, 255, 255, .72) !important; border-color: rgba(11, 18, 32, .1) !important; color: var(--ink); box-shadow: 0 20px 40px -32px rgba(11, 18, 32, .45); }
+#dinamicas.dyn-light .dcard h3 { color: var(--ink); } #dinamicas.dyn-light .dcard .dn { color: var(--data); } #dinamicas.dyn-light .dcard .dres { color: var(--muted); border-color: var(--line); }
+#dinamicas.dyn-light .dcard .dico, #dinamicas.dyn-light .dcard .dico-m { color: var(--data) !important; opacity: .1; }
+#dinamicas.dyn-light .dcard .dico svg [stroke="#fff"], #dinamicas.dyn-light .dcard .dico svg [stroke="#FFF"] { stroke: var(--data); }
+#dinamicas.dyn-light .idea-row { color: var(--ink); border-top-color: var(--line); }
+#dinamicas.dyn-light .idea-row .card-k { color: var(--data) !important; }
+#dinamicas.dyn-light .idea-row q { color: var(--ink); border-left-color: var(--data); }
