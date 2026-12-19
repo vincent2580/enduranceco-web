@@ -3517,3 +3517,5 @@ html, body { overflow-x: clip; }
 #dinamicas.dyn-light .idea-row { color: var(--ink); border-top-color: var(--line); }
 #dinamicas.dyn-light .idea-row .card-k { color: var(--data) !important; }
 #dinamicas.dyn-light .idea-row q { color: var(--ink); border-left-color: var(--data); }
+/* (19 dic) sin línea entre «Nosotros vendemos» y «Seis cosas…» */
+#dos-voces + #se-lleva, #se-lleva { border-top: 0 !important; }
