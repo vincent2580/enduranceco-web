@@ -534,8 +534,9 @@
     var RECTA = !sec.hasAttribute('data-net-focus');   // resto de franjas: solo la lógica recta (sin resultado ni ondas)
     // (19 dic) «serpiente»: la red no cruza en franja recta, va por un camino que ondula y toca arriba y abajo de la franja.
     // data-net-snake="1|2|3" (o ?serp=1|2|3): 1 una onda suave · 2 dos hebras que se cruzan · 3 zigzag
-    var SN = RECTA ? ((location.search.match(/[?&]serp=([1-3z])\b/) || [])[1] || sec.getAttribute('data-net-snake') || '') : '';
+    var SN = RECTA ? ((location.search.match(/[?&]serp=([1-3zofb])\b/) || [])[1] || sec.getAttribute('data-net-snake') || '') : '';
     // «z»: zigzag quebrado al azar: unos pocos vértices que tocan arriba y abajo, unidos por tramos rectos (franja un 30 % más fina)
+    if (SN === 'o') SN = '';                              // «o»: la franja original, tal cual
     var ZZ = null;
     function zigY(x) {
       if (!ZZ || ZZ.w !== w || ZZ.h !== h) { var nv = w < 700 ? 3 : Math.round(rnd(4, 6)), up = Math.random() < .5, pts2 = [], i;
@@ -568,7 +569,7 @@
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = RECTA ? w + 60 : FX * w; fy = FY * h; ex = w + 30;
       if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
-      var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330) * (SN === 'z' ? .8 : SN ? 1.15 : 1)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
+      var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330) * (SN === 'f' ? .75 : SN === 'b' ? 1.1 : SN === 'z' ? .8 : SN ? 1.15 : 1)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
       back = []; var nb = Math.round(clamp(w * h / 5200, 60, 320));
       for (i = 0; i < nb; i++) back.push({ x: rnd(0, w), y: rnd(-60, h + 60), vx: rnd(-4, 4), vy: rnd(-3, 3), r: rnd(.5, 1.4), ph: rnd(0, 6.3) });
     }
@@ -582,7 +583,8 @@
       return fy + l * h * .46 * Math.pow(v, .7) + Math.sin(x * .012 + l * 3 - t * .9) * 30 * sm(0, .4, v) + Math.sin(x * .031 - t * 1.7 + l) * 7 * v;
     }
     function place(p) {
-      if (RECTA && SN) { p.py = snakeY(p.x, p.k) + p.lane * (SN === 'z' ? 56 : SN === '2' ? 34 : 48) + Math.sin(T * .8 + p.ph) * 6; p.u = 0; }
+      if (RECTA && SN === 'f') { p.py = h / 2 + (p.fy0 / Math.max(h, 1) - .5) * h * .7; p.u = 0; }   // «f»: la original, un 30 % más fina, por el centro
+      else if (RECTA && SN) { p.py = (SN === 'b' ? zigY(p.x) : snakeY(p.x, p.k)) + p.lane * (SN === 'b' ? 92 : SN === 'z' ? 56 : SN === '2' ? 34 : 48) + Math.sin(T * .8 + p.ph) * 6; p.u = 0; }
       else if (RECTA) { p.py = p.fy0; p.u = 0; }
       else if (p.x <= fx) {                                                        // antes: libre a la izquierda, en su carril al acercarse
         var u = clamp(p.x / fx, 0, 1), o = sm(.12, .85, u), sp = (h * .5 + 20) * Math.pow(1 - u, .85);
