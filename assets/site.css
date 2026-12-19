@@ -3726,3 +3726,4 @@ html, body { overflow-x: clip; }
 #para-quien .offer::after, #para-quien .offer-wide::after { color: rgba(0, 114, 163, .075); -webkit-text-stroke: 0; }
 #para-quien .offer:hover::after { color: rgba(0, 114, 163, .14); }
 #para-quien .ow-also .of-k { display: block; }
+.mnav nav a::after { content: none; display: none; }
