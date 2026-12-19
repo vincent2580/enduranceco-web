@@ -3609,3 +3609,22 @@ html, body { overflow-x: clip; }
 @media (max-width: 760px) { .ttl-row .ttl-ic { width: calc(var(--ih, 90px) * .8); height: calc(var(--ih, 90px) * .8); } }
 @media (min-width: 901px) { .tal-ola .ttl-row .h1 { white-space: nowrap; font-size: clamp(44px, 4.6vw, 68px); } }
 @media (max-width: 760px) { .srv-num, #charla .srv-num { opacity: .6; } }
+/* (19 dic) móvil: títulos con icono que no se salen («Consultorías»); etiquetas de «De la primera señal…» que no se pisan; barra de arriba legible en IA y CRM */
+@media (max-width: 760px) {
+  .ttl-row { gap: 12px; }
+  .ttl-row .ttl-ic { width: calc(var(--ih, 90px) * .62) !important; height: calc(var(--ih, 90px) * .62) !important; }
+  .ttl-row .h2, .ttl-row .h1 { font-size: clamp(32px, 10.6vw, 52px) !important; overflow-wrap: anywhere; }
+  .ttl-row .h2-sub, .ttl-row .cr-sub, .ttl-row .t-sub { font-size: clamp(19px, 5.6vw, 26px) !important; }
+  html body.ia-top .topbar.scrolled { background: rgba(11, 18, 32, .78) !important; -webkit-backdrop-filter: blur(14px) saturate(1.2) !important; backdrop-filter: blur(14px) saturate(1.2) !important; box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .8) !important; }
+  html body.ia-top .topbar.scrolled .lk-tono { display: none !important; }
+}
+@media (max-width: 440px) { #como-funciona .cfx[data-v] .cfx-h h3 { font-size: 10.5px !important; letter-spacing: -.02em; } }
+/* (19 dic) móviles muy estrechos (≤ 360 px) */
+@media (max-width: 360px) {
+  .p-index #como .verbs5 { grid-template-columns: minmax(0, 1fr) !important; }
+  .mail-big > span:last-child { min-width: 0; } .mail-big b { font-size: 18px; overflow-wrap: anywhere; }
+  .foot li, .foot ul { min-width: 0; } .foot a { overflow-wrap: anywhere; }
+  #como-funciona .cfx[data-v] .cfx-h h3 { font-size: 9.5px !important; }
+}
+@media (max-width: 360px) { .foot li a { font-size: 12.5px; } }
+@media (max-width: 360px) { .mail-big { padding: 14px; gap: 10px; } .mail-big .ico-ring { width: 38px; height: 38px; } .mail-big b { font-size: 16px; overflow-wrap: normal; white-space: nowrap; } .mpicks { grid-template-columns: minmax(0, 1fr) !important; } }
