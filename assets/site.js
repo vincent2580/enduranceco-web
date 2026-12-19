@@ -611,7 +611,7 @@
       }
       if (V === 'a') {
         for (i = 0; i < back.length; i++) { b = back[i]; ctx.fillStyle = 'rgba(' + DOT + ',' + ((.1 + .12 * Math.sin(T * 1.1 + b.ph)) * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(b.x, b.y + off2, b.r, 0, Math.PI * 2); ctx.fill(); }
-      } else if (V === 'b') { waveGrid(off2, 1);
+      } else if (V === 'b') { if (!sec.classList.contains('ola-clip')) waveGrid(off2, 1);   /* (19 dic) en la portada la retícula la pone la ola fija */
       } else if (V === 'c') {
         ctx.lineWidth = .7;
         for (i = 0; i < back.length; i++) for (var j = i + 1; j < back.length; j++) {
