@@ -897,7 +897,7 @@
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); if (!$('#duo')) netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-index')) { if ($('#duo')) { netBg($('#como'), 'mid'); }   /* (19 dic) la red de líneas, solo en «De la primera señal…»; «¿Quién eres?» se queda con la ola de puntos */ else netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); $$('[data-net-bg]').forEach(function (s) { netBg(s, s.getAttribute('data-net-bg')); }); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  quienEres(); if (!$('#duo')) netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); if (D.body.classList.contains('p-index')) { if ($('#duo')) { netBg($('#como'), 'mid'); }   /* (19 dic) la red de líneas, solo en «De la primera señal…»; «¿Quién eres?» se queda con la ola de puntos */ else netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); $$('[data-net-bg]').forEach(function (s) { netBg(s, s.getAttribute('data-net-bg')); }); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();

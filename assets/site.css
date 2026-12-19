@@ -3581,3 +3581,18 @@ html, body { overflow-x: clip; }
     -webkit-mask-image: linear-gradient(90deg, #000 0, #000 50%, transparent 58%) !important; mask-image: linear-gradient(90deg, #000 0, #000 50%, transparent 58%) !important; }
 }
 @media (max-width: 760px) { #charla.sec-foto .sec-shade { background: rgba(11, 18, 32, .7) !important; } #charla .srv-num { color: rgba(255, 255, 255, .1); } }
+
+/* (19 dic) 1 to 100 sin foto: fondo claro con la ola de puntos; textos en oscuro */
+#charla.charla-light { background: var(--mist); color: var(--ink); border-top: 0 !important; }
+.charla-light .charla-in .h2 { color: var(--ink) !important; text-shadow: none !important; }
+.charla-light .charla-in .cr-sub { color: var(--muted) !important; text-shadow: none !important; }
+.charla-light .charla-in .q { color: var(--data) !important; text-shadow: none !important; }
+.charla-light .charla-in .ticks li { color: #2E3A4D !important; border-color: var(--line) !important; text-shadow: none !important; }
+.charla-light .charla-in .ticks li::before { background-color: var(--data-soft) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230072A3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
+.charla-light .charla-in .ico-ring { background: var(--mid) !important; color: var(--cyan) !important; }
+.charla-light .charla-in .n { color: var(--data) !important; }
+/* números de marca de agua: el mismo margen arriba y a la derecha en las tres franjas */
+.srv-num, #charla .srv-num { top: 30px !important; bottom: auto !important; left: auto !important; right: max(24px, calc((100vw - 1160px) / 2)) !important; font-size: clamp(170px, 19vw, 280px) !important; line-height: .8 !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; }
+.srv-num { color: rgba(11, 18, 32, .07); } .dark .srv-num { color: rgba(255, 255, 255, .08); }
+#charla .srv-num { color: rgba(11, 18, 32, .07) !important; }
+@media (max-width: 760px) { .srv-num, #charla .srv-num { top: 22px !important; font-size: 120px !important; } }
