@@ -3369,3 +3369,28 @@ html, body { overflow-x: clip; }
 @media (max-width: 760px) { .dyn3 .dcard { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; } .dyn3 .dcard .dres { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; } }
 .dico-m { display: none !important; }
 @media (max-width: 760px) { .dyn3 .dico-m { display: grid !important; place-items: center; color: var(--cyan); } .dyn3 .dico-m svg { width: 24px; height: 24px; } }
+/* (19 dic) CRM: «El mismo motor» y «Cada uno ve lo suyo» en claro (puntos claros); «De apuntar…» en oscuro */
+.car-light { color: var(--ink); border-top: 0 !important; }
+.car-light .car-it { color: var(--ink); }
+.car-light .car-it:hover { background: rgba(11, 18, 32, .04); }
+.car-light .car-ic { background: rgba(0, 114, 163, .08); color: #6A7D93; }
+.car-light .car-ic svg { fill: rgba(0, 114, 163, .12); }
+.car-light .car-it[aria-selected="true"] .car-ic { background: rgba(0, 114, 163, .12); color: var(--data); }
+.car-light .car-name b { color: #7C8BA0; }
+.car-light .car-name small { color: #8996A8; }
+.car-light .car-it[aria-selected="true"] .car-name b { color: var(--ink); }
+.car-light .car-it[aria-selected="true"] .car-name small { color: var(--data); }
+.car-light .car-det p, .car-light .car-det li { color: #3C4A5E; }
+.car-light .car-prog .bg { stroke: rgba(11, 18, 32, .12); }
+.car-light .car-prog .fg { stroke: var(--data); }
+.car-light .car-card { box-shadow: 0 30px 60px -34px rgba(11, 18, 32, .55) !important; }
+.ch-dark { background: var(--mid); color: #fff; border-top: 0 !important; }
+.ch-dark .h2 { color: #fff; } .ch-dark .lead { color: #C9D3E0; } .ch-dark .eyebrow { color: var(--cyan); } .ch-dark .eyebrow .num { color: #fff; }
+.ch-dark .ch-bad { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.ch-dark .ch-bad .ch-vis { border-bottom-color: rgba(255, 255, 255, .08); }
+.ch-dark .ch-bad h3 { color: #fff; } .ch-dark .ch-bad .ch-k { color: #FF8A78; } .ch-dark .ch-g { color: #9AA8BB; }
+.ch-dark .ch-bad .ch-l li { color: #C9D3E0; } .ch-dark .ch-bad .ch-l svg { stroke: #FF7A66; }
+.ch-dark .ch-mess .ln path { stroke: rgba(255, 255, 255, .25); }
+.ch-dark .ch-bad .ch-chip { background: rgba(255, 255, 255, .08); color: #C9D3E0; border-color: rgba(255, 255, 255, .14); box-shadow: none; }
+.ch-dark .ch-good { background: #0E1A2C; border: 1px solid rgba(63, 208, 255, .35); box-shadow: 0 0 0 1px rgba(63, 208, 255, .08), 0 30px 60px -30px rgba(63, 208, 255, .35); }
+.sec + .car-light, .car-light + .sec, .ch-dark + .sec, .sec + .ch-dark { border-top: 0 !important; }

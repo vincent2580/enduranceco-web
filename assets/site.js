@@ -532,6 +532,15 @@
     var qv = (location.search.match(/[?&]red=([a-d1])\b/) || [])[1], V = qv || sec.getAttribute('data-net-variant') || 'b';
     if (V === '1') return netBgA(sec, tone);
     var RECTA = !sec.hasAttribute('data-net-focus');   // resto de franjas: solo la lógica recta (sin resultado ni ondas)
+    // (19 dic) «serpiente»: la red no cruza en franja recta, va por un camino que ondula y toca arriba y abajo de la franja.
+    // data-net-snake="1|2|3" (o ?serp=1|2|3): 1 una onda suave · 2 dos hebras que se cruzan · 3 zigzag
+    var SN = RECTA ? ((location.search.match(/[?&]serp=([1-3])\b/) || [])[1] || sec.getAttribute('data-net-snake') || '') : '';
+    function snakeY(x, k) {
+      var c = h / 2, A = Math.max(0, h / 2 - 34), u = x / Math.max(w, 1), ph = T * .12, n = w < 700 ? .9 : 1.25;
+      if (SN === '2') return c + A * Math.sin(6.283 * u * (n * .85) + ph + k * Math.PI);
+      if (SN === '3') { var f = ((u * n * 1.6 + ph / 6.283) % 1 + 1) % 1, tri = 1 - 4 * Math.abs(f - .5); return c + A * (Math.sin(tri * 1.5708)); }
+      return c + A * Math.sin(6.283 * u * n + ph);
+    }
     var LINE = tone === 'dark' ? '80,190,240' : tone === 'mid' ? '45,160,215' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : tone === 'mid' ? '60,175,228' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
@@ -543,13 +552,13 @@
     function spawn(p, anywhere) {
       p.x = anywhere ? rnd(-40, ex) : rnd(-80, -10); p.fy0 = rnd(-30, h + 30); p.vy = rnd(-14, 14); p.vx = rnd(16, 30);
       p.lane = rnd(-1, 1); p.z = [.6, .8, 1][Math.floor(Math.random() * 3)]; p.ph = rnd(0, 6.3); p.born = anywhere ? -9 : T;
-      p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; p.sp = rnd(.4, 1.8); if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
+      p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; p.sp = rnd(.4, 1.8); if (SN) { p.k = Math.random() < .5 ? 0 : 1; p.lane = (Math.random() + Math.random() - 1); } if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
     }
     function size() {
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = RECTA ? w + 60 : FX * w; fy = FY * h; ex = w + 30;
       if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
-      var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
+      var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330) * (SN ? 1.15 : 1)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
       back = []; var nb = Math.round(clamp(w * h / 5200, 60, 320));
       for (i = 0; i < nb; i++) back.push({ x: rnd(0, w), y: rnd(-60, h + 60), vx: rnd(-4, 4), vy: rnd(-3, 3), r: rnd(.5, 1.4), ph: rnd(0, 6.3) });
     }
@@ -563,7 +572,8 @@
       return fy + l * h * .46 * Math.pow(v, .7) + Math.sin(x * .012 + l * 3 - t * .9) * 30 * sm(0, .4, v) + Math.sin(x * .031 - t * 1.7 + l) * 7 * v;
     }
     function place(p) {
-      if (RECTA) { p.py = p.fy0; p.u = 0; }
+      if (RECTA && SN) { p.py = snakeY(p.x, p.k) + p.lane * (SN === '2' ? 34 : 48) + Math.sin(T * .8 + p.ph) * 6; p.u = 0; }
+      else if (RECTA) { p.py = p.fy0; p.u = 0; }
       else if (p.x <= fx) {                                                        // antes: libre a la izquierda, en su carril al acercarse
         var u = clamp(p.x / fx, 0, 1), o = sm(.12, .85, u), sp = (h * .5 + 20) * Math.pow(1 - u, .85);
         p.py = p.fy0 * (1 - o) + (fy + p.lane * sp) * o; p.u = u;
