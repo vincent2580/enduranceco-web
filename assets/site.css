@@ -3430,9 +3430,9 @@ html, body { overflow-x: clip; }
 #quienes .qs-ph img { position: absolute; left: 50%; top: 7%; width: auto !important; height: 190% !important; max-width: none; object-fit: contain; transform: translateX(-50%); }
 #quienes .qs-vincent .qs-ph img { height: 198% !important; top: 6%; }
 /* ==================== (19 dic) Formación: los tres talleres dentro de «Todo el mundo participa», sin fotos ====================
-   Opciones: ?tipos=a (pestañas arriba + ficha en dos columnas) · b (tres fichas a la vez) · c (lista a la izquierda + pregunta grande) */
+   Elegida: tres fichas a la vez, debajo del texto de «Todo el mundo participa» */
 .tx-anchor { display: block; position: relative; top: -90px; height: 0; }
-#dinamicas .tx { margin: 0 0 clamp(44px, 6vw, 72px); color: #fff; }
+#dinamicas .tx { margin: 0 0 24px; color: #fff; }
 #dinamicas .tx .ex-tab { position: relative; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04); color: #fff; box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 #dinamicas .tx .ex-tab::after { content: none; }
 #dinamicas .tx .ex-tab:hover { border-color: rgba(63, 208, 255, .5); background: rgba(255, 255, 255, .07); }
@@ -3459,17 +3459,6 @@ html, body { overflow-x: clip; }
 #dinamicas .tx .ex-panel .ticks li { color: #E1E7EF; border-color: rgba(255, 255, 255, .12); }
 
 /* A · pestañas arriba (tres iguales) y la ficha en dos columnas: la pregunta a la izquierda, lo que se lleva a la derecha */
-.txv-a #dinamicas .tx { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.txv-a #dinamicas .tx .ex-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; overflow: visible; padding: 0; }
-.txv-a #dinamicas .tx .ex-tab { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 14px; align-items: center; padding: 14px 16px; border-radius: 14px; text-align: left; }
-.txv-a #dinamicas .tx .ex-ico { grid-row: span 2; }
-.txv-a #dinamicas .tx .ex-panel { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 44px; row-gap: 10px; }
-.txv-a #dinamicas .tx .ex-panel > * { grid-column: 1; }
-.txv-a #dinamicas .tx .ex-panel .q { font: 700 clamp(24px, 2.4vw, 32px)/1.2 var(--display) !important; letter-spacing: -.015em; margin: 4px 0 6px; }
-.txv-a #dinamicas .tx .ex-panel h3 { font-size: 15px; font-family: var(--mono); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #9FB0C4; order: -1; }
-.txv-a #dinamicas .tx .ex-panel .ticks { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
-.txv-a #dinamicas .tx .ex-panel .ex-act { grid-column: 2; grid-row: 5; }
-.txv-a #dinamicas .tx .ex-panel .ex-k { grid-row: 1; } .txv-a #dinamicas .tx .ex-panel h3 { display: none; }
 
 /* B · las tres fichas a la vez: cada botón encabeza su ficha; la que toca se ilumina */
 .txv-b #dinamicas .tx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 0; align-items: stretch; }
@@ -3491,37 +3480,12 @@ html, body { overflow-x: clip; }
 .txv-b #dinamicas .tx .ex-tab[aria-selected="true"] { box-shadow: none; }
 
 /* C · lista a la izquierda (botón, nombre y su pregunta) y, a la derecha, la pregunta en grande */
-.txv-c #dinamicas .tx { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr); gap: 16px; align-items: stretch; }
-.txv-c #dinamicas .tx .ex-tabs { display: grid; gap: 10px; align-content: stretch; overflow: visible; padding: 0; }
-.txv-c #dinamicas .tx .ex-tab { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 16px 18px; border-radius: 14px; text-align: left; }
-.txv-c #dinamicas .tx .ex-ico { grid-row: span 2; }
-.txv-c #dinamicas .tx .ex-panel { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 34px 36px; }
-.txv-c #dinamicas .tx .ex-panel[hidden] { display: none; }
-.txv-c #dinamicas .tx .ex-panel h3 { display: none; }
-.txv-c #dinamicas .tx .ex-panel .q { order: -1; font: 800 clamp(28px, 3vw, 42px)/1.1 var(--display) !important; letter-spacing: -.02em; color: #fff !important; }
-.txv-c #dinamicas .tx .ex-panel .ex-k { order: -2; }
-.txv-c #dinamicas .tx .ex-panel .ticks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.txv-c #dinamicas .tx .ex-panel .ticks li { margin: 0; padding: 12px 12px 12px 40px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 10px; background: rgba(255, 255, 255, .03); font-size: 14px; }
-.txv-c #dinamicas .tx .ex-panel .ticks li::before { left: 12px; top: 12px; }
 
 @media (max-width: 900px) {
-  .txv-a #dinamicas .tx .ex-tabs { gap: 6px; }
-  .txv-a #dinamicas .tx .ex-tab { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 12px 6px; gap: 6px; }
-  .txv-a #dinamicas .tx .ex-ico { grid-row: auto; }
-  .txv-a #dinamicas .tx .ex-tab .ex-s { display: none; }
-  .txv-a #dinamicas .tx .ex-t { font-size: 14px; }
-  .txv-a #dinamicas .tx .ex-panel { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; }
-  .txv-a #dinamicas .tx .ex-panel .ticks, .txv-a #dinamicas .tx .ex-panel .ex-act { grid-column: 1; grid-row: auto; }
   .txv-b #dinamicas .tx { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .txv-b #dinamicas .tx .ex-tab, .txv-b #dinamicas .tx .ex-panel { grid-column: 1 !important; grid-row: auto !important; }
   .txv-b #dinamicas .tx .ex-tab:nth-child(1) { order: 1; } .txv-b #dinamicas .tx .ex-panel:nth-child(1) { order: 2; margin-bottom: 12px; }
   .txv-b #dinamicas .tx .ex-tab:nth-child(2) { order: 3; } .txv-b #dinamicas .tx .ex-panel:nth-child(2) { order: 4; margin-bottom: 12px; }
   .txv-b #dinamicas .tx .ex-tab:nth-child(3) { order: 5; } .txv-b #dinamicas .tx .ex-panel:nth-child(3) { order: 6; }
-  .txv-c #dinamicas .tx { grid-template-columns: minmax(0, 1fr); }
-  .txv-c #dinamicas .tx .ex-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .txv-c #dinamicas .tx .ex-tab { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 12px 6px; }
-  .txv-c #dinamicas .tx .ex-ico { grid-row: auto; } .txv-c #dinamicas .tx .ex-tab .ex-s { display: none; } .txv-c #dinamicas .tx .ex-t { font-size: 14px; }
-  .txv-c #dinamicas .tx .ex-panel { padding: 24px 20px; }
-  .txv-c #dinamicas .tx .ex-panel .ticks { grid-template-columns: minmax(0, 1fr); }
 }
 #dinamicas .tx .ex-panel .ticks li::before { background-color: rgba(63, 208, 255, .12); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%233FD0FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
