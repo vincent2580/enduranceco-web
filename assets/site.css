@@ -3596,3 +3596,16 @@ html, body { overflow-x: clip; }
 .srv-num { color: rgba(11, 18, 32, .07); } .dark .srv-num { color: rgba(255, 255, 255, .08); }
 #charla .srv-num { color: rgba(11, 18, 32, .07) !important; }
 @media (max-width: 760px) { .srv-num, #charla .srv-num { top: 22px !important; font-size: 120px !important; } }
+/* (19 dic) icono a la izquierda del título, del alto del título + subtítulo (cabecera, 1 to 100 y consultorías); los márgenes no cambian */
+.ttl-row { display: flex; align-items: center; gap: clamp(16px, 2vw, 26px); }
+.ttl-row > div { min-width: 0; }
+.ttl-row .ttl-ic { flex: none; width: var(--ih, 120px); height: var(--ih, 120px); background: var(--cyan); }
+.charla-light .ttl-row .ttl-ic { background: var(--data); }
+.charla-light .charla-in { grid-template-columns: minmax(0, 1fr); }
+.charla-light .charla-in .cr-body { max-width: 760px; }
+.ttl-row .h1, .ttl-row .h2 { margin-top: 0; }
+.ttl-row .t-sub, .ttl-row .cr-sub, .ttl-row .h2-sub { margin-bottom: 0 !important; }
+.charla-light .ttl-row { margin-bottom: 16px; }
+@media (max-width: 760px) { .ttl-row .ttl-ic { width: calc(var(--ih, 90px) * .8); height: calc(var(--ih, 90px) * .8); } }
+@media (min-width: 901px) { .tal-ola .ttl-row .h1 { white-space: nowrap; font-size: clamp(44px, 4.6vw, 68px); } }
+@media (max-width: 760px) { .srv-num, #charla .srv-num { opacity: .6; } }
