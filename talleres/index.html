@@ -19,8 +19,26 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261219n">
+<link rel="stylesheet" href="/assets/site.css?v=20261219o">
 <script>document.documentElement.classList.add('txv-b');</script>
+<script>
+/* (19 dic) opciones para distinguir los tres servicios: ?srv=1 color · 2 sello · 3 cabecera · 4 guía lateral */
+(function(){var m=/[?&]srv=([1-4])/.exec(location.search);if(!m)return;var V=m[1],H=document.documentElement;H.classList.add('srv'+V);
+document.addEventListener('DOMContentLoaded',function(){
+var S=[['t','dinamicas','01','Talleres','taller','2,5 h','8–20 comerciales','En tu oficina','Pide un taller','mailto:info@enduranceco.es?subject=Piloto%3A%20Taller'],
+['c','charla','02','Charla 1 to 100','charla','1–2 h','De presentarse a cerrar','Para todo el equipo','Pide la charla','mailto:info@enduranceco.es?subject=Piloto%3A%20Charla%20de%201%20a%202%20horas'],
+['k','consultoria','03','Consultoría','consultoria','3–5 días','Con tu equipo','Hoja de ruta y speech','Pide la consultoría','mailto:info@enduranceco.es?subject=Piloto%3A%20Consultor%C3%ADa']];
+var grp={t:['dinamicas'],c:['charla','dos-voces','se-lleva'],k:['consultoria']};
+Object.keys(grp).forEach(function(k){grp[k].forEach(function(id){var e=document.getElementById(id);if(e){e.setAttribute('data-srv',k);if(getComputedStyle(e).position==='static')e.style.position='relative';}})});
+S.forEach(function(x){var sec=document.getElementById(x[1]);if(!sec)return;var w=sec.querySelector('.wrap');var ico='<span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/'+x[4]+'.svg)"></span></span>';
+if(V==='1'){w.insertAdjacentHTML('afterbegin','<span class="srv-tag srv-x">'+x[2]+' · '+x[3]+'</span>');}
+if(V==='2'){w.insertAdjacentHTML('afterbegin','<div class="srv-x"><span class="srv-seal">'+ico+'<span>Servicio '+x[2]+' · <b>'+x[3]+'</b> · '+x[5]+'</span></span></div>');sec.insertAdjacentHTML('afterbegin','<span class="srv-num" aria-hidden="true">'+x[2]+'</span>');}
+if(V==='3'){w.insertAdjacentHTML('afterbegin','<div class="srv-head srv-x">'+ico+'<div><span class="sh-n">Servicio '+x[2]+'</span><span class="sh-t">'+x[3]+'</span><span class="sh-m"><span>'+x[5]+'</span><span>'+x[6]+'</span><span>'+x[7]+'</span></span></div><a class="btn btn-primary" href="'+x[9]+'">'+x[8]+' <span class="arr">→</span></a></div>');}
+});
+if(V==='4'){var r=document.createElement('nav');r.className='srv-rail';r.setAttribute('aria-label','Servicios');r.innerHTML=S.map(function(x){return '<a href="#'+x[1]+'" data-k="'+x[0]+'"><span class="ico" style="--i:url(/shared/icons/'+x[4]+'.svg)"></span>'+x[3].replace('Charla 1 to 100','Charla')+'<small>'+x[5]+'</small></a>'}).join('');document.body.appendChild(r);
+var A=[].slice.call(r.querySelectorAll('a'));function u(){var y=innerHeight*.45,cur='t';document.querySelectorAll('[data-srv]').forEach(function(e){if(e.getBoundingClientRect().top<y)cur=e.getAttribute('data-srv')});A.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-k')===cur)})}addEventListener('scroll',u,{passive:true});u();}
+});})();
+</script>
 </head>
 <body class="p-formacion hf">
 <a class="skip" href="#main">Saltar al contenido</a>
