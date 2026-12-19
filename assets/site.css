@@ -3566,3 +3566,18 @@ html, body { overflow-x: clip; }
 @media (max-width: 900px) { .tal-duo { --h: clamp(400px, 64vh, 520px); margin-bottom: 26px; } }
 /* sin líneas entre franjas: continuidad del fondo */
 #dinamicas, #charla, #dos-voces, #se-lleva, #consultoria, #oficina, .tal-ola + section { border-top: 0 !important; }
+/* (19 dic, c) números: en su sitio de siempre, solo con transparencia; el 02, oscuro sobre el fondo claro de la foto */
+.srv-num { top: 18px; right: max(24px, calc((100vw - 1160px) / 2)); bottom: auto; left: auto; -webkit-text-stroke: 0; text-shadow: none; }
+#charla .srv-num { top: 18px; bottom: auto; right: max(24px, calc((100vw - 1160px) / 2)); color: rgba(11, 18, 32, .13); -webkit-text-stroke: 0; text-shadow: none; }
+/* 1 to 100: la foto ampliada por la derecha (bruma) para que el ponente quede entre el texto y el número */
+#charla.sec-foto .sec-photo { object-position: 50% 55% !important; }
+@media (max-width: 760px) { #charla.sec-foto .sec-photo { object-position: 58% 55% !important; } }
+/* cabecera de Formación: «Talleres prácticos» + subtítulo «A dos voces», como «1 to 100 / Charla de 1 a 2 horas» */
+.tal-ola .t-sub { margin: 8px 0 0; font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: #DCE3EC; }
+.tal-ola .t-sub + .eyebrow, .tal-ola .t-sub ~ .eyebrow { margin-top: 14px; }
+/* 1 to 100: el cristal oscuro se queda detrás del texto y termina antes del ponente, que se ve nítido */
+@media (min-width: 761px) {
+  #charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, .7) 46%, rgba(11, 18, 32, .2) 56%, rgba(11, 18, 32, 0) 60%) !important;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 50%, transparent 58%) !important; mask-image: linear-gradient(90deg, #000 0, #000 50%, transparent 58%) !important; }
+}
+@media (max-width: 760px) { #charla.sec-foto .sec-shade { background: rgba(11, 18, 32, .7) !important; } #charla .srv-num { color: rgba(255, 255, 255, .1); } }
