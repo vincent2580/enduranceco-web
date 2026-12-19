@@ -3426,3 +3426,6 @@ html, body { overflow-x: clip; }
 #dinamicas .idea-row .card-k { color: var(--cyan) !important; }
 #dinamicas .idea-row q { color: #fff; border-left-color: var(--cyan); }
 @media (max-width: 760px) { #dinamicas .dcard .dico, #dinamicas .dcard .dico-m { width: 120px !important; height: 120px !important; right: -16px; bottom: -18px; } #dinamicas .dcard .dico svg, #dinamicas .dcard .dico-m svg { width: 104px !important; height: 104px !important; } }
+/* (19 dic, b) Quiénes somos: encuadre de retrato con aire sobre la cabeza; corte por debajo de los brazos cruzados (no en una articulación) */
+#quienes .qs-ph img { position: absolute; left: 50%; top: 7%; width: auto !important; height: 190% !important; max-width: none; object-fit: contain; transform: translateX(-50%); }
+#quienes .qs-vincent .qs-ph img { height: 198% !important; top: 6%; }

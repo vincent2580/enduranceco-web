@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261219h">
+<link rel="stylesheet" href="/assets/site.css?v=20261219j">
 </head>
 <body class="p-ia hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -420,6 +420,10 @@
   #iaFlow, #en-el-crm, #hablamos, #pie, #como-funciona { clip-path: inset(0); }
   #iaFlow > canvas, #en-el-crm > .ec-bg, #hablamos > .ec-bg, #pie > .ec-bg, #como-funciona > .cf-light-bg { position: fixed !important; left: 0 !important; top: 0 !important; right: auto !important; bottom: auto !important; width: 100vw !important; height: 100vh !important; transform: none !important; }
   #hablamos.ct-sec { margin-top: -2px; }
+  /* (19 dic) «Cuatro ayudas» en claro (la misma ola, en azul sobre claro); «De la primera señal…» vuelve a la franja oscura */
+  #en-el-crm.ec-sec { background: #F4F7FB; color: var(--ink); }
+  #en-el-crm.ec-sec .h2 { color: var(--ink); } #en-el-crm.ec-sec .lead { color: var(--muted); } #en-el-crm.ec-sec .eyebrow { color: var(--data); } #en-el-crm.ec-sec .eyebrow .num { color: var(--ink); }
+  #en-el-crm .ecw { box-shadow: 0 40px 80px -40px rgba(11, 18, 32, .55), 0 0 0 1px rgba(11, 18, 32, .06); }
 </style>
 <script>
   (function () {                                            /* el mismo dibujo que el diagrama, en un lienzo que sigue a la pantalla */
@@ -436,9 +440,9 @@
         c.fillStyle = 'rgba(' + rgb + ',' + (Math.min(.75, .05 + .42 * lift * lift) * k).toFixed(3) + ')'; c.beginPath(); c.arc(px, py, .5 + 1.5 * lift, 0, 6.283); c.fill();
       }
     }
-    var MODE = (location.search.match(/[?&]franja=([1-4])/) || [])[1] || '1', LIGHT = MODE === '1' || MODE === '2', ls = null, lc = null, lx = null;
+    var MODE = (location.search.match(/[?&]franja=([1-4])/) || [])[1] || 'd', LIGHT = MODE === '1' || MODE === '2', ls = null, lc = null, lx = null;
     function glassInit() { var g = document.getElementById('como-funciona'); if (g) g.classList.add('cf-glass', 'cf-v' + MODE); }
-    if (!LIGHT) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', glassInit); else glassInit(); }
+    if (MODE === '3' || MODE === '4') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', glassInit); else glassInit(); }
     function lightInit() {                                   // la franja aún no existe cuando corre este código: se prepara en cuanto está
       ls = document.getElementById('como-funciona'); if (!ls) return;
       ls.classList.remove('dark'); ls.classList.add('cf-light', 'cf-v' + MODE); lc = document.createElement('canvas'); lc.className = 'cf-light-bg'; lc.setAttribute('aria-hidden', 'true'); ls.insertBefore(lc, ls.firstChild); lx = lc.getContext('2d');
@@ -446,7 +450,7 @@
     if (LIGHT) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lightInit); else lightInit(); }
     var BANDS = [];                                        // franjas de más abajo con la misma ola, sincronizadas con la de arriba
     function bandsInit() {
-      [['en-el-crm', '110,210,250', 1], ['hablamos', '0,92,135', .8], ['pie', '0,92,135', .55]].forEach(function (b) {
+      [['en-el-crm', '0,92,135', .88], ['hablamos', '0,92,135', .8], ['pie', '0,92,135', .55]].forEach(function (b) {
         var s = document.getElementById(b[0]); if (!s) return; var c = document.createElement('canvas'); c.className = 'ec-bg'; c.setAttribute('aria-hidden', 'true'); s.insertBefore(c, s.firstChild);
         BANDS.push({ s: s, c: c, x: c.getContext('2d'), rgb: b[1], k: b[2] });
       });
