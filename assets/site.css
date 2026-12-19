@@ -3633,3 +3633,6 @@ html, body { overflow-x: clip; }
 .qe-icon:has(.qe-3d) { display: grid; place-items: center; }
 .qe-card:hover .qe-3d, .qe-card[aria-selected="true"] .qe-3d { transform: translateY(-4px) scale(1.06); filter: drop-shadow(0 18px 18px rgba(11, 18, 32, .3)) drop-shadow(0 2px 3px rgba(11, 18, 32, .18)); }
 @media (prefers-reduced-motion: reduce) { .qe-icon .qe-3d { transition: none; } }
+.qe-icon .qe-3d { filter: drop-shadow(0 12px 14px rgba(11, 18, 32, .22)); }
+.qe-card:hover .qe-3d, .qe-card[aria-selected="true"] .qe-3d { filter: drop-shadow(0 18px 18px rgba(11, 18, 32, .26)); }
+.qe-icon:has(.qe-3d) { opacity: 1 !important; }
