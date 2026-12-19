@@ -3519,3 +3519,93 @@ html, body { overflow-x: clip; }
 #dinamicas.dyn-light .idea-row q { color: var(--ink); border-left-color: var(--data); }
 /* (19 dic) sin línea entre «Nosotros vendemos» y «Seis cosas…» */
 #dos-voces + #se-lleva, #se-lleva { border-top: 0 !important; }
+/* (19 dic) Formación: opciones para distinguir los tres servicios (?srv=1|2|3|4) */
+.srv-x { position: relative; z-index: 3; }
+/* 1 · color de acento por servicio */
+.srv1 [data-srv] { --sa: var(--cyan); }
+.srv1 [data-srv="c"] { --sa: #5684DA; } .srv1 [data-srv="k"] { --sa: #2FA7D8; }
+.srv1 [data-srv]::after { content: ""; position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: 5px; background: var(--sa); }
+.srv1 [data-srv] .eyebrow, .srv1 [data-srv] .eyebrow .num, .srv1 [data-srv] .h2-sub, .srv1 [data-srv] .cr-sub, .srv1 [data-srv] .ex-k, .srv1 [data-srv] .tk-n { color: var(--sa) !important; }
+.srv1 [data-srv] .btn-primary { background: var(--sa) !important; border-color: var(--sa) !important; color: #fff !important; }
+.srv1 [data-srv="t"] .btn-primary { color: var(--mid) !important; }
+.srv1 [data-srv] .tk-ic, .srv1 [data-srv] .ico-ring { color: var(--sa) !important; }
+.srv1 .srv-tag { display: inline-flex; margin-bottom: 14px; padding: 6px 12px; border-radius: 999px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; background: var(--sa); }
+/* 2 · sello + número de fondo */
+.srv-seal { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 8px 16px 8px 8px; border-radius: 999px; font: 500 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; background: rgba(255, 255, 255, .75); border: 1px solid rgba(11, 18, 32, .1); color: var(--ink); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.srv-seal .ico-ring { width: 30px; height: 30px; } .srv-seal .ico-ring .ico { width: 17px; height: 17px; }
+.srv-seal b { font-weight: 500; color: var(--data); }
+.dark .srv-seal, .sec-foto .srv-seal { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #fff; } .dark .srv-seal b, .sec-foto .srv-seal b { color: var(--cyan); }
+.srv-num { position: absolute; z-index: 0; right: max(24px, calc((100vw - 1160px) / 2)); top: 10px; font: 800 clamp(160px, 18vw, 260px)/1 var(--display); letter-spacing: -.04em; color: rgba(11, 18, 32, .05); pointer-events: none; }
+.dark .srv-num, .sec-foto .srv-num { color: rgba(255, 255, 255, .06); }
+/* 3 · misma cabecera de servicio */
+.srv-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; margin: 0 0 30px; padding: 16px 18px 16px 16px; border-radius: 18px; background: rgba(255, 255, 255, .72); border: 1px solid rgba(11, 18, 32, .1); box-shadow: 0 24px 50px -36px rgba(11, 18, 32, .5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.srv-head .sh-n { font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--data); }
+.srv-head .sh-t { display: block; margin-top: 6px; font: 800 26px/1.1 var(--display); letter-spacing: -.015em; color: var(--ink); }
+.srv-head .sh-m { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.srv-head .sh-m span { padding: 5px 10px; border-radius: 999px; font: 500 12.5px/1 var(--body); background: rgba(0, 114, 163, .08); color: var(--data); }
+.dark .srv-head, .sec-foto .srv-head { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); box-shadow: 0 24px 50px -36px rgba(0, 0, 0, .8); }
+.dark .srv-head .sh-t, .sec-foto .srv-head .sh-t { color: #fff; } .dark .srv-head .sh-n, .sec-foto .srv-head .sh-n { color: var(--cyan); }
+.dark .srv-head .sh-m span, .sec-foto .srv-head .sh-m span { background: rgba(63, 208, 255, .12); color: #CFE9F6; }
+@media (max-width: 760px) { .srv-head { grid-template-columns: auto minmax(0, 1fr); } .srv-head .btn { grid-column: 1 / -1; justify-self: start; } .srv-num { font-size: 130px; } }
+/* 4 · guía lateral fija */
+.srv-rail { position: fixed; z-index: 40; left: 18px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; padding: 10px 8px; border-radius: 16px; background: rgba(11, 18, 32, .72); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.srv-rail a { display: grid; justify-items: center; gap: 6px; width: 74px; padding: 10px 4px; border-radius: 12px; font: 600 11.5px/1.15 var(--body); text-align: center; color: #9FB0C4; text-decoration: none; }
+.srv-rail a .ico { width: 22px; height: 22px; background: currentColor; }
+.srv-rail a.on { background: rgba(63, 208, 255, .14); color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(63, 208, 255, .5); }
+.srv-rail a small { font: 500 10px/1 var(--mono); letter-spacing: .06em; color: inherit; opacity: .8; }
+@media (max-width: 1240px) { .srv-rail { left: 50%; top: auto; bottom: 14px; transform: translateX(-50%); grid-auto-flow: column; } }
+/* (19 dic, b) Formación: números de marca de agua más visibles (sobre todo el 02 sobre la foto de la charla) */
+.srv-num { z-index: 1; top: 18px; font-size: clamp(170px, 19vw, 280px); color: rgba(11, 18, 32, .08); }
+.dark .srv-num { color: rgba(255, 255, 255, .09); }
+#charla .srv-num { z-index: 2; left: auto; right: max(24px, calc((100vw - 1160px) / 2) - 10px); top: auto; bottom: -26px; color: rgba(255, 255, 255, .26); -webkit-text-stroke: 1px rgba(255, 255, 255, .35); text-shadow: 0 10px 40px rgba(11, 18, 32, .35); }
+#dinamicas > .wrap, #consultoria > .wrap, #charla > .wrap { position: relative; z-index: 2; }
+/* fotos de la cabecera enteras, sin cortar */
+.tal-duo { --h: clamp(460px, 76vh, 700px); height: var(--h); align-self: end; margin-bottom: 34px; }
+.tal-duo img { bottom: 0 !important; }
+.tal-duo::before { display: block; }
+@media (max-width: 900px) { .tal-duo { --h: clamp(400px, 64vh, 520px); margin-bottom: 26px; } }
+/* sin líneas entre franjas: continuidad del fondo */
+#dinamicas, #charla, #dos-voces, #se-lleva, #consultoria, #oficina, .tal-ola + section { border-top: 0 !important; }
+/* (19 dic, c) números: en su sitio de siempre, solo con transparencia; el 02, oscuro sobre el fondo claro de la foto */
+.srv-num { top: 18px; right: max(24px, calc((100vw - 1160px) / 2)); bottom: auto; left: auto; -webkit-text-stroke: 0; text-shadow: none; }
+#charla .srv-num { top: 18px; bottom: auto; right: max(24px, calc((100vw - 1160px) / 2)); color: rgba(11, 18, 32, .13); -webkit-text-stroke: 0; text-shadow: none; }
+/* 1 to 100: la foto ampliada por la derecha (bruma) para que el ponente quede entre el texto y el número */
+#charla.sec-foto .sec-photo { object-position: 50% 55% !important; }
+@media (max-width: 760px) { #charla.sec-foto .sec-photo { object-position: 58% 55% !important; } }
+/* cabecera de Formación: «Talleres prácticos» + subtítulo «A dos voces», como «1 to 100 / Charla de 1 a 2 horas» */
+.tal-ola .t-sub { margin: 8px 0 0; font: 800 clamp(26px, 3vw, 42px)/1.1 var(--display); letter-spacing: -.01em; color: #DCE3EC; }
+.tal-ola .t-sub + .eyebrow, .tal-ola .t-sub ~ .eyebrow { margin-top: 14px; }
+/* 1 to 100: el cristal oscuro se queda detrás del texto y termina antes del ponente, que se ve nítido */
+@media (min-width: 761px) {
+  #charla.sec-foto .sec-shade { background: linear-gradient(90deg, rgba(11, 18, 32, .78) 0%, rgba(11, 18, 32, .7) 46%, rgba(11, 18, 32, .2) 56%, rgba(11, 18, 32, 0) 60%) !important;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 50%, transparent 58%) !important; mask-image: linear-gradient(90deg, #000 0, #000 50%, transparent 58%) !important; }
+}
+@media (max-width: 760px) { #charla.sec-foto .sec-shade { background: rgba(11, 18, 32, .7) !important; } #charla .srv-num { color: rgba(255, 255, 255, .1); } }
+
+/* (19 dic) 1 to 100 sin foto: fondo claro con la ola de puntos; textos en oscuro */
+#charla.charla-light { background: var(--mist); color: var(--ink); border-top: 0 !important; }
+.charla-light .charla-in .h2 { color: var(--ink) !important; text-shadow: none !important; }
+.charla-light .charla-in .cr-sub { color: var(--muted) !important; text-shadow: none !important; }
+.charla-light .charla-in .q { color: var(--data) !important; text-shadow: none !important; }
+.charla-light .charla-in .ticks li { color: #2E3A4D !important; border-color: var(--line) !important; text-shadow: none !important; }
+.charla-light .charla-in .ticks li::before { background-color: var(--data-soft) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230072A3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
+.charla-light .charla-in .ico-ring { background: var(--mid) !important; color: var(--cyan) !important; }
+.charla-light .charla-in .n { color: var(--data) !important; }
+/* números de marca de agua: el mismo margen arriba y a la derecha en las tres franjas */
+.srv-num, #charla .srv-num { top: 30px !important; bottom: auto !important; left: auto !important; right: max(24px, calc((100vw - 1160px) / 2)) !important; font-size: clamp(170px, 19vw, 280px) !important; line-height: .8 !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; }
+.srv-num { color: rgba(11, 18, 32, .07); } .dark .srv-num { color: rgba(255, 255, 255, .08); }
+#charla .srv-num { color: rgba(11, 18, 32, .07) !important; }
+@media (max-width: 760px) { .srv-num, #charla .srv-num { top: 22px !important; font-size: 120px !important; } }
+/* (19 dic) icono a la izquierda del título, del alto del título + subtítulo (cabecera, 1 to 100 y consultorías); los márgenes no cambian */
+.ttl-row { display: flex; align-items: center; gap: clamp(16px, 2vw, 26px); }
+.ttl-row > div { min-width: 0; }
+.ttl-row .ttl-ic { flex: none; width: var(--ih, 120px); height: var(--ih, 120px); background: var(--cyan); }
+.charla-light .ttl-row .ttl-ic { background: var(--data); }
+.charla-light .charla-in { grid-template-columns: minmax(0, 1fr); }
+.charla-light .charla-in .cr-body { max-width: 760px; }
+.ttl-row .h1, .ttl-row .h2 { margin-top: 0; }
+.ttl-row .t-sub, .ttl-row .cr-sub, .ttl-row .h2-sub { margin-bottom: 0 !important; }
+.charla-light .ttl-row { margin-bottom: 16px; }
+@media (max-width: 760px) { .ttl-row .ttl-ic { width: calc(var(--ih, 90px) * .8); height: calc(var(--ih, 90px) * .8); } }
+@media (min-width: 901px) { .tal-ola .ttl-row .h1 { white-space: nowrap; font-size: clamp(44px, 4.6vw, 68px); } }
+@media (max-width: 760px) { .srv-num, #charla .srv-num { opacity: .6; } }
