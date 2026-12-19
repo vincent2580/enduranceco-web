@@ -122,7 +122,7 @@
       ctx.globalCompositeOperation = 'destination-out';
       var fg = ctx.createLinearGradient(0, h * .72, 0, h); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(1, 'rgba(0,0,0,1)');
       ctx.fillStyle = fg; ctx.fillRect(0, h * .72, w, h * .28);
-      ctx.globalCompositeOperation = 'destination-over'; grid(T + 4); ctx.globalCompositeOperation = 'source-over';
+      ctx.globalCompositeOperation = 'source-over';   /* (19 dic) la ola de puntos la pone fondo-ola.js en un lienzo fijo: sin arrastre al bajar */
     }
     function go() { if (!raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
     size(); draw(0);
