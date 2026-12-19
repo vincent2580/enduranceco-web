@@ -3394,3 +3394,10 @@ html, body { overflow-x: clip; }
 .ch-dark .ch-bad .ch-chip { background: rgba(255, 255, 255, .08); color: #C9D3E0; border-color: rgba(255, 255, 255, .14); box-shadow: none; }
 .ch-dark .ch-good { background: #0E1A2C; border: 1px solid rgba(63, 208, 255, .35); box-shadow: 0 0 0 1px rgba(63, 208, 255, .08), 0 30px 60px -30px rgba(63, 208, 255, .35); }
 .sec + .car-light, .car-light + .sec, .ch-dark + .sec, .sec + .ch-dark { border-top: 0 !important; }
+/* (19 dic, b) «Datos sueltos…» vuelve a ser claro: cristal translúcido con desenfoque, no demasiado claro, sobre la franja oscura */
+.ch-dark .ch-bad { background: rgba(226, 233, 242, .74); border: 1px solid rgba(255, 255, 255, .35); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8); }
+.ch-dark .ch-bad .ch-vis { border-bottom-color: rgba(11, 18, 32, .08); }
+.ch-dark .ch-bad h3 { color: var(--ink); } .ch-dark .ch-bad .ch-k { color: #A8412F; } .ch-dark .ch-bad .ch-g { color: #56657A; }
+.ch-dark .ch-bad .ch-l li { color: #2E3A4D; } .ch-dark .ch-bad .ch-l svg { stroke: #C9473A; }
+.ch-dark .ch-bad .ch-mess .ln path { stroke: #A9B6C6; }
+.ch-dark .ch-bad .ch-chip { background: #fff; color: #5B6B80; border-color: #DCE3EC; box-shadow: 0 6px 14px -10px rgba(11, 18, 32, .5); }
