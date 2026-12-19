@@ -3489,3 +3489,31 @@ html, body { overflow-x: clip; }
   .txv-b #dinamicas .tx .ex-tab:nth-child(3) { order: 5; } .txv-b #dinamicas .tx .ex-panel:nth-child(3) { order: 6; }
 }
 #dinamicas .tx .ex-panel .ticks li::before { background-color: rgba(63, 208, 255, .12); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%233FD0FF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* (19 dic) «Todo el mundo participa» en claro: la franja entera blanca con la ola de puntos azul */
+#dinamicas.dyn-light { background: var(--mist); color: var(--ink); }
+#dinamicas.dyn-light .h2 { color: var(--ink); } #dinamicas.dyn-light .lead { color: var(--muted); } #dinamicas.dyn-light .eyebrow { color: var(--data); } #dinamicas.dyn-light .eyebrow .num { color: var(--ink); }
+.dyn-light .tx { color: var(--ink) !important; }
+.dyn-light .tx .ex-tab, .dyn-light .tx .ex-panel, .dyn-light .tx .ex-panel[hidden] { background: rgba(255, 255, 255, .72) !important; border-color: rgba(11, 18, 32, .1) !important; color: var(--ink) !important; box-shadow: 0 20px 40px -32px rgba(11, 18, 32, .45) !important; }
+.dyn-light .tx .ex-tab:hover { background: #fff !important; }
+.dyn-light .tx .ex-tab[aria-selected="true"], .dyn-light .tx .ex-panel:not([hidden]) { background: #fff !important; border-color: rgba(0, 114, 163, .55) !important; }
+.dyn-light .tx .ex-panel:not([hidden]) { box-shadow: 0 0 0 1px rgba(0, 114, 163, .18), 0 30px 50px -30px rgba(0, 114, 163, .45) !important; }
+.dyn-light .tx .ex-t { color: var(--ink) !important; }
+.dyn-light .tx .ex-ico { background: rgba(0, 114, 163, .08) !important; }
+.dyn-light .tx .ex-ico .ico { background: #7C8BA0 !important; }
+.dyn-light .tx .ex-tab[aria-selected="true"] .ex-ico .ico { background: var(--data) !important; }
+.dyn-light .tx .ex-ring .bg { stroke: rgba(11, 18, 32, .1) !important; }
+.dyn-light .tx .ex-ring .fg { stroke: var(--data) !important; filter: none !important; }
+.dyn-light .tx .ex-panel .ex-k { color: var(--data) !important; }
+.dyn-light .tx .ex-panel .q { color: var(--data) !important; }
+.dyn-light .tx .ex-panel .ex-lead { color: var(--muted) !important; }
+.dyn-light .tx .ex-panel .ticks li { color: #2E3A4D !important; border-color: var(--line) !important; }
+.dyn-light .tx .ex-panel .ticks li::before { background-color: var(--data-soft) !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%230072A3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important; }
+.dyn-light .tx .ex-panel[hidden] .btn-primary { background: #fff !important; color: var(--ink) !important; border-color: var(--line) !important; }
+#dinamicas.dyn-light .dcard, #dinamicas.dyn-light .dfeat { background: rgba(255, 255, 255, .72) !important; border-color: rgba(11, 18, 32, .1) !important; color: var(--ink); box-shadow: 0 20px 40px -32px rgba(11, 18, 32, .45); }
+#dinamicas.dyn-light .dcard h3 { color: var(--ink); } #dinamicas.dyn-light .dcard .dn { color: var(--data); } #dinamicas.dyn-light .dcard .dres { color: var(--muted); border-color: var(--line); }
+#dinamicas.dyn-light .dcard .dico, #dinamicas.dyn-light .dcard .dico-m { color: var(--data) !important; opacity: .1; }
+#dinamicas.dyn-light .dcard .dico svg [stroke="#fff"], #dinamicas.dyn-light .dcard .dico svg [stroke="#FFF"] { stroke: var(--data); }
+#dinamicas.dyn-light .idea-row { color: var(--ink); border-top-color: var(--line); }
+#dinamicas.dyn-light .idea-row .card-k { color: var(--data) !important; }
+#dinamicas.dyn-light .idea-row q { color: var(--ink); border-left-color: var(--data); }
