@@ -4112,3 +4112,34 @@ html, body { overflow-x: clip; }
   .fx-hd-img--taller { height: auto !important; width: min(100%, 420px) !important; }
 }
 @media (max-width: 760px) { .fx-hd--taller .fx-hd-img { height: 200px; } }
+/* ==================== (22 dic) Formación: imágenes a la izquierda, bajo las preguntas; número arriba a la derecha ==================== */
+.fx-fmt .wrap { position: relative; }
+.fx-fmt .srv-num { top: 0; right: clamp(18px, 4vw, 40px); line-height: .74; }
+.fx-imgw { display: none; }
+@media (min-width: 1001px) {
+  .fx-pain { position: relative; }
+  .fx-imgw { display: block; position: relative; pointer-events: none; }
+  .fx-imgw img { display: block; height: auto; }
+  /* Charla: el atril blanco queda detrás de las preguntas; el ponente, a su izquierda */
+  .fx-fmt--charla .fx-pain { padding-left: 214px !important; min-height: 600px; }
+  .fx-imgw--charla { position: absolute; left: -22px; top: -12px; width: 412px; z-index: 0; }
+  .fx-imgw--charla img { width: 100%; }
+  .fx-fmt--charla .fx-pain > :not(.fx-imgw) { position: relative; z-index: 1; }
+  .fx-fmt--charla .fx-x li + li { border-top-color: rgba(11, 18, 32, .1); }
+  /* Taller y consultoría: la imagen debajo de las preguntas, recortada abajo; las personas no tocan el texto */
+  .fx-imgw--consultoria, .fx-imgw--taller { margin-top: 34px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .fx-imgw--consultoria { height: 330px; } .fx-imgw--consultoria img { width: 100%; }
+  .fx-imgw--taller { height: 360px; } .fx-imgw--taller img { width: 62%; margin: 0 auto; }
+}
+@media (min-width: 1001px) {
+  .fx-fmt--charla .fx-pain { padding-left: 232px !important; }
+  .fx-imgw--charla { width: 440px; left: -34px; top: -20px; }
+  .fx-imgw--consultoria { height: 380px; margin-top: 40px; } .fx-imgw--consultoria img { width: 112%; margin-left: -6%; }
+  .fx-fmt--taller, .fx-fmt--consultoria { padding-bottom: 70px; }
+}
+/* (22 dic) recortes por franja (taller = apretón de manos, consultoría = mesa) */
+@media (min-width: 1001px) {
+  .fx-fmt--taller .fx-imgw { height: 360px; margin-top: 34px; } .fx-fmt--taller .fx-imgw img { width: 64%; margin: 0 auto 0 4%; }
+  .fx-fmt--consultoria .fx-imgw { height: 360px; margin-top: 40px; } .fx-fmt--consultoria .fx-imgw img { width: 108%; margin-left: -4%; }
+}
