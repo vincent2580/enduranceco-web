@@ -4192,3 +4192,16 @@ html, body { overflow-x: clip; }
 }
 @media (min-width: 1001px) { .fx-imgw--charla img { width: 60%; } }
 @media (max-width: 1000px) { .fx-up { top: auto !important; left: auto !important; width: 100% !important; max-width: 320px; height: 110px !important; margin: 28px auto 0; } }
+/* (22 dic) la imagen no se difumina: la corta el borde inferior de la franja */
+@media (min-width: 1001px) {
+  .fx-fmt--charla, .fx-fmt--taller, .fx-fmt--consultoria { padding-bottom: 70px; }
+  .fx-fmt .fx-pain { display: flex; flex-direction: column; }
+  .fx-fmt .fx-imgw { -webkit-mask-image: none !important; mask-image: none !important; flex: 1 0 auto; min-height: 360px; height: auto !important; margin-bottom: -70px; }
+}
+/* (22 dic) la franja acaba a la misma distancia del botón que el botón del texto (26 px); ahí se corta la imagen */
+@media (min-width: 1001px) {
+  .fx-fmt--charla, .fx-fmt--taller, .fx-fmt--consultoria { padding-bottom: 26px; }
+  .fx-fmt .fx-imgw { min-height: 220px; flex: 1 1 0; margin-bottom: -26px; }
+  .fx-fmt .fx-cols { align-items: stretch; }
+}
+.fx-fmt .fx-wm { display: none !important; }
