@@ -1,0 +1,8 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+const { name, size = 24, class: cls = '' } = Astro.props;
+const svg = fs.readFileSync(path.resolve(process.cwd(), `node_modules/lucide-static/icons/${name}.svg`), 'utf8');
+const inner = svg.replace(/^[\s\S]*?<svg[\s\S]*?>/, '').replace(/<\/svg>[\s\S]*$/, '').trim();
+---
+<svg class={`ico ${cls}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={inner} />

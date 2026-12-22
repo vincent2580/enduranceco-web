@@ -1,0 +1,13 @@
+---
+import { D } from '../lib/data.js';
+import Cta from './Cta.astro';
+import Meridianos from './Meridianos.astro';
+---
+<section class="cierre">
+  <Meridianos />
+  <div class="wrap">
+    <h2>{D.contacto.formulario.titulo}</h2>
+    <p>{D.contacto.formulario.texto}</p>
+    <Cta class="btn-lg" />
+  </div>
+</section>

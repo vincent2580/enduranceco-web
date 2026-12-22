@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import Migas from '../../components/Migas.astro';
+import Cierre from '../../components/Cierre.astro';
+import { D, productos, producto, pc, u } from '../../lib/data.js';
+const c = D.comparativa;
+const cols = c.columnas.map((i) => producto[i]);
+const ico = { si: 'check', no: 'minus', confirmar: 'circle-question-mark' };
+const spot = { runner: 'prod-cartera', insurisk: 'scene-papel-datos', miweb: 'prod-documental' };
+---
+<Base titulo="Productos" current="productos">
+  <section class="cab" id="top">
+    <div class="wrap">
+      <Migas actual="Productos" />
+      <h1>{c.titulo}</h1>
+      <p class="lead">{D.empresa.resumen}</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <ul class="prods">
+        {productos.map((p) => (
+          <li class={p.principal ? 'es-principal' : ''}>
+            <a href={u(`productos/${p.id}/`)}>
+              <span class={spot[p.id].startsWith('scene') ? 'spot-i oscuro' : 'spot-i'}><Img name={spot[p.id]} sizes="(min-width: 800px) 420px, 90vw" alt="" /></span>
+              <span class="prods-t">
+                <span class="para">{p.etiqueta}</span>
+                <strong>{p.nombre}</strong>
+                <span>{p.titular}</span>
+                <span class="lnk">Conocer {p.nombre} <Icon name="arrow-right" size={20} /></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="sec tint" id="comparativa">
+    <div class="wrap">
+      <div class="intro"><h2>Los tres productos, lado a lado</h2><p>{c.nota}</p></div>
+      <div class="tabla" tabindex="0" role="region" aria-label="Comparación de productos">
+        <table>
+          <thead><tr><td></td>{cols.map((p) => <th scope="col">{p.nombre}</th>)}</tr></thead>
+          <tbody>
+            {c.filas.map((f) => (
+              <tr>
+                <th scope="row">{f.nombre}</th>
+                {cols.map((p) => f.textos
+                  ? <td class="tx" data-p={p.nombre}>{f.textos[p.id]}</td>
+                  : <td class={`v-${f[p.id]}`} data-p={p.nombre}><span class="v"><Icon name={ico[f[p.id]]} size={20} /><span>{c.valores[f[p.id]]}</span></span></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <Cierre />
+</Base>

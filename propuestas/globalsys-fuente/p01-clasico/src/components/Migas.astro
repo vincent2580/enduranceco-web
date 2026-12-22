@@ -1,0 +1,11 @@
+---
+import { u } from '../lib/data.js';
+const { items = [], actual } = Astro.props;
+---
+<nav class="migas" aria-label="Ruta de navegación">
+  <ol>
+    <li><a href={u()}>Inicio</a></li>
+    {items.map((i) => <li><a href={u(i.href)}>{i.label}</a></li>)}
+    <li aria-current="page">{actual}</li>
+  </ol>
+</nav>
