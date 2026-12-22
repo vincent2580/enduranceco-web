@@ -4181,3 +4181,13 @@ html, body { overflow-x: clip; }
   .fx-gets { flex: none; margin-bottom: 0; }
 }
 .fx-fmt--charla .fx-wm { display: none; }
+/* (22 dic) charla como el taller (debajo de las preguntas, recortada abajo); consultoría sin recorte a la izquierda */
+@media (min-width: 1001px) {
+  .fx-fmt--charla .fx-pain { padding-left: 0 !important; min-height: 0; }
+  .fx-imgw--charla { position: relative; left: auto; top: auto; width: auto; height: 360px; margin-top: 34px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .fx-imgw--charla img { width: 48%; margin: 0 auto 0 4%; }
+  .fx-fmt--charla { padding-bottom: 70px; }
+  .fx-fmt--consultoria .fx-imgw img { width: 100%; margin-left: 0; }
+}
+@media (min-width: 1001px) { .fx-imgw--charla img { width: 60%; } }
