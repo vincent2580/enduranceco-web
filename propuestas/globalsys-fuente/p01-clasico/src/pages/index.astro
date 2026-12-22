@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import Cta from '../components/Cta.astro';
+import Cierre from '../components/Cierre.astro';
+import { D, modulo, producto, servicio, pc, u, DEMO_LABEL } from '../lib/data.js';
+const hero = D.sitio.heroes.find((h) => h.para === 'p01-clasico');
+const runner = producto.runner;
+const tareas = ['cartera', 'siniestros', 'documentos'];
+const otros = ['insurisk', 'miweb'].map((i) => producto[i]);
+const porVencer = D.demo.polizas.filter((p) => p.estado === 'por-vencer').slice(0, 5);
+const confianza = [
+  { ...servicio.migracion, titulo: 'Implantación' },
+  { ...servicio.soporte, titulo: 'Soporte' },
+  { ...modulo['multi-aseguradora'], titulo: modulo['multi-aseguradora'].nombre },
+];
+const clientes = D.clientes.items.filter((c) => c.destacar);
+---
+<Base>
+  <section class="hero" id="top">
+    <div class="hero-t">
+      <h1>{hero.titulo}</h1>
+      <p class="lead"><strong>{D.empresa.resumen_corto}</strong> {hero.texto}</p>
+      <div class="acts">
+        <Cta class="btn-lg" />
+        <a class="lnk" href={u('demo/')}>{D.sitio.cta.secundario} <Icon name="arrow-right" size={20} /></a>
+      </div>
+    </div>
+    <div class="hero-i"><div class="arco">
+      <picture>
+        <source media="(max-width: 699px)" srcset={`${D.imagenes['hero-portrait'].src_640} 640w, ${D.imagenes['hero-portrait'].src_1024} 1024w`} sizes="100vw" width="1024" height="1536" />
+        <Img name="hero-landscape" eager sizes="(min-width: 1000px) 78vw, 110vw" />
+      </picture>
+    </div></div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="intro">
+        <h2>{runner.titular}</h2>
+        <p>{runner.descripcion}</p>
+      </div>
+      <ul class="tres">
+        {tareas.map((id) => (
+          <li>
+            <a class="spot" href={u(`productos/runner/#${id}`)}>
+              <span class="spot-i"><Img name={modulo[id].imagen} sizes="(min-width: 800px) 380px, 90vw" alt="" /></span>
+              <strong>{modulo[id].nombre}</strong>
+              <span>{modulo[id].corto}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="lnk" href={u('productos/runner/')}>Ver todo lo que incluye Runner <Icon name="arrow-right" size={20} /></a>
+
+      <ul class="otros">
+        {otros.map((p) => (
+          <li>
+            <a href={u(`productos/${p.id}/`)}>
+              <strong>{p.nombre}</strong>
+              <span><b>{p.etiqueta}.</b> {p.descriptor}.</span>
+              <Icon name="arrow-right" size={22} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec tint">
+    <div class="wrap duo">
+      <div>
+        <h2>{modulo.renovaciones.corto}</h2>
+        <p>{modulo.renovaciones.texto}</p>
+        <ul class="checks">
+          {modulo.renovaciones.puntos.map((p) => <li><Icon name="check" size={20} />{p}</li>)}
+        </ul>
+        <a class="lnk" href={u('demo/')}>Recorrer la demo <Icon name="arrow-right" size={20} /></a>
+      </div>
+      <figure class="ventana">
+        <figcaption><span>Renovaciones</span><span class="demo-tag">{DEMO_LABEL}</span></figcaption>
+        <ul class="ren">
+          {porVencer.map((p) => (
+            <li>
+              <span class="ren-c"><strong>{p.cliente}</strong><span>{p.ramo_label} · {p.aseguradora_label}</span></span>
+              <span class="ren-d"><strong>{p.vence_label}</strong><span>{p.dias_label}</span></span>
+            </li>
+          ))}
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Para corredores, agencias y redes</h2>
+      </div>
+      <ul class="tres aud">
+        {D.perfiles.map((p) => (
+          <li>
+            <a href={u(`para-quien/#${p.id}`)}>
+              <span class="aud-i"><Img name={p.imagen} sizes="(min-width: 800px) 400px, 92vw" alt="" /></span>
+              <strong>{p.nombre}</strong>
+              <span>{p.titular}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec tint">
+    <div class="wrap">
+      <ul class="confia">
+        {confianza.map((c) => (
+          <li>
+            <Icon name={c.icono} size={30} />
+            <h3><span {...pc(c.confirm)}>{c.titulo}</span></h3>
+            <p>{c.texto}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="clientes">
+        <h2><span {...pc('clientes')}>{D.clientes.titulo}</span></h2>
+        <ul>{clientes.map((c) => <li>{c.nombre}</li>)}</ul>
+        <p class="nota">{D.clientes.nota} <a href={u('nosotros/#clientes')}>Ver la lista completa</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Cierre />
+</Base>

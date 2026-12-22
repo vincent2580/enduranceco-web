@@ -1,0 +1,35 @@
+{
+  "tagline": "La web pregunta cómo trabaja usted y se adapta.",
+  "highlights": [
+    "Tres perfiles: por cuenta propia, con equipo o con varias oficinas",
+    "Asistente de 3 preguntas que termina en una recomendación",
+    "Un mismo día de trabajo: hoy y con GlobalSys"
+  ],
+  "best_for": "Visitantes que aún no saben qué producto necesitan",
+  "screens": [
+    { "label": "Inicio", "path": "/propuestas/globalsys/p03-perfil/" },
+    { "label": "Guía para agencias", "path": "/propuestas/globalsys/p03-perfil/#/perfil/agencia" },
+    { "label": "Asistente", "path": "/propuestas/globalsys/p03-perfil/#/asistente/1" },
+    { "label": "Productos", "path": "/propuestas/globalsys/p03-perfil/#/productos" },
+    { "label": "Demo", "path": "/propuestas/globalsys/p03-perfil/#/demo" }
+  ],
+  "routes": {
+    "home": "/propuestas/globalsys/p03-perfil/",
+    "productos": "/propuestas/globalsys/p03-perfil/#/productos",
+    "producto-runner": "/propuestas/globalsys/p03-perfil/#/productos/runner",
+    "producto-insurisk": "/propuestas/globalsys/p03-perfil/#/productos/insurisk",
+    "producto-miweb": "/propuestas/globalsys/p03-perfil/#/productos/miweb",
+    "para-quien": "/propuestas/globalsys/p03-perfil/#/para-quien",
+    "perfil-corredor": "/propuestas/globalsys/p03-perfil/#/perfil/corredor",
+    "perfil-agencia": "/propuestas/globalsys/p03-perfil/#/perfil/agencia",
+    "perfil-red": "/propuestas/globalsys/p03-perfil/#/perfil/red",
+    "asistente-1": "/propuestas/globalsys/p03-perfil/#/asistente/1",
+    "asistente-2": "/propuestas/globalsys/p03-perfil/#/asistente/2",
+    "asistente-3": "/propuestas/globalsys/p03-perfil/#/asistente/3",
+    "resultado": "/propuestas/globalsys/p03-perfil/#/resultado",
+    "demo": "/propuestas/globalsys/p03-perfil/#/demo",
+    "demo-tablero": "/propuestas/globalsys/p03-perfil/#/demo/siniestros",
+    "nosotros": "/propuestas/globalsys/p03-perfil/#/nosotros",
+    "contacto": "/propuestas/globalsys/p03-perfil/#/contacto"
+  }
+}
