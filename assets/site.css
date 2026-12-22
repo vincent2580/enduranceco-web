@@ -4096,3 +4096,9 @@ html, body { overflow-x: clip; }
   .dark .fx-how2 { background: rgba(11, 18, 32, .5); }
   .fx-hd--charla .fx-hd-img { width: 36%; right: -10px; }
 }
+/* (22 dic) imagen entera hasta los pies, columna izquierda sin recuadro, más aire al final de cada servicio */
+@media (min-width: 1001px) {
+  .fx-hd-img { height: calc(100% - 80px) !important; }
+}
+.fx-fmt .fx-pain, .dark .fx-fmt .fx-pain { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.fx-fmt { padding-bottom: clamp(80px, 9vw, 130px); }
