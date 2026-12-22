@@ -4105,3 +4105,10 @@ html, body { overflow-x: clip; }
 /* (22 dic) cabecera de Formación: aire entre «Charla, taller y consultoría» y el texto */
 .tal-foto .ttl-row + .lead { margin-top: 16px; }
 @media (max-width: 760px) { .tal-foto .ttl-row + .lead { margin-top: 12px; } }
+/* (22 dic) imágenes de taller y consultoría intercambiadas: la regla de ancho va con la imagen, no con la franja */
+.fx-hd--taller .fx-hd-img { height: 262px; }
+@media (max-width: 1000px) {
+  .fx-hd--taller .fx-hd-img { height: 240px; width: auto; }
+  .fx-hd-img--taller { height: auto !important; width: min(100%, 420px) !important; }
+}
+@media (max-width: 760px) { .fx-hd--taller .fx-hd-img { height: 200px; } }
