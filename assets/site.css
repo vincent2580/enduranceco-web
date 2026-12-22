@@ -4112,3 +4112,83 @@ html, body { overflow-x: clip; }
   .fx-hd-img--taller { height: auto !important; width: min(100%, 420px) !important; }
 }
 @media (max-width: 760px) { .fx-hd--taller .fx-hd-img { height: 200px; } }
+/* ==================== (22 dic) Formación: imágenes a la izquierda, bajo las preguntas; número arriba a la derecha ==================== */
+.fx-fmt .wrap { position: relative; }
+.fx-fmt .srv-num { top: 0; right: clamp(18px, 4vw, 40px); line-height: .74; }
+.fx-imgw { display: none; }
+@media (min-width: 1001px) {
+  .fx-pain { position: relative; }
+  .fx-imgw { display: block; position: relative; pointer-events: none; }
+  .fx-imgw img { display: block; height: auto; }
+  /* Charla: el atril blanco queda detrás de las preguntas; el ponente, a su izquierda */
+  .fx-fmt--charla .fx-pain { padding-left: 214px !important; min-height: 600px; }
+  .fx-imgw--charla { position: absolute; left: -22px; top: -12px; width: 412px; z-index: 0; }
+  .fx-imgw--charla img { width: 100%; }
+  .fx-fmt--charla .fx-pain > :not(.fx-imgw) { position: relative; z-index: 1; }
+  .fx-fmt--charla .fx-x li + li { border-top-color: rgba(11, 18, 32, .1); }
+  /* Taller y consultoría: la imagen debajo de las preguntas, recortada abajo; las personas no tocan el texto */
+  .fx-imgw--consultoria, .fx-imgw--taller { margin-top: 34px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .fx-imgw--consultoria { height: 330px; } .fx-imgw--consultoria img { width: 100%; }
+  .fx-imgw--taller { height: 360px; } .fx-imgw--taller img { width: 62%; margin: 0 auto; }
+}
+@media (min-width: 1001px) {
+  .fx-fmt--charla .fx-pain { padding-left: 232px !important; }
+  .fx-imgw--charla { width: 440px; left: -34px; top: -20px; }
+  .fx-imgw--consultoria { height: 380px; margin-top: 40px; } .fx-imgw--consultoria img { width: 112%; margin-left: -6%; }
+  .fx-fmt--taller, .fx-fmt--consultoria { padding-bottom: 70px; }
+}
+/* (22 dic) recortes por franja (taller = apretón de manos, consultoría = mesa) */
+@media (min-width: 1001px) {
+  .fx-fmt--taller .fx-imgw { height: 360px; margin-top: 34px; } .fx-fmt--taller .fx-imgw img { width: 64%; margin: 0 auto 0 4%; }
+  .fx-fmt--consultoria .fx-imgw { height: 360px; margin-top: 40px; } .fx-fmt--consultoria .fx-imgw img { width: 108%; margin-left: -4%; }
+}
+/* ==================== (22 dic) Formación: columna derecha más gráfica y minimalista ==================== */
+.fx-fmt .fx-cols { align-items: stretch; }
+.fx-fmt .fx-how2, .dark .fx-fmt .fx-how2 { display: flex; flex-direction: column; padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.fx-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.dark .fx-meta { border-top-color: var(--cyan); border-bottom-color: rgba(255, 255, 255, .12); }
+.fx-meta > div { padding: 16px 22px 18px 0; } .fx-meta > div + div { padding-left: 22px; border-left: 1px solid var(--line); } .dark .fx-meta > div + div { border-left-color: rgba(255, 255, 255, .12); }
+.fx-meta span { display: block; margin-bottom: 6px; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); } .dark .fx-meta span { color: #8A9AB0; }
+.fx-meta b { display: block; font: 800 30px/1.05 var(--display); letter-spacing: -.025em; color: var(--ink); white-space: nowrap; }
+.fx-meta > div + div b { font: 700 17px/1.3 var(--body); letter-spacing: 0; white-space: normal; padding-top: 4px; }
+.dark .fx-meta b { color: #fff; }
+.fx-body { margin: 20px 0 6px; color: var(--ink2); font-size: 16px; line-height: 1.62; } .dark .fx-body { color: #C9D3E0; }
+.fx-h { position: relative; margin: 30px 0 12px; padding-top: 14px; font: 800 clamp(22px, 2vw, 27px)/1.1 var(--display); letter-spacing: -.02em; color: var(--ink); }
+.fx-h::before { content: ""; position: absolute; left: 0; top: 0; width: 34px; height: 3px; border-radius: 2px; background: var(--data); }
+.dark .fx-h { color: #fff; } .dark .fx-h::before { background: var(--cyan); }
+.fx-num { display: grid; counter-reset: none; }
+.fx-num li { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); }
+.fx-num li:first-child { border-top: 0; } .dark .fx-num li { border-top-color: rgba(255, 255, 255, .1); }
+.fx-num li span { font-size: 12.5px; color: var(--data); letter-spacing: .04em; } .dark .fx-num li span { color: var(--cyan); }
+.fx-num li p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); } .dark .fx-num li p { color: #E4EAF2; }
+.fx-gets { display: grid; gap: 10px; flex: 1; align-content: start; }
+.fx-gets li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 14px;
+  background: linear-gradient(90deg, rgba(0, 114, 163, .09), rgba(0, 114, 163, .02)); border: 1px solid rgba(0, 114, 163, .14); }
+.dark .fx-gets li { background: linear-gradient(90deg, rgba(63, 208, 255, .12), rgba(63, 208, 255, .02)); border-color: rgba(63, 208, 255, .2); }
+.fx-ga { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font: 700 17px/1 var(--body); color: #fff; background: var(--data); }
+.dark .fx-ga { color: var(--mid); background: var(--cyan); }
+.fx-gets li p { margin: 0; font-weight: 600; font-size: 15.5px; line-height: 1.4; color: var(--ink); } .dark .fx-gets li p { color: #fff; }
+.fx-fmt .fx-svc-btn { align-self: flex-start; margin-top: 26px; }
+@media (min-width: 1001px) { .fx-fmt .fx-svc-btn { margin-top: auto; } .fx-gets { margin-bottom: 26px; } }
+@media (max-width: 760px) { .fx-meta b { font-size: 26px; } .fx-meta > div { padding-right: 14px; } .fx-meta > div + div { padding-left: 14px; } }
+.fx-fmt .fx-how2 { position: relative; }
+@media (min-width: 1001px) { .fx-fmt .fx-svc-btn { margin-top: 26px; } }
+.fx-wm { display: none; }
+@media (min-width: 1001px) {
+  .fx-wm { display: block; position: absolute; right: 0; bottom: 0; width: clamp(150px, 15vw, 210px); height: clamp(150px, 15vw, 210px); background: rgba(0, 114, 163, .09); pointer-events: none; }
+  .dark .fx-wm { background: rgba(63, 208, 255, .1); }
+  .fx-gets { flex: none; margin-bottom: 0; }
+}
+.fx-fmt--charla .fx-wm { display: none; }
+/* (22 dic) charla como el taller (debajo de las preguntas, recortada abajo); consultoría sin recorte a la izquierda */
+@media (min-width: 1001px) {
+  .fx-fmt--charla .fx-pain { padding-left: 0 !important; min-height: 0; }
+  .fx-imgw--charla { position: relative; left: auto; top: auto; width: auto; height: 360px; margin-top: 34px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .fx-imgw--charla img { width: 48%; margin: 0 auto 0 4%; }
+  .fx-fmt--charla { padding-bottom: 70px; }
+  .fx-fmt--consultoria .fx-imgw img { width: 100%; margin-left: 0; }
+}
+@media (min-width: 1001px) { .fx-imgw--charla img { width: 60%; } }
+@media (max-width: 1000px) { .fx-up { top: auto !important; left: auto !important; width: 100% !important; max-width: 320px; height: 110px !important; margin: 28px auto 0; } }
