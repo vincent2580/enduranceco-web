@@ -1,4 +1,4 @@
-/* Review landing page — behaviour (vanilla JS, no dependencies). Template asset of the ai--web-design-studio skill.
+/* Review landing page — behaviour (vanilla JS, no dependencies).
    Reads its settings from <script id="landing-config" type="application/json"> (written by landing_shots.py from
    site.json): storage_key, subject, mailto_to, public_url, labels {…}.
    - ☆ Shortlist toggles on cards and in the compare table (kept in localStorage under storage_key)
