@@ -4103,5 +4103,5 @@ html, body { overflow-x: clip; }
 .fx-fmt .fx-pain, .dark .fx-fmt .fx-pain { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .fx-fmt { padding-bottom: clamp(80px, 9vw, 130px); }
 /* (22 dic) cabecera de Formación: aire entre «Charla, taller y consultoría» y el texto */
-.tal-foto .ttl-row + .lead { margin-top: 26px; }
-@media (max-width: 760px) { .tal-foto .ttl-row + .lead { margin-top: 18px; } }
+.tal-foto .ttl-row + .lead { margin-top: 16px; }
+@media (max-width: 760px) { .tal-foto .ttl-row + .lead { margin-top: 12px; } }
