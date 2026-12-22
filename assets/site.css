@@ -4042,3 +4042,41 @@ html, body { overflow-x: clip; }
 .fx-tlw.is-up .fx-up-a { transition: opacity 1.5s .75s; }
 .fx-tl li { transition-duration: .75s; } .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: .9s; }
 @media (min-width: 1001px) { .fx-hd-img { left: calc(100% - 199px); } }
+/* (22 dic) escalera: botón sencillo al pie de cada ficha */
+.fx-st .fx-more { align-self: flex-start; margin-top: auto; padding: 11px 18px; font-size: 14.5px; color: #fff; border: 1.5px solid rgba(63, 208, 255, .55); background: rgba(63, 208, 255, .08); transition: background .25s, color .25s, border-color .25s; }
+.fx-st > .fx-more { margin-top: auto; } .fx-st .fx-get + .fx-more, .fx-st .fx-plus + .fx-more { margin-top: 22px; }
+.fx-st { padding-bottom: 26px; }
+.fx-st:hover .fx-more, .fx-st .fx-more:hover { background: var(--cyan); border-color: var(--cyan); color: var(--mid); text-decoration: none; }
+.fx-esc:not(.dark) .fx-st .fx-more { color: var(--data); border-color: rgba(0, 114, 163, .4); background: rgba(0, 114, 163, .06); }
+.fx-esc:not(.dark) .fx-st:hover .fx-more { background: var(--data); color: #fff; border-color: var(--data); }
+.fx-st { transition: border-color .3s, box-shadow .3s, transform .35s var(--ease); }
+.fx-st:hover { border-color: rgba(63, 208, 255, .5); box-shadow: 0 30px 60px -34px rgba(63, 208, 255, .45); transform: translateY(-4px); }
+/* CRM: toda la franja reacciona al cursor; icono grande a líneas; botón visible en reposo */
+.fx-crm { position: relative; gap: 18px 34px; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s, background .35s; }
+.fx-crm-ic { width: 104px; height: 104px; border-radius: 0; background: none; box-shadow: none; align-self: center; }
+.fx-crm-ic::after { inset: 0; background: #C9BCFF;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='28' height='20' rx='2.5'/%3E%3Cpath d='M2 35h32'/%3E%3Crect x='31' y='19' width='13' height='22' rx='2.5'/%3E%3Cpath d='M36 37h3'/%3E%3Cpath d='M11 23l5-5 4 3.5 7-6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='28' height='20' rx='2.5'/%3E%3Cpath d='M2 35h32'/%3E%3Crect x='31' y='19' width='13' height='22' rx='2.5'/%3E%3Cpath d='M36 37h3'/%3E%3Cpath d='M11 23l5-5 4 3.5 7-6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background .35s, transform .45s var(--ease); }
+.fx-btn-ai { background: rgba(107, 79, 216, .32); border-color: rgba(155, 128, 255, .75); }
+.fx-btn-ai::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.fx-crm .fx-btn-ai { position: static; }
+.fx-crm .fx-btn-ai::after { border-radius: 18px; }
+.fx-crm:hover, .fx-crm:focus-within { transform: translateY(-4px); border-color: rgba(185, 164, 255, .75); box-shadow: 0 50px 90px -46px rgba(107, 79, 216, .95), inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 1px rgba(155, 128, 255, .35); }
+.fx-crm:hover .fx-btn-ai, .fx-crm:focus-within .fx-btn-ai { background: #6B4FD8; border-color: #6B4FD8; box-shadow: 0 12px 30px -12px rgba(107, 79, 216, .9); }
+.fx-crm:hover .fx-btn-ai .arr { transform: translateX(3px); }
+.fx-crm:hover .fx-crm-ic::after { background: #E4DCFF; transform: translateY(-3px) scale(1.04); }
+@media (max-width: 1000px) { .fx-crm-ic { width: 76px; height: 76px; } }
+@media (prefers-reduced-motion: reduce) { .fx-crm, .fx-st { transition: none; } .fx-crm:hover, .fx-st:hover { transform: none; } }
+/* (22 dic) la imagen de cada servicio, grande y detrás del texto de la derecha; el número sigue a la derecha */
+@media (min-width: 1001px) {
+  .fx-fmt .wrap { position: relative; }
+  .fx-hd { position: static; min-height: 0; }
+  .fx-hd-img { left: auto; right: 0; top: 70px; bottom: 10px; width: 54%; height: auto !important; transform: none; object-fit: contain; object-position: 50% 100%;
+    z-index: 0; opacity: .3; filter: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%); }
+  .dark .fx-hd-img { opacity: .26; filter: none; }
+  .fx-fmt .srv-num { z-index: 1; }
+  .fx-fmt .fx-cols, .fx-hd-txt { position: relative; z-index: 2; }
+  .fx-pain { position: relative; z-index: 2; }
+}
