@@ -316,7 +316,7 @@
   function metodo() {
     var sec = $('[data-metodo]'); if (!sec) return;
     var track = $('.m-track', sec), content = $('.m-content', sec), mj = $('[data-mj]', sec), items = $$('li', mj), anchor = $('.m-anchor', sec), cv = $('[data-sea]', sec);
-    var N = items.length, OBJ = 5, pinned = false, s = 0, sScene = 0, pinH = 0, Dist = 0, lastNow = -1;
+    var N = items.length, OBJ = 5, pinned = false, s = 0, sScene = 0, pinH = 0, Dist = 0, Extra = 0, lastNow = -1;
     function layout() {
       var vw = W.innerWidth, vh = W.innerHeight, off = bars();
       pinH = vh - off;
@@ -325,7 +325,7 @@
       if (want && content.offsetHeight > pinH) want = false;
       sec.classList.toggle('pinned', want);
       pinned = want;
-      if (pinned) { Dist = Math.round((N - 1) * .26 * vh); track.style.setProperty('--track-h', (pinH + Dist) + 'px'); }
+      if (pinned) { Dist = Math.round((N - 1) * .26 * vh); Extra = Math.round(.9 * vh); track.style.setProperty('--track-h', (pinH + Dist + Extra) + 'px'); }   // Extra: tramo final fijado mientras las ondas del 100 llegan al borde derecho
       else track.style.removeProperty('--track-h');
       sizeCanvas(); update();
     }
@@ -342,7 +342,8 @@
     };
     function compute() {
       if (REDUCED) return N - 1;
-      if (pinned) { var r = track.getBoundingClientRect(); return clamp((bars() - r.top) / Math.max(1, Dist), 0, 1) * (N - 1); }
+      if (pinned) { var r = track.getBoundingClientRect(); W.__metodoOla = clamp((bars() - r.top - Dist) / Math.max(1, Extra), 0, 1); return clamp((bars() - r.top) / Math.max(1, Dist), 0, 1) * (N - 1); }
+      W.__metodoOla = -1;
       var lineY = W.innerHeight * .62, tops = items.map(function (li) { return li.getBoundingClientRect().top; });
       if (tops[0] > lineY) return clamp(-(tops[0] - lineY) / 400, -1, 0);
       var k = 0; for (var j = 0; j < N; j++) if (tops[j] <= lineY) k = j;
@@ -363,11 +364,12 @@
     W.addEventListener('resize', layout); W.addEventListener('r3:layout', function () { setTimeout(update, 30); });
 
     // ---- escena (canvas 2D): mar en perspectiva (líneas), barco a vela de trazo fino, tormenta, cielo despejado, iceberg
-    var ctx = cv.getContext('2d'), dpr = 1, CW = 0, CH = 0, small = false, t0 = performance.now(), flash = 0, nextFlash = 2;
+    var ctx = cv ? cv.getContext('2d') : null, dpr = 1, CW = 0, CH = 0, small = false, t0 = performance.now(), flash = 0, nextFlash = 2;
     var STARS = []; for (var q = 0; q < 70; q++) STARS.push([Math.random(), Math.random() * .42, Math.random() * 6.28, .5 + Math.random()]);
     var DROPS = []; for (var q2 = 0; q2 < 140; q2++) DROPS.push([Math.random(), Math.random(), .7 + Math.random() * .6]);
     var CLOUDS = []; for (var q3 = 0; q3 < 9; q3++) CLOUDS.push([Math.random(), .04 + Math.random() * .22, .12 + Math.random() * .16, Math.random()]);
     function sizeCanvas() {
+      if (!cv) return;                                    // sin barco (portada 18 dic): el fondo lo dibuja la propia página
       var r = cv.getBoundingClientRect(); small = r.width < 760;
       dpr = Math.min(W.devicePixelRatio || 1, small ? 1.5 : 2);
       CW = Math.max(1, r.width); CH = Math.max(1, r.height);
@@ -506,7 +508,7 @@
       drawScene((now - t0) / 1000);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
     }
-    function go() { if (!raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
+    function go() { if (cv && !raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
     if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec); else { vis = true; }
     D.addEventListener('visibilitychange', go);
     layout(); sScene = Math.max(0, s); drawScene(0); go();
@@ -530,7 +532,27 @@
     var qv = (location.search.match(/[?&]red=([a-d1])\b/) || [])[1], V = qv || sec.getAttribute('data-net-variant') || 'b';
     if (V === '1') return netBgA(sec, tone);
     var RECTA = !sec.hasAttribute('data-net-focus');   // resto de franjas: solo la lógica recta (sin resultado ni ondas)
-    var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
+    // (19 dic) «serpiente»: la red no cruza en franja recta, va por un camino que ondula y toca arriba y abajo de la franja.
+    // data-net-snake="1|2|3" (o ?serp=1|2|3): 1 una onda suave · 2 dos hebras que se cruzan · 3 zigzag
+    var SN = RECTA ? ((location.search.match(/[?&]serp=([1-3zofb])\b/) || [])[1] || sec.getAttribute('data-net-snake') || '') : '';
+    // «z»: zigzag quebrado al azar: unos pocos vértices que tocan arriba y abajo, unidos por tramos rectos (franja un 30 % más fina)
+    if (SN === 'o') SN = '';                              // «o»: la franja original, tal cual
+    var ZZ = null;
+    function zigY(x) {
+      if (!ZZ || ZZ.w !== w || ZZ.h !== h) { var nv = w < 700 ? 3 : Math.round(rnd(4, 6)), up = Math.random() < .5, pts2 = [], i;
+        for (i = 0; i <= nv; i++) { var xx = (i === 0 ? -40 : i === nv ? w + 40 : (i + rnd(-.3, .3)) * w / nv); pts2.push([xx, up ? rnd(.06, .2) * h : rnd(.8, .94) * h]); up = !up; }
+        ZZ = { w: w, h: h, p: pts2 }; }
+      var P = ZZ.p; for (var j = 1; j < P.length; j++) if (x <= P[j][0]) { var t = (x - P[j - 1][0]) / (P[j][0] - P[j - 1][0]); return P[j - 1][1] + (P[j][1] - P[j - 1][1]) * Math.max(0, Math.min(1, t)); }
+      return P[P.length - 1][1];
+    }
+    function snakeY(x, k) {
+      if (SN === 'z') return zigY(x);
+      var c = h / 2, A = Math.max(0, h / 2 - 34), u = x / Math.max(w, 1), ph = T * .12, n = w < 700 ? .9 : 1.25;
+      if (SN === '2') return c + A * Math.sin(6.283 * u * (n * .85) + ph + k * Math.PI);
+      if (SN === '3') { var f = ((u * n * 1.6 + ph / 6.283) % 1 + 1) % 1, tri = 1 - 4 * Math.abs(f - .5); return c + A * (Math.sin(tri * 1.5708)); }
+      return c + A * Math.sin(6.283 * u * n + ph);
+    }
+    var LINE = tone === 'dark' ? '80,190,240' : tone === 'mid' ? '45,160,215' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : tone === 'mid' ? '60,175,228' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
@@ -541,13 +563,13 @@
     function spawn(p, anywhere) {
       p.x = anywhere ? rnd(-40, ex) : rnd(-80, -10); p.fy0 = rnd(-30, h + 30); p.vy = rnd(-14, 14); p.vx = rnd(16, 30);
       p.lane = rnd(-1, 1); p.z = [.6, .8, 1][Math.floor(Math.random() * 3)]; p.ph = rnd(0, 6.3); p.born = anywhere ? -9 : T;
-      p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
+      p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; p.sp = rnd(.4, 1.8); if (SN) { p.k = Math.random() < .5 ? 0 : 1; p.lane = (Math.random() + Math.random() - 1); } if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
     }
     function size() {
       dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = RECTA ? w + 60 : FX * w; fy = FY * h; ex = w + 30;
       if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
-      var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
+      var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330) * (SN === 'f' ? .75 : SN === 'b' ? 1.1 : SN === 'z' ? .8 : SN ? 1.15 : 1)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
       back = []; var nb = Math.round(clamp(w * h / 5200, 60, 320));
       for (i = 0; i < nb; i++) back.push({ x: rnd(0, w), y: rnd(-60, h + 60), vx: rnd(-4, 4), vy: rnd(-3, 3), r: rnd(.5, 1.4), ph: rnd(0, 6.3) });
     }
@@ -561,7 +583,9 @@
       return fy + l * h * .46 * Math.pow(v, .7) + Math.sin(x * .012 + l * 3 - t * .9) * 30 * sm(0, .4, v) + Math.sin(x * .031 - t * 1.7 + l) * 7 * v;
     }
     function place(p) {
-      if (RECTA) { p.py = p.fy0; p.u = 0; }
+      if (RECTA && SN === 'f') { p.py = h / 2 + (p.fy0 / Math.max(h, 1) - .5) * h * .7; p.u = 0; }   // «f»: la original, un 30 % más fina, por el centro
+      else if (RECTA && SN) { p.py = (SN === 'b' ? zigY(p.x) : snakeY(p.x, p.k)) + p.lane * (SN === 'b' ? 92 : SN === 'z' ? 56 : SN === '2' ? 34 : 48) + Math.sin(T * .8 + p.ph) * 6; p.u = 0; }
+      else if (RECTA) { p.py = p.fy0; p.u = 0; }
       else if (p.x <= fx) {                                                        // antes: libre a la izquierda, en su carril al acercarse
         var u = clamp(p.x / fx, 0, 1), o = sm(.12, .85, u), sp = (h * .5 + 20) * Math.pow(1 - u, .85);
         p.py = p.fy0 * (1 - o) + (fy + p.lane * sp) * o; p.u = u;
@@ -587,7 +611,7 @@
       }
       if (V === 'a') {
         for (i = 0; i < back.length; i++) { b = back[i]; ctx.fillStyle = 'rgba(' + DOT + ',' + ((.1 + .12 * Math.sin(T * 1.1 + b.ph)) * K).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(b.x, b.y + off2, b.r, 0, Math.PI * 2); ctx.fill(); }
-      } else if (V === 'b') { waveGrid(off2, 1);
+      } else if (V === 'b') { if (!sec.classList.contains('ola-clip')) waveGrid(off2, 1);   /* (19 dic) en la portada la retícula la pone la ola fija */
       } else if (V === 'c') {
         ctx.lineWidth = .7;
         for (i = 0; i < back.length; i++) for (var j = i + 1; j < back.length; j++) {
@@ -611,9 +635,9 @@
       }
     }
     function draw(t, dt) {
-      var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
+      var r = sec.getBoundingClientRect(); OFF = 0; T = t;   // (18 dic) sin parallax: la red no se desplaza al bajar
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-      if (!RECTA) background(dt); else waveGrid(OFF * .35, 0);
+      if (!RECTA) background(dt); else if (!(sec.hasAttribute('data-ola') || sec.classList.contains('ola-clip') || sec.querySelector('.ola-clip'))) waveGrid(OFF * .35, 0);   // con data-ola, la retícula ya la pone la ola fija (sin dos retículas que no casan)
       var i, j, p, q, F = [fx, fy + OFF];
       for (i = 0; i < pts.length; i++) {
         p = pts[i]; p.fire = Math.max(0, p.fire - dt * 1.3);
@@ -623,7 +647,7 @@
           p.vy = clamp(p.vy + rnd(-30, 30) * dt * (1 - u0), -22, 22); p.fy0 += p.vy * dt * (1 - u0);
           if (p.fy0 < -40) p.fy0 = h + 40; else if (p.fy0 > h + 40) p.fy0 = -40;
           if (p.x > fx) { fire = 1; if (rings.length < 5) rings.push({ t: 0 }); } }
-        else { p.x += (V === 'd' ? 46 : 38) * dt * (.75 + .25 * p.z); if (p.x > ex) spawn(p, false); }
+        else { p.x += (V === 'd' ? 46 : 50) * dt * (p.sp || 1); if (p.x > ex) spawn(p, false); }   // por las ondas: cada punto a su ritmo
         place(p);
       }
       if (!RECTA) strands();
@@ -691,7 +715,7 @@
   // Foco opcional por sección: data-net-focus="x,y" (0–1). Por defecto, 0.82,0.5.
   function netBgA(sec, tone) {
     if (!sec) return;
-    var LINE = tone === 'dark' ? '80,190,240' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
+    var LINE = tone === 'dark' ? '80,190,240' : tone === 'mid' ? '45,160,215' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : tone === 'mid' ? '60,175,228' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
@@ -743,7 +767,7 @@
     }
     function glow(x, y, r, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + GLOW + ',' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + GLOW + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
     function draw(t, dt) {
-      var r = sec.getBoundingClientRect(); OFF = (r.top + r.height / 2 - W.innerHeight / 2) * .22; T = t;
+      var r = sec.getBoundingClientRect(); OFF = 0; T = t;   // (18 dic) sin parallax: la red no se desplaza al bajar
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
       var i, e, n, p;
       for (i = 0; i < edges.length; i++) { e = edges[i]; e.heat = Math.max(0, e.heat - dt * .9); edge(e, .13 + .1 * e.a.z * (e.a.L / 10)); }
@@ -799,6 +823,7 @@
   // (Alejandro, 15 dic) <img data-parallax> dentro de una cabecera: al bajar, la foto baja más despacio que la página,
   // sin pasar del margen que le sobra a la foto (así nunca se ve un hueco).
   function parallaxBg() {
+    return;                                                   // (Alejandro, 18 dic) sin efecto parallax: las fotos de fondo quedan quietas
     if (REDUCED) return;
     $$('img[data-parallax]').forEach(function (img) {
       var sec = img.parentNode, ticking = false;
@@ -872,7 +897,8 @@
   // ------------------------------------------------------------------------------------------------ boot
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
-  quienEres(); netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); netBg($('#charla'), 'dark'); if (D.body.classList.contains('p-index')) { netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  $$('.mnav nav a').forEach(function (a) { var h = a.getAttribute('href') || ''; if (h.charAt(0) === '/' && h.length > 1 && location.pathname.indexOf(h) === 0) a.setAttribute('aria-current', 'page'); });   /* (19 dic) menú móvil: página actual */
+  quienEres(); if (!$('#duo')) netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); if (D.body.classList.contains('p-index')) { if ($('#duo')) { netBg($('#como'), 'mid'); }   /* (19 dic) la red de líneas, solo en «De la primera señal…»; «¿Quién eres?» se queda con la ola de puntos */ else netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); $$('[data-net-bg]').forEach(function (s) { netBg(s, s.getAttribute('data-net-bg')); }); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
