@@ -3940,3 +3940,42 @@ html, body { overflow-x: clip; }
   .fx-tl li, .fx-sl li { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; }
   .fx-tl .fx-sn, .fx-sl .fx-sn { grid-column: 1 / -1; margin-bottom: 6px; } .fx-tl .fx-ic, .fx-sl .fx-ic { grid-row: span 2; margin: 0; }
 }
+/* ==================== (22 dic, 3) Formación A: iconos rojos de los problemas y «Así empezamos» animado ==================== */
+.fx-pi { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 16px; border-radius: 16px; color: #E5484D; background: rgba(229, 72, 77, .08); box-shadow: inset 0 0 0 1px rgba(229, 72, 77, .18); }
+.fx-pi svg { width: 32px; height: 32px; }
+.fx-pc:hover .fx-pi { background: rgba(229, 72, 77, .13); }
+@media (max-width: 760px) { .fx-pi { width: 44px; height: 44px; border-radius: 12px; margin: 2px 0 0; grid-row: span 2; } .fx-pi svg { width: 26px; height: 26px; } .fx-pc { grid-template-columns: 44px minmax(0, 1fr); } }
+/* línea de tiempo */
+.fx-tlw { position: relative; margin-top: 10px; }
+.fx-tlw .fx-tl { padding-right: 190px; }
+.fx-tlw .fx-tl::before { right: 172px; background: rgba(63, 208, 255, .16); }
+.fx-track { position: absolute; left: 8px; right: 172px; top: 42px; height: 2px; pointer-events: none; }
+.fx-track::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--cyan), #9BE7FF); box-shadow: 0 0 12px rgba(63, 208, 255, .7); }
+.fx-dot { position: absolute; left: 0; top: -7px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 0 4px rgba(63, 208, 255, .35), 0 0 22px 6px rgba(63, 208, 255, .7); }
+.fx-tlw.is-run .fx-track::before { animation: fxLine 3.6s cubic-bezier(.45, .05, .55, .95) .35s forwards; }
+.fx-tlw.is-run .fx-dot { animation: fxDot 3.6s cubic-bezier(.45, .05, .55, .95) .35s forwards; }
+@keyframes fxLine { to { width: 100%; } }
+@keyframes fxDot { 0% { left: 0; opacity: 1; } 96% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.fx-tl li { opacity: .38; transition: opacity .5s var(--ease); }
+.fx-tl li .fx-ic { transition: background .4s, filter .4s, transform .4s var(--ease); background: rgba(63, 208, 255, .45); }
+.fx-tl li::before { transition: background .4s, box-shadow .4s; }
+.fx-tl li.is-on { opacity: 1; }
+.fx-tl li.is-on::before { background: var(--cyan); box-shadow: inset 0 0 0 2px var(--cyan), 0 0 0 6px rgba(63, 208, 255, .2), 0 0 18px rgba(63, 208, 255, .8); }
+.fx-tl li.is-on .fx-ic { background: var(--cyan); filter: drop-shadow(0 0 10px rgba(63, 208, 255, .75)); transform: scale(1.12); }
+.fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation: fxJump .6s var(--ease) both; }
+.fx-tl li.is-on p { animation-delay: .08s; }
+@keyframes fxJump { 0% { transform: translateY(14px); opacity: 0; } 60% { transform: translateY(-5px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+/* gráfica de escalada al final de la línea */
+.fx-up { position: absolute; right: 0; top: -40px; width: 170px; height: 96px; overflow: visible; }
+.fx-up-l { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; filter: drop-shadow(0 0 6px rgba(63, 208, 255, .6)); }
+.fx-up-h { fill: none; stroke: var(--cyan); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.fx-up-a { fill: url(#none); fill: rgba(63, 208, 255, .12); opacity: 0; }
+.fx-tlw.is-up .fx-up-l { transition: stroke-dashoffset 1.3s cubic-bezier(.3, .7, .2, 1); stroke-dashoffset: 0; }
+.fx-tlw.is-up .fx-up-a { transition: opacity 1s .5s; opacity: 1; }
+.fx-tlw.is-up .fx-up-h { transition: opacity .3s 1.15s; opacity: 1; }
+@media (max-width: 1000px) {
+  .fx-tlw .fx-tl { padding-right: 0; } .fx-track { display: none; }
+  .fx-up { position: relative; right: auto; top: auto; display: block; width: 100%; max-width: 320px; height: 120px; margin: 26px auto 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-tl li, .fx-tl li .fx-ic { transition: none; } .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation: none; } .fx-dot { display: none; } }
+.fx-track { top: 8px; } .fx-up { top: -82px; }
