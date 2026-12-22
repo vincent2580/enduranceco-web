@@ -4020,3 +4020,25 @@ html, body { overflow-x: clip; }
 .fx-svc-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; }
 .fx-bi { flex: none; width: 20px; height: 20px; color: #0B1220; }
 @media (max-width: 760px) { .fx-svc-btn { width: 100%; justify-content: center; } }
+/* (22 dic) imagen de cada servicio, en el mismo eje que la foto de la cabecera */
+.fx-hd { position: relative; min-height: 300px; }
+.fx-hd-txt { position: relative; z-index: 1; max-width: 640px; }
+.fx-hd .srv-num { z-index: 0; }
+.fx-hd-img { position: absolute; z-index: 1; bottom: -20px; left: var(--ax, calc(100% - 239px)); height: 300px; width: auto; transform: translateX(-50%); filter: drop-shadow(0 26px 28px rgba(11, 18, 32, .28)); pointer-events: none; }
+.fx-hd--taller .fx-hd-img { height: 262px; }
+.dark .fx-hd-img { filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .55)); }
+.fx-fmt .fx-cols { position: relative; z-index: 2; }
+@media (max-width: 1000px) {
+  .fx-hd { min-height: 0; } .fx-hd-txt { max-width: none; }
+  .fx-hd-img { position: relative; left: auto; bottom: auto; transform: none; display: block; height: 240px; margin: 26px auto -6px; }
+  .fx-hd--taller .fx-hd-img { height: auto; width: min(100%, 420px); }
+}
+@media (max-width: 760px) { .fx-hd-img { height: 200px; } }
+/* (22 dic) «Así empezamos»: todo el recorrido un 50 % más lento */
+.fx-tlw.is-run .fx-track::before { animation-duration: 4.05s; }
+@media (min-width: 1001px) { .fx-tlw.is-run .fx-dot { animation-duration: 4.05s; } .fx-tlw.is-up .fx-up-arr { transition: opacity .45s 2.85s, transform .6s cubic-bezier(.3, 1.6, .5, 1) 2.85s; } }
+@media (max-width: 1000px) { .fx-tlw.is-run .fx-dot { animation-duration: 5.4s; } }
+.fx-tlw.is-up .fx-up-l { transition: stroke-dashoffset 3.3s cubic-bezier(.3, .7, .2, 1); }
+.fx-tlw.is-up .fx-up-a { transition: opacity 1.5s .75s; }
+.fx-tl li { transition-duration: .75s; } .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: .9s; }
+@media (min-width: 1001px) { .fx-hd-img { left: calc(100% - 199px); } }
