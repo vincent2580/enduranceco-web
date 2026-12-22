@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261219zl">
+<link rel="stylesheet" href="/assets/site.css?v=20261222l">
 <script>document.documentElement.classList.add('txv-b');</script>
 <script>
 /* (19 dic) Formación: números de marca de agua por servicio (01 talleres, 02 charla, 03 consultoría) */
@@ -44,18 +44,16 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
 <section class="phero hero-foto tal-foto tal-ola" id="inicio" data-ola="dark" aria-labelledby="t-h">
   <div class="wrap phero-in">
     <div>
-      <p class="crumb"><a href="/">Inicio</a> / Formación</p>
-      <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/taller.svg)"></span><div><h1 class="h1" id="t-h">Talleres prácticos</h1>
-      <p class="t-sub">A dos voces</p></div></div>
-      <p class="eyebrow eyebrow-below"><span class="num">00</span>· Formación · Talleres</p>
-      <p class="lead">Menos teoría y más práctica. Tu equipo sale sabiendo distinguir una objeción real de una excusa y cerrar sin presionar.</p>
-      <div class="hero-cta"><a class="btn btn-primary shine" href="mailto:info@enduranceco.es?subject=Piloto%3A%20Talleres">Pide un taller <span class="arr">→</span></a><a class="btn btn-line" href="#consultoria">Ver la consultoría</a></div>
+      <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/cierre.svg)"></span><div><h1 class="h1" id="t-h">Tres formas de ayudarte a vender más</h1>
+      <p class="t-sub">Charla, taller y consultoría</p></div></div>
+      <p class="lead">Partimos de cómo funciona tu empresa y de lo que está frenando tus ventas. Tú eliges por dónde empezar; nosotros lo preparamos a tu medida.</p>
+      <div class="hero-cta"><a class="btn btn-primary shine" href="mailto:info@enduranceco.es?subject=Quiero%20contaros%20mi%20caso">Cuéntanos tu caso <span class="arr">→</span></a><a class="btn btn-line" href="#como-empezamos">Cómo empezamos</a></div>
       <p class="quote-line">Espera siempre un no y prepárate para un sí. Eso es lo que entrenamos.</p>
-      <div class="stat-row">
-        <div class="stat"><b>2,5 h</b><span>una mañana o una tarde</span></div>
-        <div class="stat"><b>2</b><span>ponentes: uno vende, el otro hace de cliente</span></div>
-        <div class="stat"><b>4</b><span>dinámicas propias: todo el mundo participa</span></div>
-        <div class="stat"><b>8–20</b><span>comerciales, en tu oficina</span></div>
+      <div class="stat-row fx-hs">
+        <a class="stat" href="#f-charla"><small class="mono">Charla</small><b>2 h</b><span>Todo tu equipo comercial, un día en tu empresa</span></a>
+        <a class="stat" href="#f-taller"><small class="mono">Taller</small><b>1 día</b><span>Dirección, marketing y comerciales, con material para el equipo</span></a>
+        <a class="stat" href="#f-consultoria"><small class="mono">Consultoría</small><b>3–5 días</b><span>Toda la empresa: venta, imagen y procesos</span></a>
+        <a class="stat fx-hs-crm" href="#crm-extra"><small class="mono">CRM a medida</small><b>+</b><span>Si quieres, mide y automatiza lo que ordenamos juntos</span></a>
       </div>
     </div>
     <div class="tal-duo" role="img" aria-label="Los dos ponentes de Endurance &amp; Co, de traje, uno junto al otro">
@@ -64,15 +62,76 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
     </div>
   </div>
 </section>
+<!--EST:INI-->
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var N={charla:'la charla',taller:'el taller',consultoria:'la consultoría'};
+  document.querySelectorAll('.fx-pain').forEach(function(box){var out=box.querySelector('.fx-cnt'),all=box.querySelectorAll('.fx-qb').length;
+    box.addEventListener('click',function(ev){var b=ev.target.closest('.fx-qb');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);
+      var n=box.querySelectorAll('.fx-qb[aria-pressed="true"]').length;out.innerHTML=n?('<b>'+n+' de '+all+'</b> '+(n>=2?'· Esto es lo que trabajamos en '+N[box.dataset.k]+'. <a href="mailto:info@enduranceco.es?subject=Quiero%20contaros%20mi%20caso">Cuéntanos tu caso →</a>':'· Sigue marcando lo que te pase.')):'';box.classList.toggle('has-sel',n>0)})});
+  /* «Así empezamos»: un punto recorre la línea, enciende cada paso y al final sube la gráfica */
+  var w=document.querySelector('.fx-tlw');if(!w)return;
+  var still=/[?&]still=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lis=w.querySelectorAll('.fx-tl li');
+  function run(){w.classList.add('is-run');lis.forEach(function(li,i){setTimeout(function(){li.classList.add('is-on')},350+i*900)});setTimeout(function(){w.classList.add('is-up')},350+(lis.length-1)*900+250)}
+  if(still||!('IntersectionObserver' in window)){w.classList.add('is-run','is-up');lis.forEach(function(li){li.classList.add('is-on')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();run()}})},{threshold:.45});io.observe(w)});
+</script>
+<section class="sec fx-s fx-dolor" id="dolor" data-ola="light" aria-labelledby="fx-do-1">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="fx-do-1">¿Qué le está pasando a tu equipo?</h2></div><p class="lead">Casi todas las empresas que nos llaman tienen uno de estos problemas. Busca el tuyo.</p></div>
+    <ul class="fx-pcs"><li class="fx-pc"><span class="fx-pi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9h7l3 8-4 3a20 20 0 0 0 9 9l3-4 8 3v7a3 3 0 0 1-3 3C18 38 6 26 7 12a3 3 0 0 1 3-3z"/><path d="M36 6v14M30 9.5l12 7M42 9.5l-12 7"/></svg></span><h3>Clientes que se enfrían</h3><p>Entran contactos, pero nadie los sigue a tiempo.</p><p class="fx-sol"><span class="mono">Lo resolvemos con</span> <a class="fx-tag" href="#f-taller">Taller</a> <a class="fx-tag" href="#f-consultoria">Consultoría</a></p></li><li class="fx-pc"><span class="fx-pi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V8a2 2 0 0 1 2-2h14l18 18-16 16z"/><circle cx="14" cy="14" r="2.6"/><path d="M38 30v12M33 37l5 5 5-5"/></svg></span><h3>Objeciones y precio</h3><p>El cliente pone pegas y el equipo baja el precio.</p><p class="fx-sol"><span class="mono">Lo resolvemos con</span> <a class="fx-tag" href="#f-charla">Charla</a> <a class="fx-tag" href="#f-taller">Taller</a></p></li><li class="fx-pc"><span class="fx-pi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h22a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H15l-7 6v-6H6a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z"/><path d="M10 17h14M10 22h9"/><path d="M37 22a6 6 0 0 1 9 5c0 4-4 5-4 9a3 3 0 0 1-6 0"/><path d="M34 18l12 22"/></svg></span><h3>Hablan del producto, no del cliente</h3><p>Presentan bien, pero no entienden qué necesita el cliente.</p><p class="fx-sol"><span class="mono">Lo resolvemos con</span> <a class="fx-tag" href="#f-charla">Charla</a> <a class="fx-tag" href="#f-taller">Taller</a></p></li><li class="fx-pc"><span class="fx-pi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h20l8 8v30a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M30 4v8h8M14 18h16M14 24h12"/><path d="M15 32l8 8M23 32l-8 8"/></svg></span><h3>Muchas visitas, pocas firmas</h3><p>Se habla mucho y se cierra poco.</p><p class="fx-sol"><span class="mono">Lo resolvemos con</span> <a class="fx-tag" href="#f-taller">Taller</a></p></li><li class="fx-pc"><span class="fx-pi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="11" r="5"/><path d="M7 40v-8a10 10 0 0 1 20 0v8"/><path d="M32 24h13M40 19l5 5-5 5"/></svg></span><h3>Una cartera que nadie cuida</h3><p>Todos persiguen clientes nuevos y olvidan los que ya tienes.</p><p class="fx-sol"><span class="mono">Lo resolvemos con</span> <a class="fx-tag" href="#f-taller">Taller</a> <a class="fx-tag" href="#f-consultoria">Consultoría</a></p></li><li class="fx-pc"><span class="fx-pi" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6v36h38"/><path d="M11 14l9 9 7-5 13 14"/><path d="M40 24v8h-8"/></svg></span><h3>Facturas menos y no sabes por qué</h3><p>Los números bajan y nadie sabe decir dónde se pierde la venta.</p><p class="fx-sol"><span class="mono">Lo resolvemos con</span> <a class="fx-tag" href="#f-consultoria">Consultoría</a></p></li></ul>
+  </div>
+</section>
+<section class="sec fx-s fx-how fx-how--tl dark" id="como-empezamos" data-ola="dark" aria-labelledby="fx-st-1">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="fx-st-1">Así empezamos.</h2></div><p class="lead">Todo parte de tu empresa. Por eso lo primero es que nos la cuentes.</p></div>
+    <div class="fx-tlw"><ol class="fx-tl" data-anim><li><span class="fx-sn mono">01</span><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/ebook.svg)"></span><b>Envíanos tu caso</b><p>Un PDF o un escrito: cómo funciona tu empresa, qué está pasando, qué quieres solucionar, dónde estás y a dónde quieres llegar.</p></li><li><span class="fx-sn mono">02</span><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/prismaticos.svg)"></span><b>Lo estudiamos</b><p>Te decimos qué formato encaja y lo preparamos para tu sector y tu equipo.</p></li><li><span class="fx-sn mono">03</span><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/taller.svg)"></span><b>Vamos a tu empresa</b><p>En tu oficina, con tu gente y con tus casos. Sin teoría de manual.</p></li><li><span class="fx-sn mono">04</span><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/curso.svg)"></span><b>Te dejamos el material</b><p>Lo trabajado, por escrito, para que el equipo lo siga usando.</p></li></ol><span class="fx-track" aria-hidden="true"><span class="fx-dot"></span></span><svg class="fx-up" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path class="fx-up-a" d="M0 100 L40 80 L72 87 L112 54 L142 61 L196 6 L196 100 Z"/><path class="fx-up-l" pathLength="100" d="M0 100 L40 80 L72 87 L112 54 L142 61 L196 6"/></svg><span class="fx-up-dot" aria-hidden="true"></span></div>
+    <div class="fx-sub"><h3 class="h3">Lo que te entregamos.</h3><p>Atacamos el problema que tienes, no uno de manual.</p></div>
+    <ul class="fx-gl"><li><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/objeciones.svg)"></span><b>Speech personalizado</b><p>Para que tus comerciales respondan a las objeciones de tus clientes, no a las de un manual.</p></li><li><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/cierre.svg)"></span><b>Proceso de venta optimizado</b><p>Qué hacer en cada paso, del primer contacto al cierre, y qué dejar de hacer.</p></li><li><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/timon.svg)"></span><b>Hoja de ruta</b><p>Cómo llegar a más clientes con la misma gente y las mismas herramientas.</p></li><li><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/remos.svg)"></span><b>Un equipo con ganas</b><p>Herramientas que funcionan desde el primer día: se nota en el ánimo y en las ventas.</p></li></ul><div class="hero-cta fx-cta"><a class="btn btn-primary shine" href="mailto:info@enduranceco.es?subject=Quiero%20contaros%20mi%20caso">Cuéntanos tu caso <span class="arr">→</span></a></div>
+  </div>
+</section>
+<section class="sec fx-s fx-fmt fx-fmt--charla" id="f-charla" data-ola="light" aria-labelledby="fx-charla-1">
+  <div class="wrap">
+    <span class="srv-num" aria-hidden="true">01</span>
+    <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/charla.svg)"></span><div><h2 class="h2" id="fx-charla-1">Charla</h2><p class="t-sub">2 horas · un día</p></div></div>
+    <p class="lead fx-lead">Nuestra forma de entender la venta, contada a dos voces y preparada para tu sector.</p>
+    <div class="fx-cols"><div class="fx-pain" data-k="charla"><div class="fx-fams"><span class="fx-fam"><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/prismaticos.svg)"></span>Hablan del producto, no del cliente</span><span class="fx-fam"><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/objeciones.svg)"></span>Objeciones y precio</span></div><p class="fx-k mono">¿Te pasa esto? <span>Toca lo que te suene</span></p><ul class="fx-x"><li><button type="button" class="fx-qb" aria-pressed="false">¿Tus comerciales hablan más de tu producto que del problema del cliente?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Presentan siempre igual, sea quien sea el cliente?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Hacen pocas preguntas y escuchan poco?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Salen de la visita sin saber qué le preocupa al cliente?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Tus comerciales bajan el precio a la primera de cambio?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Oyes mucho «lo tengo que pensar» y después nada?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Tu equipo no sabe distinguir una objeción real de una excusa?</button></li></ul><p class="fx-cnt" aria-live="polite"></p></div><div class="fx-how2"><p class="fx-who"><b>Con quién:</b> Todo tu equipo comercial</p><p>No es lo mismo vender pisos que seguros o hipotecas: cada sector tiene su cliente y su proceso. Por eso no damos una charla de catálogo: la preparamos a partir de cómo funciona tu empresa.</p><p class="fx-k mono">De qué hablamos</p><ul class="fx-ok"><li>Presentación, servicio y cierre: el proceso completo de una venta.</li><li>Cómo vender a cada tipo de cliente y cómo acercarte a él.</li><li>Cómo gestionar objeciones y convertir un no en un sí.</li><li>Cómo llevar una cartera de clientes.</li><li>Cómo se vende en tu sector, con casos reales.</li></ul><p class="fx-k mono">Te llevas</p><ul class="fx-get"><li>Una charla de 2 horas hecha para tu empresa.</li><li>Ideas que el equipo puede usar al día siguiente.</li></ul></div></div>
+  </div>
+</section>
+<section class="sec fx-s fx-fmt fx-fmt--taller dark" id="f-taller" data-ola="dark" aria-labelledby="fx-taller-1">
+  <div class="wrap">
+    <span class="srv-num" aria-hidden="true">02</span>
+    <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/taller.svg)"></span><div><h2 class="h2" id="fx-taller-1">Taller</h2><p class="t-sub">Un día con tu equipo + el material</p></div></div>
+    <p class="lead fx-lead">Nos sentamos un día con tu equipo, vemos qué funciona y qué no, y le damos a tus comerciales herramientas hechas para ellos.</p>
+    <div class="fx-cols"><div class="fx-pain" data-k="taller"><div class="fx-fams"><span class="fx-fam"><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/cierre.svg)"></span>Muchas visitas, pocas firmas</span><span class="fx-fam"><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/objeciones.svg)"></span>Objeciones y precio</span><span class="fx-fam"><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/remos.svg)"></span>Una cartera que nadie cuida</span></div><p class="fx-k mono">¿Te pasa esto? <span>Toca lo que te suene</span></p><ul class="fx-x"><li><button type="button" class="fx-qb" aria-pressed="false">¿Tienes muchas reuniones y pocas firmas?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Tus comerciales no piden el cierre por miedo a un no?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Cierran unos pocos y no sabes por qué el resto no?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Se sale de cada visita sin un siguiente paso claro?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Pierdes ventas porque «la competencia es más barata»?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Negocian sin saber hasta dónde pueden llegar?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Tu equipo solo persigue clientes nuevos y olvida los que ya tienes?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Si un comercial se va, se lleva la cartera en la cabeza?</button></li></ul><p class="fx-cnt" aria-live="polite"></p></div><div class="fx-how2"><p class="fx-who"><b>Con quién:</b> Dirección comercial, marketing y comerciales</p><p>Escuchamos a dirección, a marketing y a los comerciales. Vemos qué se puede mejorar, qué se puede optimizar del proceso de venta y qué hay que arreglar. A partir de ahí preparamos el material para tu equipo.</p><p class="fx-k mono">Qué hacemos</p><ul class="fx-ok"><li>Escuchamos a dirección comercial, marketing y comerciales.</li><li>Detectamos qué funciona, qué no y qué se puede optimizar.</li><li>Preparamos el speech de tu equipo con tus objeciones reales y cómo responderlas.</li><li>Practicamos: tipos de cliente, clientes difíciles y cierre.</li></ul><p class="fx-k mono">Te llevas</p><ul class="fx-get"><li>Un speech personalizado con las objeciones y las respuestas.</li><li>Cómo tratar a cada tipo de cliente que tenéis ahora.</li><li>Un proceso de venta más claro y un equipo con ganas.</li></ul></div></div>
+  </div>
+</section>
+<section class="sec fx-s fx-fmt fx-fmt--consultoria" id="f-consultoria" data-ola="light" aria-labelledby="fx-consultoria-1">
+  <div class="wrap">
+    <span class="srv-num" aria-hidden="true">03</span>
+    <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/consultoria.svg)"></span><div><h2 class="h2" id="fx-consultoria-1">Consultoría</h2><p class="t-sub">De 3 a 5 días</p></div></div>
+    <p class="lead fx-lead">Revisamos todo el camino de la venta para que, con la misma gente y las mismas herramientas, llegues a más clientes.</p>
+    <div class="fx-cols"><div class="fx-pain" data-k="consultoria"><div class="fx-fams"><span class="fx-fam"><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/timon.svg)"></span>Facturas menos y no sabes por qué</span><span class="fx-fam"><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/mala-racha.svg)"></span>Clientes que se enfrían</span></div><p class="fx-k mono">¿Te pasa esto? <span>Toca lo que te suene</span></p><ul class="fx-x"><li><button type="button" class="fx-qb" aria-pressed="false">¿Has pasado de facturar A a facturar B y no sabes muy bien por qué?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Trabajáis más horas y no se nota en la facturación?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿No sabes qué canal o qué comercial te trae los mejores clientes?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Te enteras de cómo va el mes cuando ya ha terminado?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Quieres crecer sin contratar a más gente?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Te entran contactos que nadie llama a tiempo?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿Tienes presupuestos enviados que nadie ha vuelto a seguir?</button></li><li><button type="button" class="fx-qb" aria-pressed="false">¿No sabes cuántos clientes se te quedan por el camino cada mes?</button></li></ul><p class="fx-cnt" aria-live="polite"></p></div><div class="fx-how2"><p class="fx-who"><b>Con quién:</b> Dirección, equipo y toda la empresa</p><p>Nos reunimos con dirección, con el equipo y con quien haga falta. Miramos el proceso de venta, la imagen y los procesos internos: qué se puede optimizar, qué se puede automatizar y cómo escalar lo que ya funciona.</p><p class="fx-k mono">Qué miramos</p><ul class="fx-ok"><li>El proceso de venta completo, del primer contacto al cobro.</li><li>La imagen: cómo te ve el cliente antes de hablar contigo.</li><li>Los procesos del día a día: qué se puede ordenar y automatizar.</li><li>Cómo medirlo todo y tenerlo en un solo sitio.</li></ul><p class="fx-k mono">Te llevas</p><ul class="fx-get"><li>Una hoja de ruta para llegar a más con lo mismo que tienes.</li><li>Más conversión y menos estrés: todo medible y en un solo sitio.</li></ul></div></div>
+  </div>
+</section>
+<section class="sec fx-s fx-esc dark" id="formatos" data-ola="dark" aria-labelledby="fx-es-1">
+  <div class="wrap">
+    <div class="sec-head"><div><h2 class="h2" id="fx-es-1">De la charla a la consultoría.</h2></div><p class="lead">Tres escalones. Empieza por el que necesitas: no hace falta subir todos.</p></div>
+    <ol class="fx-stair"><li class="fx-st fx-st--1"><span class="fx-fc-n" aria-hidden="true">01</span><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/charla.svg)"></span><h3>Charla</h3><p class="fx-dur mono">2 horas · un día</p><p class="fx-stl">Nuestra forma de entender la venta, contada a dos voces y preparada para tu sector.</p><p class="fx-who"><b>Con quién:</b> Todo tu equipo comercial</p><p class="fx-k mono">De qué hablamos</p><ul class="fx-ok"><li>Presentación, servicio y cierre: el proceso completo de una venta.</li><li>Cómo vender a cada tipo de cliente y cómo acercarte a él.</li><li>Cómo gestionar objeciones y convertir un no en un sí.</li><li>Cómo llevar una cartera de clientes.</li><li>Cómo se vende en tu sector, con casos reales.</li></ul><p class="fx-k mono">Te llevas</p><ul class="fx-get"><li>Una charla de 2 horas hecha para tu empresa.</li><li>Ideas que el equipo puede usar al día siguiente.</li></ul><a class="fx-more" href="#f-charla">Ver charla en detalle <span class="arr">→</span></a></li><li class="fx-st fx-st--2"><span class="fx-fc-n" aria-hidden="true">02</span><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/taller.svg)"></span><h3>Taller</h3><p class="fx-dur mono">Un día con tu equipo + el material</p><p class="fx-stl">Nos sentamos un día con tu equipo, vemos qué funciona y qué no, y le damos a tus comerciales herramientas hechas para ellos.</p><p class="fx-who"><b>Con quién:</b> Dirección comercial, marketing y comerciales</p><p class="fx-k mono">Qué hacemos</p><ul class="fx-ok"><li>Escuchamos a dirección comercial, marketing y comerciales.</li><li>Detectamos qué funciona, qué no y qué se puede optimizar.</li><li>Preparamos el speech de tu equipo con tus objeciones reales y cómo responderlas.</li><li>Practicamos: tipos de cliente, clientes difíciles y cierre.</li></ul><p class="fx-k mono">Te llevas</p><ul class="fx-get"><li>Un speech personalizado con las objeciones y las respuestas.</li><li>Cómo tratar a cada tipo de cliente que tenéis ahora.</li><li>Un proceso de venta más claro y un equipo con ganas.</li></ul><a class="fx-more" href="#f-taller">Ver taller en detalle <span class="arr">→</span></a></li><li class="fx-st fx-st--3"><span class="fx-fc-n" aria-hidden="true">03</span><span class="fx-ic ico" aria-hidden="true" style="--i:url(/shared/icons/consultoria.svg)"></span><h3>Consultoría</h3><p class="fx-dur mono">De 3 a 5 días</p><p class="fx-stl">Revisamos todo el camino de la venta para que, con la misma gente y las mismas herramientas, llegues a más clientes.</p><p class="fx-who"><b>Con quién:</b> Dirección, equipo y toda la empresa</p><p class="fx-k mono">Qué miramos</p><ul class="fx-ok"><li>El proceso de venta completo, del primer contacto al cobro.</li><li>La imagen: cómo te ve el cliente antes de hablar contigo.</li><li>Los procesos del día a día: qué se puede ordenar y automatizar.</li><li>Cómo medirlo todo y tenerlo en un solo sitio.</li></ul><p class="fx-k mono">Te llevas</p><ul class="fx-get"><li>Una hoja de ruta para llegar a más con lo mismo que tienes.</li><li>Más conversión y menos estrés: todo medible y en un solo sitio.</li></ul><div class="fx-plus"><b>+ CRM a medida</b><p>Si quieres, el CRM mide y automatiza lo que ordenamos juntos: seguimiento, avisos y todo el equipo en un solo sitio.</p></div><a class="fx-more" href="#f-consultoria">Ver consultoría en detalle <span class="arr">→</span></a></li></ol>
+    <div class="fx-crm" id="crm-extra"><span class="fx-crm-ic" aria-hidden="true"></span><div class="fx-crm-txt"><h3>Y si quieres ir más allá: el CRM a medida</h3><p>La consultoría no obliga a nada. Pero si das el paso, el CRM hace solo lo que hemos ordenado juntos y te enseña cada día qué está fallando y cómo mejorarlo.</p><ul class="fx-crm-l"><li>Mide cada venta, de la primera llamada al cobro.</li><li>Automatiza el seguimiento: ningún cliente se queda sin llamar.</li><li>Te avisa de lo que falla antes de que se note en la facturación.</li><li>Todo tu equipo y tus clientes, en un solo sitio.</li></ul></div><a class="btn fx-btn-ai" href="/crm-a-medida/">Ver el CRM <span class="arr">→</span></a></div>
+  </div>
+</section>
+<!--EST:FIN-->
 
 
 
 <!-- ============================================================ v3 · Cuatro dinámicas propias: nombre propio + resultado (sin minuto a minuto ni técnica) -->
-<section class="sec dark dyn-sec" id="dinamicas" data-ola="dark" aria-labelledby="dy-h">
+<section class="sec dark dyn-sec" id="dinamicas" data-ola="dark" aria-labelledby="dy-h" hidden>
   <div class="wrap">
 
     <div class="sec-head">
-      <div><h2 class="h2" id="dy-h">Todo el mundo participa.</h2><p class="eyebrow eyebrow-below"><span class="num">04 / 06</span>· Cuatro dinámicas propias</p></div>
+      <div><h2 class="h2" id="dy-h">Todo el mundo participa.</h2></div>
       <p class="lead">Dinámicas nuestras, con casos de tu sector. Lo que importa es lo que el equipo se lleva a la mesa al día siguiente.</p>
     </div>
     <span id="tipos" class="tx-anchor" aria-hidden="true"></span>
@@ -101,7 +160,7 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
 
 
 <!-- ============================================================ 29 · Charla «1 to 100» (a todo el ancho, fondo de conexiones) -->
-<section class="sec charla-sec charla-light" id="charla" data-ola="light" aria-labelledby="charla-h">
+<section class="sec charla-sec charla-light" id="charla" data-ola="light" aria-labelledby="charla-h" hidden>
   <div class="wrap charla-in">
     <div class="cr-body">
       <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/charla.svg)"></span><div><h2 class="h2" id="charla-h">1 to 100</h2>
@@ -114,11 +173,10 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
 </section>
 
 <!-- ============================================================ 43 · A dos voces + formatos -->
-<section class="sec dv-a" id="dos-voces" data-ola="light" aria-labelledby="dv-h">
+<section class="sec dv-a" id="dos-voces" data-ola="light" aria-labelledby="dv-h" hidden>
   <div class="wrap formats">
     <div>
       <h2 class="h2" id="dv-h">Nosotros vendemos. Tú eres el cliente.</h2>
-      <p class="eyebrow eyebrow-below"><span class="num">03 / 06</span>· A dos voces</p>
       <p class="lead" style="margin-top:12px">En la charla, nosotros vendemos y tú eres el cliente, delante de todos. La primera venta la ves en directo, en el primer minuto.</p>
       <div class="voices">
         <div class="voice"><span class="mono-av">VG</span><b>Vincent Guacaran</b><span>Inversión, hipotecas y renting de coches</span></div>
@@ -139,10 +197,10 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
 </section>
 
 <!-- ============================================================ v3 · Qué se lleva el equipo (resultados, sin nombres de técnicas) -->
-<section class="sec mist" id="se-lleva" data-ola="light" aria-labelledby="sl-h">
+<section class="sec mist" id="se-lleva" data-ola="light" aria-labelledby="sl-h" hidden>
   <div class="wrap">
     <div class="sec-head">
-      <div><h2 class="h2" id="sl-h">Seis cosas que te llevas de la charla.</h2><p class="eyebrow eyebrow-below"><span class="num">05 / 06</span>· Qué te llevas</p></div>
+      <div><h2 class="h2" id="sl-h">Seis cosas que te llevas de la charla.</h2></div>
       <p class="lead">De presentarte a cerrar: lo que te llevas de «1 to 100» y puedes usar al día siguiente.</p>
     </div>
     <ol class="tk-grid"><li class="tk"><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7"/></svg></span><span class="tk-n">01</span><h3>Presentarte bien</h3><p>Cómo abrir la conversación para que el cliente quiera seguir escuchando.</p></li><li class="tk"><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="tk-n">02</span><h3>Gestionar al cliente</h3><p>Qué hacer entre el primer contacto y el cierre para no perderlo por el camino.</p></li><li class="tk"><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11l3 3 7-7"/><path d="M20 12a8 8 0 1 1-4.7-7.3"/></svg></span><span class="tk-n">03</span><h3>Cerrar sin presionar</h3><p>El cliente dice que sí porque le encaja, no porque le empujen.</p></li><li class="tk"><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tk-n">04</span><h3>Algo nuevo cada vez</h3><p>Siempre que contactes al cliente, ofrécele algo nuevo.</p></li><li class="tk"><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg></span><span class="tk-n">05</span><h3>Cada producto es diferente</h3><p>Adaptar lo que dices a lo que vendes y a quién se lo vendes.</p></li><li class="tk"><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11.5l-2.2 4 2.2 4H5"/></svg></span><span class="tk-n">06</span><h3>Cabeza fría</h3><p>Estoicismo aplicado a ser comercial: el «no» no te frena.</p></li></ol>
@@ -150,7 +208,7 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
 </section>
 
 <!-- ============================================================ Consultoría (servicio hermano, de /final/ 02) -->
-<section class="sec dark cs-dark" id="consultoria" data-ola="dark" aria-labelledby="co-h">
+<section class="sec dark cs-dark" id="consultoria" data-ola="dark" aria-labelledby="co-h" hidden>
   <div class="wrap">
     <div class="sec-head">
       <div class="ttl-row"><span class="ttl-ic ico" aria-hidden="true" style="--i:url(/shared/icons/consultoria.svg)"></span><div><h2 class="h2" id="co-h">Consultorías</h2><p class="h2-sub">De 3 a 5 días con tu equipo</p></div></div>
@@ -184,7 +242,7 @@ document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['ch
 <section class="sec-tight cta-band cta-light" id="oficina" data-ola="light" aria-labelledby="of-h">
   <svg class="proa-bg" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg>
   <div class="wrap cta-in">
-    <div><h2 class="h2" id="of-h">¿Lo hacemos en tu oficina?</h2><p class="eyebrow eyebrow-below"><span class="num">06 / 06</span>· En tu oficina</p><p class="lead">Vamos a tu oficina en Madrid, con horario flexible. Los precios van en el dossier, no en la web.</p></div>
+    <div><h2 class="h2" id="of-h">¿Lo hacemos en tu oficina?</h2><p class="lead">Vamos a tu oficina en Madrid, con horario flexible. Los precios van en el dossier, no en la web.</p></div>
     <div class="cta-acts"><a class="btn btn-primary" href="mailto:info@enduranceco.es?subject=Piloto%3A%20Talleres">Pide un taller <span class="arr">→</span></a><a class="cta-mail" href="mailto:info@enduranceco.es">o a <b>info@enduranceco.es</b></a></div>
   </div>
 </section>
