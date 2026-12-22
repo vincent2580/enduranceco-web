@@ -3979,3 +3979,23 @@ html, body { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) { .fx-tl li, .fx-tl li .fx-ic { transition: none; } .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation: none; } .fx-dot { display: none; } }
 .fx-track { top: 8px; } .fx-up { top: -82px; }
+/* (22 dic) la gráfica sale del punto 04 */
+@media (min-width: 1001px) {
+  .fx-tlw { --c4: calc(3 * ((100% - 256px) / 4 + 22px)); }
+  .fx-tlw .fx-tl::before { right: calc(100% - var(--c4) - 9px); }
+  .fx-track { right: calc(100% - var(--c4) - 9px); }
+  .fx-tlw.is-run .fx-track::before { animation-duration: 2.7s; }
+  .fx-tlw.is-run .fx-dot { animation: fxDot4 2.7s cubic-bezier(.45, .05, .55, .95) .35s forwards; }
+  @keyframes fxDot4 { 0% { left: 0; opacity: 1; } 100% { left: 100%; opacity: 1; } }
+  .fx-tlw.is-up .fx-dot { opacity: 0; transition: opacity .3s; }
+  .fx-up { left: calc(var(--c4) + 9px); right: 0; width: auto; top: -102px; height: 110px; }
+  .fx-up-dot { position: absolute; right: 2%; top: -97px; width: 14px; height: 14px; margin: -7px -7px 0 0; border-radius: 50%; background: #fff; opacity: 0; box-shadow: 0 0 0 4px rgba(63, 208, 255, .35), 0 0 22px 6px rgba(63, 208, 255, .7); }
+  .fx-tlw.is-up .fx-up-dot { transition: opacity .35s 1.1s; opacity: 1; }
+}
+.fx-up-l { vector-effect: non-scaling-stroke; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.fx-tlw.is-up .fx-up-l { stroke-dashoffset: 0; }
+.fx-tlw .fx-tl li:last-child { position: relative; z-index: 1; }
+@media (max-width: 1000px) { .fx-up-dot { display: none; } .fx-up { height: 120px; } }
+@media (min-width: 1001px) { .fx-up { width: calc(100% - var(--c4) - 9px); } .fx-up-dot { top: -95px; } }
+.fx-up-l { stroke-dasharray: 2000; stroke-dashoffset: 2000; transition: none; }
+.fx-tlw.is-up .fx-up-l { transition: stroke-dashoffset 2.2s cubic-bezier(.3, .7, .2, 1); stroke-dashoffset: 0; }
