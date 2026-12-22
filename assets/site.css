@@ -4016,3 +4016,92 @@ html, body { overflow-x: clip; }
   .fx-up-arr::before { transform: rotate(38deg); } .fx-up-arr::after { transform: rotate(-38deg); }
   .fx-tlw.is-up .fx-up-arr { transform: rotate(var(--ang, -20deg)) scale(1); }
 }
+/* (22 dic) botón de cada servicio, con su icono relleno en negro */
+.fx-svc-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; }
+.fx-bi { flex: none; width: 20px; height: 20px; color: #0B1220; }
+@media (max-width: 760px) { .fx-svc-btn { width: 100%; justify-content: center; } }
+/* (22 dic) imagen de cada servicio, en el mismo eje que la foto de la cabecera */
+.fx-hd { position: relative; min-height: 300px; }
+.fx-hd-txt { position: relative; z-index: 1; max-width: 640px; }
+.fx-hd .srv-num { z-index: 0; }
+.fx-hd-img { position: absolute; z-index: 1; bottom: -20px; left: var(--ax, calc(100% - 239px)); height: 300px; width: auto; transform: translateX(-50%); filter: drop-shadow(0 26px 28px rgba(11, 18, 32, .28)); pointer-events: none; }
+.fx-hd--taller .fx-hd-img { height: 262px; }
+.dark .fx-hd-img { filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .55)); }
+.fx-fmt .fx-cols { position: relative; z-index: 2; }
+@media (max-width: 1000px) {
+  .fx-hd { min-height: 0; } .fx-hd-txt { max-width: none; }
+  .fx-hd-img { position: relative; left: auto; bottom: auto; transform: none; display: block; height: 240px; margin: 26px auto -6px; }
+  .fx-hd--taller .fx-hd-img { height: auto; width: min(100%, 420px); }
+}
+@media (max-width: 760px) { .fx-hd-img { height: 200px; } }
+/* (22 dic) «Así empezamos»: todo el recorrido un 50 % más lento */
+.fx-tlw.is-run .fx-track::before { animation-duration: 4.05s; }
+@media (min-width: 1001px) { .fx-tlw.is-run .fx-dot { animation-duration: 4.05s; } .fx-tlw.is-up .fx-up-arr { transition: opacity .45s 2.85s, transform .6s cubic-bezier(.3, 1.6, .5, 1) 2.85s; } }
+@media (max-width: 1000px) { .fx-tlw.is-run .fx-dot { animation-duration: 5.4s; } }
+.fx-tlw.is-up .fx-up-l { transition: stroke-dashoffset 3.3s cubic-bezier(.3, .7, .2, 1); }
+.fx-tlw.is-up .fx-up-a { transition: opacity 1.5s .75s; }
+.fx-tl li { transition-duration: .75s; } .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: .9s; }
+@media (min-width: 1001px) { .fx-hd-img { left: calc(100% - 199px); } }
+/* (22 dic) escalera: botón sencillo al pie de cada ficha */
+.fx-st .fx-more { align-self: flex-start; margin-top: auto; padding: 11px 18px; font-size: 14.5px; color: #fff; border: 1.5px solid rgba(63, 208, 255, .55); background: rgba(63, 208, 255, .08); transition: background .25s, color .25s, border-color .25s; }
+.fx-st > .fx-more { margin-top: auto; } .fx-st .fx-get + .fx-more, .fx-st .fx-plus + .fx-more { margin-top: 22px; }
+.fx-st { padding-bottom: 26px; }
+.fx-st:hover .fx-more, .fx-st .fx-more:hover { background: var(--cyan); border-color: var(--cyan); color: var(--mid); text-decoration: none; }
+.fx-esc:not(.dark) .fx-st .fx-more { color: var(--data); border-color: rgba(0, 114, 163, .4); background: rgba(0, 114, 163, .06); }
+.fx-esc:not(.dark) .fx-st:hover .fx-more { background: var(--data); color: #fff; border-color: var(--data); }
+.fx-st { transition: border-color .3s, box-shadow .3s, transform .35s var(--ease); }
+.fx-st:hover { border-color: rgba(63, 208, 255, .5); box-shadow: 0 30px 60px -34px rgba(63, 208, 255, .45); transform: translateY(-4px); }
+/* CRM: toda la franja reacciona al cursor; icono grande a líneas; botón visible en reposo */
+.fx-crm { position: relative; gap: 18px 34px; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s, background .35s; }
+.fx-crm-ic { width: 104px; height: 104px; border-radius: 0; background: none; box-shadow: none; align-self: center; }
+.fx-crm-ic::after { inset: 0; background: #C9BCFF;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='28' height='20' rx='2.5'/%3E%3Cpath d='M2 35h32'/%3E%3Crect x='31' y='19' width='13' height='22' rx='2.5'/%3E%3Cpath d='M36 37h3'/%3E%3Cpath d='M11 23l5-5 4 3.5 7-6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='28' height='20' rx='2.5'/%3E%3Cpath d='M2 35h32'/%3E%3Crect x='31' y='19' width='13' height='22' rx='2.5'/%3E%3Cpath d='M36 37h3'/%3E%3Cpath d='M11 23l5-5 4 3.5 7-6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: background .35s, transform .45s var(--ease); }
+.fx-btn-ai { background: rgba(107, 79, 216, .32); border-color: rgba(155, 128, 255, .75); }
+.fx-btn-ai::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.fx-crm .fx-btn-ai { position: static; }
+.fx-crm .fx-btn-ai::after { border-radius: 18px; }
+.fx-crm:hover, .fx-crm:focus-within { transform: translateY(-4px); border-color: rgba(185, 164, 255, .75); box-shadow: 0 50px 90px -46px rgba(107, 79, 216, .95), inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 1px rgba(155, 128, 255, .35); }
+.fx-crm:hover .fx-btn-ai, .fx-crm:focus-within .fx-btn-ai { background: #6B4FD8; border-color: #6B4FD8; box-shadow: 0 12px 30px -12px rgba(107, 79, 216, .9); }
+.fx-crm:hover .fx-btn-ai .arr { transform: translateX(3px); }
+.fx-crm:hover .fx-crm-ic::after { background: #E4DCFF; transform: translateY(-3px) scale(1.04); }
+@media (max-width: 1000px) { .fx-crm-ic { width: 76px; height: 76px; } }
+@media (prefers-reduced-motion: reduce) { .fx-crm, .fx-st { transition: none; } .fx-crm:hover, .fx-st:hover { transform: none; } }
+/* (22 dic) la imagen de cada servicio, grande y detrás del texto de la derecha; el número sigue a la derecha */
+@media (min-width: 1001px) {
+  .fx-fmt .wrap { position: relative; }
+  .fx-hd { position: static; min-height: 0; }
+  .fx-hd-img { left: auto; right: 0; top: 70px; bottom: 10px; width: 54%; height: auto !important; transform: none; object-fit: contain; object-position: 50% 100%;
+    z-index: 0; opacity: .3; filter: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 100%); }
+  .dark .fx-hd-img { opacity: .26; filter: none; }
+  .fx-fmt .srv-num { z-index: 1; }
+  .fx-fmt .fx-cols, .fx-hd-txt { position: relative; z-index: 2; }
+  .fx-pain { position: relative; z-index: 2; }
+}
+/* (22 dic) imagen nítida detrás; el texto de la derecha en un recuadro de cristal */
+@media (min-width: 1001px) {
+  .fx-hd-img, .dark .fx-hd-img { opacity: 1; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 26px 28px rgba(11, 18, 32, .22)); }
+  .dark .fx-hd-img { filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .5)); }
+  .fx-hd--charla .fx-hd-img { object-position: 92% 100%; }
+  .fx-how2 { position: relative; z-index: 2; padding: 26px 28px; border-radius: 18px; background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .8);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 30px 60px -44px rgba(11, 18, 32, .45); }
+  .dark .fx-how2 { background: rgba(11, 18, 32, .55); border-color: rgba(255, 255, 255, .12); box-shadow: none; }
+  .fx-how2 .fx-who { margin-top: 0; }
+}
+@media (min-width: 1001px) { .fx-hd--charla .fx-hd-img { object-position: 100% 100%; } }
+@media (min-width: 1001px) {
+  .fx-how2 { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, .58); }
+  .dark .fx-how2 { background: rgba(11, 18, 32, .5); }
+  .fx-hd--charla .fx-hd-img { width: 36%; right: -10px; }
+}
+/* (22 dic) imagen entera hasta los pies, columna izquierda sin recuadro, más aire al final de cada servicio */
+@media (min-width: 1001px) {
+  .fx-hd-img { height: calc(100% - 80px) !important; }
+}
+.fx-fmt .fx-pain, .dark .fx-fmt .fx-pain { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.fx-fmt { padding-bottom: clamp(80px, 9vw, 130px); }
+/* (22 dic) cabecera de Formación: aire entre «Charla, taller y consultoría» y el texto */
+.tal-foto .ttl-row + .lead { margin-top: 16px; }
+@media (max-width: 760px) { .tal-foto .ttl-row + .lead { margin-top: 12px; } }
