@@ -4080,3 +4080,19 @@ html, body { overflow-x: clip; }
   .fx-fmt .fx-cols, .fx-hd-txt { position: relative; z-index: 2; }
   .fx-pain { position: relative; z-index: 2; }
 }
+/* (22 dic) imagen nítida detrás; el texto de la derecha en un recuadro de cristal */
+@media (min-width: 1001px) {
+  .fx-hd-img, .dark .fx-hd-img { opacity: 1; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 26px 28px rgba(11, 18, 32, .22)); }
+  .dark .fx-hd-img { filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .5)); }
+  .fx-hd--charla .fx-hd-img { object-position: 92% 100%; }
+  .fx-how2 { position: relative; z-index: 2; padding: 26px 28px; border-radius: 18px; background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .8);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 30px 60px -44px rgba(11, 18, 32, .45); }
+  .dark .fx-how2 { background: rgba(11, 18, 32, .55); border-color: rgba(255, 255, 255, .12); box-shadow: none; }
+  .fx-how2 .fx-who { margin-top: 0; }
+}
+@media (min-width: 1001px) { .fx-hd--charla .fx-hd-img { object-position: 100% 100%; } }
+@media (min-width: 1001px) {
+  .fx-how2 { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255, 255, 255, .58); }
+  .dark .fx-how2 { background: rgba(11, 18, 32, .5); }
+  .fx-hd--charla .fx-hd-img { width: 36%; right: -10px; }
+}
