@@ -4191,3 +4191,4 @@ html, body { overflow-x: clip; }
   .fx-fmt--consultoria .fx-imgw img { width: 100%; margin-left: 0; }
 }
 @media (min-width: 1001px) { .fx-imgw--charla img { width: 60%; } }
+@media (max-width: 1000px) { .fx-up { top: auto !important; left: auto !important; width: 100% !important; max-width: 320px; height: 110px !important; margin: 28px auto 0; } }
