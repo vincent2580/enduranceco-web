@@ -1,0 +1,83 @@
+---
+import { D, productos, productoIcono, modulo, u } from '../lib/data.js';
+import Icon from './Icon.astro';
+import Cta from './Cta.astro';
+const { current } = Astro.props;
+const links = [
+  { id: 'para-quien', label: 'Para quién' },
+  { id: 'demo', label: 'Demo' },
+  { id: 'nosotros', label: 'Nosotros' },
+  { id: 'contacto', label: 'Contacto' },
+];
+const destacados = ['cartera', 'renovaciones', 'cobros', 'comisiones', 'siniestros', 'documentos', 'multi-aseguradora', 'reportes'];
+const cur = (id) => (current === id ? 'page' : undefined);
+---
+<header class="hdr" data-hdr>
+  <a class="plate" href={u()} aria-label="GlobalSys, inicio">
+    <img src="/propuestas/globalsys/logo/l1-oscuro.svg" width="328" height="76" alt="GlobalSys" />
+  </a>
+  <nav class="nav" aria-label="Principal">
+    <div class="has-mega" data-mega>
+      <button type="button" class="nav-l" aria-expanded="false" aria-controls="mega" data-mega-btn data-current={current === 'productos' ? 'true' : undefined}>
+        Productos <Icon name="chevron-down" size={18} />
+      </button>
+      <div class="mega" id="mega" data-mega-panel hidden>
+        <div class="wrap mega-in">
+          <div class="mega-prod">
+            <p class="mega-h">Productos</p>
+            <ul>
+              {productos.map((p) => (
+                <li>
+                  <a href={u(`productos/${p.id}/`)}>
+                    <Icon name={productoIcono[p.id]} size={26} />
+                    <span><strong>{p.nombre}</strong><span>{p.etiqueta}</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="lnk" href={u('productos/')}>Comparar los productos <Icon name="arrow-right" size={18} /></a>
+          </div>
+          <div class="mega-mod">
+            <p class="mega-h">Qué resuelve Runner</p>
+            <ul>
+              {destacados.map((id) => (
+                <li>
+                  <a href={u(`productos/runner/#${id}`)}>
+                    <Icon name={modulo[id].icono} size={22} />
+                    <span><strong>{modulo[id].nombre}</strong><span>{modulo[id].corto}</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    {links.map((l) => <a class="nav-l" href={u(`${l.id}/`)} aria-current={cur(l.id)}>{l.label}</a>)}
+    <Cta class="btn-sm" />
+  </nav>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="movil" aria-label="Abrir el menú" data-burger>
+    <span class="i-open"><Icon name="menu" size={26} /></span><span class="i-close"><Icon name="x" size={26} /></span>
+  </button>
+</header>
+<div class="movil" id="movil" data-movil hidden>
+  <nav aria-label="Menú">
+    <p class="mega-h">Productos</p>
+    <ul class="movil-prod">
+      {productos.map((p) => (
+        <li>
+          <a href={u(`productos/${p.id}/`)}>
+            <Icon name={productoIcono[p.id]} size={24} />
+            <span><strong>{p.nombre}</strong><span>{p.etiqueta}</span></span>
+          </a>
+        </li>
+      ))}
+      <li><a class="lnk" href={u('productos/')}>Comparar los productos <Icon name="arrow-right" size={18} /></a></li>
+    </ul>
+    <ul class="movil-l">
+      {links.map((l) => <li><a href={u(`${l.id}/`)} aria-current={cur(l.id)}>{l.label}</a></li>)}
+    </ul>
+    <Cta class="btn-lg" />
+    <p class="nota">{D.sitio.pie}</p>
+  </nav>
+</div>

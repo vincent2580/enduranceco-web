@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { D } from '../lib/data.js';
+const { titulo, descripcion = D.sitio.descripcion, current, marcarTel = true } = Astro.props;
+const sufijo = 'GlobalSys (software para corredurías y agencias de seguros) · Propuesta 01 — Corporativo claro';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo ? `${titulo} | ${sufijo}` : sufijo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="/propuestas/globalsys/logo/l1-favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/propuestas/globalsys/shared/fonts/rajdhani-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/propuestas/globalsys/shared/fonts/fonts.css" />
+    <link rel="stylesheet" href="/propuestas/globalsys/shared/brand/tokens.css" />
+    <script is:inline src="/propuestas/globalsys/shared/chrome/chrome.js" data-form="#formulario" defer></script>
+    <script is:inline src="/propuestas/globalsys/shared/confirm/confirm.js" data-form="#formulario" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <Header current={current} />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <Footer marcarTel={marcarTel} />
+    <script>
+      import '../lib/ui.js';
+    </script>
+  </body>
+</html>

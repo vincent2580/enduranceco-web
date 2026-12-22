@@ -1,0 +1,57 @@
+/* GlobalSys overrides for the review landing page. Loaded BEFORE landing.css, so selectors are more specific on
+   purpose. Also loaded by og.png and contact-sheet.png (classes .serif, .wl, .eb). */
+
+/* Rajdhani is shipped in 500-700 only and without italics */
+body h1, body h2, body h3, body .serif { font-weight: 700; }
+body .hero h1 em { font-style: normal; color: var(--gs-violet); }
+body .placeholder, body .tray h2 { font-weight: 700; }
+
+/* Official logo: pale tint behind it, 160 px or wider (BRAND-RULES) */
+body .site-header { background: var(--gs-lilac); backdrop-filter: none; }
+body .site-header .wrap { min-height: 84px; }
+body .brand .client-logo { height: 72px; width: auto; }
+body .brand .product { font-weight: 700; padding-left: 0.9rem; border-left: 1px solid var(--line); }
+body .brand .product small { font-weight: 400; }
+body section, body .card { scroll-margin-top: 100px; }
+@media (max-width: 560px) {
+  body .brand .client-logo { height: 70px; }
+  body .brand .product { font-size: 1.05rem; }
+}
+
+/* Orange = main action only (dark text on it); support tone = violet */
+body .hero .btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-on); }
+body .hero .btn.primary:hover { background: var(--color-accent-300); border-color: var(--color-accent-300); }
+body .eyebrow { color: var(--gs-violet); }
+body .hero .note { border-left-color: var(--gs-sky); }
+body .highlights li::before { background: var(--gs-sky); border-radius: 50%; }
+body .star { border-color: var(--gs-violet); color: var(--gs-violet); }
+body .star:hover { background: var(--gs-violet-100); }
+body .star[aria-pressed="true"] { background: var(--gs-violet); color: #fff; }
+body .card.is-starred { border-color: var(--gs-violet); box-shadow: 0 0 0 2px var(--gs-violet-200), var(--shadow-md); }
+body tbody tr.is-starred { background: var(--gs-violet-100); }
+body .tray { border-top-color: var(--gs-violet); }
+body .tray-count, body .top-nav .count-pill { background: var(--gs-violet); }
+body .rank-list li::before, body .tray-status { color: var(--gs-violet); }
+
+/* Hero details: eyebrow size, and room for the caption of the second screenshot */
+body .hero p.eyebrow { font-size: 0.875rem; margin: 0 0 0.75rem; }
+body .fan .f3 { left: 0; width: 64%; }
+
+/* Globe meridians, bottom right of the hero */
+body .hero { background: linear-gradient(180deg, var(--gs-lilac), var(--sand)); }
+body .hero .decor-solid { right: -160px; bottom: -220px; width: min(60vw, 760px); opacity: 1; }
+
+/* Plain, equal frames for the illustrations */
+body .illus img:nth-child(n) { border-radius: 18px; }
+
+/* No address is configured: the selection is copied, never e-mailed */
+body #email-list { display: none; }
+
+/* Footer logo: at most 210 px wide (small official PNG) */
+body .site-footer img.footer-logo { height: 56px; width: auto; }
+
+/* og.png */
+body .wl { color: var(--gs-violet) !important; opacity: 0.6 !important; }
+
+/* Six menu items: hide the menu before it wraps */
+@media (max-width: 1160px) { body .top-nav { display: none; } }

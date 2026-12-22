@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import Migas from '../components/Migas.astro';
+import Cierre from '../components/Cierre.astro';
+import { D, pc, u } from '../lib/data.js';
+const e = D.empresa;
+const grupos = [['Corredurías', 'Sociedad de corretaje'], ['Cooperativas de seguros', 'Cooperativa de seguros'], ['Sector por confirmar', 'Por confirmar']];
+---
+<Base titulo="Nosotros" current="nosotros">
+  <section class="cab cab-prod" id="top">
+    <div class="wrap">
+      <div>
+        <Migas actual="Nosotros" />
+        <h1>Una casa de software que nació en los seguros</h1>
+        <p class="lead">{e.origen}</p>
+      </div>
+      <div class="cab-i oscuro"><Img name="scene-papel-datos" eager sizes="(min-width: 1000px) 560px, 92vw" /></div>
+    </div>
+  </section>
+
+  <section class="cifras" aria-label="GlobalSys en cifras">
+    <div class="wrap">
+      <dl>
+        {e.cifras.map((c) => (
+          <div><dt>{c.etiqueta}</dt><dd><span {...pc(c.confirm)}>{c.prefijo}{c.valor}{c.sufijo}</span></dd></div>
+        ))}
+      </dl>
+      <p class="nota">Cifras por confirmar antes de publicar.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap ideas">
+      <div><h2>Misión</h2><p>{e.mision}</p></div>
+      <div><h2>Visión</h2><p>{e.vision}</p></div>
+      <div><h2>Filosofía</h2><p>{e.filosofia}</p></div>
+      <div class="valores"><h2>Valores</h2><ul>{e.valores.map((v) => <li>{v}</li>)}</ul></div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="clientes">
+    <div class="wrap">
+      <div class="intro"><h2><span {...pc('clientes')}>{D.clientes.titulo}</span></h2><p>{D.clientes.nota}</p></div>
+      <div class="cli-g">
+        {grupos.map(([t, tipo]) => (
+          <div><h3>{t}</h3><ul>{D.clientes.items.filter((c) => c.tipo === tipo).map((c) => <li>{c.nombre}</li>)}</ul></div>
+        ))}
+      </div>
+      <div class="testi">
+        {D.testimonios.items.map((t, i) => (
+          <figure>
+            <blockquote {...(i === 0 ? pc('testimonios') : {})}>{t.texto}</blockquote>
+            <figcaption>{t.autor}. {t.cargo}. <span class="demo-tag">{D.sitio.etiquetas.ilustrativo}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="a-la-medida">
+    <div class="wrap">
+      <div class="fabrica">
+        <div class="arco-i"><Img name="scene-fabrica" sizes="(min-width: 1000px) 640px, 92vw" /></div>
+        <div>
+          <h2>{D.sitio.tambien.titulo}</h2>
+          <p>{D.sitio.tambien.texto}</p>
+        </div>
+      </div>
+      <ul class="servs">
+        {D.servicios.map((s) => (
+          <li><Icon name={s.icono} size={26} /><div><h3><span {...pc(s.confirm)}>{s.nombre}</span></h3><p>{s.texto}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Cierre />
+</Base>

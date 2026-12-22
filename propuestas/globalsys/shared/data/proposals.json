@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "client": "GlobalSys",
+    "title": "Propuestas de diseño para la web de GlobalSys",
+    "prepared_by": "Endurance & Co",
+    "language": "es"
+  },
+  "chrome": {
+    "notice": "Propuesta para conversación · contenido borrador",
+    "item": "Propuesta",
+    "all": "Todas las propuestas",
+    "pill_notice": "Prototipo",
+    "nav_label": "Propuestas de web",
+    "of": "de"
+  },
+  "proposals": [
+    { "n": 1, "slug": "p01-clasico", "title": "Corporativo claro", "concept": "Una web corporativa clara y creíble: su estructura de siempre, modernizada, con los productos para corredurías al frente.", "tech": "Astro (sitio estático multipágina)", "look": "Claro, índigo y azul cielo, naranja solo en los botones", "nav": "Menú superior con mega-menú de productos" },
+    { "n": 2, "slug": "p02-producto", "title": "Producto primero", "concept": "El software se ve desde el primer segundo: un panel de demostración interactivo de cartera, renovaciones, cobros y siniestros.", "tech": "React + Vite + Tailwind", "look": "Estilo aplicación, limpio y moderno", "nav": "Pestañas del producto y barra fija «Solicitar demo»" },
+    { "n": 3, "slug": "p03-perfil", "title": "Guía por perfil", "concept": "La web pregunta primero cómo trabaja usted (corredor, agencia o red) y adapta todo el mensaje y la recomendación.", "tech": "Vue 3 + Vite", "look": "Amable, redondeado, tipografía grande", "nav": "Elección de perfil y asistente de 3 preguntas" },
+    { "n": 4, "slug": "p04-historia", "title": "Del papel a los datos", "concept": "Una historia al hacer scroll: la vida de una póliza, del papel al dato, contada con movimiento.", "tech": "JavaScript + GSAP (Vite)", "look": "Oscuro, índigo profundo, cinematográfico", "nav": "Capítulos con scroll y accesos directos" }
+  ]
+}
