@@ -4016,3 +4016,7 @@ html, body { overflow-x: clip; }
   .fx-up-arr::before { transform: rotate(38deg); } .fx-up-arr::after { transform: rotate(-38deg); }
   .fx-tlw.is-up .fx-up-arr { transform: rotate(var(--ang, -20deg)) scale(1); }
 }
+/* (22 dic) botón de cada servicio, con su icono relleno en negro */
+.fx-svc-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; }
+.fx-bi { flex: none; width: 20px; height: 20px; color: #0B1220; }
+@media (max-width: 760px) { .fx-svc-btn { width: 100%; justify-content: center; } }
