@@ -32,7 +32,7 @@ export function img(name, { sizes = '100vw', cls = '', eager = false, alt } = {}
   return `<img class="${cls}" src="${abs(i.src_1024)}" srcset="${abs(i.src_640)} 640w, ${abs(i.src_1024)} 1024w, ${abs(i.src)} ${i.w}w" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${alt ?? i.alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
-// "Por confirmar" layer: each claim is marked once per screen (SCHEMA.md).
+// "Por confirmar" layer: each claim is marked once per screen.
 let used = new Set();
 export const resetConfirm = () => { used = new Set(); };
 export function cf(ids, inner, tag = 'span', cls = '') {

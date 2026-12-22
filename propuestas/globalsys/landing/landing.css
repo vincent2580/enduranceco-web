@@ -1,4 +1,4 @@
-/* Review landing page — shared template styles (assets/landing/landing.css in the ai--web-design-studio skill).
+/* Review landing page — shared template styles.
    Brand comes ONLY from /propuestas/globalsys/shared/brand/tokens.css (scripts/build_tokens.py): role aliases --color-primary (anchor),
    --color-accent (second colour), --color-neutral (light grey) + neutrals --ink, --ink-muted, --sand, --line, --white.
    That keeps the page within a "max 2 brand colours together" rule; category colours appear only in the kit strip.
