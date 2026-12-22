@@ -4198,3 +4198,10 @@ html, body { overflow-x: clip; }
   .fx-fmt .fx-pain { display: flex; flex-direction: column; }
   .fx-fmt .fx-imgw { -webkit-mask-image: none !important; mask-image: none !important; flex: 1 0 auto; min-height: 360px; height: auto !important; margin-bottom: -70px; }
 }
+/* (22 dic) la franja acaba a la misma distancia del botón que el botón del texto (26 px); ahí se corta la imagen */
+@media (min-width: 1001px) {
+  .fx-fmt--charla, .fx-fmt--taller, .fx-fmt--consultoria { padding-bottom: 26px; }
+  .fx-fmt .fx-imgw { min-height: 220px; flex: 1 1 0; margin-bottom: -26px; }
+  .fx-fmt .fx-cols { align-items: stretch; }
+}
+.fx-fmt .fx-wm { display: none !important; }
