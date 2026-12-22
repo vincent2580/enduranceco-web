@@ -2,6 +2,7 @@
 
 Full map and recipes: `.claude/skills/enduranceco-web/SKILL.md` — read it before any change.
 **Publishing (preview or live) = follow `.claude/skills/enduranceco-publicar/SKILL.md` step by step; never say «publicado» before `tools/preview_wait.py` / `tools/live_wait.py` print OK.**
+Mock-ups in `maquetas/` (fictional data; built pages + editable source): read `maquetas/README.md` first.
 
 ## What this is
 The public website of Endurance & Co (Vincent Guacaran and Alejandro Mendoza): sales training, consulting, CRM a medida.

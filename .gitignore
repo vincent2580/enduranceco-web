@@ -1,0 +1,3 @@
+# Maquetas: dependencias y builds locales, nunca se suben
+maquetas/*/node_modules/
+maquetas/*/dist/

@@ -1,0 +1,187 @@
+/* Tailwind lo añade vite.config.ts al construir: tools/web_check.py lee este archivo y no conoce los paquetes de npm. */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.7);
+  --radius-lg: calc(var(--radius) * 0.85);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.25);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-soft: var(--soft);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-raised: var(--sidebar-raised);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-signal: var(--signal);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-code);
+  --shadow-card: var(--card-shadow);
+}
+
+/* Endurance & Co: valores de enduranceco.es (medianoche, azul de datos, cian; esquinas de 5 px; Outfit e Inter). */
+:root,
+[data-skin='endurance'] {
+  --radius: 0.375rem;
+  --background: #f2f5f9;
+  --foreground: #0b1220;
+  --soft: #2a3447;
+  --card: #fff;
+  --primary: #0072a3;
+  --primary-hover: #005f8a;
+  --primary-foreground: #fff;
+  --primary-soft: #e3f3fa;
+  --muted: #edf1f6;
+  --muted-foreground: #566275;
+  --border: #dce3ec;
+  --input: #c3cdd9;
+  --ring: #0072a3;
+  --sidebar: #0b1220;
+  --sidebar-raised: #1a2439;
+  --sidebar-foreground: #fff;
+  --sidebar-muted: #a7b3c5;
+  --signal: #3fd0ff;
+  --ok: oklch(0.46 0.1 165);
+  --ok-soft: oklch(0.955 0.03 165);
+  --warn: oklch(0.5 0.1 70);
+  --warn-soft: #f6f1e7;
+  --bad: oklch(0.51 0.17 22);
+  --bad-soft: oklch(0.96 0.02 22);
+  --info: #244d9e;
+  --info-soft: #e3ecfd;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-code: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --heading-tracking: -0.02em;
+  --card-shadow: 0 1px 2px rgb(11 18 32 / 0.06);
+}
+
+/* Genérico: gris neutro y un azul sobrio, para que se vea que la marca la pone el cliente. */
+[data-skin='generico'] {
+  --radius: 0.625rem;
+  --background: oklch(0.974 0.002 270);
+  --foreground: oklch(0.26 0.015 270);
+  --soft: oklch(0.38 0.015 270);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.436 0.106 272);
+  --primary-hover: oklch(0.375 0.1 272);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.95 0.018 272);
+  --muted: oklch(0.956 0.003 270);
+  --muted-foreground: oklch(0.49 0.012 270);
+  --border: oklch(0.905 0.004 270);
+  --input: oklch(0.84 0.006 270);
+  --ring: oklch(0.436 0.106 272);
+  --sidebar: #20242e;
+  --sidebar-raised: #313644;
+  --sidebar-foreground: #fff;
+  --sidebar-muted: #bcc1cd;
+  --signal: #a9b4e8;
+  --ok: oklch(0.46 0.09 160);
+  --ok-soft: oklch(0.955 0.025 160);
+  --warn: oklch(0.5 0.1 70);
+  --warn-soft: oklch(0.962 0.03 85);
+  --bad: oklch(0.51 0.16 27);
+  --bad-soft: oklch(0.96 0.02 27);
+  --info: oklch(0.45 0.07 205);
+  --info-soft: oklch(0.95 0.02 205);
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-code: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --heading-tracking: -0.022em;
+  --card-shadow: 0 1px 2px rgb(30 33 45 / 0.05);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: var(--heading-tracking);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--signal);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@utility animate-rise {
+  animation: rise 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@utility animate-flow {
+  stroke-dasharray: 5 7;
+  animation: flow 1.3s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
