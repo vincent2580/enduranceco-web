@@ -1,0 +1,27 @@
+{
+  "tagline": "Una web corporativa clara, serena y fácil de recorrer.",
+  "highlights": [
+    "Menú de productos con icono y una línea por función",
+    "Una página para cada producto y cada tipo de correduría",
+    "Demo guiada: renueve una póliza en cuatro pasos"
+  ],
+  "best_for": "Transmitir solidez y confianza desde la primera visita",
+  "screens": [
+    { "label": "Inicio", "path": "/propuestas/globalsys/p01-clasico/" },
+    { "label": "Runner", "path": "/propuestas/globalsys/p01-clasico/productos/runner/" },
+    { "label": "Para quién", "path": "/propuestas/globalsys/p01-clasico/para-quien/" },
+    { "label": "Demo", "path": "/propuestas/globalsys/p01-clasico/demo/" },
+    { "label": "Contacto", "path": "/propuestas/globalsys/p01-clasico/contacto/" }
+  ],
+  "routes": {
+    "home": "/propuestas/globalsys/p01-clasico/",
+    "productos": "/propuestas/globalsys/p01-clasico/productos/",
+    "producto-runner": "/propuestas/globalsys/p01-clasico/productos/runner/",
+    "producto-insurisk": "/propuestas/globalsys/p01-clasico/productos/insurisk/",
+    "producto-miweb": "/propuestas/globalsys/p01-clasico/productos/miweb/",
+    "para-quien": "/propuestas/globalsys/p01-clasico/para-quien/",
+    "demo": "/propuestas/globalsys/p01-clasico/demo/",
+    "nosotros": "/propuestas/globalsys/p01-clasico/nosotros/",
+    "contacto": "/propuestas/globalsys/p01-clasico/contacto/"
+  }
+}

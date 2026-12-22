@@ -1,0 +1,27 @@
+/* Every colour comes from /propuestas/globalsys/shared/brand/tokens.css. No loose hex values. */
+@theme inline {
+  --color-transparent: transparent;
+  --color-white: var(--white);
+  --color-indigo: var(--gs-indigo);
+  --color-indigo-100: var(--gs-indigo-100);
+  --color-indigo-200: var(--gs-indigo-200);
+  --color-indigo-300: var(--gs-indigo-300);
+  --color-indigo-600: var(--gs-indigo-600);
+  --color-indigo-700: var(--gs-indigo-700);
+  --color-violet: var(--gs-violet);
+  --color-violet-100: var(--gs-violet-100);
+  --color-violet-200: var(--gs-violet-200);
+  --color-violet-300: var(--gs-violet-300);
+  --color-violet-600: var(--gs-violet-600);
+  --color-sky: var(--gs-sky);
+  --color-sky-100: var(--gs-sky-100);
+  --color-sky-200: var(--gs-sky-200);
+  --color-sky-300: var(--gs-sky-300);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-sand: var(--sand);
+  --color-lilac: var(--gs-lilac);
+  --font-display: "Rajdhani", "Roboto Condensed", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}

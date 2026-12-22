@@ -1,0 +1,8 @@
+---
+import { D } from '../lib/data.js';
+const { name, sizes = '100vw', eager = false, class: cls, alt } = Astro.props;
+const i = D.imagenes[name];
+const set = [`${i.src_640} 640w`, `${i.src_1024} 1024w`];
+if (i.w > 1024) set.push(`${i.src} ${i.w}w`);
+---
+<img class={cls} src={i.src_1024} srcset={set.join(', ')} sizes={sizes} width={i.w} height={i.h} alt={alt ?? i.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />

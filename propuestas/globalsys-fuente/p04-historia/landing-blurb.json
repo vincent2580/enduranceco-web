@@ -1,0 +1,42 @@
+{
+  "tagline": "La vida de una póliza, contada con movimiento: del papel al dato.",
+  "highlights": [
+    "Historia en siete capítulos que se recorre con el scroll",
+    "El papel se convierte en datos ante los ojos del visitante",
+    "Índice de capítulos siempre visible y demo guiada en cuatro pasos"
+  ],
+  "best_for": "Causar impacto y explicar el producto a quien aún no lo conoce",
+  "screens": [
+    {
+      "label": "Inicio",
+      "path": "/propuestas/globalsys/p04-historia/"
+    },
+    {
+      "label": "La vida de una póliza",
+      "path": "/propuestas/globalsys/p04-historia/#/capitulo/poliza"
+    },
+    {
+      "label": "Para quién",
+      "path": "/propuestas/globalsys/p04-historia/#/para-quien"
+    },
+    {
+      "label": "Runner",
+      "path": "/propuestas/globalsys/p04-historia/#/productos/runner"
+    },
+    {
+      "label": "Demo",
+      "path": "/propuestas/globalsys/p04-historia/#/demo"
+    }
+  ],
+  "routes": {
+    "home": "/propuestas/globalsys/p04-historia/",
+    "productos": "/propuestas/globalsys/p04-historia/#/productos",
+    "producto-runner": "/propuestas/globalsys/p04-historia/#/productos/runner",
+    "producto-insurisk": "/propuestas/globalsys/p04-historia/#/productos/insurisk",
+    "producto-miweb": "/propuestas/globalsys/p04-historia/#/productos/miweb",
+    "para-quien": "/propuestas/globalsys/p04-historia/#/para-quien",
+    "demo": "/propuestas/globalsys/p04-historia/#/demo",
+    "nosotros": "/propuestas/globalsys/p04-historia/#/nosotros",
+    "contacto": "/propuestas/globalsys/p04-historia/#/contacto"
+  }
+}

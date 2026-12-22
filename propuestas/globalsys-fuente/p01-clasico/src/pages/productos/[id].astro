@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import Cta from '../../components/Cta.astro';
+import Migas from '../../components/Migas.astro';
+import Faqs from '../../components/Faqs.astro';
+import Cierre from '../../components/Cierre.astro';
+import { D, modulo, productos, pc, u, DEMO_LABEL } from '../../lib/data.js';
+export function getStaticPaths() {
+  return ['runner', 'insurisk', 'miweb'].map((id) => ({ params: { id } }));
+}
+const { id } = Astro.params;
+const p = productos.find((x) => x.id === id);
+const destacados = id === 'runner' ? ['cartera', 'siniestros', 'documentos'] : [];
+const resto = p.modulos.filter((m) => !destacados.includes(m));
+const faqs = {
+  runner: ['instalar', 'aseguradoras', 'excel', 'permisos', 'sucursales'],
+  insurisk: ['instalar', 'permisos', 'colectivas', 'medida'],
+  miweb: ['instalar', 'movil', 'permisos', 'medida'],
+}[id];
+const oscuro = p.imagen.startsWith('scene');
+const marca = id === 'runner' ? {} : pc(id === 'insurisk' ? 'nombre-insurisk' : 'miweb-alcance');
+// A claim already marked on its function is not marked again in the FAQ (one marker per claim and screen).
+const sinMarca = id === 'runner' ? ['aseguradoras'] : [];
+---
+<Base titulo={p.nombre} descripcion={p.descripcion} current="productos">
+  <section class="cab cab-prod" id="top">
+    <div class="wrap">
+      <div>
+        <Migas items={[{ label: 'Productos', href: 'productos/' }]} actual={p.nombre} />
+        <h1><span {...marca}>{p.nombre}</span></h1>
+        <p class="sub">{p.titular}</p>
+        <p class="lead">{p.descripcion}</p>
+        <div class="acts">
+          <Cta class="btn-lg" />
+          {id === 'runner' && <a class="lnk" href={u('demo/')}>Recorrer la demo <Icon name="arrow-right" size={20} /></a>}
+        </div>
+      </div>
+      {id === 'runner' ? (
+        <figure class="ventana cab-v">
+          <figcaption><span>{D.demo.titulo}</span><span class="demo-tag">{DEMO_LABEL}</span></figcaption>
+          <dl class="kpis">
+            {D.demo.kpis.filter((k) => k.id !== 'siniestros').map((k) => <div><dt>{k.etiqueta}</dt><dd>{k.valor_label}</dd>{k.nota && <span>{k.nota}</span>}</div>)}
+          </dl>
+          <div class="cab-v-b">
+            <h2>Cartera por ramo</h2>
+            <ul class="barras">
+              {D.demo.por_ramo.map((r) => <li><span>{r.nombre}</span><i style={`--v:${(r.polizas / D.demo.por_ramo[0].polizas * 100).toFixed(1)}%`}></i><span class="num">{r.polizas} pólizas</span></li>)}
+            </ul>
+          </div>
+        </figure>
+      ) : (
+        <div class={oscuro ? 'cab-i oscuro' : 'cab-i'}><Img name={p.imagen} eager sizes="(min-width: 1000px) 520px, 90vw" /></div>
+      )}
+    </div>
+  </section>
+
+  <section class="benef" aria-label={`Beneficios de ${p.nombre}`}>
+    <ul class="wrap">{p.beneficios.map((b) => <li>{b}</li>)}</ul>
+  </section>
+
+  {destacados.length > 0 && (
+    <section class="sec">
+      <div class="wrap filas">
+        {destacados.map((m) => (
+          <article id={m}>
+            <div class="spot-i"><Img name={modulo[m].imagen} sizes="(min-width: 800px) 520px, 90vw" /></div>
+            <div>
+              <h2>{modulo[m].nombre}</h2>
+              <p>{modulo[m].texto}</p>
+              <ul class="checks">{modulo[m].puntos.map((t) => <li><Icon name="check" size={20} />{t}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="sec tint">
+    <div class="wrap">
+      <div class="intro"><h2>{destacados.length ? 'Y todo lo demás de su día a día' : `Qué incluye ${p.nombre}`}</h2></div>
+      <div class="mods">
+        {resto.map((m) => (
+          <details id={m} name="modulos">
+            <summary>
+              <Icon name={modulo[m].icono} size={26} />
+              <span><strong {...pc(modulo[m].confirm)}>{modulo[m].nombre}</strong><span>{modulo[m].corto}</span></span>
+              <Icon name="chevron-down" size={20} class="chev" />
+            </summary>
+            <div class="acc-b">
+              <p>{modulo[m].texto}</p>
+              <ul class="checks">{modulo[m].puntos.map((t) => <li><Icon name="check" size={18} />{t}</li>)}</ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Faqs ids={faqs} sinMarca={sinMarca} />
+  <Cierre />
+</Base>

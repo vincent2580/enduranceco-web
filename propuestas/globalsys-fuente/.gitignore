@@ -1,0 +1,4 @@
+# Dependencias y builds locales: nunca se suben
+node_modules/
+dist/
+.astro/

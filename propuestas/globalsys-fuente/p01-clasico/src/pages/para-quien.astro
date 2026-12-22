@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import Migas from '../components/Migas.astro';
+import Cierre from '../components/Cierre.astro';
+import Cta from '../components/Cta.astro';
+import { D, modulo, pc, u } from '../lib/data.js';
+---
+<Base titulo="Para quién" current="para-quien">
+  <section class="cab" id="top">
+    <div class="wrap">
+      <Migas actual="Para quién" />
+      <h1>Para corredores, agencias y redes</h1>
+      <p class="lead">{D.empresa.resumen}</p>
+      <nav class="saltos" aria-label="Perfiles">
+        {D.perfiles.map((p) => <a href={`#${p.id}`}><Icon name={p.icono} size={24} /><span><strong>{p.nombre}</strong><span>{p.corto}</span></span></a>)}
+      </nav>
+    </div>
+  </section>
+  {D.perfiles.map((p, i) => (
+    <section class={`sec perfil ${i % 2 ? 'tint' : ''}`} id={p.id} aria-labelledby={`t-${p.id}`}>
+      <div class="wrap">
+        <div class="perfil-i"><Img name={p.imagen} sizes="(min-width: 1000px) 480px, 92vw" /></div>
+        <div class="perfil-t">
+          <p class="para"><span {...pc(p.confirm)}>{p.nombre}</span></p>
+          <h2 id={`t-${p.id}`}>{p.titular}</h2>
+          <p>{p.texto}</p>
+          <table class="cambio">
+            <thead><tr><th scope="col">Lo que pasa hoy</th><th scope="col">Con GlobalSys</th></tr></thead>
+            <tbody>
+              {p.dolores.map((d, k) => <tr><td>{d}</td><td><Icon name="check" size={20} />{p.resultados[k]}</td></tr>)}
+            </tbody>
+          </table>
+          <p class="usa"><span>Funciones que más usará:</span> {p.modulos.map((m, k) => <><a href={u(`productos/runner/#${m}`)}>{modulo[m].nombre}</a>{k < p.modulos.length - 1 ? ', ' : ''}</>)}</p>
+          <div class="acts"><Cta perfil={p.id} /><a class="lnk" href={u('productos/runner/')}>{p.cta} <Icon name="arrow-right" size={20} /></a></div>
+        </div>
+      </div>
+    </section>
+  ))}
+  <Cierre />
+</Base>
