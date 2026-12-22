@@ -4102,3 +4102,6 @@ html, body { overflow-x: clip; }
 }
 .fx-fmt .fx-pain, .dark .fx-fmt .fx-pain { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .fx-fmt { padding-bottom: clamp(80px, 9vw, 130px); }
+/* (22 dic) más aire entre el subtítulo y el texto de cada servicio */
+.fx-fmt .fx-lead { margin-top: 34px; max-width: 58ch; }
+@media (max-width: 760px) { .fx-fmt .fx-lead { margin-top: 24px; } }
