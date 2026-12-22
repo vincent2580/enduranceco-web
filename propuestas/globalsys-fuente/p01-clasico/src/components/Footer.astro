@@ -1,0 +1,35 @@
+---
+import { D, productos, pc, u } from '../lib/data.js';
+const { marcarTel = true } = Astro.props;
+---
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="ftr-id">
+      <img src="/propuestas/globalsys/logo/l1-oscuro.svg" width="328" height="76" alt="GlobalSys" loading="lazy" />
+      <p>{D.empresa.resumen_corto}</p>
+    </div>
+    <nav aria-label="Productos">
+      <h2>Productos</h2>
+      <ul>{productos.map((p) => <li><a href={u(`productos/${p.id}/`)}>{p.nombre}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Empresa">
+      <h2>Empresa</h2>
+      <ul>
+        <li><a href={u('para-quien/')}>Para quién</a></li>
+        <li><a href={u('demo/')}>Demo</a></li>
+        <li><a href={u('nosotros/')}>Nosotros</a></li>
+        <li><a href={u('nosotros/#a-la-medida')}>Desarrollo a la medida</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Contacto</h2>
+      <ul>
+        <li><a href={`mailto:${D.contacto.correo}`}>{D.contacto.correo}</a></li>
+        {D.contacto.oficinas.map((o) => (
+          <li>{o.pais}: <a href={o.tel_href} {...(marcarTel ? pc(o.confirm) : {})}>{o.telefono}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap ftr-pie"><p>{D.sitio.pie}<br />Logo: propuesta de renovación (borrador)</p></div>
+</footer>

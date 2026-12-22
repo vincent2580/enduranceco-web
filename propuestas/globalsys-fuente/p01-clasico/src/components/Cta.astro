@@ -1,0 +1,5 @@
+---
+import { CTA, u } from '../lib/data.js';
+const { perfil, class: cls = '' } = Astro.props;
+---
+<a class={`btn ${cls}`} href={u('contacto/') + (perfil ? `?perfil=${perfil}` : '')}>{CTA}</a>

@@ -1,0 +1,19 @@
+---
+import { faq, pc } from '../lib/data.js';
+import Icon from './Icon.astro';
+// `sinMarca`: ids whose claim already carries its marker higher up on the page.
+const { ids, titulo = 'Preguntas frecuentes', sinMarca = [] } = Astro.props;
+---
+<section class="sec">
+  <div class="wrap faqs">
+    <h2>{titulo}</h2>
+    <div class="acc">
+      {ids.map((id) => (
+        <details>
+          <summary><span {...(sinMarca.includes(id) ? {} : pc(faq[id].confirm))}>{faq[id].p}</span><Icon name="chevron-down" size={20} class="chev" /></summary>
+          <div class="acc-b"><p>{faq[id].r}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

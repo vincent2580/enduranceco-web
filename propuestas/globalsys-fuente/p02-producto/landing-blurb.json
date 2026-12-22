@@ -1,0 +1,28 @@
+{
+  "tagline": "El sistema se ve y se prueba desde la primera pantalla",
+  "highlights": [
+    "Panel interactivo con cartera, renovaciones, cobros, siniestros y documentos",
+    "Recorrido guiado: renovar una póliza en cuatro pasos",
+    "Selector de módulos que arma el menú de su sistema"
+  ],
+  "best_for": "Corredurías que quieren ver el software antes de hablar",
+  "screens": [
+    { "label": "Inicio", "path": "/propuestas/globalsys/p02-producto/" },
+    { "label": "Demo", "path": "/propuestas/globalsys/p02-producto/#/demo/renovaciones?paso=3" },
+    { "label": "Productos", "path": "/propuestas/globalsys/p02-producto/#/producto/runner" },
+    { "label": "Módulos", "path": "/propuestas/globalsys/p02-producto/#/modulos" },
+    { "label": "Para quién", "path": "/propuestas/globalsys/p02-producto/#/para-quien" }
+  ],
+  "routes": {
+    "home": "/propuestas/globalsys/p02-producto/",
+    "productos": "/propuestas/globalsys/p02-producto/#/producto/runner",
+    "producto-runner": "/propuestas/globalsys/p02-producto/#/producto/runner",
+    "producto-insurisk": "/propuestas/globalsys/p02-producto/#/producto/insurisk",
+    "producto-miweb": "/propuestas/globalsys/p02-producto/#/producto/miweb",
+    "para-quien": "/propuestas/globalsys/p02-producto/#/para-quien",
+    "demo": "/propuestas/globalsys/p02-producto/#/demo/cartera",
+    "nosotros": "/propuestas/globalsys/p02-producto/#/nosotros",
+    "contacto": "/propuestas/globalsys/p02-producto/#/contacto",
+    "modulos": "/propuestas/globalsys/p02-producto/#/modulos"
+  }
+}

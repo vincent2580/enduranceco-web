@@ -1,0 +1,13 @@
+---
+// Meridian lines: the globe grid of the logo, as a quiet line motif. Decorative.
+const rx = [60, 150, 240, 320, 380, 400];
+const ys = [-300, -200, -100, 0, 100, 200, 300];
+const paralelos = ys.map((y) => {
+  const w = Math.round(Math.sqrt(400 * 400 - y * y));
+  return `M${402 - w} ${402 + y}H${402 + w}`;
+});
+---
+<svg class="meridianos" viewBox="0 0 804 804" fill="none" stroke="currentColor" aria-hidden="true">
+  {rx.map((r) => <ellipse cx="402" cy="402" rx={r} ry="400" vector-effect="non-scaling-stroke" />)}
+  {paralelos.map((d) => <path d={d} vector-effect="non-scaling-stroke" />)}
+</svg>

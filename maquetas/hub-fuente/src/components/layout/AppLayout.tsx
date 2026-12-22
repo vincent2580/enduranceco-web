@@ -1,0 +1,196 @@
+import { Ellipsis, Info, Route, Search } from 'lucide-react'
+import { type ReactNode, useEffect, useState } from 'react'
+import { NavLink, Outlet, useLocation } from 'react-router'
+import { Avatar } from '@/components/shared'
+import { Button, Dialog, Picker } from '@/components/ui'
+import { myChannels, team, unreadCount } from '@/lib/selectors'
+import { cn } from '@/lib/utils'
+import { SKIN_ORDER, SKINS, type Skin } from '@/skins'
+import { useHub } from '@/state/hub'
+import { useTour } from '@/tour/Tour'
+import { Bell } from './Bell'
+import { CommandList } from './CommandList'
+import { navEntries, type NavEntry, PHONE_ORDER } from './nav'
+
+export function Wordmark({ skin, className }: { skin: Skin; className?: string }) {
+  return (
+    <span className={cn('flex min-w-0 items-center gap-2.5', className)}>
+      {skin.logo ? (
+        <img src={skin.logo} alt="" className="size-8 shrink-0" />
+      ) : (
+        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-signal text-base font-bold text-sidebar">H</span>
+      )}
+      <span className="min-w-0 leading-tight">
+        <span className="font-heading block truncate text-[17px] font-semibold tracking-tight">
+          {skin.wordmark}
+          {skin.suffix && <span className="font-medium text-sidebar-muted">{skin.id === 'endurance' ? ' · ' : ' '}{skin.suffix}</span>}
+        </span>
+        {skin.hint && <span className="block text-xs text-sidebar-muted">{skin.hint}</span>}
+      </span>
+    </span>
+  )
+}
+
+const DemoPill = ({ className }: { className?: string }) => (
+  <span className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-full bg-warn-soft px-2.5 py-1 text-xs font-medium whitespace-nowrap text-warn', className)}>
+    <Info size={12} aria-hidden />
+    Datos de demostración
+  </span>
+)
+
+/** Avisos pendientes por pantalla, para los números del menú. */
+function useCounts(): Record<string, number> {
+  const { ds, me, isDirector, readAt } = useHub()
+  return {
+    '/direccion': isDirector ? ds.decisions.length : 0,
+    '/slack': myChannels(ds, me.id).reduce((n, c) => n + unreadCount(ds, c.id, me.id, readAt), 0),
+    '/asistente': ds.proposals.length,
+  }
+}
+
+function SideLink({ entry, count }: { entry: NavEntry; count?: number }) {
+  return (
+    <NavLink
+      to={entry.to}
+      className={({ isActive }) =>
+        cn('flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium transition-colors', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
+      }
+    >
+      <entry.icon size={17} className="shrink-0" aria-hidden />
+      <span className="flex-1 truncate">{entry.label}</span>
+      {!!count && <span className="tnum rounded-full bg-white/12 px-1.5 text-xs text-sidebar-foreground">{count}</span>}
+    </NavLink>
+  )
+}
+
+export function AppLayout() {
+  const { skin, skinId, ds, me, modules, actions } = useHub()
+  const tour = useTour()
+  const { pathname } = useLocation()
+  const [cmd, setCmd] = useState(false)
+  const [more, setMore] = useState(false)
+  const counts = useCounts()
+  const entries = navEntries(skin).filter((e) => !e.module || modules[e.module])
+  const phone = PHONE_ORDER.map((to) => entries.find((e) => e.to === to)).filter((e): e is NavEntry => !!e).slice(0, 5)
+  const rest = entries.filter((e) => !phone.includes(e))
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setCmd((o) => !o)
+      }
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [])
+  useEffect(() => {
+    scrollTo(0, 0)
+    setMore(false)
+  }, [pathname])
+
+  const people = team(ds).map((p) => ({ value: p.id, label: p.name, hint: p.role, icon: <Avatar person={p} size={26} /> }))
+  const skins = SKIN_ORDER.map((id) => ({
+    value: id, label: SKINS[id].company, hint: SKINS[id].tagline,
+    icon: <span aria-hidden className="size-5 shrink-0 rounded-md border-4" style={{ background: SKINS[id].colors.primary, borderColor: SKINS[id].colors.sidebar }} />,
+  }))
+  const personPicker = (className?: string, withPrefix = true) => (
+    <Picker
+      label="Ver como" value={me.id} onChange={actions.setPerson} options={people} align="end" className={className}
+      trigger={
+        <>
+          <Avatar person={me} size={22} />
+          {withPrefix && <span className="font-normal text-muted-foreground max-xl:hidden">Ver como</span>}
+          <span className="max-w-32 truncate">{me.name}</span>
+        </>
+      }
+    />
+  )
+  const skinPicker = (className?: string, trigger?: ReactNode) => <Picker trigger={trigger} label="Aspecto y empresa" value={skinId} onChange={actions.setSkin} options={skins} align="end" className={className} />
+
+  return (
+    <div className="min-h-dvh">
+      <a href="#contenido" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus() }} className="fixed top-2 left-2 z-[90] -translate-y-16 rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground focus:translate-y-0">
+        Saltar al contenido
+      </a>
+
+      <aside className="on-dark fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-sidebar text-sidebar-foreground lg:flex">
+        <NavLink to="/hoy" aria-label={`${skin.company} Hub, ir a Hoy`} className="px-4 pt-5 pb-4">
+          <Wordmark skin={skin} />
+        </NavLink>
+        <nav aria-label="Principal" className="flex-1 space-y-0.5 overflow-y-auto px-3 pt-1">
+          {entries.filter((e) => e.group === 'dia').map((e) => <SideLink key={e.to} entry={e} count={counts[e.to]} />)}
+        </nav>
+        <nav aria-label="Sobre la demo" className="space-y-0.5 border-t border-white/10 px-3 py-3">
+          {entries.filter((e) => e.group === 'demo').map((e) => <SideLink key={e.to} entry={e} />)}
+        </nav>
+      </aside>
+
+      <div className="lg:pl-60">
+        <header className="sticky top-0 z-30 border-b bg-card">
+          {/* Escritorio */}
+          <div className="mx-auto hidden h-14 max-w-[1240px] items-center gap-2 px-6 lg:flex">
+            <button type="button" onClick={() => setCmd(true)} className="flex h-9 w-full max-w-72 min-w-32 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm text-muted-foreground hover:border-ring">
+              <Search size={15} className="shrink-0" aria-hidden />
+              <span className="flex-1 truncate text-left">Buscar</span>
+              <kbd className="font-mono text-xs">⌘K</kbd>
+            </button>
+            <DemoPill className="mr-auto" />
+            <Button variant="ghost" size="sm" aria-label="Visita guiada" title="Visita guiada" className="max-xl:px-2" onClick={tour.start}><Route size={15} aria-hidden /><span className="max-xl:hidden">Visita guiada</span></Button>
+            {skinPicker('shrink-0 max-xl:px-2', <>{skins.find((s) => s.value === skinId)!.icon}<span className="max-xl:hidden">{skin.company}</span></>)}
+            {personPicker()}
+            <Bell />
+          </div>
+          {/* Móvil y tableta */}
+          <div className="on-dark bg-sidebar text-sidebar-foreground lg:hidden">
+            <div className="flex h-14 items-center gap-1 px-4">
+              <Wordmark skin={skin} className="mr-auto" />
+              <Button variant="dark" size="icon" className="border-0" aria-label="Buscar" onClick={() => setCmd(true)}><Search size={19} /></Button>
+              <Bell dark />
+            </div>
+          </div>
+          <div className="flex h-11 items-center gap-2 px-4 lg:hidden">
+            <DemoPill className="mr-auto" />
+            {personPicker('h-8 px-2 text-[13px]', false)}
+          </div>
+        </header>
+
+        <main id="contenido" tabIndex={-1} className="mx-auto max-w-[1240px] px-4 pt-6 pb-28 outline-none lg:px-6 lg:pt-8 lg:pb-16">
+          <Outlet />
+        </main>
+      </div>
+
+      <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-40 grid border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden" style={{ gridTemplateColumns: `repeat(${phone.length + 1}, minmax(0, 1fr))` }}>
+        {phone.map((e) => (
+          <NavLink key={e.to} to={e.to} className={({ isActive }) => cn('relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium -outline-offset-2', isActive ? 'text-primary' : 'text-muted-foreground')}>
+            <span className="relative">
+              <e.icon size={20} aria-hidden />
+              {!!counts[e.to] && <span className="tnum absolute -top-1.5 left-3 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] leading-4 text-primary-foreground">{counts[e.to]}</span>}
+            </span>
+            {e.short}
+          </NavLink>
+        ))}
+        <button type="button" onClick={() => setMore(true)} className={cn('flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium -outline-offset-2', rest.some((e) => pathname.startsWith(e.to)) ? 'text-primary' : 'text-muted-foreground')}>
+          <Ellipsis size={20} aria-hidden />
+          Más
+        </button>
+      </nav>
+
+      <Dialog open={more} onOpenChange={setMore} title="Más">
+        <div className="grid grid-cols-2 gap-2">
+          {rest.map((e) => (
+            <NavLink key={e.to} to={e.to} onClick={() => setMore(false)} className="flex h-12 items-center gap-2.5 rounded-lg border px-3 text-sm font-medium">
+              <e.icon size={17} className="text-primary" aria-hidden />
+              {e.label}
+            </NavLink>
+          ))}
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-2 border-t pt-4">
+          <Button variant="outline" onClick={() => { setMore(false); tour.start() }}><Route size={16} aria-hidden />Visita guiada</Button>
+          {skinPicker('h-10 w-full justify-center')}
+        </div>
+      </Dialog>
+      <CommandList open={cmd} onOpenChange={setCmd} />
+    </div>
+  )
+}
