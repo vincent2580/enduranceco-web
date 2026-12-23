@@ -13,8 +13,8 @@ import { Inicial } from './Inicial'
 
 const EMOJI = ['👍', '🙂', '🙌', '👏', '✅', '📅']
 
-/** Chat con cada persona de la organización. Arriba se cambia de una a otra. */
-export function Chat({ org, people, person, waiting, onPick, onMail, onCall }: { org: Org; people: Contact[]; person: Contact; waiting: Set<string>; onPick: (id: string) => void; onMail: () => void; onCall: () => void }) {
+/** Chat con la persona elegida. Se cambia de persona en la lista de la izquierda. */
+export function Chat({ org, people, person, onMail, onCall }: { org: Org; people: Contact[]; person: Contact; onMail: () => void; onCall: () => void }) {
   const i = people.indexOf(person)
   // En el ordenador el chat llena lo que queda de pantalla, para que el cuadro de escribir se vea siempre.
   const box = useRef<HTMLElement>(null)
@@ -34,22 +34,8 @@ export function Chat({ org, people, person, waiting, onPick, onMail, onCall }: {
       removeEventListener('resize', fit)
     }
   }, [])
-  const names = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = names.current!
-    const tab = el.children[i] as HTMLElement
-    el.scrollLeft = tab.offsetLeft - el.offsetLeft - (el.clientWidth - tab.offsetWidth) / 2
-  }, [i])
   return (
     <section ref={box} aria-label={`Chat con ${person.name}`} className="flex h-[calc(100dvh-15rem)] min-h-[32rem] flex-col lg:min-h-[28rem] overflow-hidden rounded-xl border bg-card shadow-card">
-      <div ref={names} role="group" aria-label="Personas de la organización" className="flex shrink-0 gap-1 overflow-x-auto border-b bg-muted px-2 pt-2">
-        {people.map((p) => (
-          <button key={p.id} type="button" aria-pressed={p.id === person.id} onClick={() => onPick(p.id)} title={`${p.name}, ${p.role}`} className={cn('flex min-w-24 flex-1 items-center gap-2 rounded-t-lg border border-b-0 px-2.5 py-1.5 text-left -outline-offset-2', p.id === person.id ? 'bg-card' : 'border-transparent hover:bg-card/60')}>
-            <span className="min-w-0 flex-1"><span className="block truncate text-[13px] font-medium">{firstName(p.name)}</span><span className="block truncate text-xs text-muted-foreground">{p.role}</span></span>
-            {waiting.has(p.id) && <span className="size-2 shrink-0 rounded-full bg-warn" role="img" aria-label="Espera respuesta" />}
-          </button>
-        ))}
-      </div>
       <header className="shrink-0 border-b px-4 py-3">
         <div className="flex items-center gap-3">
           <Inicial name={person.name} className="size-10 text-sm" />

@@ -2,13 +2,13 @@ import { Building2, ChevronDown, Eye, EyeOff, Plus } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { Avatar, HealthBadge, ProjectLink, SourceChip } from '@/components/shared'
 import { Badge, Button, Card, Picker } from '@/components/ui'
-import { cifOf } from '@/data/ficha'
+import { cifOf, extra } from '@/data/ficha'
 import type { Contact, Org } from '@/data/types'
 import { fmtAgo, fmtMoney, plural } from '@/lib/format'
 import { personOf, team } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
-import { ORG_KIND, openDeals, total } from '../clientes/extra-data'
+import { isClosed, ORG_KIND, openDeals, total } from '../clientes/extra-data'
 import { Inicial } from './Inicial'
 
 const Fila = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -25,7 +25,7 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
   const [all, setAll] = useState(false)
   const code = cifOf(ds, org)
   const owner = personOf(ds, org.ownerId)!
-  const open = openDeals(ds, org.id)
+  const open = [...openDeals(ds, org.id), ...(extra(org).fichaDeals ?? []).filter((d) => !isClosed(d))]
   const projects = ds.projects.filter((p) => p.orgId === org.id)
   return (
     <Card className="p-4">
