@@ -18,6 +18,7 @@ import Proyecto from '@/pages/Proyecto'
 import Proyectos from '@/pages/Proyectos'
 import Slack from '@/pages/Slack'
 import Asistente from '@/pages/Asistente'
+import Trafico from '@/pages/Trafico'
 import { MODULES } from '@/skins'
 import { HubProvider, useHub } from '@/state/hub'
 import { TourProvider } from '@/tour/Tour'
@@ -60,6 +61,7 @@ export default function App() {
                 <Route path="/slack" element={<Module is="slack"><Slack /></Module>} />
                 <Route path="/clientes" element={<Module is="clientes"><Clientes /></Module>} />
                 <Route path="/clientes/:id" element={<Module is="clientes"><Cliente /></Module>} />
+                <Route path="/trafico" element={<Module is="trafico"><Trafico /></Module>} />
                 <Route path="/asistente" element={<Module is="asistente"><Asistente /></Module>} />
                 <Route path="/como-funciona" element={<ComoFunciona />} />
                 <Route path="/ajustes" element={<Ajustes />} />

@@ -2,7 +2,7 @@
 
 export type SkinId = 'endurance' | 'generico'
 /** Módulos que se pueden apagar en Ajustes. Lo demás es "core" y está siempre. */
-export type ModuleKey = 'direccion' | 'foco' | 'slack' | 'clientes' | 'asistente'
+export type ModuleKey = 'direccion' | 'foco' | 'slack' | 'clientes' | 'trafico' | 'asistente'
 
 /** Fecha y hora ISO completa. */
 export type ISO = string
