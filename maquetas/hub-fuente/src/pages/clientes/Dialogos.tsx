@@ -19,7 +19,7 @@ export function CorreoDialog({ org, contract, onClose }: { org: Org; contract?: 
     onClose()
   }
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Correo para ${org.name}`} text={`Para: ${draft.to}. Lo ha preparado ${IA.el} con la ficha del cliente.`} className="sm:w-[min(38rem,calc(100vw-2rem))]">
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Correo para ${org.name}`} text={`Para: ${draft.to}. Lo ha preparado ${IA.el} con su ficha.`} className="sm:w-[min(38rem,calc(100vw-2rem))]">
       <Textarea aria-label="Texto del correo" rows={11} value={body} onChange={(e) => setBody(e.target.value)} className="leading-relaxed max-lg:text-base" />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Badge tone="warn" className="mr-auto">Envío simulado</Badge>

@@ -17,7 +17,6 @@ const NEEDS: { piece: string; here: string; need: string }[] = [
   { piece: 'Clientes', here: 'Organizaciones, negocios y contratos inventados', need: 'Importar la lista de clientes y contratos' },
   { piece: `${IA.El} propone`, here: 'Ocho propuestas de ejemplo', need: 'Acceso al correo, el calendario y las actas' },
   { piece: 'Cabina de dirección', here: 'Decisiones, agenda, dinero y ayudas', need: 'Decidir quién dirige y quién ve el dinero' },
-  { piece: 'Modo foco', here: 'Una tarea, su lista y un reloj', need: 'Permiso para silenciar Slack' },
   { piece: 'Marca', here: 'Nombre, colores y letra de cada empresa', need: 'Logo y colores' },
 ]
 

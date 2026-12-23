@@ -1,8 +1,9 @@
 /** Estado de «Tráfico», uno por marca. En memoria, como el resto de la demo: al recargar empieza de cero. */
 import { useSyncExternalStore } from 'react'
 import { toast } from '@/components/toast'
-import { captionsFor, type Idea, IDEAS, type Lead, LEADS, type Media, MEDIA, type Piece, PIECES, script } from '@/data/trafico'
-import type { SkinId } from '@/data/types'
+import { captionsFor, type Idea, IDEAS, type Lead, LEADS, type LeadStage, type Media, MEDIA, type Piece, PIECES, script } from '@/data/trafico'
+import { leadStageLabel, type Product, PRODUCTS, STATUS_OF } from '@/data/leads'
+import type { Deal, SkinId } from '@/data/types'
 import { useHub } from './hub'
 
 export type AutoKey = 'temas' | 'guiones' | 'montaje' | 'correos'
@@ -17,8 +18,9 @@ export interface TraficoState {
   /** Correos del flujo en pausa, y asuntos cambiados (clave «interés:paso»). */
   paused: string[]
   subjects: Record<string, string>
+  products: Product[]
 }
-const start = (): TraficoState => ({ pieces: PIECES(), ideas: IDEAS(), leads: LEADS(), added: [], media: MEDIA, auto: { temas: true, guiones: true, montaje: false, correos: true }, paused: [], subjects: {} })
+const start = (): TraficoState => ({ pieces: PIECES(), ideas: IDEAS(), leads: LEADS(), added: [], media: MEDIA, auto: { temas: true, guiones: true, montaje: false, correos: true }, paused: [], subjects: {}, products: PRODUCTS })
 let all: Record<SkinId, TraficoState> = { endurance: start(), generico: start() }
 const listeners = new Set<() => void>()
 const put = (skin: SkinId, s: TraficoState) => {
@@ -83,10 +85,33 @@ export function useTrafico() {
     },
     setSubject: (key: string, value: string) => set({ subjects: { ...cur().subjects, [key]: value } }),
     addLead(l: Pick<Lead, 'name' | 'email' | 'phone' | 'interest' | 'consent' | 'net'>) {
-      const row: Lead = { ...l, id: uid('lead'), pieceId: null, at: new Date().toISOString(), status: 'nuevo' }
+      const row: Lead = { ...l, id: uid('lead'), pieceId: null, at: new Date().toISOString(), status: 'nuevo', ...(l.interest === 'vender' ? { product: PRODUCTS[0].id } : {}) }
       set({ leads: [row, ...cur().leads], added: [row, ...cur().added] }, { text: 'Contacto nuevo', detail: `${l.name}. ${l.consent ? 'Con permiso para recibir ofertas.' : 'Solo recibe el ebook.'}` })
     },
-    setLead: (id: string, status: Lead['status'], msg: { text: string; detail?: string }) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, status } : l)) }, msg),
+    setLead: (id: string, status: Lead['status'], msg: { text: string; detail?: string }) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, status, stage: undefined } : l)) }, msg),
+    addManual(l: Pick<Lead, 'name' | 'email' | 'phone' | 'consent'> & { product: string }) {
+      set({ leads: [{ ...l, id: uid('lead'), net: 'linkedin', pieceId: null, interest: 'vender', manual: true, at: new Date().toISOString(), status: 'nuevo' }, ...cur().leads] }, { text: 'Lead añadido', detail: l.name })
+    },
+    addProduct(name: string): string {
+      const id = uid('info')
+      set({ products: [...cur().products, { id, name }] }, { text: 'Infoproducto añadido', detail: name })
+      return id
+    },
+    setProduct: (id: string, product: string) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, product } : l)) }, { text: 'Interés cambiado', detail: cur().products.find((p) => p.id === product)?.name }),
+    /** Guarda en el lead lo que se hace en su ficha: notas, chat, tareas, llamadas… */
+    saveLead: (id: string, patch: Record<string, unknown>, text: string) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, ficha: { ...l.ficha, ...patch } } : l)) }, { text }),
+    /** Cambia la etapa (queda en la actividad) o los datos de la venta. */
+    moveLead(id: string, stage: LeadStage | undefined, meId: string, patch: Partial<Deal> = {}, text?: string) {
+      const l = cur().leads.find((x) => x.id === id)!
+      const at = new Date().toISOString()
+      const { nextStep: _, ...kept } = l.deal ?? {}
+      const next: Lead = !stage ? { ...l, deal: { ...l.deal, ...patch } } : {
+        // El siguiente paso era de la etapa anterior.
+        ...l, stage, status: STATUS_OF[stage], deal: { ...kept, ...patch, updatedAt: at },
+        log: [{ id: uid('log'), at, actorId: meId, kind: 'cliente', text: `Pasó a «${leadStageLabel(stage)}»`, orgId: id }, ...(l.log ?? [])],
+      }
+      set({ leads: cur().leads.map((x) => (x.id === id ? next : x)) }, stage ? { text: `Lead en «${leadStageLabel(stage)}»`, detail: l.name } : { text: text ?? 'Guardado', detail: l.name })
+    },
   }
 }
 export type Trafico = ReturnType<typeof useTrafico>
