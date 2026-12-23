@@ -34,7 +34,7 @@ function Negocio({ deal: d, onMove, onEdit, onDrag, dragging }: { deal: Deal; on
           items={[
             ...STAGES.filter((s) => s.id !== d.stage).map((s) => ({
               label: `Pasar a ${s.label}`, onSelect: () => onMove(s.id),
-              icon: s.id === 'ganado' ? <Check size={15} className="text-ok" /> : s.id === 'perdido' ? <X size={15} className="text-bad" /> : <ArrowRight size={15} className="text-muted-foreground" />,
+              icon: s.id === 'ganado' ? <Check size={15} className="text-primary" /> : s.id === 'perdido' ? <X size={15} className="text-bad" /> : <ArrowRight size={15} className="text-muted-foreground" />,
             })),
             { label: 'Editar', icon: <Pencil size={15} className="text-muted-foreground" />, onSelect: onEdit },
           ]}
@@ -95,8 +95,8 @@ export function Tablero({ ownerId }: { ownerId: string }) {
       className={cn('min-w-0 rounded-xl p-2 transition-colors', over === s.stage && drag ? 'bg-primary-soft ring-2 ring-primary' : 'bg-foreground/[0.045]', phone !== s.stage && 'max-lg:hidden')}
     >
       <header className="flex flex-wrap items-baseline justify-between gap-x-2 px-1.5 pt-1 pb-2.5">
-        <h2 className="font-sans text-sm tracking-normal">{s.label} <span className="tnum font-normal text-muted-foreground">{s.deals.length}</span></h2>
-        <span className={cn('tnum text-[13px] font-semibold whitespace-nowrap', s.stage === 'ganado' ? 'text-ok' : 'text-soft')}>{fmtMoney(s.total)}</span>
+        <h2 className={cn('font-sans text-sm tracking-normal', s.stage === 'ganado' && 'text-primary')}>{s.label} <span className="tnum font-normal text-muted-foreground">{s.deals.length}</span></h2>
+        <span className={cn('tnum text-[13px] font-semibold whitespace-nowrap', s.stage === 'ganado' ? 'text-primary' : 'text-soft')}>{fmtMoney(s.total)}</span>
       </header>
       <div className="space-y-2">
         {(isLong(s) ? s.deals.slice(0, CLOSED_SHOWN) : s.deals).map((d) => <Negocio key={d.id} deal={d} dragging={drag === d.id} onDrag={setDrag} onMove={(to) => move(d, to)} onEdit={() => setEdit(d)} />)}
