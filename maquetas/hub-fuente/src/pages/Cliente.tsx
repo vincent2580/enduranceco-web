@@ -78,7 +78,7 @@ function Ficha({ org }: { org: Org }) {
           {ZONES.map((z) => <button key={z.id} type="button" aria-pressed={zone === z.id} onClick={() => setZone(z.id)} className={cn('h-10 rounded-lg text-sm font-medium', zone === z.id ? 'bg-primary text-primary-foreground' : 'text-soft')}>{z.label}{z.id === 'chat' && waiting.size > 0 && <span className="tnum"> · {waiting.size}</span>}</button>)}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[14.5rem_minmax(0,1fr)_21rem]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[15rem_minmax(0,1fr)_22rem] 2xl:grid-cols-[17rem_minmax(0,1fr)_26rem]">
           <div className={cn('min-w-0', show('cliente'))}><Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} /></div>
           <div className={cn('grid min-w-0 grid-cols-1 gap-4 max-xl:lg:col-start-1', show('actividad'))}>
             {isDue(org) && (
