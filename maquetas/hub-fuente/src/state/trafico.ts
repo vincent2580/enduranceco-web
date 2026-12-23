@@ -14,8 +14,11 @@ export interface TraficoState {
   added: Lead[]
   media: Media[]
   auto: Record<AutoKey, boolean>
+  /** Correos del flujo en pausa, y asuntos cambiados (clave «interés:paso»). */
+  paused: string[]
+  subjects: Record<string, string>
 }
-const start = (): TraficoState => ({ pieces: PIECES(), ideas: IDEAS(), leads: LEADS(), added: [], media: MEDIA, auto: { temas: true, guiones: true, montaje: false, correos: true } })
+const start = (): TraficoState => ({ pieces: PIECES(), ideas: IDEAS(), leads: LEADS(), added: [], media: MEDIA, auto: { temas: true, guiones: true, montaje: false, correos: true }, paused: [], subjects: {} })
 let all: Record<SkinId, TraficoState> = { endurance: start(), generico: start() }
 const listeners = new Set<() => void>()
 const put = (skin: SkinId, s: TraficoState) => {
@@ -74,6 +77,11 @@ export function useTrafico() {
       return item
     },
     setAuto: (key: AutoKey, on: boolean) => set({ auto: { ...cur().auto, [key]: on } }),
+    togglePause(id: string, title: string) {
+      const on = cur().paused.includes(id)
+      set({ paused: on ? cur().paused.filter((x) => x !== id) : [...cur().paused, id] }, { text: on ? 'Correo activado' : 'Correo en pausa', detail: title })
+    },
+    setSubject: (key: string, value: string) => set({ subjects: { ...cur().subjects, [key]: value } }),
     addLead(l: Pick<Lead, 'name' | 'email' | 'phone' | 'interest' | 'consent' | 'net'>) {
       const row: Lead = { ...l, id: uid('lead'), pieceId: null, at: new Date().toISOString(), status: 'nuevo' }
       set({ leads: [row, ...cur().leads], added: [row, ...cur().added] }, { text: 'Contacto nuevo', detail: `${l.name}. ${l.consent ? 'Con permiso para recibir ofertas.' : 'Solo recibe el ebook.'}` })

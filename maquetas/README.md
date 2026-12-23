@@ -25,6 +25,7 @@ Jira o el correo. Las acciones se simulan y no se guardan: al recargar, la demo 
 | Propuestas y borradores del asistente | `src/data/endurance/asistente.ts` |
 | Ficha de cliente: CIF, más personas, chats y notas de partida (las dos marcas) | `src/data/ficha.ts` |
 | Tráfico: ideas, piezas, contactos y cifras (las dos marcas) | `src/data/trafico.ts` |
+| Flujo de correos del ebook: pasos, condiciones y asuntos (las dos marcas) | `src/data/flujo.ts` |
 | Los mismos datos de la marca genérica («Norte Consultores») | `src/data/generico/` |
 | **Colores, letras y esquinas** | `src/styles.css`, bloques `[data-skin='endurance']` y `[data-skin='generico']` |
 | Nombre de empresa, logo, colores de los gráficos y miniaturas | `src/skins/index.ts` (los logos están en `public/brand/`) |

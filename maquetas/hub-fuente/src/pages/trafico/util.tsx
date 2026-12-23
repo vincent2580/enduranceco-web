@@ -5,7 +5,7 @@ import { directors, team } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
 
-export type View = 'panel' | 'ideas' | 'contenido' | 'calendario' | 'ebook' | 'contactos'
+export type View = 'panel' | 'ideas' | 'contenido' | 'calendario' | 'ebook' | 'flujo' | 'contactos'
 export const STATUS: Record<PieceStatus, { label: string; tone: Tone }> = {
   guion: { label: 'Guion', tone: 'neutral' },
   montaje: { label: 'Montaje', tone: 'info' },

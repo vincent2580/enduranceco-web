@@ -8,6 +8,7 @@ import { Contactos } from './trafico/Contactos'
 import { Contenido } from './trafico/Contenido'
 import { Ebook } from './trafico/Ebook'
 import { Editor } from './trafico/Editor'
+import { Flujo } from './trafico/Flujo'
 import { Ideas } from './trafico/Ideas'
 import { Panel } from './trafico/Panel'
 import type { View } from './trafico/util'
@@ -18,6 +19,7 @@ const VIEWS: { id: View; label: string }[] = [
   { id: 'contenido', label: 'Contenido' },
   { id: 'calendario', label: 'Calendario' },
   { id: 'ebook', label: 'Ebook' },
+  { id: 'flujo', label: 'Flujo' },
   { id: 'contactos', label: 'Contactos' },
 ]
 
@@ -43,6 +45,7 @@ export default function Trafico() {
         <TabPanel value="contenido"><Contenido t={t} go={go} open={open} /></TabPanel>
         <TabPanel value="calendario"><Calendario t={t} open={open} /></TabPanel>
         <TabPanel value="ebook"><Ebook t={t} go={go} /></TabPanel>
+        <TabPanel value="flujo"><Flujo t={t} go={go} /></TabPanel>
         <TabPanel value="contactos"><Contactos t={t} /></TabPanel>
       </Tabs>
     </>
