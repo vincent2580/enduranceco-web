@@ -1,4 +1,4 @@
-// Abre todas las pantallas a 1440×900 y 390×844 con las 3 marcas. Falla si hay errores de consola, desbordes, peticiones a otros
+// Abre todas las pantallas a 1440×900 y 390×844 con las 2 marcas. Falla si hay errores de consola, desbordes, peticiones a otros
 // sitios o algo guardado en el navegador. Uso: node scripts/check-screens.mjs <dirección de la maqueta> [carpeta de capturas]
 // Ejemplo: node scripts/check-screens.mjs https://preview.enduranceco.es/maquetas/hub/
 import { mkdirSync } from 'node:fs'
@@ -12,7 +12,7 @@ let seen = 0
 const browser = await chromium.launch()
 try {
   for (const [size, viewport] of [['escritorio', { width: 1440, height: 900 }], ['movil', { width: 390, height: 844 }]]) {
-    for (const skin of ['endurance', 'generico', 'synapsis']) {
+    for (const skin of ['endurance', 'generico']) {
       const phone = size === 'movil'
       const ctx = await browser.newContext({ viewport, isMobile: phone, hasTouch: phone, reducedMotion: 'reduce', locale: 'es-ES' })
       const page = await ctx.newPage()

@@ -18,7 +18,7 @@ export function Wordmark({ skin, className }: { skin: Skin; className?: string }
       {skin.logo ? (
         <img src={skin.logo} alt="" className="size-8 shrink-0" />
       ) : (
-        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-signal text-base font-bold text-sidebar">{skin.wordmark[0]}</span>
+        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-signal text-base font-bold text-sidebar">H</span>
       )}
       <span className="min-w-0 leading-tight">
         <span className="font-heading block truncate text-[17px] font-semibold tracking-tight">

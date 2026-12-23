@@ -1,4 +1,4 @@
-// Prueba todas las acciones simuladas sobre los datos, en los 3 aspectos, en un navegador real.
+// Prueba todas las acciones simuladas sobre los datos, en los 2 aspectos, en un navegador real.
 import { build } from 'esbuild'
 import { chromium } from 'playwright'
 
@@ -10,7 +10,7 @@ await page.route('http://hub.test/**', (r) => r.request().url().endsWith('.js')
   ? r.fulfill({ contentType: 'text/javascript', body: outputFiles[0].text })
   : r.fulfill({ contentType: 'text/html', body: '<!doctype html><meta charset="utf-8"><div id="root"></div><script src="/h.js"></script>' }))
 
-for (const skin of ['endurance', 'generico', 'synapsis']) {
+for (const skin of ['endurance', 'generico']) {
   await page.goto(`http://hub.test/?skin=${skin}`)
   await page.waitForFunction(() => window.hub)
   const res = await page.evaluate(async () => {
