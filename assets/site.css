@@ -4286,3 +4286,13 @@ html, body { overflow-x: clip; }
 .fx-hs .fx-hc .fx-hc-top { display: flex; } .fx-hs .fx-hc .fx-hc-d { display: block; }
 .fx-hs .fx-hc--crm .fx-hc-wm { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='28' height='20' rx='2.5'/%3E%3Cpath d='M2 35h32'/%3E%3Crect x='31' y='19' width='13' height='22' rx='2.5'/%3E%3Cpath d='M36 37h3'/%3E%3Cpath d='M11 23l5-5 4 3.5 7-6.5'/%3E%3C/svg%3E"); }
 @media (max-width: 760px) { .fx-hs .fx-hc .fx-hc-top { flex-direction: column; } }
+/* (23 dic) Servicios: la franja de la escalera es ahora la del CRM (portátil y móvil) sobre fondo oscuro */
+.fx-esc--crm .crm-ia-in { display: block; text-align: center; }
+.fx-esc--crm .crm-ia-head .h2 { color: #fff; } .fx-esc--crm .crm-ia-head .lead { color: #C9D3E0; }
+.fx-esc--crm .crm-cinta-t li { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); box-shadow: none; }
+.fx-esc--crm .crm-cinta-t li::before { background: #9B80FF; box-shadow: 0 0 0 4px rgba(155, 128, 255, .18); }
+.fx-esc--crm .crm-dv--pc .crm-fr { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)); } .fx-esc--crm .crm-dv--mv .crm-fr { filter: drop-shadow(0 22px 28px rgba(0, 0, 0, .6)); }
+.fx-esc--crm .fx-crm { margin-top: 56px; }
+/* franja morada: sin icono, el texto a lo ancho con el botón a la derecha */
+.fx-crm { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 1000px) { .fx-crm { grid-template-columns: minmax(0, 1fr); } }
