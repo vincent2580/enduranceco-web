@@ -24,11 +24,12 @@ const NEEDS: { piece: string; here: string; need: string }[] = [
 const USES: { skin: SkinId; title: string; text: string; points: string[] }[] = [
   { skin: 'endurance', title: 'Endurance, para sus clientes', text: 'Vincent y Alejandro llevan formaciones y propuestas.', points: ['Clientes, contratos y avisos', 'Qué sesión toca y quién la da', 'Propuestas que esperan respuesta'] },
   { skin: 'generico', title: 'Producto para vender', text: 'Otra empresa lo usa con su marca.', points: ['Su logo, sus colores, sus datos', 'Solo los módulos que necesita', 'La misma aplicación por debajo'] },
+  { skin: 'synapsis', title: 'CRM para Synapsis', text: 'La base sobre la que se prepara su CRM.', points: ['Clientes, negocios y contratos', 'Tareas y agenda del equipo', 'Datos de ejemplo, por adaptar'] },
 ]
 
 export default function ComoFunciona() {
   const { actions, skinId, skin } = useHub()
-  // Endurance ve su uso y el del producto; el producto, solo el suyo.
+  // Endurance ve todos los usos; las demás marcas, solo el suyo.
   const uses = USES.filter((u) => u.skin === skinId || skinId === 'endurance')
   const tour = useTour()
   const go = useNavigate()
@@ -63,9 +64,9 @@ export default function ComoFunciona() {
       </section>
 
       <section aria-labelledby="usos" className="mt-14">
-        <h2 id="usos" className="text-xl">{uses.length > 1 ? 'Dos usos' : 'Con tu marca'}</h2>
+        <h2 id="usos" className="text-xl">{uses.length > 1 ? 'Tres usos' : 'Con tu marca'}</h2>
         <p className="mt-1 text-soft">{uses.length > 1 ? 'La misma aplicación con otra marca y otros datos. Entra en cada una para verla.' : 'La misma aplicación, con la marca y los módulos de cada empresa. Se cambian en Ajustes.'}</p>
-        <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {uses.map((u) => (
             <Card key={u.skin} className="flex flex-col overflow-hidden">
               <MiniHub skin={SKINS[u.skin]} className="h-36 border-b" />

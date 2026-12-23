@@ -22,7 +22,7 @@ export default function Ajustes() {
 
       <section aria-labelledby="aspecto">
         <h2 id="aspecto" className="text-lg">Empresa y aspecto</h2>
-        <div role="radiogroup" aria-labelledby="aspecto" className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div role="radiogroup" aria-labelledby="aspecto" className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {SKIN_ORDER.map((id) => {
             const s = SKINS[id]
             const active = id === skinId
