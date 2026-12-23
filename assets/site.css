@@ -4205,64 +4205,23 @@ html, body { overflow-x: clip; }
   .fx-fmt .fx-cols { align-items: stretch; }
 }
 .fx-fmt .fx-wm { display: none !important; }
-/* ==================== (23 dic) CRM: «Cuatro verbos» y la franja nueva de IA, en claro con un tono propio ==================== */
-.cvl { position: relative; overflow: hidden; border-top: 0; background: linear-gradient(180deg, #E4F1FA 0%, #EEF6FC 55%, #E4F1FA 100%); color: var(--ink); }
-.cvl::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 80% at 85% 0%, rgba(63, 208, 255, .16), transparent 70%), radial-gradient(50% 70% at 0% 100%, rgba(0, 114, 163, .08), transparent 70%); }
-.cvl > .wrap { position: relative; z-index: 1; }
-.cvl .verb5 { background: rgba(255, 255, 255, .78); border: 1px solid rgba(0, 114, 163, .12); border-top: 2px solid var(--data); box-shadow: 0 24px 50px -40px rgba(11, 18, 32, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); }
-.cvl .verb5 .n { color: var(--data); } .cvl .verb5 p { color: var(--muted); }
-.cvl .verb5:last-child { background: var(--mid); color: #fff; border-color: var(--mid); border-top-color: var(--cyan); }
-.cvl .verb5:last-child .n { color: var(--cyan); } .cvl .verb5:last-child p { color: #C9D3E0; }
-@media (max-width: 760px) {
-  #consigue.cvl .verbs5::before { background: rgba(0, 114, 163, .15); }
-  #consigue.cvl .verbs5::after { background: linear-gradient(180deg, var(--data), rgba(0, 114, 163, .4)); box-shadow: none; }
-  #consigue.cvl .verb5 { background: none; border: 0; box-shadow: none; }
-  #consigue.cvl .verb5 .v5-ico { background: #fff; border-color: rgba(0, 114, 163, .2); }
-  #consigue.cvl .verbs5.tl-js .verb5.in .v5-ico { background: #fff; border-color: var(--data); box-shadow: 0 0 0 4px rgba(0, 114, 163, .1); }
-  #consigue.cvl .verb5:last-child { background: var(--mid); border: 0; }
-}
-/* franja IA: texto a la izquierda, portátil y móvil a la derecha (proporción de la imagen de referencia) */
-.crm-ia-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
-.crm-ia-l { display: grid; gap: 0; margin: 22px 0 8px; }
-.crm-ia-l li { display: grid; gap: 2px; padding: 12px 0 12px 26px; position: relative; border-top: 1px solid rgba(0, 114, 163, .14); }
-.crm-ia-l li:first-child { border-top: 0; }
-.crm-ia-l li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 10px; height: 10px; border-radius: 50%; background: var(--ai, #6B4FD8); box-shadow: 0 0 0 4px rgba(107, 79, 216, .14); }
-.crm-ia-l b { font: 700 17px/1.3 var(--display); } .crm-ia-l span { color: var(--muted); font-size: 15px; }
-.crm-ia-dev { position: relative; margin: 0; display: flex; align-items: flex-end; justify-content: center; gap: 5.75%; }
-.crm-ia-pc { width: 77%; height: auto; filter: drop-shadow(0 30px 34px rgba(11, 18, 32, .22)); }
-.crm-ia-mv { width: 16.5%; height: auto; filter: drop-shadow(0 22px 24px rgba(11, 18, 32, .26)); margin-bottom: .2%; }
-@media (max-width: 1000px) { .crm-ia-in { grid-template-columns: minmax(0, 1fr); } .crm-ia-dev { max-width: 640px; margin: 10px auto 0; width: 100%; } }
-.cvl .h2 { color: var(--ink); } .cvl .lead { color: var(--muted); }
-@media (min-width: 1001px) { .crm-ia-in { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 34px; } .crm-ia-dev { margin-right: -2%; } }
-@media (min-width: 1001px) { .crm-ia { padding-top: 64px; padding-bottom: 64px; } }
-.crm-ia-txt .lead { margin-top: 14px; }
-/* ==================== (23 dic) CRM · «IA integrada»: centrado, cinta de funciones, portátil y móvil con la ficha en vivo ==================== */
-.crm-ia-in { display: block !important; text-align: center; }
-.crm-ia-head { max-width: 760px; margin: 0 auto; } .crm-ia-head .lead { margin: 14px auto 0; max-width: 60ch; }
-.crm-cinta { position: relative; display: flex; overflow: hidden; margin: 30px auto 6px; max-width: 980px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
-.crm-cinta-t { flex: none; display: flex; gap: 12px; padding-right: 12px; animation: crmCinta 46s linear infinite; }
-.crm-cinta:hover .crm-cinta-t { animation-play-state: paused; }
-.crm-cinta-t li { flex: none; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border-radius: 999px; white-space: nowrap; font-weight: 600; font-size: 14.5px; color: var(--ink);
-  background: rgba(255, 255, 255, .8); border: 1px solid rgba(0, 114, 163, .14); box-shadow: 0 12px 24px -20px rgba(11, 18, 32, .5); }
-.crm-cinta-t li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #6B4FD8; box-shadow: 0 0 0 4px rgba(107, 79, 216, .14); }
-@keyframes crmCinta { to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .crm-cinta { -webkit-mask-image: none; mask-image: none; } .crm-cinta-t { animation: none; flex-wrap: wrap; justify-content: center; } .crm-cinta-t[aria-hidden] { display: none; } }
-.crm-ia-dev { display: flex !important; align-items: flex-end; justify-content: center; gap: 4.4%; max-width: 900px; margin: 34px auto 0 !important; }
-.crm-dv { position: relative; } .crm-dv--pc { width: 77%; } .crm-dv--mv { width: 16.5%; margin-bottom: .2%; }
-.crm-fr { position: relative; z-index: 2; display: block; width: 100%; height: auto; pointer-events: none; }
-.crm-dv--pc .crm-fr { filter: drop-shadow(0 30px 34px rgba(11, 18, 32, .24)); } .crm-dv--mv .crm-fr { filter: drop-shadow(0 22px 24px rgba(11, 18, 32, .28)); }
-.crm-scr { position: absolute; z-index: 1; overflow: hidden; background: #0B1220; }
-.crm-dv--pc .crm-scr { left: 11.72%; top: 6.23%; width: 76.57%; height: 81.71%; }
-.crm-dv--mv .crm-scr { left: 5.72%; top: 2.39%; width: 88.76%; height: 95.32%; border-radius: 9% / 4%; }
-.crm-scr > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: opacity .4s; }
-.crm-scr > iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #0B1220; color-scheme: dark; opacity: 0; transition: opacity .4s; }
-.crm-scr.is-live > iframe { opacity: 1; } .crm-scr.is-live > img { opacity: 0; }
-.crm-ia-cta { justify-content: center; margin-top: 34px; }
-@media (max-width: 760px) { .crm-cinta { margin-top: 22px; } .crm-cinta-t li { font-size: 13.5px; padding: 8px 13px; } .crm-ia-dev { margin-top: 24px !important; } }
-/* (23 dic) portátil y móvil de margen a margen; la pantalla es un vídeo en bucle (no interactivo) que entra bajo el marco */
-.crm-ia-dev { max-width: none !important; gap: 4.5%; justify-content: space-between; }
-.crm-dv--pc { width: 78.6%; } .crm-dv--mv { width: 16.9%; }
-.crm-dv--pc .crm-scr { left: 11.4%; top: 5.8%; width: 77.2%; height: 82.6%; }
-.crm-dv--mv .crm-scr { left: 5.3%; top: 2%; width: 89.6%; height: 96%; }
-.crm-scr > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; background: #0B1220; }
+/* ==================== (23 dic) Servicios: las 4 fichas de la cabecera, más grandes y con su icono de fondo ==================== */
+.fx-hs { gap: 12px; }
+.fx-hs .fx-hc { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 150px; padding: 20px 20px 18px; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(63, 208, 255, .14), rgba(63, 208, 255, .04)); border: 1px solid rgba(63, 208, 255, .32);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.fx-hs .fx-hc:hover { border-color: rgba(63, 208, 255, .7); background: linear-gradient(160deg, rgba(63, 208, 255, .22), rgba(63, 208, 255, .06)); }
+.fx-hc-top { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fx-hs .fx-hc b { display: block; margin: 0; font: 800 clamp(24px, 2.2vw, 30px)/1 var(--display); letter-spacing: -.02em; color: #fff; }
+.fx-hs .fx-hc small { margin: 0; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); white-space: nowrap; }
+.fx-hc-d { position: relative; z-index: 1; margin-top: auto; font-size: 13.5px; line-height: 1.45; color: #C9D3E0; max-width: 24ch; }
+.fx-hc-wm { position: absolute; right: -14px; bottom: -14px; width: 104px; height: 104px; background: rgba(63, 208, 255, .16);
+  -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; transition: transform .45s var(--ease), background .3s; pointer-events: none; }
+.fx-hs .fx-hc:hover .fx-hc-wm { transform: translate(-4px, -4px) scale(1.05); background: rgba(63, 208, 255, .24); }
+.fx-hs .fx-hc--crm { background: linear-gradient(160deg, rgba(124, 92, 255, .26), rgba(107, 79, 216, .06)); border-color: rgba(155, 128, 255, .45); }
+.fx-hs .fx-hc--crm:hover { border-color: rgba(185, 164, 255, .8); background: linear-gradient(160deg, rgba(124, 92, 255, .36), rgba(107, 79, 216, .1)); }
+.fx-hs .fx-hc--crm small { color: #C9BCFF; } .fx-hs .fx-hc--crm .fx-hc-wm { background: rgba(185, 164, 255, .2); }
+@media (max-width: 760px) { .fx-hs .fx-hc { min-height: 132px; padding: 16px; } .fx-hs .fx-hc b { font-size: 22px; } .fx-hc-top { flex-direction: column; gap: 4px; } .fx-hc-wm { width: 80px; height: 80px; } .fx-hc-d { font-size: 12.5px; } }
+.fx-hs .fx-hc .fx-hc-top { display: flex; } .fx-hs .fx-hc .fx-hc-d { display: block; }
+.fx-hs .fx-hc--crm .fx-hc-wm { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='28' height='20' rx='2.5'/%3E%3Cpath d='M2 35h32'/%3E%3Crect x='31' y='19' width='13' height='22' rx='2.5'/%3E%3Cpath d='M36 37h3'/%3E%3Cpath d='M11 23l5-5 4 3.5 7-6.5'/%3E%3C/svg%3E"); }
+@media (max-width: 760px) { .fx-hs .fx-hc .fx-hc-top { flex-direction: column; } }
