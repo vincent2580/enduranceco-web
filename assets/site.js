@@ -169,7 +169,12 @@
     var root = $('[data-qe]'); if (!root) return;
     root.setAttribute('data-flip', /^(self|others|reveal|none)$/.test(FLIP_MODE) ? FLIP_MODE : 'reveal');
     var cards = $$('.qe-card', root);
-    tabs(root, function (b) { root.setAttribute('data-chosen', b.getAttribute('data-k')); });
+    function arrow() {                                       /* (23 dic) la flecha del recuadro sale de la ficha elegida */
+      var b = $('.qe-card[aria-selected="true"]', root); if (!b) return; var br = b.getBoundingClientRect();
+      $$('.qe-panel', root).forEach(function (p) { var pr = p.getBoundingClientRect(); if (pr.width) p.style.setProperty('--ax', Math.round(br.left + br.width / 2 - pr.left) + 'px'); });
+    }
+    tabs(root, function (b) { root.setAttribute('data-chosen', b.getAttribute('data-k')); requestAnimationFrame(arrow); });
+    W.addEventListener('resize', arrow);
     var canHover = !REDUCED && W.matchMedia && W.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!canHover) return;
     var timer = 0;
@@ -898,6 +903,11 @@
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(heroIntro); else heroIntro();
   $$('[data-tabs]').forEach(function (t) { tabs(t); });
   $$('.mnav nav a').forEach(function (a) { var h = a.getAttribute('href') || ''; if (h.charAt(0) === '/' && h.length > 1 && location.pathname.indexOf(h) === 0) a.setAttribute('aria-current', 'page'); });   /* (19 dic) menú móvil: página actual */
+  (function () {   /* (23 dic) vídeos del CRM en portátil y móvil: se cargan y reproducen solo a la vista; sin movimiento, se queda el cartel */
+    var v = $$('.crm-ia-dev video[data-src]'); if (!v.length || !('IntersectionObserver' in W) || REDUCED || /[?&]still=1/.test(location.search)) return;
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { var x = e.target; if (e.isIntersecting) { if (!x.getAttribute('src')) x.src = x.dataset.src; var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause(); }); }, { threshold: .15 });
+    v.forEach(function (x) { io.observe(x); });
+  })();
   quienEres(); if (!$('#duo')) netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); if (D.body.classList.contains('p-index')) { if ($('#duo')) { netBg($('#como'), 'mid'); }   /* (19 dic) la red de líneas, solo en «De la primera señal…»; «¿Quién eres?» se queda con la ola de puntos */ else netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); $$('[data-net-bg]').forEach(function (s) { netBg(s, s.getAttribute('data-net-bg')); }); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
