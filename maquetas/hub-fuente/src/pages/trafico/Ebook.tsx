@@ -83,8 +83,8 @@ export function Ebook({ t, go }: { t: Trafico; go: (v: View) => void }) {
         <Card>
           <CardHeader title="Lo que pasa después" text={`Si elige «${INTERESTS[interest].label}», se le ofrece: ${INTERESTS[interest].offer}`} />
           <ol className="border-t px-5 py-4">
-            {[{ when: 'Al momento', title: 'El ebook', text: 'Lo recibe todo el mundo.', free: true }, ...INTERESTS[interest].steps.map((s) => ({ ...s, free: false }))].map((s, i, all) => {
-              const on = s.free || consent
+            {[{ when: 'Al momento', title: 'El ebook', text: 'Lo recibe todo el mundo.', free: true, off: false }, ...INTERESTS[interest].steps.map((s, k) => ({ ...s, free: false, off: !t.auto.correos || t.paused.includes(k ? 'oferta' : 'correo1') }))].map((s, i, all) => {
+              const on = (s.free || consent) && !s.off
               return (
                 <li key={s.title} className={cn('relative flex gap-3.5 pb-5 last:pb-0', !on && 'opacity-60')}>
                   {i < all.length - 1 && <span aria-hidden className="absolute top-8 bottom-0 left-4 w-px bg-border" />}
@@ -92,12 +92,13 @@ export function Ebook({ t, go }: { t: Trafico; go: (v: View) => void }) {
                   <span className="min-w-0 text-sm">
                     <span className="block text-[13px] text-muted-foreground">{s.when}</span>
                     <span className="block font-medium">{s.title}</span>
-                    <span className="block text-soft">{on ? s.text : 'No sale: falta el permiso.'}</span>
+                    <span className="block text-soft">{on ? s.text : s.off ? 'En pausa en el flujo: no sale.' : 'No sale: falta el permiso.'}</span>
                   </span>
                 </li>
               )
             })}
           </ol>
+          <div className="border-t px-5 py-3"><Button variant="ghost" size="sm" className="-ml-3" onClick={() => go('flujo')}>Ver el flujo completo<ArrowRight size={14} aria-hidden /></Button></div>
         </Card>
         <p className="flex items-start gap-2.5 rounded-xl bg-info-soft px-4 py-3 text-sm text-info"><ShieldCheck size={18} className="mt-0.5 shrink-0" aria-hidden />Marca y desmarca la casilla para ver qué correos salen. Sin permiso, solo se envía el ebook.</p>
       </div>

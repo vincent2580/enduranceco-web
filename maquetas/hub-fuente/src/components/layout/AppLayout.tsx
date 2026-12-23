@@ -10,6 +10,7 @@ import { useHub } from '@/state/hub'
 import { useTour } from '@/tour/Tour'
 import { Bell } from './Bell'
 import { CommandList } from './CommandList'
+import { Proxima } from './Proxima'
 import { navEntries, type NavEntry, PHONE_ORDER } from './nav'
 
 export function Wordmark({ skin, className, textClass }: { skin: Skin; className?: string; textClass?: string }) {
@@ -150,6 +151,7 @@ export function AppLayout() {
               <kbd className="font-mono text-xs">⌘K</kbd>
             </button>
             <DemoPill className="mr-auto" />
+            <Proxima />
             <Button variant="ghost" size="sm" aria-label="Visita guiada" title="Visita guiada" className="max-xl:px-2" onClick={tour.start}><Route size={15} aria-hidden /><span className="max-xl:hidden">Visita guiada</span></Button>
             {skinPicker('shrink-0 max-xl:px-2', <>{skins.find((s) => s.value === skinId)!.icon}<span className="max-xl:hidden">{skin.company}</span></>)}
             {personPicker()}
@@ -160,6 +162,7 @@ export function AppLayout() {
             <div className="flex h-14 items-center gap-1 px-4">
               <Wordmark skin={skin} className="mr-auto" />
               <Button variant="dark" size="icon" className="border-0" aria-label="Buscar" onClick={() => setCmd(true)}><Search size={19} /></Button>
+              <Proxima dark />
               <Bell dark />
             </div>
           </div>

@@ -1,9 +1,10 @@
 import { Ban, Check, Pencil, Plus } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Button, Card } from '@/components/ui'
 import { extra } from '@/data/ficha'
 import type { Deal, Org, StageId } from '@/data/types'
 import { STAGES, stageLabel } from '@/lib/constants'
+import { flecha } from '@/lib/flecha'
 import { daysFromToday, fmtDate, fmtDay, fmtMoney, plural } from '@/lib/format'
 import { orgDeals } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
@@ -14,7 +15,8 @@ import { PerdidoServicio, ServicioDialog } from './Dialogos'
 /** En la ficha, «Ganado» se llama «Cerrado». */
 const label = (id: StageId) => (id === 'ganado' ? 'Cerrado' : stageLabel(id))
 const STEPS = STAGES.filter((s) => s.id !== 'perdido').map((s) => ({ ...s, label: label(s.id) }))
-const arrow = (first: boolean, last: boolean) => `polygon(0 0, ${last ? '100% 0, 100% 100%' : 'calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%'}, 0 100%${first ? '' : ', 12px 50%'})`
+/** Alto de cada etapa: h-13. */
+const ALTO = 52
 
 /** Franja de arriba: los negocios del cliente y en qué etapa está el elegido. */
 export function Proceso({ org }: { org: Org }) {
@@ -42,6 +44,17 @@ export function Proceso({ org }: { org: Org }) {
     const now = el?.children[at] as HTMLElement | undefined
     if (el && now) el.scrollLeft = now.offsetLeft - el.offsetLeft - (el.clientWidth - now.offsetWidth) / 2
   }, [at, d?.id])
+  // Las cinco etapas miden lo mismo: con el ancho de una se dibujan todas las flechas.
+  const [w, setW] = useState(0)
+  useLayoutEffect(() => {
+    const li = steps.current?.firstElementChild as HTMLElement | null | undefined
+    if (!li) return
+    const fit = () => setW(li.getBoundingClientRect().width)
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(li)
+    return () => ro.disconnect()
+  }, [!d])
   return (
     <Card className="p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
@@ -66,9 +79,10 @@ export function Proceso({ org }: { org: Org }) {
             {STEPS.map((s, i) => {
               const done = at >= 0 && (i < at || d.stage === 'ganado')
               const now = i === at && !done
+              const closed = done && s.id === 'ganado'
               return (
                 <li key={s.id} className="min-w-32 flex-1">
-                  <button type="button" aria-current={i === at ? 'step' : undefined} title={i === at ? undefined : `Pasar a ${s.label}`} onClick={() => move(s.id)} style={{ clipPath: arrow(i === 0, i === STEPS.length - 1) }} className={cn('block h-13 w-full px-5 text-left transition-colors', now ? 'bg-sidebar text-sidebar-foreground' : done ? 'bg-primary-soft text-primary' : 'bg-muted text-soft hover:bg-border')}>
+                  <button type="button" aria-current={i === at ? 'step' : undefined} title={i === at ? undefined : `Pasar a ${s.label}`} onClick={() => move(s.id)} style={{ clipPath: w ? flecha(w, ALTO, i === 0, i === STEPS.length - 1) : undefined }} className={cn('block h-13 w-full px-6 text-left -outline-offset-4 transition-colors', now ? 'bg-sidebar text-sidebar-foreground' : closed ? 'bg-primary text-primary-foreground' : done ? 'bg-primary-soft text-primary' : 'bg-muted text-soft hover:bg-border')}>
                     <span className="flex items-center gap-1.5 text-[13px] font-semibold">{done && <Check size={13} strokeWidth={3} aria-hidden />}<span className="truncate">{s.label}</span></span>
                     <span className={cn('tnum block text-xs', now && 'text-signal')}>{now ? (days > 0 ? plural(days, 'día') : 'desde hoy') : done ? 'hecha' : 'pendiente'}</span>
                   </button>
