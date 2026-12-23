@@ -4296,3 +4296,18 @@ html, body { overflow-x: clip; }
 /* franja morada: sin icono, el texto a lo ancho con el botón a la derecha */
 .fx-crm { grid-template-columns: minmax(0, 1fr) auto; }
 @media (max-width: 1000px) { .fx-crm { grid-template-columns: minmax(0, 1fr); } }
+/* (23 dic) «Lo que te entregamos»: mismas fichas que la cabecera, con el icono de marca de agua */
+.fx-gl { align-items: stretch; }
+.fx-gl li { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 168px; padding: 22px 22px 20px; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(63, 208, 255, .13), rgba(63, 208, 255, .03)); border: 1px solid rgba(63, 208, 255, .3); transition: border-color .3s, background .3s; }
+.fx-gl li:hover { border-color: rgba(63, 208, 255, .65); background: linear-gradient(160deg, rgba(63, 208, 255, .2), rgba(63, 208, 255, .05)); }
+.fx-gl li b, .fx-gl li p { position: relative; z-index: 1; } .fx-gl li p { max-width: 30ch; }
+.fx-gl-wm { position: absolute; right: -12px; bottom: -12px; width: 96px; height: 96px; background: rgba(63, 208, 255, .15);
+  -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; transition: transform .45s var(--ease), background .3s; pointer-events: none; }
+.fx-gl li:hover .fx-gl-wm { transform: translate(-4px, -4px) scale(1.05); background: rgba(63, 208, 255, .24); }
+@media (max-width: 760px) { .fx-gl li { min-height: 0; } .fx-gl-wm { width: 76px; height: 76px; } }
+/* franja morada: verbos en negrita */
+.fx-crm-l li b { color: #fff; font-weight: 700; }
+/* CRM a medida: botón «Ver el CRM» en morado */
+.btn-ai { color: #fff; background: #6B4FD8; border: 1.5px solid #6B4FD8; box-shadow: 0 14px 30px -14px rgba(107, 79, 216, .85); }
+.btn-ai:hover, .btn-ai:focus-visible { background: #5A3FC8; border-color: #5A3FC8; color: #fff; text-decoration: none; }
