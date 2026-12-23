@@ -4452,3 +4452,13 @@ html, body { overflow-x: clip; }
   .fx2-x { grid-auto-rows: auto; }
   .fx2-n, .fx2--right .fx2-n { font-size: 104px; top: -2px; opacity: .8; }
 }
+/* (23 dic, 3) imágenes nuevas enteras, a la altura del texto; recuadro de datos redondeado arriba y abajo; check en «Te llevas» */
+.fx2--charla { --iw: 31%; } .fx2--taller { --iw: 37%; } .fx2--consultoria { --iw: 44%; }
+.fx2-img { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+.fx2-img img { inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; }
+.fx2--taller .fx2-img img { object-position: 100% 0; } .fx2--left .fx2-img img { object-position: 0 0; }
+.fx2-facts { border-radius: 10px; border-top: 2px solid var(--ac); }
+.fx2-facts::before { display: none; }
+.dark .fx2-facts { border-top-color: var(--cyan); }
+.fx-ga--ck svg { width: 24px; height: 24px; }
+.fx2--charla { --iw: 25%; }
