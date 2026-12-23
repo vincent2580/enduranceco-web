@@ -1,17 +1,57 @@
 import { useState } from 'react'
 import { Button, Dialog, Input, Textarea } from '@/components/ui'
 import { extra } from '@/data/ficha'
-import type { Contact, Org } from '@/data/types'
+import type { Contact, Deal, Org } from '@/data/types'
+import { toDay } from '@/data/build'
+import { fmtMoney } from '@/lib/format'
 import { useHub } from '@/state/hub'
-import { Campo } from '../slack/campos'
+import { LOST_REASONS } from '../clientes/extra-data'
+import { Campo, Select } from '../slack/campos'
+
+/** Servicio nuevo para el mismo cliente, o cambiar uno que ya está. Empieza en «Nuevo» y tiene sus propias fases. */
+export function ServicioDialog({ org, deal, onSave, onClose }: { org: Org; deal?: Deal; onSave: (p: Partial<Deal>) => void; onClose: () => void }) {
+  const { me } = useHub()
+  const [title, setTitle] = useState(deal?.title ?? '')
+  const [value, setValue] = useState(deal ? String(deal.value) : '')
+  const [nextStep, setNextStep] = useState(deal?.nextStep ?? '')
+  const [closeDate, setCloseDate] = useState(deal?.closeDate ?? toDay(new Date(Date.now() + 30 * 86400000)))
+  const ok = title.trim() && Number(value) > 0 && nextStep.trim() && closeDate
+  const save = () => {
+    onSave({ title: title.trim(), value: Number(value), nextStep: nextStep.trim(), closeDate, ...(deal ? {} : { ownerId: me.id }) })
+    onClose()
+  }
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={deal ? 'Editar el servicio' : `Servicio nuevo para ${org.name}`} text={deal ? org.name : 'Empieza en «Nuevo» y pasa por sus propias fases, aparte de los demás.'}>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Campo label="Servicio" className="sm:col-span-2"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Taller para el equipo de ventas" /></Campo>
+        <Campo label="Importe (euros)"><Input type="number" min={0} step={100} value={value} onChange={(e) => setValue(e.target.value)} className="tnum" /></Campo>
+        <Campo label="Fecha de cierre"><Input type="date" value={closeDate} onChange={(e) => setCloseDate(e.target.value)} /></Campo>
+        <Campo label="Siguiente paso" className="sm:col-span-2"><Input value={nextStep} onChange={(e) => setNextStep(e.target.value)} placeholder="Llamar para ver fechas" /></Campo>
+      </div>
+      <div className="mt-5 flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button disabled={!ok} onClick={save}>{deal ? 'Guardar' : 'Añadir servicio'}</Button></div>
+    </Dialog>
+  )
+}
+
+/** Pasar un servicio a «Perdido» pide el motivo. */
+export function PerdidoServicio({ deal, onSave, onClose }: { deal: Deal; onSave: (reason: string) => void; onClose: () => void }) {
+  const [reason, setReason] = useState(LOST_REASONS[0])
+  return (
+    <Dialog open onOpenChange={(o) => !o && onClose()} title="¿Por qué se ha perdido?" text={`${deal.title}, ${fmtMoney(deal.value)}`}>
+      <Campo label="Motivo"><Select value={reason} onChange={setReason} options={LOST_REASONS.map((r) => ({ value: r, label: r }))} /></Campo>
+      <div className="mt-5 flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button onClick={() => { onSave(reason); onClose() }}>Pasar a Perdido</Button></div>
+    </Dialog>
+  )
+}
 
 /** Apuntar una llamada: cuenta como contacto y queda en la actividad. */
-export function LlamadaDialog({ org, person, onClose }: { org: Org; person: Contact; onClose: () => void }) {
+export function LlamadaDialog({ org, person, onClose, onSaved }: { org: Org; person: Contact; onClose: () => void; onSaved?: () => void }) {
   const { me, actions } = useHub()
   const [text, setText] = useState('')
   const save = () => {
     const at = new Date().toISOString()
     actions.updateRecord('org', org.id, { lastContact: at, fichaCalls: [...(extra(org).fichaCalls ?? []), { id: `llamada-${at}`, at, byId: me.id, title: `Llamada con ${person.name}`, text: text.trim() }] }, 'Llamada apuntada')
+    onSaved?.()
     onClose()
   }
   return (

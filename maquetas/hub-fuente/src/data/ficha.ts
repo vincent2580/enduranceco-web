@@ -14,7 +14,11 @@ export interface ChatMsg {
 }
 export interface Note { id: string; at: ISO; byId: string; text: string; pinned?: boolean }
 export interface Call { id: string; at: ISO; byId: string; title: string; text: string }
-export interface OrgTask { id: string; at: ISO; byId: string; text: string; done: boolean }
+export type TaskKind = 'tarea' | 'calendario' | 'llamada'
+/** Tarea de la ficha. Con fecha y hora, avisa en la ficha cuando llega el momento. */
+export interface OrgTask { id: string; at: ISO; byId: string; text: string; done: boolean; kind?: TaskKind; day?: string; time?: string; personId?: string }
+/** Fecha y hora de la tarea como ISO, o null si no tiene fecha. */
+export const taskWhen = (t: OrgTask): Date | null => (t.day ? new Date(`${t.day}T${t.time || '09:00'}:00`) : null)
 export interface OrgDoc { id: string; at: ISO; byId: string | null; title: string; kind: string }
 /** Lo que se cambia en la demo se guarda dentro de la organización, con updateRecord(). */
 export interface FichaExtra {
@@ -24,6 +28,8 @@ export interface FichaExtra {
   fichaCalls?: Call[]
   fichaTasks?: OrgTask[]
   fichaDocs?: OrgDoc[]
+  /** Servicios añadidos en la ficha: cada uno con sus propias fases. */
+  fichaDeals?: Deal[]
 }
 export const extra = (o: Org): FichaExtra => o as Org & FichaExtra
 
