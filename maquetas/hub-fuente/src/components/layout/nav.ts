@@ -1,5 +1,5 @@
 import { IA } from '@/nombre-asistente'
-import { Building2, Compass, FolderKanban, Hash, House, type LucideIcon, Settings, Sparkles, Target, Users, Workflow } from 'lucide-react'
+import { Building2, Compass, FolderKanban, Hash, House, type LucideIcon, Megaphone, Settings, Sparkles, Target, Users, Workflow } from 'lucide-react'
 import type { ModuleKey } from '@/data/types'
 import type { Skin } from '@/skins'
 
@@ -20,6 +20,7 @@ export const navEntries = (skin: Skin): NavEntry[] => [
   { to: '/equipo', label: 'Equipo', short: 'Equipo', icon: Users, group: 'dia' },
   { to: '/slack', label: 'Slack', short: 'Slack', icon: Hash, module: 'slack', group: 'dia' },
   { to: '/clientes', label: 'Clientes', short: 'Clientes', icon: Building2, module: 'clientes', group: 'dia' },
+  { to: '/trafico', label: 'Tráfico', short: 'Tráfico', icon: Megaphone, module: 'trafico', group: 'dia' },
   { to: '/asistente', label: `${IA.El} propone`, short: IA.nombre, icon: Sparkles, module: 'asistente', group: 'dia' },
   { to: '/como-funciona', label: 'Cómo funciona', short: 'Cómo funciona', icon: Workflow, group: 'demo' },
   { to: '/ajustes', label: 'Ajustes', short: 'Ajustes', icon: Settings, group: 'demo' },
