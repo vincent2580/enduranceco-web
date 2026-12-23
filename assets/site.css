@@ -4526,3 +4526,15 @@ html, body { overflow-x: clip; }
   .fx-pc2 .fx-sol-l { flex-basis: auto; margin-right: 6px; }
 }
 @media (min-width: 761px) and (max-width: 900px) { .fx-pc2 .fx-sol2 { flex-wrap: wrap; } .fx-pc2 .fx-sol-l { flex-basis: 100%; } }
+/* (23 dic, 6) al marcar, la marca de agua se rellena de rojo a la vez que el fondo, como la X de «¿Te pasa esto?»;
+   solo se rellenan las formas cerradas (.f), las líneas sueltas no; en la gráfica, el área bajo la línea sin trazo */
+.fx-pc2 svg * { fill: none; transition: fill .25s, stroke .25s, fill-opacity .25s; }
+.fx-pc2 svg .a { stroke: none; }
+.fx-pc2.is-on .fx-pc-wm svg, .fx-pc2.is-on .fx-pi2 svg { fill: none; fill-opacity: 1; }
+.fx-pc2.is-on .fx-pc-wm { opacity: .3; }
+.fx-pc2.is-on .fx-pc-wm svg .f { fill: var(--x); }
+.fx-pc2.is-on .fx-pc-wm svg .w, .fx-pc2.is-on .fx-pc-wm svg .h { stroke: #fff; }
+.fx-pc2.is-on .fx-pi2 svg .f { fill: rgba(229, 72, 77, .18); }
+.fx-pc2, .fx-pc-wm { transition-duration: .25s; }
+.fx-pc-wm { right: 14px; bottom: -10px; width: 118px; height: 118px; }
+@media (max-width: 760px) { .fx-pc-wm { right: 8px; bottom: -8px; width: 92px; height: 92px; } }
