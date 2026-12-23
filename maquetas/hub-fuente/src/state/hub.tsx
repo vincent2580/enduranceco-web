@@ -19,8 +19,8 @@ interface Saved {
 const defaults = (): Saved => ({
   skin: 'endurance',
   modules: { direccion: true, foco: true, slack: true, clientes: true, asistente: true },
-  viewAs: { endurance: DATASETS.endurance.defaultPersonId, generico: DATASETS.generico.defaultPersonId, synapsis: DATASETS.synapsis.defaultPersonId },
-  overlays: { endurance: emptyOverlay(), generico: emptyOverlay(), synapsis: emptyOverlay() },
+  viewAs: { endurance: DATASETS.endurance.defaultPersonId, generico: DATASETS.generico.defaultPersonId },
+  overlays: { endurance: emptyOverlay(), generico: emptyOverlay() },
   tourSeen: false,
 })
 const isPerson = (skin: SkinId, id: string) => DATASETS[skin].people.some((p) => p.id === id && !p.isAgent)

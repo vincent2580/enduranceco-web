@@ -8,7 +8,7 @@ export interface Skin {
   wordmark: string
   suffix: string
   hint?: string
-  /** Símbolo en blanco para la barra oscura. null = inicial de `wordmark` en un cuadrado. */
+  /** Símbolo en blanco para la barra oscura. null = inicial en un cuadrado. */
   logo: string | null
   directorLabel: string
   /** Quién lo usa y para qué. Para la vista previa y "Tres usos". */
@@ -33,15 +33,8 @@ export const SKINS: Record<SkinId, Skin> = {
     colors: { sidebar: '#20242E', primary: '#3F4C8C', signal: '#A9B4E8', ground: '#F6F6F7' },
     chart: ['#3F4C8C', '#2F6F73', '#A2502C', '#8D919C', '#8A4B6B'], headingFont: 'Inter',
   },
-  // Nombre y colores provisionales, hasta tener el logo y los colores de Synapsis.
-  synapsis: {
-    id: 'synapsis', company: 'Synapsis', wordmark: 'Synapsis', suffix: 'CRM', logo: null, directorLabel: 'Cabina de dirección',
-    tagline: 'Maqueta del CRM para Synapsis',
-    colors: { sidebar: '#10292B', primary: '#0F6E6B', signal: '#5FE0CF', ground: '#F3F7F6' },
-    chart: ['#0F6E6B', '#3E5C9A', '#A2602C', '#8A9698', '#7B4B87'], headingFont: 'Outfit',
-  },
 }
-export const SKIN_ORDER: SkinId[] = ['endurance', 'generico', 'synapsis']
+export const SKIN_ORDER: SkinId[] = ['endurance', 'generico']
 
 export const MODULES: { key: ModuleKey; label: string; about: string }[] = [
   { key: 'direccion', label: 'Cabina de dirección', about: 'Decisiones, tiempo y salud de los proyectos para quien dirige.' },
