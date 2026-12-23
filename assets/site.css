@@ -4205,3 +4205,336 @@ html, body { overflow-x: clip; }
   .fx-fmt .fx-cols { align-items: stretch; }
 }
 .fx-fmt .fx-wm { display: none !important; }
+/* ==================== (23 dic) CRM: «Cuatro verbos» y la franja nueva de IA, en claro con un tono propio ==================== */
+.cvl { position: relative; overflow: hidden; border-top: 0; background: linear-gradient(180deg, #E4F1FA 0%, #EEF6FC 55%, #E4F1FA 100%); color: var(--ink); }
+.cvl::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 80% at 85% 0%, rgba(63, 208, 255, .16), transparent 70%), radial-gradient(50% 70% at 0% 100%, rgba(0, 114, 163, .08), transparent 70%); }
+.cvl > .wrap { position: relative; z-index: 1; }
+.cvl .verb5 { background: rgba(255, 255, 255, .78); border: 1px solid rgba(0, 114, 163, .12); border-top: 2px solid var(--data); box-shadow: 0 24px 50px -40px rgba(11, 18, 32, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); }
+.cvl .verb5 .n { color: var(--data); } .cvl .verb5 p { color: var(--muted); }
+.cvl .verb5:last-child { background: var(--mid); color: #fff; border-color: var(--mid); border-top-color: var(--cyan); }
+.cvl .verb5:last-child .n { color: var(--cyan); } .cvl .verb5:last-child p { color: #C9D3E0; }
+@media (max-width: 760px) {
+  #consigue.cvl .verbs5::before { background: rgba(0, 114, 163, .15); }
+  #consigue.cvl .verbs5::after { background: linear-gradient(180deg, var(--data), rgba(0, 114, 163, .4)); box-shadow: none; }
+  #consigue.cvl .verb5 { background: none; border: 0; box-shadow: none; }
+  #consigue.cvl .verb5 .v5-ico { background: #fff; border-color: rgba(0, 114, 163, .2); }
+  #consigue.cvl .verbs5.tl-js .verb5.in .v5-ico { background: #fff; border-color: var(--data); box-shadow: 0 0 0 4px rgba(0, 114, 163, .1); }
+  #consigue.cvl .verb5:last-child { background: var(--mid); border: 0; }
+}
+/* franja IA: texto a la izquierda, portátil y móvil a la derecha (proporción de la imagen de referencia) */
+.crm-ia-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+.crm-ia-l { display: grid; gap: 0; margin: 22px 0 8px; }
+.crm-ia-l li { display: grid; gap: 2px; padding: 12px 0 12px 26px; position: relative; border-top: 1px solid rgba(0, 114, 163, .14); }
+.crm-ia-l li:first-child { border-top: 0; }
+.crm-ia-l li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 10px; height: 10px; border-radius: 50%; background: var(--ai, #6B4FD8); box-shadow: 0 0 0 4px rgba(107, 79, 216, .14); }
+.crm-ia-l b { font: 700 17px/1.3 var(--display); } .crm-ia-l span { color: var(--muted); font-size: 15px; }
+.crm-ia-dev { position: relative; margin: 0; display: flex; align-items: flex-end; justify-content: center; gap: 5.75%; }
+.crm-ia-pc { width: 77%; height: auto; filter: drop-shadow(0 30px 34px rgba(11, 18, 32, .22)); }
+.crm-ia-mv { width: 16.5%; height: auto; filter: drop-shadow(0 22px 24px rgba(11, 18, 32, .26)); margin-bottom: .2%; }
+@media (max-width: 1000px) { .crm-ia-in { grid-template-columns: minmax(0, 1fr); } .crm-ia-dev { max-width: 640px; margin: 10px auto 0; width: 100%; } }
+.cvl .h2 { color: var(--ink); } .cvl .lead { color: var(--muted); }
+@media (min-width: 1001px) { .crm-ia-in { grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 34px; } .crm-ia-dev { margin-right: -2%; } }
+@media (min-width: 1001px) { .crm-ia { padding-top: 64px; padding-bottom: 64px; } }
+.crm-ia-txt .lead { margin-top: 14px; }
+/* ==================== (23 dic) CRM · «IA integrada»: centrado, cinta de funciones, portátil y móvil con la ficha en vivo ==================== */
+.crm-ia-in { display: block !important; text-align: center; }
+.crm-ia-head { max-width: 760px; margin: 0 auto; } .crm-ia-head .lead { margin: 14px auto 0; max-width: 60ch; }
+.crm-cinta { position: relative; display: flex; overflow: hidden; margin: 30px auto 6px; max-width: 980px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
+.crm-cinta-t { flex: none; display: flex; gap: 12px; padding-right: 12px; animation: crmCinta 46s linear infinite; }
+.crm-cinta:hover .crm-cinta-t { animation-play-state: paused; }
+.crm-cinta-t li { flex: none; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px; border-radius: 999px; white-space: nowrap; font-weight: 600; font-size: 14.5px; color: var(--ink);
+  background: rgba(255, 255, 255, .8); border: 1px solid rgba(0, 114, 163, .14); box-shadow: 0 12px 24px -20px rgba(11, 18, 32, .5); }
+.crm-cinta-t li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #6B4FD8; box-shadow: 0 0 0 4px rgba(107, 79, 216, .14); }
+@keyframes crmCinta { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .crm-cinta { -webkit-mask-image: none; mask-image: none; } .crm-cinta-t { animation: none; flex-wrap: wrap; justify-content: center; } .crm-cinta-t[aria-hidden] { display: none; } }
+.crm-ia-dev { display: flex !important; align-items: flex-end; justify-content: center; gap: 4.4%; max-width: 900px; margin: 34px auto 0 !important; }
+.crm-dv { position: relative; } .crm-dv--pc { width: 77%; } .crm-dv--mv { width: 16.5%; margin-bottom: .2%; }
+.crm-fr { position: relative; z-index: 2; display: block; width: 100%; height: auto; pointer-events: none; }
+.crm-dv--pc .crm-fr { filter: drop-shadow(0 30px 34px rgba(11, 18, 32, .24)); } .crm-dv--mv .crm-fr { filter: drop-shadow(0 22px 24px rgba(11, 18, 32, .28)); }
+.crm-scr { position: absolute; z-index: 1; overflow: hidden; background: #0B1220; }
+.crm-dv--pc .crm-scr { left: 11.72%; top: 6.23%; width: 76.57%; height: 81.71%; }
+.crm-dv--mv .crm-scr { left: 5.72%; top: 2.39%; width: 88.76%; height: 95.32%; border-radius: 9% / 4%; }
+.crm-scr > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: opacity .4s; }
+.crm-scr > iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #0B1220; color-scheme: dark; opacity: 0; transition: opacity .4s; }
+.crm-scr.is-live > iframe { opacity: 1; } .crm-scr.is-live > img { opacity: 0; }
+.crm-ia-cta { justify-content: center; margin-top: 34px; }
+@media (max-width: 760px) { .crm-cinta { margin-top: 22px; } .crm-cinta-t li { font-size: 13.5px; padding: 8px 13px; } .crm-ia-dev { margin-top: 24px !important; } }
+/* (23 dic) portátil y móvil de margen a margen; la pantalla es un vídeo en bucle (no interactivo) que entra bajo el marco */
+.crm-ia-dev { max-width: none !important; gap: 4.5%; justify-content: space-between; }
+.crm-dv--pc { width: 78.6%; } .crm-dv--mv { width: 16.9%; }
+.crm-dv--pc .crm-scr { left: 11.4%; top: 5.8%; width: 77.2%; height: 82.6%; }
+.crm-dv--mv .crm-scr { left: 5.3%; top: 2%; width: 89.6%; height: 96%; }
+.crm-scr > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; background: #0B1220; }
+/* ==================== (23 dic) Servicios: las 4 fichas de la cabecera, más grandes y con su icono de fondo ==================== */
+.fx-hs { gap: 12px; }
+.fx-hs .fx-hc { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; min-height: 150px; padding: 20px 20px 18px; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(63, 208, 255, .14), rgba(63, 208, 255, .04)); border: 1px solid rgba(63, 208, 255, .32);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.fx-hs .fx-hc:hover { border-color: rgba(63, 208, 255, .7); background: linear-gradient(160deg, rgba(63, 208, 255, .22), rgba(63, 208, 255, .06)); }
+.fx-hc-top { position: relative; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.fx-hs .fx-hc b { display: block; margin: 0; font: 800 clamp(24px, 2.2vw, 30px)/1 var(--display); letter-spacing: -.02em; color: #fff; }
+.fx-hs .fx-hc small { margin: 0; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); white-space: nowrap; }
+.fx-hc-d { position: relative; z-index: 1; margin-top: auto; font-size: 13.5px; line-height: 1.45; color: #C9D3E0; max-width: 24ch; }
+.fx-hc-wm { position: absolute; right: -14px; bottom: -14px; width: 104px; height: 104px; background: rgba(63, 208, 255, .16);
+  -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; transition: transform .45s var(--ease), background .3s; pointer-events: none; }
+.fx-hs .fx-hc:hover .fx-hc-wm { transform: translate(-4px, -4px) scale(1.05); background: rgba(63, 208, 255, .24); }
+.fx-hs .fx-hc--crm { background: linear-gradient(160deg, rgba(124, 92, 255, .26), rgba(107, 79, 216, .06)); border-color: rgba(155, 128, 255, .45); }
+.fx-hs .fx-hc--crm:hover { border-color: rgba(185, 164, 255, .8); background: linear-gradient(160deg, rgba(124, 92, 255, .36), rgba(107, 79, 216, .1)); }
+.fx-hs .fx-hc--crm small { color: #C9BCFF; } .fx-hs .fx-hc--crm .fx-hc-wm { background: rgba(185, 164, 255, .2); }
+@media (max-width: 760px) { .fx-hs .fx-hc { min-height: 132px; padding: 16px; } .fx-hs .fx-hc b { font-size: 22px; } .fx-hc-top { flex-direction: column; gap: 4px; } .fx-hc-wm { width: 80px; height: 80px; } .fx-hc-d { font-size: 12.5px; } }
+.fx-hs .fx-hc .fx-hc-top { display: flex; } .fx-hs .fx-hc .fx-hc-d { display: block; }
+.fx-hs .fx-hc--crm .fx-hc-wm { --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='9' width='28' height='20' rx='2.5'/%3E%3Cpath d='M2 35h32'/%3E%3Crect x='31' y='19' width='13' height='22' rx='2.5'/%3E%3Cpath d='M36 37h3'/%3E%3Cpath d='M11 23l5-5 4 3.5 7-6.5'/%3E%3C/svg%3E"); }
+@media (max-width: 760px) { .fx-hs .fx-hc .fx-hc-top { flex-direction: column; } }
+/* (23 dic) Servicios: la franja de la escalera es ahora la del CRM (portátil y móvil) sobre fondo oscuro */
+.fx-esc--crm .crm-ia-in { display: block; text-align: center; }
+.fx-esc--crm .crm-ia-head .h2 { color: #fff; } .fx-esc--crm .crm-ia-head .lead { color: #C9D3E0; }
+.fx-esc--crm .crm-cinta-t li { color: #fff; background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); box-shadow: none; }
+.fx-esc--crm .crm-cinta-t li::before { background: #9B80FF; box-shadow: 0 0 0 4px rgba(155, 128, 255, .18); }
+.fx-esc--crm .crm-dv--pc .crm-fr { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)); } .fx-esc--crm .crm-dv--mv .crm-fr { filter: drop-shadow(0 22px 28px rgba(0, 0, 0, .6)); }
+.fx-esc--crm .fx-crm { margin-top: 56px; }
+/* franja morada: sin icono, el texto a lo ancho con el botón a la derecha */
+.fx-crm { grid-template-columns: minmax(0, 1fr) auto; }
+@media (max-width: 1000px) { .fx-crm { grid-template-columns: minmax(0, 1fr); } }
+/* (23 dic) «Lo que te entregamos»: mismas fichas que la cabecera, con el icono de marca de agua */
+.fx-gl { align-items: stretch; }
+.fx-gl li { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 168px; padding: 22px 22px 20px; border-radius: 16px;
+  background: linear-gradient(160deg, rgba(63, 208, 255, .13), rgba(63, 208, 255, .03)); border: 1px solid rgba(63, 208, 255, .3); transition: border-color .3s, background .3s; }
+.fx-gl li:hover { border-color: rgba(63, 208, 255, .65); background: linear-gradient(160deg, rgba(63, 208, 255, .2), rgba(63, 208, 255, .05)); }
+.fx-gl li b, .fx-gl li p { position: relative; z-index: 1; } .fx-gl li p { max-width: 30ch; }
+.fx-gl-wm { position: absolute; right: -12px; bottom: -12px; width: 96px; height: 96px; background: rgba(63, 208, 255, .15);
+  -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; transition: transform .45s var(--ease), background .3s; pointer-events: none; }
+.fx-gl li:hover .fx-gl-wm { transform: translate(-4px, -4px) scale(1.05); background: rgba(63, 208, 255, .24); }
+@media (max-width: 760px) { .fx-gl li { min-height: 0; } .fx-gl-wm { width: 76px; height: 76px; } }
+/* franja morada: verbos en negrita */
+.fx-crm-l li b { color: #fff; font-weight: 700; }
+/* CRM a medida: botón «Ver el CRM» en morado */
+.btn-ai { color: #fff; background: #6B4FD8; border: 1.5px solid #6B4FD8; box-shadow: 0 14px 30px -14px rgba(107, 79, 216, .85); }
+.btn-ai:hover, .btn-ai:focus-visible { background: #5A3FC8; border-color: #5A3FC8; color: #fff; text-decoration: none; }
+/* ==================== (23 dic) ¿Quién eres?: el recuadro en cristal (más transparente) y la flecha como parte del mismo globo ==================== */
+#para-quien .qe[data-flip="none"][data-chosen] .qe-panel { overflow: visible; background: radial-gradient(90% 120% at 100% 0%, rgba(206, 232, 248, .55) 0%, rgba(255, 255, 255, 0) 55%), rgba(255, 255, 255, .6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+#para-quien .qe[data-flip="none"][data-chosen] .qe-panel::before { display: none; }
+#para-quien .qe[data-flip="none"] .qe-card[aria-selected="true"]::after { display: none !important; }
+#para-quien .qe[data-flip="none"][data-chosen] .qe-panel::after { content: ""; position: absolute; top: -11px; left: var(--ax, 50%); width: 22px; height: 22px; margin-left: -11px; transform: rotate(45deg);
+  background: rgba(255, 255, 255, .6); border-top: 1px solid rgba(255, 255, 255, .9); border-left: 1px solid rgba(255, 255, 255, .9); border-radius: 4px 0 0 0;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); clip-path: polygon(0 0, 100% 0, 0 100%); transition: left .35s var(--ease); }
+@media (max-width: 760px) { #para-quien .qe[data-flip="none"][data-chosen] .qe-panel::after { width: 18px; height: 18px; margin-left: -9px; top: -9px; } }
+/* ==================== (23 dic) Servicios: las 4 fichas de cabecera con el azul del menú de la portada, el dato junto al título ==================== */
+.fx-hs .fx-hc { background: rgba(0, 114, 163, .16); border-color: rgba(0, 150, 210, .42); -webkit-backdrop-filter: blur(8px) saturate(1.15); backdrop-filter: blur(8px) saturate(1.15); }
+.fx-hs .fx-hc:hover { background: rgba(0, 114, 163, .26); border-color: rgba(63, 208, 255, .7); }
+.fx-hs .fx-hc .fx-hc-top { justify-content: flex-start; gap: 12px; }
+.fx-hs .fx-hc--crm { background: rgba(107, 79, 216, .2); border-color: rgba(155, 128, 255, .48); } .fx-hs .fx-hc--crm:hover { background: rgba(107, 79, 216, .3); }
+/* (23 dic) portada «Tu forma de vender»: el portátil y el móvil con el vídeo del CRM debajo del texto */
+#crm .crm-ia-in { text-align: left; }
+#crm .crm-ia-copy { max-width: 760px; }
+#crm .crm-ia-dev { margin-top: 44px !important; }
+#crm .crm-dv--pc .crm-fr { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .55)); } #crm .crm-dv--mv .crm-fr { filter: drop-shadow(0 22px 28px rgba(0, 0, 0, .6)); }
+/* en el móvil: primero el portátil, debajo el móvil, a buen tamaño */
+@media (max-width: 760px) {
+  .crm-ia-dev { flex-direction: column; align-items: center !important; gap: 22px !important; }
+  .crm-dv--pc { width: 100% !important; } .crm-dv--mv { width: 52% !important; max-width: 220px; margin: 0 !important; }
+}
+/* (23 dic) móvil estrecho: las fichas «Lo que te entregamos» no se salen de la columna */
+.fx-gl li { min-width: 0; box-sizing: border-box; }
+@media (max-width: 420px) { .fx-gl { grid-template-columns: minmax(0, 1fr) !important; } .fx-gl li { padding: 20px 18px 18px; } }
+/* ==================== (23 dic) Servicios · charla, taller y consultoría: imagen junto a la cabecera, datos a todo el ancho, */
+.fx2 { --fg: var(--ink); --mu: var(--muted); --ln: rgba(11, 18, 32, .1); --ac: var(--data); --cb: rgba(255, 255, 255, .66); --cbh: #fff; --x: #E5484D;
+  position: relative; z-index: 2; display: grid; gap: clamp(34px, 4vw, 56px); }
+.dark .fx2 { --fg: #fff; --mu: rgba(228, 234, 242, .72); --ln: rgba(255, 255, 255, .13); --ac: var(--cyan); --cb: rgba(255, 255, 255, .045); --cbh: rgba(255, 255, 255, .08); --x: #FF6B70; }
+/* cabecera: imagen a un lado, tan alta como icono + título + subtítulo + texto, y difuminada abajo */
+.fx2-top { display: grid; grid-template-columns: var(--iw, 34%) minmax(0, 1fr); gap: clamp(26px, 3.4vw, 52px); align-items: stretch; }
+.fx2--taller .fx2-top { grid-template-columns: minmax(0, 1fr) var(--iw, 36%); }
+.fx2--taller .fx2-img { order: 2; }
+.fx2--taller { --iw: 38%; } .fx2--consultoria { --iw: 40%; } .fx2--charla { --iw: 30%; }
+.fx2-img { position: relative; min-height: 240px; overflow: hidden; border-radius: 18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%); mask-image: linear-gradient(to bottom, #000 58%, transparent 100%); }
+.fx2-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.fx2--consultoria .fx2-img img { object-position: 50% 18%; } .fx2--taller .fx2-img img { object-position: 50% 10%; }
+.fx2-hd { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 8px 0 18px; }
+.fx2-hd .ttl-row { --ih: clamp(64px, 6vw, 92px); }
+.fx2-hd .h2 { font-size: clamp(42px, 5vw, 72px); line-height: .98; }
+.fx2-hd .t-sub { margin-top: 6px; color: var(--mu); }
+.fx2-hd .fx-lead { margin: clamp(16px, 2vw, 24px) 0 0; max-width: 46ch; color: var(--mu); }
+.fx2-n { display: none; }
+/* datos a todo el ancho */
+.fx2-facts { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 0; border-top: 1px solid var(--ln); border-bottom: 1px solid var(--ln); }
+.fx2-f { display: grid; gap: 8px; padding: 24px clamp(22px, 3vw, 44px) 24px 0; margin-right: clamp(22px, 3vw, 44px); border-right: 1px solid var(--ln); }
+.fx2-f span { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ac); }
+.fx2-f b { font: 800 clamp(30px, 3.2vw, 44px)/1 var(--display); letter-spacing: -.025em; color: var(--fg); white-space: nowrap; }
+.fx2-f--who b { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.15; white-space: normal; max-width: 16ch; }
+.fx2-body { margin: 0; padding: 22px 0; font-size: 16.5px; line-height: 1.6; color: var(--mu); }
+/* ¿Te pasa esto? con más jerarquía */
+.fx2-ph { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.fx2-pt { margin: 0; font: 800 clamp(28px, 3vw, 40px)/1.05 var(--display); letter-spacing: -.025em; color: var(--fg); }
+.fx2-ps { margin: 0; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ac); }
+.fx2-x { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.fx2-x li { display: flex; min-width: 0; }
+.fx2 .fx-qb { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 14px; width: 100%; min-height: 128px; padding: 20px 20px 22px;
+  border-radius: 16px; background: var(--cb); border: 1px solid var(--ln); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  transition: border-color .25s, background .25s, transform .25s var(--ease), box-shadow .25s; }
+.fx2 .fx-qb:hover { background: var(--cbh); border-color: color-mix(in srgb, var(--x) 45%, transparent); transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(11, 18, 32, .35); }
+.fx2 .fx-qb:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+.fx2 .fx-qb[aria-pressed="true"] { border-color: var(--x); background: color-mix(in srgb, var(--x) 9%, var(--cbh)); }
+.fx2-xi svg { width: 26px; height: 26px; fill: none; stroke: var(--x); stroke-width: 1.8; stroke-linecap: round; }
+.fx2 .fx-qb[aria-pressed="true"] .fx2-xi svg { fill: var(--x); stroke: #fff; }
+.fx2 .fx-qb[aria-pressed="true"] .fx2-xi svg circle { stroke: var(--x); }
+.fx2-qt { font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--fg); }
+.fx2 .fx-cnt { margin: 16px 0 0; min-height: 1.4em; color: var(--mu); } .fx2 .fx-cnt a { color: var(--ac); font-weight: 600; }
+/* dos columnas: de qué hablamos / te llevas */
+.fx2-cols { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: start; }
+.fx2-col .fx-h:first-child { margin-top: 0; }
+.fx2-col--get { display: flex; flex-direction: column; }
+.fx2 .fx-gets { flex: none; margin-bottom: 0; }
+.fx2 .fx-svc-btn { margin-top: 26px !important; align-self: flex-start; }
+
+/* tableta */
+@media (max-width: 1000px) {
+  .fx2-f--who { border-right: 0; margin-right: 0; padding-right: 0; }
+  .fx2-cols { grid-template-columns: minmax(0, 1fr); }
+}
+/* móvil: sin imagen (como el resto de franjas en móvil) */
+@media (max-width: 760px) {
+  .fx2-top, .fx2--taller .fx2-top { grid-template-columns: minmax(0, 1fr); }
+  .fx2-img { display: none; }
+  .fx2-hd { padding: 0; }
+  .fx2-hd .ttl-row { --ih: 58px; }
+  .fx2 .fx-qb { flex-direction: row; align-items: center; min-height: 0; padding: 16px 18px; }
+  .fx2-f { padding: 18px 18px 18px 0; margin-right: 18px; }
+  .fx2-f b { white-space: normal; }
+}
+.fx2 .fx-qb::before, .fx2 .fx-qb::after { content: none !important; display: none !important; }
+.fx2-xi { flex: none; display: block; line-height: 0; }
+
+/* ==================== (23 dic, 2) Servicios · franjas: una sola versión. Imagen entera por arriba y cortada abajo, datos en un recuadro
+   de cristal con la línea de arriba, número grande de fondo y «¿Te pasa esto?» con la X de marca de agua ==================== */
+.fx2-top { align-items: stretch; }
+.fx2--charla { --iw: 34%; } .fx2--taller { --iw: 38%; } .fx2--consultoria { --iw: 44%; }
+.fx2-img { min-height: 0; border-radius: 0; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); mask-image: linear-gradient(to bottom, #000 62%, transparent 98%); }
+.fx2-img img { position: absolute; top: 0; left: 0; right: auto; bottom: auto; width: 100%; height: auto; object-fit: initial; }
+.fx2-hd { justify-content: flex-start; padding: 4px 0 0; z-index: 1; }
+/* datos en el recuadro de cristal (mismo tono que el menú de la portada) */
+.fx2-facts { position: relative; display: block; margin-top: clamp(22px, 2.6vw, 34px); padding: 0 clamp(18px, 2vw, 26px); border: 1px solid rgba(0, 114, 163, .22); border-top: 0; border-radius: 0 0 8px 8px;
+  background: rgba(0, 114, 163, .05); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
+.fx2-facts::before { content: ""; position: absolute; left: -1px; right: -1px; top: 0; height: 2px; background: var(--ac); }
+.dark .fx2-facts { background: rgba(63, 208, 255, .06); border-color: rgba(63, 208, 255, .2); }
+.fx2-facts .fx2-f { display: inline-grid; vertical-align: top; padding: 20px clamp(18px, 2.4vw, 32px) 18px 0; margin: 0 clamp(18px, 2.4vw, 32px) 0 0; }
+.fx2-facts .fx2-f--who { border-right: 0; margin-right: 0; padding-right: 0; }
+.fx2-f b { font-size: clamp(30px, 3vw, 40px); }
+.fx2-f--who b { max-width: 22ch; font-size: clamp(18px, 1.7vw, 22px); }
+.fx2-facts .fx2-body { padding: 16px 0 20px; border-top: 1px solid var(--ln); font-size: 16px; color: var(--fg); opacity: .86; }
+/* número de fondo */
+.fx2-n { display: block; position: absolute; z-index: 0; top: -8px; right: 0; pointer-events: none; font: 800 clamp(170px, 21vw, 300px)/.78 var(--display); letter-spacing: -.05em;
+  color: rgba(11, 18, 32, .055); }
+.dark .fx2-n { color: rgba(255, 255, 255, .05); }
+.fx2--right .fx2-n { right: calc(var(--iw) + clamp(26px, 3.4vw, 52px)); }
+.fx2-top, .fx2-pain, .fx2-cols { position: relative; z-index: 1; }
+/* ¿Te pasa esto?: solo el texto; la X de marca de agua abajo a la derecha, de línea a relleno al marcarla */
+.fx2 .fx-qb { position: relative; overflow: hidden; justify-content: flex-start; min-height: 124px; padding: 22px 64px 22px 22px; }
+.fx2-qt { position: relative; z-index: 1; font-size: 16.5px; }
+.fx2-xi { position: absolute; right: -22px; bottom: -26px; width: 104px; height: 104px; opacity: .2; transition: opacity .25s, transform .35s var(--ease); }
+.fx2-xi svg { width: 100%; height: 100%; stroke-width: 1.3; }
+.fx2 .fx-qb:hover .fx2-xi { opacity: .32; transform: rotate(-8deg) scale(1.04); }
+.fx2 .fx-qb[aria-pressed="true"] .fx2-xi { opacity: .28; }
+.fx2 .fx-qb[aria-pressed="true"] .fx2-xi svg { fill: var(--x); stroke: #fff; } .fx2 .fx-qb[aria-pressed="true"] .fx2-xi svg circle { stroke: var(--x); }
+@media (max-width: 1000px) { .fx2-x { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fx2-n { font-size: clamp(130px, 24vw, 220px); } }
+@media (max-width: 760px) {
+  .fx2-x { grid-template-columns: minmax(0, 1fr); }
+  .fx2 .fx-qb { min-height: 76px; padding: 18px 70px 18px 18px; align-items: center; }
+  .fx2-xi { width: 78px; height: 78px; right: -14px; bottom: -18px; }
+  .fx2-n, .fx2--right .fx2-n { right: 0; top: -4px; font-size: 128px; }
+  .fx2-facts .fx2-f { padding: 16px 16px 14px 0; margin-right: 16px; }
+}
+@media (max-width: 380px) { .fx2-facts .fx2-f { display: grid; border-right: 0; margin: 0; padding: 14px 0 6px; } .fx2-facts .fx2-f--who { padding-bottom: 14px; } }
+@media (max-width: 760px) {
+  .fx2-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .fx2-facts .fx2-body { grid-column: 1 / -1; }
+  .fx2-x { grid-auto-rows: auto; }
+  .fx2-n, .fx2--right .fx2-n { font-size: 104px; top: -2px; opacity: .8; }
+}
+/* (23 dic, 3) imágenes nuevas enteras, a la altura del texto; recuadro de datos redondeado arriba y abajo; check en «Te llevas» */
+.fx2--charla { --iw: 31%; } .fx2--taller { --iw: 37%; } .fx2--consultoria { --iw: 44%; }
+.fx2-img { -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); }
+.fx2-img img { inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; }
+.fx2--taller .fx2-img img { object-position: 100% 0; } .fx2--left .fx2-img img { object-position: 0 0; }
+.fx2-facts { border-radius: 10px; border-top: 2px solid var(--ac); }
+.fx2-facts::before { display: none; }
+.dark .fx2-facts { border-top-color: var(--cyan); }
+.fx-ga--ck svg { width: 24px; height: 24px; }
+.fx2--charla { --iw: 25%; }
+/* (23 dic, 4) consultoría: imagen nueva más vertical */
+.fx2--consultoria { --iw: 33%; }
+/* ==================== (23 dic) «¿Qué le está pasando a tu equipo?» con la lógica de «¿Te pasa esto?»: tarjeta seleccionable, icono a la izquierda
+   (alto del título + frase), el mismo icono de marca de agua que se rellena al marcar, y «Ve cómo te podemos ayudar» que se enciende en rojo ==================== */
+.fx-pc2 { --x: #E5484D; position: relative; overflow: hidden; padding: 0; gap: 0; border-radius: 16px; background: rgba(255, 255, 255, .66); border: 1px solid rgba(11, 18, 32, .1); box-shadow: none;
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); transition: border-color .25s, background .25s, transform .25s var(--ease), box-shadow .25s; }
+.fx-pc2:hover { background: #fff; border-color: rgba(229, 72, 77, .45); transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgba(11, 18, 32, .35); }
+.fx-pc2.is-on { border-color: var(--x); background: color-mix(in srgb, var(--x) 7%, #fff); }
+.fx-pc-b { all: unset; box-sizing: border-box; cursor: pointer; position: relative; z-index: 1; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: stretch; padding: 24px 24px 0; }
+.fx-pc-b:focus-visible { outline: 2px solid var(--data); outline-offset: -4px; border-radius: 16px; }
+.fx-pi2 { display: flex; align-items: center; color: var(--x); }
+.fx-pi2 svg { width: 52px; height: 52px; stroke-width: 2.2; }
+.fx-pc-t { display: grid; align-content: center; gap: 5px; }
+.fx-pc-t b { font: 800 20px/1.15 var(--display); letter-spacing: -.015em; color: var(--ink); }
+.fx-pc-t span { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.fx-sol2 { position: relative; z-index: 1; margin: 0; padding: 18px 24px 22px 92px; margin-top: auto; }
+.fx-sol-l { flex-basis: 100%; margin-bottom: 4px; font-weight: 600; font-size: 14.5px; color: var(--ink); transition: color .25s; }
+.fx-sol2 .fx-tag { opacity: .55; filter: grayscale(1); transition: opacity .25s, filter .25s, color .25s, background .25s, border-color .25s; }
+.fx-pc2:hover .fx-sol2 .fx-tag { opacity: .8; }
+.fx-pc2.is-on .fx-sol-l { color: var(--x); font-weight: 800; }
+.fx-pc2.is-on .fx-sol2 .fx-tag { opacity: 1; filter: none; color: var(--x); background: rgba(229, 72, 77, .08); border-color: rgba(229, 72, 77, .35); }
+.fx-pc2.is-on .fx-sol2 .fx-tag:hover { background: var(--x); color: #fff; }
+.fx-pc-wm { position: absolute; z-index: 0; right: -26px; bottom: -30px; width: 140px; height: 140px; color: var(--x); opacity: .13; pointer-events: none; transition: opacity .25s, transform .35s var(--ease); }
+.fx-pc-wm svg { width: 100%; height: 100%; stroke-width: 1.4; }
+.fx-pc2:hover .fx-pc-wm { opacity: .2; transform: rotate(-6deg) scale(1.04); }
+.fx-pc2.is-on .fx-pc-wm { opacity: .22; } .fx-pc2.is-on .fx-pc-wm svg { fill: currentColor; fill-opacity: .55; }
+.fx-pc2.is-on .fx-pi2 svg { fill: currentColor; fill-opacity: .18; }
+.dark .fx-pc2 { background: rgba(255, 255, 255, .045); border-color: rgba(255, 255, 255, .13); } .dark .fx-pc2 .fx-pc-t b, .dark .fx-sol-l { color: #fff; } .dark .fx-pc2 .fx-pc-t span { color: #C9D3E0; }
+@media (max-width: 760px) {
+  .fx-pc2 { display: flex; padding: 0; }
+  .fx-pc-b { grid-template-columns: 42px minmax(0, 1fr); gap: 14px; padding: 18px 18px 0; }
+  .fx-pi2 svg { width: 42px; height: 42px; }
+  .fx-sol2 { padding: 14px 18px 18px 74px; }
+  .fx-pc-wm { width: 110px; height: 110px; }
+}
+/* (23 dic, 5) «¿Qué le está pasando…?»: toda la tarjeta se marca; la frase y los botones en una línea para tarjetas más apaisadas */
+.fx-pc2 { cursor: pointer; }
+.fx-pc-b { padding: 20px 22px 0; }
+.fx-sol2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 14px 22px 18px 90px; }
+.fx-sol-l { flex-basis: auto; margin: 0 4px 0 0; font-size: 14px; }
+.fx-sol-l::after { content: " →"; }
+.fx-pc2 .fx-sol2 .fx-tag { padding: 4px 10px; font-size: 12.5px; }
+@media (max-width: 760px) { .fx-sol2 { padding: 12px 16px 16px 72px; } }
+/* «Lo que te entregamos»: se elevan al pasar el cursor, como el resto de recuadros */
+.fx-gl li { transition: transform .25s var(--ease), box-shadow .25s, border-color .25s, background .25s; }
+.fx-gl li:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(0, 0, 0, .55); }
+@media (prefers-reduced-motion: reduce) { .fx-gl li:hover, .fx-pc2:hover { transform: none; } }
+.fx-sol2 { flex-wrap: nowrap; padding: 14px 22px 18px; margin-top: auto; border-top: 1px solid rgba(11, 18, 32, .07); margin-left: 22px; margin-right: 22px; padding-left: 0; padding-right: 0; }
+.fx-sol-l { white-space: nowrap; }
+.fx-pc-b { padding-bottom: 16px; }
+.fx-pc2.is-on .fx-sol2 { border-top-color: rgba(229, 72, 77, .25); }
+@media (max-width: 380px) { .fx-sol2 { flex-wrap: wrap; } }
+.fx-pc2 .fx-sol2 { margin: auto 22px 0; padding: 14px 0 18px; }
+@media (max-width: 760px) { .fx-pc2 .fx-sol2 { margin: auto 18px 0; flex-wrap: wrap; } }
+@media (min-width: 1001px) and (max-width: 1180px) { .fx-pc2 .fx-sol2 { flex-wrap: wrap; } }
+.fx-pc2 .fx-sol2 { flex-wrap: wrap; gap: 8px 6px; padding: 12px 0 16px; }
+.fx-pc2 .fx-sol-l { flex-basis: 100%; }
+/* tarjetas apaisadas: dos por fila en ordenador, con la frase y los botones en una sola línea */
+@media (min-width: 761px) {
+  .fx-pcs.fx-pcs2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .fx-pc2 .fx-sol2 { flex-wrap: nowrap; }
+  .fx-pc2 .fx-sol-l { flex-basis: auto; margin-right: 6px; }
+}
+@media (min-width: 761px) and (max-width: 900px) { .fx-pc2 .fx-sol2 { flex-wrap: wrap; } .fx-pc2 .fx-sol-l { flex-basis: 100%; } }
+/* (23 dic, 6) al marcar, la marca de agua se rellena de rojo a la vez que el fondo, como la X de «¿Te pasa esto?»;
+   solo se rellenan las formas cerradas (.f), las líneas sueltas no; en la gráfica, el área bajo la línea sin trazo */
+.fx-pc2 svg * { fill: none; transition: fill .25s, stroke .25s, fill-opacity .25s; }
+.fx-pc2 svg .a { stroke: none; }
+.fx-pc2.is-on .fx-pc-wm svg, .fx-pc2.is-on .fx-pi2 svg { fill: none; fill-opacity: 1; }
+.fx-pc2.is-on .fx-pc-wm { opacity: .3; }
+.fx-pc2.is-on .fx-pc-wm svg .f { fill: var(--x); }
+.fx-pc2.is-on .fx-pc-wm svg .w, .fx-pc2.is-on .fx-pc-wm svg .h { stroke: #fff; }
+.fx-pc2.is-on .fx-pi2 svg .f { fill: rgba(229, 72, 77, .18); }
+.fx-pc2, .fx-pc-wm { transition-duration: .25s; }
+.fx-pc-wm { right: 14px; bottom: -10px; width: 118px; height: 118px; }
+@media (max-width: 760px) { .fx-pc-wm { right: 8px; bottom: -8px; width: 92px; height: 92px; } }
