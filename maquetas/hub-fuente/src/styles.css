@@ -113,6 +113,42 @@
   --card-shadow: 0 1px 2px rgb(30 33 45 / 0.05);
 }
 
+/* Synapsis: verde azulado provisional, hasta tener sus colores. */
+[data-skin='synapsis'] {
+  --radius: 0.5rem;
+  --background: #f3f7f6;
+  --foreground: #10292b;
+  --soft: #2f4749;
+  --card: #fff;
+  --primary: #0f6e6b;
+  --primary-hover: #0b5a57;
+  --primary-foreground: #fff;
+  --primary-soft: #e0f3f0;
+  --muted: #ebf2f1;
+  --muted-foreground: #53686a;
+  --border: #d9e4e2;
+  --input: #bfcecc;
+  --ring: #0f6e6b;
+  --sidebar: #10292b;
+  --sidebar-raised: #1d3f41;
+  --sidebar-foreground: #fff;
+  --sidebar-muted: #a9c0c0;
+  --signal: #5fe0cf;
+  --ok: oklch(46% 0.1 150);
+  --ok-soft: oklch(95.5% 0.03 150);
+  --warn: oklch(50% 0.1 70);
+  --warn-soft: oklch(96.2% 0.03 85);
+  --bad: oklch(51% 0.17 25);
+  --bad-soft: oklch(96% 0.02 25);
+  --info: #3e5c9a;
+  --info-soft: #e7edf8;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-code: 'Geist Mono', ui-monospace, Menlo, monospace;
+  --heading-tracking: -0.02em;
+  --card-shadow: 0 1px 2px rgb(16 41 43 / 0.06);
+}
+
 @layer base {
   * {
     border-color: var(--border);
