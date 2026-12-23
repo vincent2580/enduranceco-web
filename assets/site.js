@@ -877,6 +877,8 @@
     } else loop();
   }
 
+  // ------------------------------------------------------------------------------------------------ portada · el barco navega (?barco=a|b|c, 23 dic)
+  (function () { var b = $('.hero-red .hero-ship'); if (b) b.setAttribute('data-barco', (location.search.match(/[?&]barco=([abc])\b/) || [])[1] || 'a'); })();
   // ------------------------------------------------------------------------------------------------ portada · ¿Qué hacemos?: variante de la lista (?lista=a|b|c)
   function qhList() {
     var l = $('[data-qh-list]'); if (!l) return; var v = (location.search.match(/[?&]lista=([abc])\b/) || [])[1] || l.getAttribute('data-v') || 'a'; l.setAttribute('data-v', v);
