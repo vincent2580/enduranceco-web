@@ -4497,3 +4497,32 @@ html, body { overflow-x: clip; }
   .fx-sol2 { padding: 14px 18px 18px 74px; }
   .fx-pc-wm { width: 110px; height: 110px; }
 }
+/* (23 dic, 5) «¿Qué le está pasando…?»: toda la tarjeta se marca; la frase y los botones en una línea para tarjetas más apaisadas */
+.fx-pc2 { cursor: pointer; }
+.fx-pc-b { padding: 20px 22px 0; }
+.fx-sol2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 14px 22px 18px 90px; }
+.fx-sol-l { flex-basis: auto; margin: 0 4px 0 0; font-size: 14px; }
+.fx-sol-l::after { content: " →"; }
+.fx-pc2 .fx-sol2 .fx-tag { padding: 4px 10px; font-size: 12.5px; }
+@media (max-width: 760px) { .fx-sol2 { padding: 12px 16px 16px 72px; } }
+/* «Lo que te entregamos»: se elevan al pasar el cursor, como el resto de recuadros */
+.fx-gl li { transition: transform .25s var(--ease), box-shadow .25s, border-color .25s, background .25s; }
+.fx-gl li:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -20px rgba(0, 0, 0, .55); }
+@media (prefers-reduced-motion: reduce) { .fx-gl li:hover, .fx-pc2:hover { transform: none; } }
+.fx-sol2 { flex-wrap: nowrap; padding: 14px 22px 18px; margin-top: auto; border-top: 1px solid rgba(11, 18, 32, .07); margin-left: 22px; margin-right: 22px; padding-left: 0; padding-right: 0; }
+.fx-sol-l { white-space: nowrap; }
+.fx-pc-b { padding-bottom: 16px; }
+.fx-pc2.is-on .fx-sol2 { border-top-color: rgba(229, 72, 77, .25); }
+@media (max-width: 380px) { .fx-sol2 { flex-wrap: wrap; } }
+.fx-pc2 .fx-sol2 { margin: auto 22px 0; padding: 14px 0 18px; }
+@media (max-width: 760px) { .fx-pc2 .fx-sol2 { margin: auto 18px 0; flex-wrap: wrap; } }
+@media (min-width: 1001px) and (max-width: 1180px) { .fx-pc2 .fx-sol2 { flex-wrap: wrap; } }
+.fx-pc2 .fx-sol2 { flex-wrap: wrap; gap: 8px 6px; padding: 12px 0 16px; }
+.fx-pc2 .fx-sol-l { flex-basis: 100%; }
+/* tarjetas apaisadas: dos por fila en ordenador, con la frase y los botones en una sola línea */
+@media (min-width: 761px) {
+  .fx-pcs.fx-pcs2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .fx-pc2 .fx-sol2 { flex-wrap: nowrap; }
+  .fx-pc2 .fx-sol-l { flex-basis: auto; margin-right: 6px; }
+}
+@media (min-width: 761px) and (max-width: 900px) { .fx-pc2 .fx-sol2 { flex-wrap: wrap; } .fx-pc2 .fx-sol-l { flex-basis: 100%; } }
