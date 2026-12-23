@@ -41,5 +41,6 @@ export const MODULES: { key: ModuleKey; label: string; about: string }[] = [
   { key: 'foco', label: 'Modo foco', about: 'Una tarea en pantalla y Slack en silencio.' },
   { key: 'slack', label: 'Slack', about: 'Leer y escribir en los canales sin salir del Hub.' },
   { key: 'clientes', label: 'Clientes (CRM)', about: 'Organizaciones, negocios, contratos y avisos.' },
+  { key: 'trafico', label: 'Tráfico', about: 'Contenido para redes, ebook y los contactos que llegan.' },
   { key: 'asistente', label: `${IA.El} propone`, about: 'Propone cambios y una persona los aprueba.' },
 ]

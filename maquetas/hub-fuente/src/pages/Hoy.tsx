@@ -12,6 +12,7 @@ import { LineaDia } from './hoy/LineaDia'
 import { Menciones } from './hoy/Menciones'
 import { MisTres } from './hoy/MisTres'
 import { Preparado } from './hoy/Preparado'
+import { Pulso } from './hoy/Pulso'
 
 const greeting = () => {
   const h = NOW.getHours()
@@ -79,6 +80,7 @@ export default function Hoy() {
         </div>
         <div className="grid min-w-0 grid-cols-1 gap-5">
           <Agenda meetings={meetings} weekend={weekend} />
+          {modules.trafico && <Pulso />}
           {modules.slack && <Menciones />}
         </div>
       </div>

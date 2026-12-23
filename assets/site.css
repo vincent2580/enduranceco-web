@@ -4538,3 +4538,26 @@ html, body { overflow-x: clip; }
 .fx-pc2, .fx-pc-wm { transition-duration: .25s; }
 .fx-pc-wm { right: 14px; bottom: -10px; width: 118px; height: 118px; }
 @media (max-width: 760px) { .fx-pc-wm { right: 8px; bottom: -8px; width: 92px; height: 92px; } }
+/* ==================== (23 dic) Portada · el barco navega. Solo se mueve hacia la izquierda y hacia arriba desde su sitio,
+   así nunca pasa del margen derecho ni del borde de abajo. Tres versiones: ?barco=a (oleaje suave, por defecto) · b (mar de fondo) · c (cabeceo).
+   Se mueven por separado «translate» y «rotate», con periodos distintos, para que el vaivén no se repita igual. Sin movimiento con ?still=1 o «reducir movimiento». */
+.hero-red .hero-ship { transform-origin: 62% 96%; will-change: translate, rotate; }
+/* a · oleaje suave: sube y baja poco, se balancea menos de un grado y avanza y retrocede unos píxeles */
+.hero-red .hero-ship[data-barco="a"] { animation: barcoAy 6.5s ease-in-out infinite, barcoAr 9s ease-in-out infinite; }
+@keyframes barcoAy { 0%, 100% { translate: -4px 0 } 25% { translate: -9px -5px } 50% { translate: -6px -8px } 75% { translate: -2px -3px } }
+@keyframes barcoAr { 0%, 100% { rotate: -.5deg } 50% { rotate: .6deg } }
+/* b · mar de fondo: ola más larga y lenta; sube un poco más y se escora algo más */
+.hero-red .hero-ship[data-barco="b"] { animation: barcoBy 10s cubic-bezier(.45, .05, .55, .95) infinite, barcoBr 13s ease-in-out infinite; }
+@keyframes barcoBy { 0%, 100% { translate: -3px 0 } 30% { translate: -12px -10px } 55% { translate: -16px -6px } 80% { translate: -7px -2px } }
+@keyframes barcoBr { 0%, 100% { rotate: -1deg } 35% { rotate: .9deg } 70% { rotate: -.3deg } }
+/* c · cabeceo: la proa sube y baja (gira desde la popa) mientras avanza a golpes cortos, como cortando las olas */
+.hero-red .hero-ship[data-barco="c"] { transform-origin: 85% 92%; animation: barcoCy 4.8s ease-in-out infinite, barcoCr 4.8s ease-in-out infinite, barcoCx 14s ease-in-out infinite; }
+@keyframes barcoCy { 0%, 100% { translate: var(--cx, -4px) -2px } 40% { translate: var(--cx, -4px) -7px } 70% { translate: var(--cx, -4px) -1px } }
+@keyframes barcoCr { 0%, 100% { rotate: .4deg } 40% { rotate: -1.1deg } 70% { rotate: .7deg } }
+@property --cx { syntax: '<length>'; inherits: false; initial-value: -4px; }
+@keyframes barcoCx { 0%, 100% { --cx: -4px } 50% { --cx: -14px } }
+/* el giro hace asomar un poco la esquina: un margen extra a la derecha para que no pase del margen */
+.hero-red .hero-ship[data-barco] { margin-right: 10px; }
+@media (max-width: 960px) { .hero-red .hero-ship[data-barco] { margin-right: 10px; } }
+html.still .hero-red .hero-ship, .hero-red .hero-ship.no-anim { animation: none !important; translate: none; rotate: none; }
+@media (prefers-reduced-motion: reduce) { .hero-red .hero-ship { animation: none !important; } }

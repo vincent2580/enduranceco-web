@@ -10,9 +10,10 @@ import { useHub } from '@/state/hub'
 import { useTour } from '@/tour/Tour'
 import { Bell } from './Bell'
 import { CommandList } from './CommandList'
+import { Proxima } from './Proxima'
 import { navEntries, type NavEntry, PHONE_ORDER } from './nav'
 
-export function Wordmark({ skin, className }: { skin: Skin; className?: string }) {
+export function Wordmark({ skin, className, textClass }: { skin: Skin; className?: string; textClass?: string }) {
   return (
     <span className={cn('flex min-w-0 items-center gap-2.5', className)}>
       {skin.logo ? (
@@ -20,7 +21,7 @@ export function Wordmark({ skin, className }: { skin: Skin; className?: string }
       ) : (
         <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-lg bg-signal text-base font-bold text-sidebar">H</span>
       )}
-      <span className="min-w-0 leading-tight">
+      <span className={cn('min-w-0 leading-tight', textClass)}>
         <span className="font-heading block truncate text-[17px] font-semibold tracking-tight">
           {skin.wordmark}
           {skin.suffix && <span className="font-medium text-sidebar-muted">{skin.id === 'endurance' ? ' · ' : ' '}{skin.suffix}</span>}
@@ -48,17 +49,21 @@ function useCounts(): Record<string, number> {
   }
 }
 
+/** Textos del menú: solo se ven con el menú abierto, al pasar el cursor o al llegar con el teclado. */
+const ABIERTO = 'opacity-0 transition-opacity duration-150 group-data-[abierto=true]/menu:opacity-100'
+
 function SideLink({ entry, count }: { entry: NavEntry; count?: number }) {
   return (
     <NavLink
       to={entry.to}
       className={({ isActive }) =>
-        cn('flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium transition-colors', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
+        cn('relative flex h-10 items-center gap-3 rounded-lg px-[11px] text-sm font-medium transition-colors', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
       }
     >
-      <entry.icon size={17} className="shrink-0" aria-hidden />
-      <span className="flex-1 truncate">{entry.label}</span>
-      {!!count && <span className="tnum rounded-full bg-white/12 px-1.5 text-xs text-sidebar-foreground">{count}</span>}
+      <entry.icon size={18} className="shrink-0" aria-hidden />
+      {!!count && <span aria-hidden className="absolute top-1.5 left-6 size-2 rounded-full bg-signal ring-2 ring-sidebar transition-opacity group-data-[abierto=true]/menu:opacity-0" />}
+      <span className={cn('flex-1 truncate', ABIERTO)}>{entry.label}</span>
+      {!!count && <span className={cn('tnum rounded-full bg-white/12 px-1.5 text-xs text-sidebar-foreground', ABIERTO)}>{count}</span>}
     </NavLink>
   )
 }
@@ -69,6 +74,7 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const [cmd, setCmd] = useState(false)
   const [more, setMore] = useState(false)
+  const [menu, setMenu] = useState(false)
   const counts = useCounts()
   const entries = navEntries(skin).filter((e) => !e.module || modules[e.module])
   const phone = PHONE_ORDER.map((to) => entries.find((e) => e.to === to)).filter((e): e is NavEntry => !!e).slice(0, 5)
@@ -114,11 +120,20 @@ export function AppLayout() {
         Saltar al contenido
       </a>
 
-      <aside className="on-dark fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-sidebar text-sidebar-foreground lg:flex">
-        <NavLink to="/hoy" aria-label={`${skin.company} Hub, ir a Hoy`} className="px-4 pt-5 pb-4">
-          <Wordmark skin={skin} />
+      {/* Solo iconos. Se abre por encima de la pantalla, sin mover el contenido, y se cierra al elegir. */}
+      <aside
+        data-abierto={menu}
+        onMouseEnter={() => setMenu(true)}
+        onMouseLeave={() => setMenu(false)}
+        onClick={() => setMenu(false)}
+        onFocus={(e) => { if (e.target.matches(':focus-visible')) setMenu(true) }}
+        onBlur={() => setMenu(false)}
+        className="group/menu on-dark fixed inset-y-0 left-0 z-40 hidden w-16 flex-col overflow-hidden bg-sidebar text-sidebar-foreground transition-[width,box-shadow] duration-200 data-[abierto=true]:w-68 data-[abierto=true]:shadow-2xl lg:flex"
+      >
+        <NavLink to="/hoy" aria-label={`${skin.company} Hub, ir a Hoy`} className="px-4 pt-3 pb-5">
+          <Wordmark skin={skin} className="w-60" textClass={ABIERTO} />
         </NavLink>
-        <nav aria-label="Principal" className="flex-1 space-y-0.5 overflow-y-auto px-3 pt-1">
+        <nav aria-label="Principal" className="flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto px-3 pt-1 [scrollbar-width:none]">
           {entries.filter((e) => e.group === 'dia').map((e) => <SideLink key={e.to} entry={e} count={counts[e.to]} />)}
         </nav>
         <nav aria-label="Sobre la demo" className="space-y-0.5 border-t border-white/10 px-3 py-3">
@@ -126,16 +141,17 @@ export function AppLayout() {
         </nav>
       </aside>
 
-      <div className="lg:pl-60">
+      <div className="lg:pl-16">
         <header className="sticky top-0 z-30 border-b bg-card">
           {/* Escritorio */}
-          <div className="mx-auto hidden h-14 max-w-[1240px] items-center gap-2 px-6 lg:flex">
-            <button type="button" onClick={() => setCmd(true)} className="flex h-9 w-full max-w-72 min-w-32 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm text-muted-foreground hover:border-ring">
+          <div className="hidden h-14 items-center gap-2 px-6 lg:flex">
+            <button type="button" onClick={() => setCmd(true)} className="flex h-9 w-full max-w-[25rem] min-w-32 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm text-muted-foreground hover:border-ring">
               <Search size={15} className="shrink-0" aria-hidden />
               <span className="flex-1 truncate text-left">Buscar</span>
               <kbd className="font-mono text-xs">⌘K</kbd>
             </button>
             <DemoPill className="mr-auto" />
+            <Proxima />
             <Button variant="ghost" size="sm" aria-label="Visita guiada" title="Visita guiada" className="max-xl:px-2" onClick={tour.start}><Route size={15} aria-hidden /><span className="max-xl:hidden">Visita guiada</span></Button>
             {skinPicker('shrink-0 max-xl:px-2', <>{skins.find((s) => s.value === skinId)!.icon}<span className="max-xl:hidden">{skin.company}</span></>)}
             {personPicker()}
@@ -146,6 +162,7 @@ export function AppLayout() {
             <div className="flex h-14 items-center gap-1 px-4">
               <Wordmark skin={skin} className="mr-auto" />
               <Button variant="dark" size="icon" className="border-0" aria-label="Buscar" onClick={() => setCmd(true)}><Search size={19} /></Button>
+              <Proxima dark />
               <Bell dark />
             </div>
           </div>
@@ -155,7 +172,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main id="contenido" tabIndex={-1} className="mx-auto max-w-[1240px] px-4 pt-6 pb-28 outline-none lg:px-6 lg:pt-8 lg:pb-16">
+        <main id="contenido" tabIndex={-1} className="px-4 pt-6 pb-28 outline-none lg:px-6 lg:pb-16">
           <Outlet />
         </main>
       </div>
