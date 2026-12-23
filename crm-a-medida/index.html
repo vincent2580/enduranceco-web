@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/site.css?v=20261223d">
+<link rel="stylesheet" href="/assets/site.css?v=20261223e">
 </head>
 <body class="p-crm hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -121,21 +121,32 @@ function on(){if(!tk)tk=requestAnimationFrame(upd)}l.classList.add('tl-js');addE
 
 <section class="sec cvl crm-ia" id="con-ia" data-ola="light" aria-labelledby="ia-h">
   <div class="wrap crm-ia-in">
-    <div class="crm-ia-txt">
-      <h2 class="h2" id="ia-h">Y con la IA, el CRM trabaja contigo.</h2>
-      <p class="lead">La IA vive dentro del CRM y del método que entrenamos. Prepara; tú decides.</p>
-      <ul class="crm-ia-l">
-        <li><b>Sugerencias de respuesta</b><span>para cada mensaje del cliente.</span></li>
-        <li><b>La próxima tarea</b><span>de cada comercial, en su sitio.</span></li>
-        <li><b>Un asistente para dirección</b><span>que responde con tus propios datos.</span></li>
-      </ul>
-      <div class="hero-cta"><a class="btn btn-primary shine" href="/ia-y-automatizacion/">Ver IA y automatización <span class="arr">→</span></a></div>
+    <div class="crm-ia-head">
+      <h2 class="h2" id="ia-h">IA integrada para vender más y mejor.</h2>
+      <p class="lead">Un CRM optimizado, automatizado, personalizable y escalable, conectado a las herramientas que ya usas.</p>
     </div>
-    <figure class="crm-ia-dev" aria-label="El CRM en un portátil y en un móvil">
-      <img class="crm-ia-pc" src="/shared/img/crm-pantalla-portatil-1000.webp" srcset="/shared/img/crm-pantalla-portatil-1000.webp 1000w, /shared/img/crm-pantalla-portatil-1720.webp 1720w" sizes="(max-width: 1000px) 78vw, 640px" width="1720" height="1025" loading="lazy" decoding="async" alt="Ficha de cliente del CRM en un portátil, con el chat y la IA">
-      <img class="crm-ia-mv" src="/shared/img/crm-pantalla-movil-368.webp" srcset="/shared/img/crm-pantalla-movil-220.webp 220w, /shared/img/crm-pantalla-movil-368.webp 368w" sizes="(max-width: 1000px) 17vw, 140px" width="368" height="758" loading="lazy" decoding="async" alt="La misma ficha de cliente del CRM en el móvil">
+    <div class="crm-cinta" aria-label="Funciones del CRM">
+      <ul class="crm-cinta-t"><li>Sugerencias de respuesta</li><li>La próxima tarea de cada comercial</li><li>Asistente para dirección</li><li>Automatizaciones</li><li>Embudo por fases</li><li>Chat interno del equipo</li><li>WhatsApp y web en una bandeja</li><li>Calendario y citas</li><li>Avisos y recordatorios</li><li>Catálogo de productos</li><li>Un perfil para cada rol</li><li>Comisiones del equipo</li></ul>
+      <ul class="crm-cinta-t" aria-hidden="true"><li>Sugerencias de respuesta</li><li>La próxima tarea de cada comercial</li><li>Asistente para dirección</li><li>Automatizaciones</li><li>Embudo por fases</li><li>Chat interno del equipo</li><li>WhatsApp y web en una bandeja</li><li>Calendario y citas</li><li>Avisos y recordatorios</li><li>Catálogo de productos</li><li>Un perfil para cada rol</li><li>Comisiones del equipo</li></ul>
+    </div>
+    <figure class="crm-ia-dev" aria-label="Ficha de cliente del CRM en un portátil y en un móvil. Puedes tocarla.">
+      <div class="crm-dv crm-dv--pc">
+        <div class="crm-scr" data-w="1000" data-h="636" data-src="/shared/ficha-crm/?solo=ficha&amp;vista=desk&amp;marco=1" data-t="Ficha de cliente del CRM en el ordenador"><img src="/shared/img/crm-pantalla-pc.webp" width="1000" height="636" loading="lazy" decoding="async" alt=""></div>
+        <img class="crm-fr" src="/shared/img/crm-marco-portatil-1000.webp" srcset="/shared/img/crm-marco-portatil-1000.webp 1000w, /shared/img/crm-marco-portatil-1720.webp 1720w" sizes="(max-width: 1000px) 78vw, 700px" width="1720" height="1025" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="crm-dv crm-dv--mv">
+        <div class="crm-scr" data-w="358" data-h="794" data-src="/shared/ficha-crm/?solo=ficha&amp;vista=app&amp;marco=1" data-t="Ficha de cliente del CRM en el móvil"><img src="/shared/img/crm-pantalla-app.webp" width="358" height="794" loading="lazy" decoding="async" alt=""></div>
+        <img class="crm-fr" src="/shared/img/crm-marco-movil-368.webp" width="368" height="758" loading="lazy" decoding="async" alt="">
+      </div>
     </figure>
+    <div class="hero-cta crm-ia-cta"><a class="btn btn-primary shine" href="/ia-y-automatizacion/diagrama/">Ver demo <span class="arr">→</span></a></div>
   </div>
+  <script>(function(){var scr=[].slice.call(document.querySelectorAll('#con-ia .crm-scr'));if(!scr.length)return;
+  function fit(){scr.forEach(function(s){var f=s.querySelector('iframe');if(!f)return;f.style.transform='scale('+(s.clientWidth/+s.dataset.w)+')'})}
+  function load(){scr.forEach(function(s){if(s.querySelector('iframe'))return;var f=document.createElement('iframe');f.src=s.dataset.src;f.title=s.dataset.t;f.setAttribute('scrolling','no');
+    f.style.width=s.dataset.w+'px';f.style.height=s.dataset.h+'px';f.addEventListener('load',function(){setTimeout(function(){s.classList.add('is-live')},400)});s.appendChild(f)});fit()}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();load()}},{rootMargin:'300px'});io.observe(document.querySelector('#con-ia .crm-ia-dev'))}else load();
+  addEventListener('resize',fit)})();</script>
 </section>
 
 <section class="sec ch-sec ch-dark" id="cambia" data-ola="dark" aria-labelledby="i-h">
