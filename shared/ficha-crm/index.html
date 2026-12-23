@@ -103,13 +103,6 @@
   html.solo .fview { display: none !important; }
   html.solo-fixed body[data-device] .dwrap { min-height: 0; padding-top: 34px; padding-bottom: 34px; }
   html.solo .ficha { margin-top: 0; } html.solo .ficha.m-app { max-width: 340px; }
-  /* &marco=1 (con solo=ficha y vista): la ficha llena la pantalla de un dispositivo dibujado (página del CRM a medida) */
-  html.marco, html.marco body { background: #0B1220 !important; overflow: hidden; }
-  html.marco body[data-device] .dwrap { padding: 0 !important; min-height: 0; }
-  html.marco .ficha { max-width: none !important; width: 100vw; margin: 0 !important; border-radius: 0 !important; border: 0 !important; box-shadow: none !important; }
-  html.marco .ficha.m-app { height: 100vh; } html.marco .ficha.m-app .f-screen { height: 100vh !important; border-radius: 0 !important; }
-  html.marco .ficha .f-screen { border-radius: 0 !important; }
-  html.marco .ficha.m-app .app-top { padding-top: 34px; }   /* deja sitio a la isla de la cámara */
   .f-bar { display: flex; align-items: center; gap: 10px; padding: 13px 18px; border-bottom: 1px solid rgba(255, 255, 255, .08); background: #262D3A; }
   .f-bar .dots { display: inline-flex; gap: 6px; } .f-bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--mid-line); } .f-bar .dots i:first-child { background: var(--cyan); }
   .f-bar b { font: 600 15px/1 var(--display); letter-spacing: -.01em; }
@@ -808,7 +801,7 @@
 
   /* ---------- dispositivo y escala (sin botones: según la pantalla) ---------- */
   var SOLO = /[?&]solo=ficha\b/.test(location.search), VISTA = SOLO && (/[?&]vista=(desk|app)\b/.exec(location.search) || [])[1];
-  if (SOLO) D.documentElement.classList.add('solo'); if (SOLO && /[?&]marco=1\b/.test(location.search)) D.documentElement.classList.add('marco'); if (VISTA) D.documentElement.classList.add('solo-fixed');
+  if (SOLO) D.documentElement.classList.add('solo'); if (VISTA) D.documentElement.classList.add('solo-fixed');
   function device() { return !SOLO && W.innerWidth >= 900 ? 'desktop' : 'mobile'; }
   function fit() {
     var fc0 = $('ficha'); if (fc0 && fc0.classList.contains('m-desk')) fichaMode();   // la pantalla de ordenador escalada se ajusta a su contenido

@@ -4260,3 +4260,9 @@ html, body { overflow-x: clip; }
 .crm-scr.is-live > iframe { opacity: 1; } .crm-scr.is-live > img { opacity: 0; }
 .crm-ia-cta { justify-content: center; margin-top: 34px; }
 @media (max-width: 760px) { .crm-cinta { margin-top: 22px; } .crm-cinta-t li { font-size: 13.5px; padding: 8px 13px; } .crm-ia-dev { margin-top: 24px !important; } }
+/* (23 dic) portátil y móvil de margen a margen; la pantalla es un vídeo en bucle (no interactivo) que entra bajo el marco */
+.crm-ia-dev { max-width: none !important; gap: 4.5%; justify-content: space-between; }
+.crm-dv--pc { width: 78.6%; } .crm-dv--mv { width: 16.9%; }
+.crm-dv--pc .crm-scr { left: 11.4%; top: 5.8%; width: 77.2%; height: 82.6%; }
+.crm-dv--mv .crm-scr { left: 5.3%; top: 2%; width: 89.6%; height: 96%; }
+.crm-scr > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; background: #0B1220; }
