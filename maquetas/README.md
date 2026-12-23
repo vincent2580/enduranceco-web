@@ -23,6 +23,7 @@ Jira o el correo. Las acciones se simulan y no se guardan: al recargar, la demo 
 | Tareas, agenda, decisiones, ayudas y horas | `src/data/endurance/work.ts` |
 | Canales y mensajes de Slack | `src/data/endurance/slack.ts` |
 | Propuestas y borradores del asistente | `src/data/endurance/asistente.ts` |
+| Ficha de cliente: CIF, más personas, chats y notas de partida (las dos marcas) | `src/data/ficha.ts` |
 | Tráfico: ideas, piezas, contactos y cifras (las dos marcas) | `src/data/trafico.ts` |
 | Los mismos datos de la marca genérica («Norte Consultores») | `src/data/generico/` |
 | **Colores, letras y esquinas** | `src/styles.css`, bloques `[data-skin='endurance']` y `[data-skin='generico']` |
