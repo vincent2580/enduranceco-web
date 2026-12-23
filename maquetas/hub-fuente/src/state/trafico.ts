@@ -1,0 +1,84 @@
+/** Estado de «Tráfico», uno por marca. En memoria, como el resto de la demo: al recargar empieza de cero. */
+import { useSyncExternalStore } from 'react'
+import { toast } from '@/components/toast'
+import { captionsFor, type Idea, IDEAS, type Lead, LEADS, type Media, MEDIA, type Piece, PIECES, script } from '@/data/trafico'
+import type { SkinId } from '@/data/types'
+import { useHub } from './hub'
+
+export type AutoKey = 'temas' | 'guiones' | 'montaje' | 'correos'
+export interface TraficoState {
+  pieces: Piece[]
+  ideas: Idea[]
+  leads: Lead[]
+  /** Contactos añadidos en la demo: se suman a las cifras. */
+  added: Lead[]
+  media: Media[]
+  auto: Record<AutoKey, boolean>
+}
+const start = (): TraficoState => ({ pieces: PIECES(), ideas: IDEAS(), leads: LEADS(), added: [], media: MEDIA, auto: { temas: true, guiones: true, montaje: false, correos: true } })
+let all: Record<SkinId, TraficoState> = { endurance: start(), generico: start() }
+const listeners = new Set<() => void>()
+const put = (skin: SkinId, s: TraficoState) => {
+  all = { ...all, [skin]: s }
+  listeners.forEach((l) => l())
+}
+const subscribe = (l: () => void) => (listeners.add(l), () => { listeners.delete(l) })
+/** «Restablecer» en Ajustes. */
+export function resetTrafico() {
+  all = { endurance: start(), generico: start() }
+  listeners.forEach((l) => l())
+}
+
+let n = 0
+const uid = (p: string) => `${p}-${Date.now().toString(36)}-${++n}`
+/** Cambiar esto en una pieza ya aprobada obliga a revisarla otra vez. */
+const CONTENT: (keyof Piece)[] = ['scenes', 'captions', 'nets', 'format']
+
+export function useTrafico() {
+  const { skinId } = useHub()
+  const state = useSyncExternalStore(subscribe, () => all[skinId])
+  const set = (patch: Partial<TraficoState>, msg?: { text: string; detail?: string }) => {
+    const before = all[skinId]
+    const after = { ...before, ...patch }
+    put(skinId, after)
+    if (msg) toast(msg.text, { detail: msg.detail, undo: () => (all[skinId] === after ? put(skinId, before) : toast('No se puede deshacer', { detail: 'Ya hay cambios posteriores.' })) })
+  }
+  const cur = () => all[skinId]
+  return {
+    ...state,
+    /** Cambia una pieza. Si ya estaba programada y cambia el contenido, vuelve a revisión. */
+    updatePiece(id: string, patch: Partial<Piece>, msg?: { text: string; detail?: string }) {
+      const p = cur().pieces.find((x) => x.id === id)!
+      const back = p.status === 'programada' && !patch.status && CONTENT.some((k) => k in patch)
+      set({ pieces: cur().pieces.map((x) => (x.id === id ? { ...x, ...patch, ...(back ? { status: 'revision' as const } : {}) } : x)) }, msg)
+      if (back) toast('Vuelve a revisión', { detail: 'Has cambiado una pieza aprobada. Hay que aprobarla otra vez.' })
+    },
+    /** Convierte una idea en pieza con guion. Devuelve su id. */
+    ideaToPiece(idea: Idea, owner: 0 | 1): string {
+      const id = uid('pieza')
+      const p: Piece = { id, title: idea.title, format: idea.format, nets: idea.nets, status: 'guion', owner, scenes: script(idea.lines), captions: captionsFor(idea.nets, idea.hook, idea.lines[2][0]), date: null, time: '09:00' }
+      set({ pieces: [p, ...cur().pieces], ideas: cur().ideas.filter((x) => x.id !== idea.id) }, { text: 'Guion preparado', detail: idea.title })
+      return id
+    },
+    dropIdea: (idea: Idea) => set({ ideas: cur().ideas.filter((x) => x.id !== idea.id) }, { text: 'Idea descartada', detail: idea.title }),
+    addIdea(title: string) {
+      const idea: Idea = {
+        id: uid('idea'), title, hook: title, why: 'La habéis apuntado vosotros.', signal: 'vuestra', nets: ['linkedin', 'instagram'], format: 'vertical', interest: 'vender',
+        lines: [[title, title, 'A cámara, plano corto.', 'charla'], ['[La situación que reconoce quien vende]', '[Situación]', 'Uno vende, el otro hace de cliente.', 'taller'], ['[Una sola idea del método]', '[La idea]', 'A cámara.', 'ruta'], ['[Un ejemplo a dos voces]', '[El ejemplo]', 'A dos voces.', 'manos']],
+      }
+      set({ ideas: [idea, ...cur().ideas] }, { text: 'Idea apuntada', detail: title })
+    },
+    addMedia: (m: Omit<Media, 'id'>): Media => {
+      const item = { ...m, id: uid('foto') }
+      set({ media: [item, ...cur().media] })
+      return item
+    },
+    setAuto: (key: AutoKey, on: boolean) => set({ auto: { ...cur().auto, [key]: on } }),
+    addLead(l: Pick<Lead, 'name' | 'email' | 'phone' | 'interest' | 'consent' | 'net'>) {
+      const row: Lead = { ...l, id: uid('lead'), pieceId: null, at: new Date().toISOString(), status: 'nuevo' }
+      set({ leads: [row, ...cur().leads], added: [row, ...cur().added] }, { text: 'Contacto nuevo', detail: `${l.name}. ${l.consent ? 'Con permiso para recibir ofertas.' : 'Solo recibe el ebook.'}` })
+    },
+    setLead: (id: string, status: Lead['status'], msg: { text: string; detail?: string }) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, status } : l)) }, msg),
+  }
+}
+export type Trafico = ReturnType<typeof useTrafico>

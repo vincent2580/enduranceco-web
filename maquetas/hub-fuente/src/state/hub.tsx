@@ -7,6 +7,7 @@ import type { ActivityKind, Dataset, Decision, Message, ModuleKey, Person, Recor
 import { stageLabel, TASK_STATUS } from '@/lib/constants'
 import { personOf } from '@/lib/selectors'
 import { type Skin, SKIN_ORDER, SKINS } from '@/skins'
+import { resetTrafico } from './trafico'
 import { type Answer, applyOverlay, emptyOverlay, forPerson, newMessage, nextTaskId, type Overlay } from './overlay'
 
 interface Saved {
@@ -18,7 +19,7 @@ interface Saved {
 }
 const defaults = (): Saved => ({
   skin: 'endurance',
-  modules: { direccion: true, foco: true, slack: true, clientes: true, asistente: true },
+  modules: { direccion: true, foco: true, slack: true, clientes: true, trafico: true, asistente: true },
   viewAs: { endurance: DATASETS.endurance.defaultPersonId, generico: DATASETS.generico.defaultPersonId },
   overlays: { endurance: emptyOverlay(), generico: emptyOverlay() },
   tourSeen: false,
@@ -150,6 +151,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       setPerson: (id) => update((s) => (isPerson(s.skin, id) ? { ...s, viewAs: { ...s.viewAs, [s.skin]: id } } : s)),
       setModule: (key, on) => update((s) => ({ ...s, modules: { ...s.modules, [key]: on } })),
       reset: () => {
+        resetTrafico()
         update((s) => ({ ...defaults(), skin: s.skin, tourSeen: true }))
         toast('Demo restablecida', { detail: 'Los datos vuelven a su estado de partida.' })
       },
