@@ -56,7 +56,7 @@ export function Panel({ t, go, open }: { t: Trafico; go: (v: View) => void; open
   const published = t.pieces.filter((p) => p.stats).sort((a, b) => b.stats!.leads - a.stats!.leads)
   const review = t.pieces.filter((p) => p.status === 'revision')
   const next = t.pieces.filter((p) => p.status === 'programada' && p.date).sort((a, b) => a.date!.localeCompare(b.date!))[0]
-  const fresh = t.leads.filter((l) => l.status === 'nuevo' && l.consent)
+  const fresh = t.leads.filter((l) => l.status === 'nuevo' && l.consent && !l.manual)
 
   return (
     <div className="grid grid-cols-1 gap-5">

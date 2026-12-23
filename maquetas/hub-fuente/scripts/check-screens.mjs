@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 
 const [url = 'http://127.0.0.1:8000/maquetas/hub/', out] = process.argv.slice(2)
 if (out) mkdirSync(out, { recursive: true })
-const ROUTES = ['hoy', 'foco', 'direccion', 'proyectos', 'equipo', 'slack', 'clientes', 'trafico', 'trafico?vista=ideas', 'trafico?vista=contenido', 'trafico?vista=contenido&pieza=p-pensar', 'trafico?vista=calendario', 'trafico?vista=ebook', 'trafico?vista=flujo', 'trafico?vista=contactos', 'asistente', 'como-funciona', 'ajustes']
+const ROUTES = ['hoy', 'direccion', 'proyectos', 'equipo', 'slack', 'clientes', 'leads', 'leads/l-10', 'trafico', 'trafico?vista=ideas', 'trafico?vista=contenido', 'trafico?vista=contenido&pieza=p-pensar', 'trafico?vista=calendario', 'trafico?vista=ebook', 'trafico?vista=flujo', 'trafico?vista=contactos', 'asistente', 'como-funciona', 'ajustes']
 const issues = new Set()
 let seen = 0
 const browser = await chromium.launch()
@@ -36,7 +36,7 @@ try {
         if (s.stored) bad('guarda algo en el navegador')
         if (s.skin !== skin) bad(`marca ${s.skin}`)
         if (!s.font) bad('no carga las letras')
-        if (!s.pill && name !== 'foco') bad('falta «Datos de demostración»')
+        if (!s.pill) bad('falta «Datos de demostración»')
         if (/undefined|NaN|\[object/.test(s.text)) bad('texto roto')
         if (out) await page.screenshot({ path: `${out}/${name.replace(/\W+/g, '-')}-${skin}-${size}.png`, fullPage: true })
         seen++

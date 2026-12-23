@@ -15,17 +15,19 @@ export function ServicioDialog({ org, deal, onSave, onClose }: { org: Org; deal?
   const [value, setValue] = useState(deal ? String(deal.value) : '')
   const [nextStep, setNextStep] = useState(deal?.nextStep ?? '')
   const [closeDate, setCloseDate] = useState(deal?.closeDate ?? toDay(new Date(Date.now() + 30 * 86400000)))
-  const ok = title.trim() && Number(value) > 0 && nextStep.trim() && closeDate
+  /** De un lead solo se cambia el siguiente paso. */
+  const { lead } = extra(org)
+  const ok = nextStep.trim() && (lead || (title.trim() && Number(value) > 0 && closeDate))
   const save = () => {
-    onSave({ title: title.trim(), value: Number(value), nextStep: nextStep.trim(), closeDate, ...(deal ? {} : { ownerId: me.id }) })
+    onSave(lead ? { nextStep: nextStep.trim() } : { title: title.trim(), value: Number(value), nextStep: nextStep.trim(), closeDate, ...(deal ? {} : { ownerId: me.id }) })
     onClose()
   }
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title={deal ? 'Editar el servicio' : `Servicio nuevo para ${org.name}`} text={deal ? org.name : 'Empieza en «Nuevo» y pasa por sus propias fases, aparte de los demás.'}>
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={lead ? 'Siguiente paso' : deal ? 'Editar el servicio' : `Servicio nuevo para ${org.name}`} text={deal ? org.name : 'Empieza en «Nuevo» y pasa por sus propias fases, aparte de los demás.'}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Campo label="Servicio" className="sm:col-span-2"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Taller para el equipo de ventas" /></Campo>
+        {!lead && <><Campo label="Servicio" className="sm:col-span-2"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Taller para el equipo de ventas" /></Campo>
         <Campo label="Importe (euros)"><Input type="number" min={0} step={100} value={value} onChange={(e) => setValue(e.target.value)} className="tnum" /></Campo>
-        <Campo label="Fecha de cierre"><Input type="date" value={closeDate} onChange={(e) => setCloseDate(e.target.value)} /></Campo>
+        <Campo label="Fecha de cierre"><Input type="date" value={closeDate} onChange={(e) => setCloseDate(e.target.value)} /></Campo></>}
         <Campo label="Siguiente paso" className="sm:col-span-2"><Input value={nextStep} onChange={(e) => setNextStep(e.target.value)} placeholder="Llamar para ver fechas" /></Campo>
       </div>
       <div className="mt-5 flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button disabled={!ok} onClick={save}>{deal ? 'Guardar' : 'Añadir servicio'}</Button></div>
@@ -37,7 +39,7 @@ export function ServicioDialog({ org, deal, onSave, onClose }: { org: Org; deal?
 export function PerdidoServicio({ deal, onSave, onClose }: { deal: Deal; onSave: (reason: string) => void; onClose: () => void }) {
   const [reason, setReason] = useState(LOST_REASONS[0])
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title="¿Por qué se ha perdido?" text={`${deal.title}, ${fmtMoney(deal.value)}`}>
+    <Dialog open onOpenChange={(o) => !o && onClose()} title="¿Por qué se ha perdido?" text={deal.value ? `${deal.title}, ${fmtMoney(deal.value)}` : deal.title}>
       <Campo label="Motivo"><Select value={reason} onChange={setReason} options={LOST_REASONS.map((r) => ({ value: r, label: r }))} /></Campo>
       <div className="mt-5 flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button onClick={() => { onSave(reason); onClose() }}>Pasar a Perdido</Button></div>
     </Dialog>

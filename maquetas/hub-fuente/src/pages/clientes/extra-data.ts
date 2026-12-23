@@ -1,6 +1,7 @@
 /** Cálculos y textos propios de Clientes. Lo que se guarda va dentro de la organización, con updateRecord(). */
 import { IA } from '@/nombre-asistente'
 import { toDay } from '@/data/build'
+import type { FichaExtra } from '@/data/ficha'
 import type { Contract, Dataset, Deal, Org, Proposal, TouchPoint } from '@/data/types'
 import { OPEN_STAGES, stageLabel } from '@/lib/constants'
 import { daysFromToday, fmtDate } from '@/lib/format'
@@ -71,6 +72,8 @@ export function story(ds: Dataset, org: Org): StoryItem[] {
 export function mailDraft(ds: Dataset, org: Org, meName: string, contract?: Contract): { to: string; body: string } {
   const rows = ds.contacts.filter((c) => c.orgId === org.id)
   const to = (rows.find((c) => c.main) ?? rows[0])?.name ?? org.name
+  const { lead } = org as Org & FichaExtra
+  if (lead) return { to, body: `Hola, ${to.split(' ')[0]}:\n\n${lead.consent ? `¿Cómo va todo? Si quieres seguir practicando, te cuento cómo es «${org.sector}».` : '¿Has podido abrir el ebook? Si tienes alguna duda, contéstame a este correo.'}\n\nUn saludo,\n${meName}` }
   const deal = openDeals(ds, org.id)[0]
   const middle = contract
     ? `El contrato «${contract.title}» acaba el ${fmtDate(contract.end)}. ${deal ? `También tenemos abierto "${deal.title}".` : 'Nos gustaría saber si queréis seguir.'}`

@@ -19,7 +19,7 @@ interface Saved {
 }
 const defaults = (): Saved => ({
   skin: 'endurance',
-  modules: { direccion: true, foco: true, slack: true, clientes: true, trafico: true, asistente: true },
+  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, asistente: true },
   viewAs: { endurance: DATASETS.endurance.defaultPersonId, generico: DATASETS.generico.defaultPersonId },
   overlays: { endurance: emptyOverlay(), generico: emptyOverlay() },
   tourSeen: false,
@@ -93,9 +93,9 @@ export interface Hub {
   actions: HubActions
 }
 
-const Ctx = createContext<Hub | null>(null)
+export const HubCtx = createContext<Hub | null>(null)
 export const useHub = (): Hub => {
-  const h = useContext(Ctx)
+  const h = useContext(HubCtx)
   if (!h) throw new Error('useHub fuera de HubProvider')
   return h
 }
@@ -312,5 +312,5 @@ export function HubProvider({ children }: { children: ReactNode }) {
     }
   }, [saved, actions])
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
+  return <HubCtx.Provider value={value}>{children}</HubCtx.Provider>
 }

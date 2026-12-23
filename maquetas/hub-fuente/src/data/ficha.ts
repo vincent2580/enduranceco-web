@@ -1,5 +1,7 @@
 /** Lo que la ficha de cliente añade a cada organización: CIF, más personas, chats, notas, llamadas y documentos. TODO es inventado y sale de los datos que ya hay (negocio, contratos, historia). */
 import { projectOf } from '@/lib/selectors'
+import { leadThread, stageOf } from './leads'
+import { EBOOK, type Lead } from './trafico'
 import type { Contact, Dataset, Deal, ISO, Org } from './types'
 
 export const firstName = (name: string) => name.split(' ')[0]
@@ -30,6 +32,8 @@ export interface FichaExtra {
   fichaDocs?: OrgDoc[]
   /** Servicios añadidos en la ficha: cada uno con sus propias fases. */
   fichaDeals?: Deal[]
+  /** La ficha es de un lead de infoproductos, no de una empresa. */
+  lead?: Lead
 }
 export const extra = (o: Org): FichaExtra => o as Org & FichaExtra
 
@@ -41,11 +45,12 @@ const before = (at: ISO, hours: number) => new Date(new Date(at).getTime() - hou
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 export const cifOf = (ds: Dataset, org: Org) => `B0000${String(1070 + indexOf(ds, org) * 13)}`
-export const phoneOf = (ds: Dataset, org: Org, i: number) => `600 000 ${String(100 + indexOf(ds, org) * 5 + i)}`
+export const phoneOf = (ds: Dataset, org: Org, i: number) => extra(org).lead ? extra(org).lead!.phone || 'sin teléfono' : `600 000 ${String(100 + indexOf(ds, org) * 5 + i)}`
 
 /** Personas de la organización: las de los datos, quien decide y quien compra si faltan, y las añadidas en la demo. */
 export function peopleOf(ds: Dataset, org: Org): Contact[] {
   const rows = ds.contacts.filter((c) => c.orgId === org.id)
+  if (extra(org).lead) return rows
   const i = indexOf(ds, org)
   const domain = rows[0]?.email.split('@')[1] ?? `${org.id}.example`
   const make = (id: string, name: string, role: string): Contact => ({ id: `${org.id}-${id}`, orgId: org.id, name, role, email: `${plain(name).replace(/\s+/g, '.')}@${domain}`, source: { kind: 'crm', label: 'ficha del cliente' } })
@@ -68,6 +73,8 @@ const OWN: Record<string, (f: string) => Thread> = {
   letras: (f) => ({ lines: [['n', `${f}, gracias por el día de hoy. ¿Qué te ha parecido?`], ['c', 'Muy bien. El equipo ha salido con ganas.'], ['n', 'Me alegro. Os escribo más adelante para un repaso.'], ['c', 'Perfecto, aquí estamos.']], reply: `Hola, ${f}. ¿Cómo os ha ido desde el taller? Me gustaría proponerte un repaso.` }),
 }
 function mainThread(ds: Dataset, org: Org, f: string): Thread {
+  const lead = extra(org).lead
+  if (lead) return leadThread(lead, org.sector, f)
   if (ds.skin === 'endurance' && OWN[org.id]) return OWN[org.id](f)
   const d = leadDeal(ds, org)
   const t = d ? `«${d.title}»` : 'lo que hablamos'
@@ -111,6 +118,8 @@ const baseContact = (ds: Dataset, org: Org): ISO => ds.touchpoints.filter((t) =>
 export function notesOf(ds: Dataset, org: Org, people: Contact[]): Note[] {
   const saved = extra(org).fichaNotes
   if (saved) return saved
+  const lead = extra(org).lead
+  if (lead) return ['propuesta', 'negociacion'].includes(stageOf(lead)) ? [{ id: `${org.id}-n1`, at: before(baseContact(ds, org), 2), byId: org.ownerId, text: 'Se atasca con «es caro». Empezar por ahí cuando hablemos.' }] : []
   const main = people[0] ? firstName(people[0].name) : org.name
   const at = baseContact(ds, org)
   const second = ds.skin === 'endurance' && org.id === 'calanueva' ? 'Han cancelado más de una vez. Escuchar antes de proponer otra fecha.' : {
@@ -127,10 +136,12 @@ export function notesOf(ds: Dataset, org: Org, people: Contact[]): Note[] {
   ]
 }
 export function callsOf(ds: Dataset, org: Org, people: Contact[]): Call[] {
-  const seed: Call[] = people[0] && leadDeal(ds, org)?.stage !== 'nuevo' ? [{ id: `${org.id}-c1`, at: before(baseContact(ds, org), 25), byId: org.ownerId, title: `Llamada con ${people[0].name}`, text: 'Repaso de los próximos pasos. 12 minutos.' }] : []
+  const seed: Call[] = people[0] && leadDeal(ds, org)?.stage !== 'nuevo' && !extra(org).lead ? [{ id: `${org.id}-c1`, at: before(baseContact(ds, org), 25), byId: org.ownerId, title: `Llamada con ${people[0].name}`, text: 'Repaso de los próximos pasos. 12 minutos.' }] : []
   return [...seed, ...(extra(org).fichaCalls ?? [])]
 }
 export function docsOf(ds: Dataset, org: Org): OrgDoc[] {
+  const lead = extra(org).lead
+  if (lead) return [...(lead.manual ? [] : [{ id: `${org.id}-ebook`, at: lead.at, byId: null, title: `Ebook: ${EBOOK}`, kind: 'PDF que se descargó' }]), ...(extra(org).fichaDocs ?? [])].sort((a, b) => b.at.localeCompare(a.at))
   return [
     ...ds.projects.filter((p) => p.orgId === org.id).flatMap((p) => p.startHere.documents.map((d, i) => ({ id: `${p.id}-doc${i}`, at: `${d.updated}T09:00:00`, byId: d.byId, title: d.title, kind: `${d.kind}, ${projectOf(ds, p.id)!.name}` }))),
     ...ds.contracts.filter((k) => k.orgId === org.id).map((k) => ({ id: `${k.id}-doc`, at: `${k.start}T10:00:00`, byId: org.ownerId, title: `Contrato: ${k.title}`, kind: 'PDF' })),
