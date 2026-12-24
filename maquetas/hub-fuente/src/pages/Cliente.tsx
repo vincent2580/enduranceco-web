@@ -1,5 +1,5 @@
 import { IA } from '@/nombre-asistente'
-import { ArrowLeft, Ban, Bell, CalendarClock, Check, Sparkles } from 'lucide-react'
+import { Ban, Bell, CalendarClock, Check, Sparkles } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { EmptyState, PageHeader } from '@/components/shared'
@@ -79,7 +79,6 @@ export function Ficha({ org }: { org: Org }) {
 
   return (
     <>
-      <nav aria-label="Dónde estás" className="mb-3 text-[13px] text-muted-foreground"><Link to={lead ? '/leads' : '/clientes?vista=organizaciones'} className="inline-flex items-center gap-1.5 hover:text-foreground"><ArrowLeft size={14} aria-hidden />{lead ? 'Leads' : 'Clientes'}</Link></nav>
       <div className="grid grid-cols-1 gap-4">
         <h1 className="text-2xl lg:sr-only">{org.name}</h1>
         <Proceso org={org} />
