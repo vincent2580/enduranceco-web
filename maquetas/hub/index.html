@@ -10,6 +10,25 @@
     <title>Hub · maqueta con datos de demostración</title>
     <script type="module" crossorigin src="/maquetas/hub/assets/index-7byBwg0r.js"></script>
     <link rel="stylesheet" crossorigin href="/maquetas/hub/assets/index-9TCZILAZ.css">
+      <!-- Prueba de contraste: ?tono=a|b|c|d. Se quita cuando se elija una opción. -->
+    <script>
+      { const t = new URLSearchParams(location.search).get('tono'); if (/^[a-d]$/.test(t)) document.documentElement.dataset.tono = t }
+    </script>
+    <style>
+      html[data-tono='a'], html[data-tono='b'], html[data-tono='c'] {
+        --background: #e6ecf3; --soft: #1d2739; --muted: #e1e8f0; --muted-foreground: #434f63; --border: #bfcbd9; --input: #8797ab;
+        --primary: #00658f; --primary-hover: #00507a; --primary-soft: #c9e6f4; --ok-soft: #cdeedd; --warn-soft: #f5e3bf; --warn: #7a4a00; --bad-soft: #f9d5d8; --info-soft: #cfdefb;
+        --card-shadow: 0 1px 2px rgb(11 18 32 / 0.1), 0 2px 8px rgb(11 18 32 / 0.06);
+      }
+      html[data-tono='b'] header.sticky { --card: #0b1220; --background: #1a2439; --foreground: #fff; --soft: #dbe3ee; --muted: #1a2439; --muted-foreground: #b4c0d1; --border: #26324a; --input: #46556f; --warn-soft: #3a2e14; --warn: #f3cd83; color: var(--foreground) }
+      html[data-tono='b'] header.sticky [role='dialog'] { --card: #fff; --background: #e6ecf3; --foreground: #0b1220; --soft: #1d2739; --muted: #e1e8f0; --muted-foreground: #434f63; --border: #bfcbd9; --input: #8797ab }
+      html[data-tono='c'] { --background: #c8d3df; --muted: #dce4ed; --muted-foreground: #3d495c; --border: #a9b8c9; --input: #77889d; --primary-soft: #bfe0f1; --card-shadow: 0 1px 2px rgb(11 18 32 / 0.14), 0 4px 14px rgb(11 18 32 / 0.09) }
+      html[data-tono='d'] {
+        color-scheme: dark; --background: #111a2b; --foreground: #f1f5fa; --soft: #ccd6e3; --card: #1a2539; --muted: #25324a; --muted-foreground: #a5b3c7; --border: #33425c; --input: #55678a;
+        --primary: #4fbdea; --primary-hover: #7bcff1; --primary-foreground: #06131d; --primary-soft: #12405a; --ring: #4fbdea; --sidebar: #070c16; --sidebar-raised: #1a2539;
+        --ok: #7bdcb0; --ok-soft: #143d31; --warn: #f3c671; --warn-soft: #40311a; --bad: #ff9aa2; --bad-soft: #4a2029; --info: #a9c4ff; --info-soft: #22355f; --card-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
