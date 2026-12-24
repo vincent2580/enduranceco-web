@@ -88,7 +88,7 @@ function Tareas({ org, people }: { org: Org; people: Contact[] }) {
     if (!what) return
     const at = new Date().toISOString()
     const t: OrgTask = { id: `tarea-${at}`, at, byId: me.id, text: what, done: false, kind, day, time, ...(kind === 'llamada' ? { personId } : {}) }
-    actions.updateRecord('org', org.id, { fichaTasks: [t, ...(extra(org).fichaTasks ?? [])] }, kind === 'tarea' ? 'Tarea creada' : kind === 'calendario' ? 'Puesto en el calendario (simulado)' : 'Llamada agendada')
+    actions.updateRecord('org', org.id, { fichaTasks: [t, ...(extra(org).fichaTasks ?? [])] }, kind === 'tarea' ? 'Tarea creada' : kind === 'calendario' ? 'Puesto en el calendario' : 'Llamada agendada')
     setText('')
   }
   const toggle = (t: OrgTask) => actions.updateRecord('org', org.id, { fichaTasks: (extra(org).fichaTasks ?? []).map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)) }, t.done ? 'Tarea abierta' : 'Tarea hecha')
@@ -109,7 +109,7 @@ function Tareas({ org, people }: { org: Org; people: Contact[] }) {
           <Input type="time" aria-label="Hora" value={time} onChange={(e) => setTime(e.target.value)} className="w-auto basis-28" />
           <Button type="submit" disabled={!text.trim() && kind !== 'llamada'} className="max-sm:w-full"><Plus size={15} aria-hidden />{kind === 'tarea' ? 'Crear tarea' : kind === 'calendario' ? 'Poner en el calendario' : 'Agendar llamada'}</Button>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">Cuando llegue el día y la hora, aparece un aviso arriba de la ficha.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Sale en el Calendario. Cuando llegue la hora, aparece un aviso arriba de la ficha.</p>
       </form>
       {!own.length && !tasks.length && <EmptyState title="Sin tareas con este cliente" />}
       <ul className="divide-y">

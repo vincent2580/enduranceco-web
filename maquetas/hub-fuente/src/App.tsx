@@ -6,6 +6,7 @@ import { Toaster } from '@/components/toast'
 import { Button } from '@/components/ui'
 import type { ModuleKey } from '@/data/types'
 import Ajustes from '@/pages/Ajustes'
+import Calendario from '@/pages/Calendario'
 import Cliente from '@/pages/Cliente'
 import Clientes from '@/pages/Clientes'
 import ComoFunciona from '@/pages/ComoFunciona'
@@ -53,6 +54,7 @@ export default function App() {
               <Route element={<Fresh />}>
                 <Route path="/hoy" element={<Hoy />} />
                 <Route path="/direccion" element={<Module is="direccion"><Direccion /></Module>} />
+                <Route path="/calendario" element={<Module is="calendario"><Calendario /></Module>} />
                 <Route path="/proyectos" element={<Proyectos />} />
                 <Route path="/proyectos/:id" element={<Proyecto />} />
                 <Route path="/equipo" element={<Equipo />} />

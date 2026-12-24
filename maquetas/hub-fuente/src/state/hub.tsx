@@ -20,7 +20,7 @@ interface Saved {
 }
 const defaults = (): Saved => ({
   skin: 'endurance',
-  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, asistente: true },
+  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, asistente: true, calendario: true },
   viewAs: { endurance: DATASETS.endurance.defaultPersonId, generico: DATASETS.generico.defaultPersonId },
   overlays: { endurance: emptyOverlay(), generico: emptyOverlay() },
   tourSeen: false,
@@ -71,6 +71,8 @@ export interface HubActions {
   resolveDraft(id: string, result: 'aprobado' | 'descartado'): void
   /** Protege (o libera) un hueco de foco en la agenda de dirección. */
   toggleBlock(id: string): void
+  /** Calendario: guarda, mueve o borra. Con `msg`, avisa y deja deshacer. */
+  saveCalendar(change: (o: Overlay) => Partial<Overlay>, msg?: { text: string; detail?: string }): void
 }
 
 export interface Hub {
@@ -296,6 +298,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
           text: on ? 'Tiempo protegido' : 'Hueco liberado', detail: on ? 'Está en la agenda. Slack quedará en silencio.' : undefined,
         })
       },
+      saveCalendar: (change, msg) => commit(change, null, msg),
     }
   }, [update])
 
