@@ -1,6 +1,7 @@
 /** Menciones, textos y avisos de los canales. Sin componentes. */
 import { useSyncExternalStore } from 'react'
-import type { Dataset, Message, Person } from '@/data/types'
+import type { Conv } from '@/data/slack-extra'
+import type { Channel, Dataset, Message, Person } from '@/data/types'
 import { capital, daysFromToday, fmtLong } from '@/lib/format'
 import { channelMessages, personOf } from '@/lib/selectors'
 
@@ -17,8 +18,20 @@ export function encodeMentions(ds: Dataset, text: string): string {
     .sort((a, b) => b[0].length - a[0].length)
     .reduce((t, [name, id]) => t.replace(new RegExp(`@${escape(name)}(?![\\p{L}\\d}])`, 'giu'), `@{${id}}`), text)
 }
-/** Texto sin marcas: "@{laura}" pasa a "Laura Vega". */
-export const plainText = (ds: Dataset, text: string): string => text.replace(/@\{([\w-]+)\}/g, (_, id: string) => personOf(ds, id)?.name ?? id)
+/** Personas y también canales: "#ventas" pasa a #{ventas}. */
+export const encodeAll = (ds: Dataset, text: string): string =>
+  [...ds.channels].filter((c) => !(c as Conv).dm).sort((a, b) => b.name.length - a.name.length).reduce((t, c) => t.replace(new RegExp(`#${escape(c.name)}(?![\\p{L}\\d\\-])`, 'giu'), `#{${c.id}}`), encodeMentions(ds, text))
+/** Texto como se escribió: "@{laura}" pasa a "@Laura Vega" y "#{ventas}" a "#ventas". */
+export const plainText = (ds: Dataset, text: string): string => text.replace(/(@?)@\{([\w-]+)\}/g, (_, _a, id: string) => `@${personOf(ds, id)?.name ?? id}`).replace(/#\{([\w-]+)\}/g, (_, id: string) => `#${ds.channels.find((c) => c.id === id)?.name ?? 'canal'}`)
+/** Texto para el título de una tarea: sin formato ni arrobas. */
+export const titleText = (ds: Dataset, text: string): string => plainText(ds, text).replace(/[*_~`]|^[->] /gm, '').replace(/@/g, '').trim()
+
+export const COMANDOS: [name: string, hint: string][] = [
+  ['recordar', 'llamar a Rosa mañana a las 9:00'], ['tarea', 'Crea una tarea para ti'], ['resumen', 'Lo importante de esta conversación'], ['estado', '📅 En una reunión'],
+  ['reunion', 'Empieza una reunión rápida'], ['invitar', '@persona'], ['tema', 'Cambia el tema del canal'], ['silenciar', 'Silencia o activa los avisos'], ['salir', 'Sal del canal'],
+]
+/** «#ventas» o los nombres, si es un mensaje directo. */
+export const convLabel = (c?: Channel): string => (!c ? 'una conversación' : (c as Conv).dm ? c.name : `#${c.name}`)
 
 /** Mismo criterio que unreadCount(): mensajes de hoy, de otra persona, posteriores a la última lectura. */
 export const isUnread = (m: Message, personId: string, read?: string): boolean => m.authorId !== personId && daysFromToday(m.at) === 0 && m.at > (read ?? '')

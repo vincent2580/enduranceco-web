@@ -1,19 +1,19 @@
 import { FolderKanban } from 'lucide-react'
 import { useState } from 'react'
-import { MessageText } from '@/components/shared'
 import { Badge, Button, Dialog, Textarea } from '@/components/ui'
 import type { Message } from '@/data/types'
 import { channelOf, orgOf, personOf, team } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
 import { Campo, Select } from './campos'
-import { plainText } from './util'
+import { Texto } from './Texto'
+import { convLabel, titleText } from './util'
 
-function Quote({ message }: { message: Message }) {
+export function Quote({ message }: { message: Message }) {
   const { ds } = useHub()
   return (
     <blockquote className="mb-4 rounded-lg bg-muted px-3 py-2.5 text-sm">
-      <p className="text-[13px] text-muted-foreground">{personOf(ds, message.authorId)?.name} en #{channelOf(ds, message.channelId)?.name}</p>
-      <p className="line-clamp-3"><MessageText text={message.text} /></p>
+      <p className="text-[13px] text-muted-foreground">{personOf(ds, message.authorId)?.name} en {convLabel(channelOf(ds, message.channelId))}</p>
+      <Texto text={message.text} className="line-clamp-3" />
     </blockquote>
   )
 }
@@ -23,7 +23,7 @@ export function TareaDialog({ message, onClose }: { message: Message; onClose: (
   const { ds, me, actions } = useHub()
   const channel = channelOf(ds, message.channelId)
   const internal = ds.projects.find((p) => p.orgId === null) ?? ds.projects[0]
-  const [title, setTitle] = useState(() => plainText(ds, message.text))
+  const [title, setTitle] = useState(() => titleText(ds, message.text))
   const [projectId, setProject] = useState(message.linkedProjectId ?? channel?.projectId ?? internal.id)
   const [assigneeId, setAssignee] = useState(me.id)
   const create = () => {

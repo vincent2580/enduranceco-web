@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/shared'
 import type { Project } from '@/data/types'
 import { channelOf } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
-import { ChannelView } from '../slack/ChannelView'
+import { CanalDeProyecto } from '../slack/ChannelView'
 
 /** El canal del proyecto, para leer y escribir sin salir de la ficha. */
 export function SlackTab({ p }: { p: Project }) {
@@ -18,7 +18,7 @@ export function SlackTab({ p }: { p: Project }) {
         <p className="flex min-w-0 items-center gap-1.5"><Hash size={15} className="shrink-0 text-muted-foreground" aria-hidden /><span className="font-medium">{channel.name}</span><span className="truncate text-muted-foreground">{channel.topic}</span></p>
         <Link to={`/slack?canal=${channel.id}`} className="flex items-center gap-1 font-medium text-primary hover:underline">Abrir en Slack<ArrowRight size={14} aria-hidden /></Link>
       </div>
-      <ChannelView channelId={channel.id} variant="incrustado" />
+      <CanalDeProyecto channelId={channel.id} variant="incrustado" />
     </>
   )
 }
