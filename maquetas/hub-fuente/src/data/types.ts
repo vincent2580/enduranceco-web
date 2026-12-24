@@ -1,5 +1,7 @@
 /** Tipos de todos los datos de la maqueta. Todo es inventado; las fechas se calculan desde hoy (ver build.ts). */
 
+import type { Item } from '@/state/tareas'
+
 export type SkinId = 'endurance' | 'generico'
 /** Módulos que se pueden apagar en Ajustes. Lo demás es "core" y está siempre. */
 export type ModuleKey = 'direccion' | 'calendario' | 'slack' | 'clientes' | 'leads' | 'trafico' | 'asistente'
@@ -402,6 +404,9 @@ export interface Dataset {
   focus: Record<string, string[]>
   asks: Ask[]
   calendar: CalendarItem[]
+  /** Tareas y acciones en una sola lista, y con qué mensaje de Slack se creó cada una. Lo calcula overlay.ts. */
+  items?: Item[]
+  links?: Record<string, string>
   decisions: Decision[]
   help: HelpRow[]
   time: TimeEntry[]

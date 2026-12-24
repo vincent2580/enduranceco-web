@@ -1,9 +1,11 @@
-import { Bell, CircleCheck, Circle, Lock, Repeat } from 'lucide-react'
+import { Bell, CircleCheck, Lock, Repeat } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { KIND_ICON } from '@/components/acciones/Acciones'
 import { AvatarStack } from '@/components/shared'
 import type { Day } from '@/data/types'
 import { cn } from '@/lib/utils'
 import { today } from '@/state/agenda'
+import type { Kind } from '@/state/tareas'
 import { useHub } from '@/state/hub'
 import { calOf, dayDate, type Ev, hhmm, holiday, lanes, long, MIN, onDay, plus } from './util'
 
@@ -14,16 +16,17 @@ interface Common { evs: Ev[]; day: Day; people: string[]; showHoliday: boolean; 
 
 const Fiesta = ({ d, on }: { d: Day; on: boolean }) => (on && holiday(d) ? <span className="block truncate rounded-[5px] bg-signal/25 px-1.5 text-xs leading-5 font-medium" title={`Festivo nacional: ${holiday(d)}`}>{holiday(d)}</span> : null)
 
+const Icono = ({ kind }: { kind: Kind }) => { const I = KIND_ICON[kind]; return <I size={12} className="shrink-0" aria-hidden /> }
 function useLook() {
   const { me } = useHub()
-  return (e: Ev, ghost: Ghost | null) => cn(calOf(e.cal).look, e.done && 'opacity-60', e.item?.responses?.[me.id] === 'no' && 'line-through opacity-55', ghost?.id === e.id && 'opacity-35')
+  return (e: Ev, ghost: Ghost | null) => cn(calOf(e.cal).look, e.done && 'opacity-60', e.acc?.responses?.[me.id] === 'no' && 'line-through opacity-55', ghost?.id === e.id && 'opacity-35')
 }
 /** Evento en una sola línea: todo el día y vista de mes. */
 function Linea({ e, ghost, open }: { e: Ev; ghost: Ghost | null; open: Common['open'] }) {
   const look = useLook()
   return (
     <button type="button" data-ev={e.id} onClick={(x) => open(e, x.currentTarget.getBoundingClientRect())} className={cn('flex w-full min-w-0 items-center gap-1 rounded-[5px] border-l-[3px] px-1.5 text-left text-xs leading-5 font-medium hover:brightness-95', look(e, ghost))}>
-      {e.task && (e.done ? <CircleCheck size={12} className="shrink-0" aria-label="Hecha" /> : <Circle size={12} className="shrink-0" aria-hidden />)}
+      {e.acc && (e.done ? <CircleCheck size={12} className="shrink-0" aria-label="Hecha" /> : <Icono kind={e.acc.kind} />)}
       {e.at !== null && <span className="tnum shrink-0 font-normal">{hhmm(e.at)}</span>}
       <span className={cn('truncate', e.done && 'line-through')}>{e.title}</span>
     </button>
@@ -75,10 +78,10 @@ export function Semana({ evs, day, people, showHoliday, ghost, open, go, days }:
                     className={cn('absolute z-10 flex touch-manipulation overflow-hidden rounded-[5px] border-l-[3px] px-1.5 text-left text-xs leading-4 outline-1 outline-card hover:brightness-95 focus-visible:z-20', h < 38 ? 'items-center gap-1.5' : 'flex-col py-1', look(e, ghost))}
                     style={{ top: top(e.at!), height: Math.min(h, 24 * HOUR - top(e.at!)), left: `${(c / of) * 100}%`, width: `calc(${100 / of}% - 3px)` }}
                   >
-                    <span className={cn('flex min-w-0 items-center gap-1 font-semibold', h < 38 && 'flex-1', e.done && 'line-through')}>{e.task && (e.done ? <CircleCheck size={12} className="shrink-0" aria-label="Hecha" /> : <Circle size={12} className="shrink-0" aria-hidden />)}{e.item?.private && <Lock size={11} className="shrink-0" aria-label="Privado" />}<span className={h < 60 ? 'truncate' : 'line-clamp-2'}>{e.title}</span></span>
-                    <span className={cn('tnum flex shrink-0 items-center gap-1', of > 1 && h < 38 && 'hidden')}>{hhmm(e.at!)}{!!e.item?.notify?.length && <Bell size={10} aria-label="Con aviso" />}{e.item?.series && <Repeat size={10} aria-label="Se repite" />}</span>
+                    <span className={cn('flex min-w-0 items-center gap-1 font-semibold', h < 38 && 'flex-1', e.done && 'line-through')}>{e.acc && (e.done ? <CircleCheck size={12} className="shrink-0" aria-label="Hecha" /> : <Icono kind={e.acc.kind} />)}{e.acc?.private && <Lock size={11} className="shrink-0" aria-label="Privado" />}<span className={h < 60 ? 'truncate' : 'line-clamp-2'}>{e.title}</span></span>
+                    <span className={cn('tnum flex shrink-0 items-center gap-1', of > 1 && h < 38 && 'hidden')}>{hhmm(e.at!)}{!!e.acc?.notify?.length && <Bell size={10} aria-label="Con aviso" />}{e.acc?.series && <Repeat size={10} aria-label="Se repite" />}</span>
                     {people.length > 1 && h > 60 && <span className="mt-auto"><AvatarStack ids={e.who.slice(0, 4)} size={16} /></span>}
-                    {e.mine && !e.item?.private && <span data-asa aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 cursor-ns-resize max-md:hidden" />}
+                    {e.mine && !e.acc?.private && <span data-asa aria-hidden className="absolute inset-x-0 bottom-0 h-1.5 cursor-ns-resize max-md:hidden" />}
                   </button>
                 )
               })}

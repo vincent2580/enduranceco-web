@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { HashRouter, Link, Navigate, Outlet, Route, Routes } from 'react-router'
+import { AccionesProvider } from '@/components/acciones/Acciones'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { EmptyState } from '@/components/shared'
 import { Toaster } from '@/components/toast'
@@ -20,6 +21,7 @@ import Proyecto from '@/pages/Proyecto'
 import Proyectos from '@/pages/Proyectos'
 import Slack from '@/pages/Slack'
 import Asistente from '@/pages/Asistente'
+import Tareas from '@/pages/Tareas'
 import Trafico from '@/pages/Trafico'
 import { MODULES } from '@/skins'
 import { HubProvider, useHub } from '@/state/hub'
@@ -50,10 +52,11 @@ export default function App() {
         <TourProvider>
           <Routes>
             <Route path="/" element={<Navigate to="/hoy" replace />} />
-            <Route element={<AppLayout />}>
+            <Route element={<AccionesProvider><AppLayout /></AccionesProvider>}>
               <Route element={<Fresh />}>
                 <Route path="/hoy" element={<Hoy />} />
                 <Route path="/direccion" element={<Module is="direccion"><Direccion /></Module>} />
+                <Route path="/tareas" element={<Tareas />} />
                 <Route path="/calendario" element={<Module is="calendario"><Calendario /></Module>} />
                 <Route path="/proyectos" element={<Proyectos />} />
                 <Route path="/proyectos/:id" element={<Proyecto />} />

@@ -2,13 +2,13 @@ import { IA } from '@/nombre-asistente'
 import { ArrowLeft, BellOff, Ellipsis, FileText, Hash, Headphones, Info, Lock, LogOut, Pencil, Sparkles, Star, UserPlus, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { useAbrir } from '@/components/acciones/Acciones'
 import { Avatar, AvatarStack, EmptyState, ProjectLink } from '@/components/shared'
 import { ToastSlot } from '@/components/toast'
 import { toast } from '@/components/toast'
 import { ActionMenu, Badge, Button, Input, Textarea } from '@/components/ui'
 import { toDay } from '@/data/build'
 import { type Conv, dmId, type Msg, parseWhen, type SlackFile } from '@/data/slack-extra'
-import type { Message } from '@/data/types'
 import { TASK_STATUS } from '@/lib/constants'
 import { daysFromToday, fmtDate, fmtWhen, plural } from '@/lib/format'
 import { channelMessages, channelOf, personOf, projectOf, projectTasks } from '@/lib/selectors'
@@ -16,7 +16,6 @@ import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
 import { SlackScope, useSlack } from '@/state/slack'
 import { Composer } from './Composer'
-import { TareaDialog } from './Dialogos'
 import { Archivos, Mensaje } from './Mensaje'
 import { Texto } from './Texto'
 import { convLabel, dayTitle, isUnread, plainText } from './util'
@@ -60,7 +59,7 @@ function Canal({ channel, variant = 'completo', highlightId, openThread, classNa
   const [panel, setPanel] = useState<Panel>(openThread && target ? { kind: 'hilo', id: target } : null)
   const [editing, setEditing] = useState<string | null>(null)
   const [invite, setInvite] = useState(false)
-  const [task, setTask] = useState<Message | null>(null)
+  const { crear } = useAbrir()
 
   // Leído al abrir y cuando llega algo nuevo. «Marcar como no leído» dura hasta volver a entrar.
   useEffect(() => { actions.markRead(channel.id) }, [channel.id, messages.length])
@@ -99,7 +98,7 @@ function Canal({ channel, variant = 'completo', highlightId, openThread, classNa
     const say = (t: string) => (toast(t), true)
     switch (name) {
       case 'recordar': { if (!arg.trim()) return say('Escribe qué quieres recordar'); const r = parseWhen(plainText(ds, arg)); sl.remind(r.text || 'Recordatorio', r.at); return true }
-      case 'tarea': if (!arg.trim()) return say('Escribe la tarea'); setTask({ id: `cmd-${Date.now()}`, channelId: channel.id, authorId: me.id, at: new Date().toISOString(), text: arg, mentions: [], replies: [] }); return true
+      case 'tarea': if (!arg.trim()) return say('Escribe la tarea'); crear({ title: arg.trim().slice(0, 90), orgId: project?.orgId ?? undefined }); return true
       case 'resumen': setPanel({ kind: 'resumen' }); return true
       case 'estado': { const e = arg.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u); sl.status(arg.trim() ? { emoji: e?.[1] ?? '💬', text: (e ? e[2] : arg).trim() || 'Ocupado', until: null } : null); return true }
       case 'reunion': sl.huddleStart(channel.id); return true
@@ -196,7 +195,6 @@ function Canal({ channel, variant = 'completo', highlightId, openThread, classNa
       {panel?.kind === 'detalles' && <Detalles channel={channel} full={full} onInvite={() => setInvite(true)} onPerson={person} onClose={() => setPanel(null)} />}
       {panel?.kind === 'resumen' && <Resumen channel={channel} messages={messages} full={full} onThread={(id) => setPanel({ kind: 'hilo', id })} onClose={() => setPanel(null)} />}
       {invite && <InvitarDialog channel={channel} onClose={() => setInvite(false)} />}
-      {task && <TareaDialog message={task} onClose={() => setTask(null)} />}
     </section>
   )
 }
@@ -263,7 +261,7 @@ function Resumen({ channel, messages, full, onThread, onClose }: { channel: Conv
   const groups: [string, Msg[]][] = [
     ['Espera tu respuesta', week.filter((m) => m.mentions.includes(me.id) && !m.replies.some((r) => r.authorId === me.id))],
     ['Preguntas sin contestar', week.filter((m) => m.text.includes('?') && !m.replies.length && !m.mentions.includes(me.id) && m.authorId !== me.id)],
-    ['Con tarea', week.filter((m) => m.linkedTaskId)],
+    ['Con tarea', week.filter((m) => m.linkedTaskId || ds.links?.[m.id])],
   ]
   return (
     <Lado title="Resumen" sub="Últimos 7 días" full={full} onClose={onClose}>

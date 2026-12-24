@@ -35,7 +35,7 @@ export function PerdidoDialog({ deal, onClose }: { deal: Deal; onClose: () => vo
   const { actions } = useHub()
   const [reason, setReason] = useState(LOST_REASONS[0])
   const save = () => {
-    actions.updateRecord('deal', deal.id, { stage: 'perdido', lostReason: reason, updatedAt: new Date().toISOString() }, 'Negocio en «Perdido»')
+    actions.updateRecord('deal', deal.id, { stage: 'perdido', lostReason: reason, updatedAt: new Date().toISOString() }, 'Oportunidad en «Perdido»')
     onClose()
   }
   return (
@@ -57,7 +57,7 @@ export function NegocioDialog({ deal, onClose }: { deal: Deal; onClose: () => vo
   const [closeDate, setCloseDate] = useState(deal.closeDate)
   const ok = Number(value) > 0 && nextStep.trim() && closeDate
   const save = () => {
-    actions.updateRecord('deal', deal.id, { value: Number(value), nextStep: nextStep.trim(), closeDate, updatedAt: new Date().toISOString() }, 'Negocio actualizado')
+    actions.updateRecord('deal', deal.id, { value: Number(value), nextStep: nextStep.trim(), closeDate, updatedAt: new Date().toISOString() }, 'Oportunidad actualizada')
     onClose()
   }
   return (

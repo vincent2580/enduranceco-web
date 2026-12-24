@@ -2,6 +2,7 @@ import { IA } from '@/nombre-asistente'
 import { AlarmClock, Bookmark, BookmarkCheck, Bot, Copy, Ellipsis, FileText, FolderKanban, Forward, ListTodo, MailOpen, MessageSquareReply, Mic, Pencil, Pin, Smile, Sparkles, SquareCheck, Trash2 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { KIND_ICON, useAbrir } from '@/components/acciones/Acciones'
 import { Avatar, AvatarStack } from '@/components/shared'
 import { toast } from '@/components/toast'
 import { ActionMenu, Badge, Button, Textarea } from '@/components/ui'
@@ -11,24 +12,30 @@ import { TASK_STATUS } from '@/lib/constants'
 import { fmtAgo, fmtTime, fmtWhen, plural } from '@/lib/format'
 import { personOf, projectOf, taskOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
+import { openDeal, useAcciones, whenText } from '@/state/acciones'
 import { useHub } from '@/state/hub'
 import { useSlack } from '@/state/slack'
-import { TareaDialog, VincularDialog } from './Dialogos'
+import { VincularDialog } from './Dialogos'
 import { Emojis, Globo } from './Globo'
 import { Texto } from './Texto'
-import { draftFor, encodeAll, encodeMentions, plainText } from './util'
+import { convLabel, draftFor, encodeAll, encodeMentions, plainText, titleText } from './util'
 import { RecordarDialog, ReenviarDialog } from './Ventanas'
 
 const chip = 'inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-md border bg-card px-1.5 py-0.5 text-xs font-medium text-primary hover:underline'
 const accion = 'inline-flex items-center gap-1.5 rounded text-[13px] font-medium text-primary hover:underline'
 
-/** Tarea y proyecto enlazados con el mensaje. */
+/** Lo creado con el mensaje, y la tarea y el proyecto enlazados. */
 function Enlaces({ m }: { m: Message }) {
   const { ds } = useHub()
   const task = taskOf(ds, m.linkedTaskId), project = projectOf(ds, m.linkedProjectId)
-  if (!task && !project) return null
+  const a = useAcciones()
+  const { abrir } = useAbrir()
+  const made = a.find(a.links[m.id])
+  const I = made && KIND_ICON[made.kind]
+  if (!task && !project && !made) return null
   return (
     <p className="mt-1.5 flex flex-wrap gap-1.5">
+      {made && I && <button type="button" onClick={() => abrir(made.id)} className={chip}><I size={12} className="shrink-0" aria-hidden /><span className={cn('truncate', made.done && 'line-through')}>{made.title}</span><span className="shrink-0 font-normal text-muted-foreground">{whenText(made)}</span></button>}
       {task && <Link to={`/proyectos/${task.projectId}`} className={chip} title={task.title}><ListTodo size={12} className="shrink-0" aria-hidden />{task.id}<span className="font-normal text-muted-foreground">{TASK_STATUS[task.status].label}</span></Link>}
       {project && <Link to={`/proyectos/${project.id}`} className={chip}><FolderKanban size={12} className="shrink-0" aria-hidden /><span className="truncate">{project.name}</span></Link>}
     </p>
@@ -72,7 +79,7 @@ function Borrador({ m, onSend, onDiscard }: { m: Message; onSend: (text: string)
   )
 }
 
-type Ventana = 'tarea' | 'vincular' | 'reenviar' | 'recordar' | null
+type Ventana = 'vincular' | 'reenviar' | 'recordar' | null
 
 /** Un mensaje, en el canal o en un hilo, con todo lo que se puede hacer con él. */
 export function Mensaje({ m, channel, highlight, editing, onEdit, onThread, onPerson, inThread }: {
@@ -82,6 +89,15 @@ export function Mensaje({ m, channel, highlight, editing, onEdit, onThread, onPe
 }) {
   const { ds, me, actions } = useHub()
   const sl = useSlack()
+  const { links, find } = useAcciones()
+  const { crear } = useAbrir()
+  const linked = !!m.linkedTaskId || !!find(links[m.id])
+  /** Se abre con lo que ya se sabe del mensaje: texto, conversación y cliente. */
+  const make = () => {
+    const orgId = projectOf(ds, m.linkedProjectId ?? channel.projectId)?.orgId ?? undefined
+    const t = titleText(ds, m.text)
+    crear({ title: t.length > 90 ? `${t.slice(0, 87)}…` : t, orgId, dealId: openDeal(ds, orgId)?.id, note: `${personOf(ds, m.authorId)?.name}, en ${convLabel(channel)}: «${t}»` }, { messageId: m.id })
+  }
   const [draft, setDraft] = useState(false)
   const [win, setWin] = useState<Ventana>(null)
   const [text, setText] = useState('')
@@ -103,7 +119,7 @@ export function Mensaje({ m, channel, highlight, editing, onEdit, onThread, onPe
     { label: 'Reenviar', icon: <Forward size={16} />, onSelect: () => setWin('reenviar') },
     { label: saved ? 'Quitar de «Más tarde»' : 'Guardar para más tarde', icon: <Bookmark size={16} />, onSelect: () => sl.save(m.id) },
     { label: 'Recordármelo', icon: <AlarmClock size={16} />, onSelect: () => setWin('recordar') },
-    ...(m.linkedTaskId ? [] : [{ label: 'Crear tarea', icon: <SquareCheck size={16} />, onSelect: () => setWin('tarea') }]),
+    ...(linked ? [] : [{ label: 'Crear tarea o acción', icon: <SquareCheck size={16} />, onSelect: make }]),
     { label: 'Vincular a un proyecto', icon: <FolderKanban size={16} />, onSelect: () => setWin('vincular') },
     ...(mine ? [] : [{ label: `Pedir borrador ${IA.al}`, icon: <Sparkles size={16} />, onSelect: () => setDraft(true) }]),
     ...(inThread ? [] : [{ label: pinned ? 'Dejar de fijar' : 'Fijar en el canal', icon: <Pin size={16} />, onSelect: () => sl.pin(m) }, { label: 'Marcar como no leído', icon: <MailOpen size={16} />, onSelect: () => sl.markUnread(m) }]),
@@ -139,9 +155,9 @@ export function Mensaje({ m, channel, highlight, editing, onEdit, onThread, onPe
               <Globo label="Añadir reacción" className="size-7 rounded-full border bg-card" icon={<Smile size={14} />}>{(close) => <Emojis onPick={(e) => { sl.react(m, e); close() }} />}</Globo>
             </p>
           )}
-          {!editing && (!m.linkedTaskId || waiting) && !who.isAgent && (
+          {!editing && (!linked || waiting) && !who.isAgent && (
             <p className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-              {!m.linkedTaskId && <button type="button" onClick={() => setWin('tarea')} className={accion}><SquareCheck size={14} aria-hidden />Crear tarea</button>}
+              {!linked && <button type="button" onClick={make} className={accion}><SquareCheck size={14} aria-hidden />Crear tarea o acción</button>}
               {waiting && !draft && !inThread && <button type="button" onClick={() => setDraft(true)} className={accion}><Sparkles size={14} aria-hidden />Pedir borrador {IA.al}</button>}
             </p>
           )}
@@ -166,7 +182,6 @@ export function Mensaje({ m, channel, highlight, editing, onEdit, onThread, onPe
           <div className="absolute top-1 right-1 lg:hidden"><ActionMenu label="Acciones del mensaje" items={[...QUICK.map((e) => ({ label: `Reaccionar con ${e}`, icon: <span>{e}</span>, onSelect: () => sl.react(m, e) })).slice(0, 1), ...more]} trigger={<Button variant="ghost" size="icon-sm" className="text-muted-foreground"><Ellipsis size={17} /></Button>} /></div>
         </>
       )}
-      {win === 'tarea' && <TareaDialog message={m} onClose={() => setWin(null)} />}
       {win === 'vincular' && <VincularDialog message={m} onClose={() => setWin(null)} />}
       {win === 'reenviar' && <ReenviarDialog m={m} onClose={() => setWin(null)} />}
       {win === 'recordar' && <RecordarDialog m={m} onClose={() => setWin(null)} />}

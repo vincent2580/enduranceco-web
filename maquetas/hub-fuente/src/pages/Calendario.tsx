@@ -1,28 +1,31 @@
 import { ChevronLeft, ChevronRight, PanelLeft, Plus } from 'lucide-react'
-import { type MouseEvent as Clic, type PointerEvent as Puntero, useEffect, useRef, useState } from 'react'
+import { type MouseEvent as Clic, type PointerEvent as Puntero, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
+import { useAbrir } from '@/components/acciones/Acciones'
+import type { Sitio } from '@/components/acciones/Ventana'
 import { PageHeader } from '@/components/shared'
 import { Button, Card } from '@/components/ui'
 import type { Day } from '@/data/types'
 import { capital } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { putEvents, today, weekdayOf } from '@/state/agenda'
+import { useAcciones } from '@/state/acciones'
+import { today } from '@/state/agenda'
 import { useHub } from '@/state/hub'
-import { type Base, Editor } from './calendario/Editor'
 import { Panel } from './calendario/Panel'
 import { type Ghost, HOUR, Mes, Semana } from './calendario/Rejillas'
 import { Tarjeta } from './calendario/Tarjeta'
-import { atTime, type CalId, type Ev, gap, hhmm, holiday, long, MIN, mondayOf, plus, dayDate, quick, useEvents, whenText } from './calendario/util'
-import type { Sitio } from './calendario/Ventana'
+import { atTime, type CalId, type Ev, gap, hhmm, holiday, long, MIN, mondayOf, plus, dayDate, quick, useEvents } from './calendario/util'
 import { toDay } from '@/data/build'
 
-type Win = { sitio: Sitio; id?: string; edit?: boolean; base?: Base }
+type Base = { at: number; min: number; allDay?: boolean }
 /** Lo elegido en el panel se conserva mientras dura la visita. */
 const memo: Record<string, { people: string[]; off: CalId[]; panel: boolean }> = {}
 
 /** Semana o mes con todo lo que tiene fecha. Se pulsa un hueco y se crea; se arrastra y se mueve. */
 export default function Calendario() {
-  const { me, skinId, actions } = useHub()
+  const { me, skinId } = useHub()
+  const acc = useAcciones()
+  const { abrir, crear } = useAbrir()
   const all = useEvents()
   const [params, setParams] = useSearchParams()
   const key = `${skinId}-${me.id}`
@@ -32,9 +35,8 @@ export default function Calendario() {
   const asked = params.get('dia')
   const day: Day = asked && /^\d{4}-\d\d-\d\d$/.test(asked) ? asked : today
   const nav = (p: { dia?: Day; vista?: string }) => setParams({ vista: view, dia: day, ...p }, { replace: true })
-  const [win, setWin] = useState<Win | null>(null)
+  const [win, setWin] = useState<{ sitio: Sitio; id: string } | null>(null)
   const [ghost, setGhost] = useState<Ghost | null>(null)
-  const [draft, setDraft] = useState<{ at: number; min: number } | null>(null)
 
   const evs = all.filter((e) => !ui.off.includes(e.cal) && (e.cal === 'hito' && !e.who.length ? true : e.who.some((id) => ui.people.includes(id))))
   const from = mondayOf(view === 'mes' ? `${day.slice(0, 7)}-01` : day)
@@ -48,23 +50,15 @@ export default function Calendario() {
   const phone = typeof innerWidth === 'number' && innerWidth < 768
   const title = view === 'mes' || phone ? long(day, { month: 'long', year: 'numeric' }) : `${long(days[0], days[0].slice(0, 7) === days[6].slice(0, 7) ? { day: 'numeric' } : { day: 'numeric', month: 'long' })} a ${long(days[6], { day: 'numeric', month: 'long', year: 'numeric' })}`
 
-  const create = (base: Base, sitio: Sitio) => setWin({ sitio, edit: true, base })
+  const create = (b: Base, sitio: Sitio) => crear({ kind: 'reunion', day: toDay(new Date(b.at)), time: b.allDay ? undefined : hhmm(b.at), min: b.min }, { sitio })
   const createNow = (r: DOMRect) => create({ at: day <= today ? quick()[0].at : atTime(day, '09:00'), min: 30 }, r)
-  const open = (e: Ev, r: DOMRect) => setWin({ sitio: r, id: e.id })
-  const current = win?.id ? all.find((e) => e.id === win.id) : undefined
-  // Si el evento se borra o se deshace con la ventana abierta, la ventana se cierra.
-  useEffect(() => { if (win?.id && !current) setWin(null) }, [win, current])
+  const open = (e: Ev, r: DOMRect) => (e.acc ? abrir(e.id, r) : setWin({ sitio: r, id: e.id }))
+  const current = win ? all.find((e) => e.id === win.id) : undefined
 
-  /** Deja un evento o una tarea en otro momento. */
+  /** Deja una tarea o una acción en otro momento. */
   const move = (e: Ev, to: { at: number; min: number } | { day: Day }) => {
-    const d = 'day' in to ? to.day : toDay(new Date(to.at)), at = 'day' in to ? (e.at === null ? null : atTime(d, hhmm(e.at))) : to.at, min = 'day' in to ? e.min : to.min
-    if (d === e.day && at === e.at && min === e.min) return
-    const msg = { text: e.task ? 'Tarea movida' : min !== e.min ? 'Duración cambiada' : 'Evento movido', detail: `${e.title} · ${whenText({ ...e, day: d, last: plus(d, gap(e.day, e.last)), at, min })}` }
-    if (e.task) actions.saveCalendar((o) => ({ patches: { ...o.patches, [`task:${e.id}`]: { ...o.patches[`task:${e.id}`], due: d, time: at === null ? undefined : hhmm(at), ...(at === null ? {} : { estimateMin: min }) } } }), msg)
-    else if (e.item) {
-      const s = at ?? dayDate(d).getTime(), allDay = at === null
-      actions.saveCalendar((o) => putEvents(o, [{ ...e.item!, start: new Date(s).toISOString(), end: new Date(allDay ? dayDate(plus(d, gap(e.day, e.last) + 1)).getTime() : s + min * MIN).toISOString(), allDay: allDay || undefined, weekday: weekdayOf(new Date(s), allDay) }]), msg)
-    }
+    const d = 'day' in to ? to.day : toDay(new Date(to.at)), at = 'day' in to ? (e.at === null || view === 'semana' ? null : atTime(d, hhmm(e.at))) : to.at, min = 'day' in to ? e.min : to.min
+    if (d !== e.day || at !== e.at || min !== e.min) acc.move(e.acc!, { day: d, time: at === null ? undefined : hhmm(at), min })
   }
 
   // Ratón: arrastrar en un hueco elige cuánto dura; arrastrar un evento lo mueve, y su borde de abajo lo alarga.
@@ -80,7 +74,7 @@ export default function Calendario() {
     if (p.button || p.pointerType !== 'mouse') return
     const t = p.target as HTMLElement, hit = t.closest<HTMLElement>('[data-ev]'), col = t.closest<HTMLElement>('[data-horas]')
     const ev = hit && live.current.all.find((e) => e.id === hit.dataset.ev)
-    if (hit ? !ev?.mine || ev.item?.private && !ev.who.includes(me.id) : !col) return
+    if (hit ? !ev?.mine || ev.acc?.private && !ev.who.includes(me.id) : !col) return
     const x0 = p.clientX, y0 = p.clientY, grab = hit && ev!.at !== null ? y0 - hit.getBoundingClientRect().top : 0, size = !!t.closest('[data-asa]')
     let on = false, g: Ghost | null = null
     const mv = (m: PointerEvent) => {
@@ -123,7 +117,7 @@ export default function Calendario() {
       create({ at: d.dataset.dia === today && view === 'mes' ? quick()[0].at : atTime(d.dataset.dia!, '09:00'), min: 30, allDay: view === 'semana' }, d.getBoundingClientRect())
     }
   }
-  const common = { evs, day, people: ui.people, showHoliday: !ui.off.includes('festivo'), ghost: ghost ?? draft, open }
+  const common = { evs, day, people: ui.people, showHoliday: !ui.off.includes('festivo'), ghost, open }
   return (
     <>
       <PageHeader title="Calendario" />
@@ -143,13 +137,7 @@ export default function Calendario() {
           </div>
         </div>
       </Card>
-      {win && (win.edit ? (
-        <Editor key={win.id ?? 'nuevo'} ev={current} base={win.base!} sitio={win.sitio} onClose={() => setWin(null)} onGhost={setDraft} onSaved={(d, cal) => { nav({ dia: d }); if (ui.off.includes(cal)) setUi({ ...ui, off: ui.off.filter((x) => x !== cal) }) }} />
-      ) : current && (
-        <Tarjeta ev={current} sitio={win.sitio} onClose={() => setWin(null)}
-          onEdit={() => setWin({ ...win, edit: true, base: { at: current.at ?? dayDate(current.day).getTime(), min: current.at === null ? 30 : current.min, allDay: current.at === null } })}
-          onCopy={() => setWin({ sitio: win.sitio, edit: true, base: { at: current.at ?? dayDate(current.day).getTime(), min: current.at === null ? 30 : current.min, allDay: current.at === null, from: current } })} />
-      ))}
+      {win && current && <Tarjeta ev={current} sitio={win.sitio} onClose={() => setWin(null)} />}
     </>
   )
 }

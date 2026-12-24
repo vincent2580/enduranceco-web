@@ -1,6 +1,7 @@
-import { Ellipsis, Info, Route, Search } from 'lucide-react'
+import { Ellipsis, Info, Plus, Route, Search } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
+import { useAbrir } from '@/components/acciones/Acciones'
 import { Avatar } from '@/components/shared'
 import { Button, Dialog, Picker } from '@/components/ui'
 import { team } from '@/lib/selectors'
@@ -26,7 +27,7 @@ export function Wordmark({ skin, className, textClass }: { skin: Skin; className
       <span className={cn('min-w-0 leading-tight', textClass)}>
         <span className="font-heading block truncate text-[17px] font-semibold tracking-tight">
           {skin.wordmark}
-          {skin.suffix && <span className="font-medium text-sidebar-muted">{skin.id === 'endurance' ? ' · ' : ' '}{skin.suffix}</span>}
+          {skin.suffix && <span className="font-medium text-sidebar-muted max-sm:hidden">{skin.id === 'endurance' ? ' · ' : ' '}{skin.suffix}</span>}
         </span>
         {skin.hint && <span className="block text-xs text-sidebar-muted">{skin.hint}</span>}
       </span>
@@ -74,6 +75,7 @@ function SideLink({ entry, count }: { entry: NavEntry; count?: number }) {
 export function AppLayout() {
   const { skin, skinId, ds, me, modules, actions } = useHub()
   const tour = useTour()
+  const { crear } = useAbrir()
   const { pathname } = useLocation()
   const [cmd, setCmd] = useState(false)
   const [more, setMore] = useState(false)
@@ -156,6 +158,7 @@ export function AppLayout() {
               <kbd className="font-mono text-xs">⌘K</kbd>
             </button>
             <DemoPill className="mr-auto" />
+            <Button variant="outline" size="sm" className="shrink-0" title="Crear una tarea o una acción" onClick={() => crear()}><Plus size={16} aria-hidden />Crear</Button>
             <Proxima />
             <Button variant="ghost" size="sm" aria-label="Visita guiada" title="Visita guiada" className="max-xl:px-2" onClick={tour.start}><Route size={15} aria-hidden /><span className="max-xl:hidden">Visita guiada</span></Button>
             {skinPicker('shrink-0 max-xl:px-2', <>{skins.find((s) => s.value === skinId)!.icon}<span className="max-xl:hidden">{skin.company}</span></>)}
@@ -167,6 +170,7 @@ export function AppLayout() {
             <div className="flex h-14 items-center gap-1 px-4">
               <Wordmark skin={skin} className="mr-auto" />
               <Button variant="dark" size="icon" className="border-0" aria-label="Buscar" onClick={() => setCmd(true)}><Search size={19} /></Button>
+              <Button variant="dark" size="icon" className="border-0" aria-label="Crear una tarea o una acción" onClick={() => crear()}><Plus size={21} /></Button>
               <Proxima dark />
               <Bell dark />
             </div>

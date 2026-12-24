@@ -35,7 +35,7 @@ export function Ventana({ label, at, dirty, onClose, className, children }: { la
         const r = ref.current!.getBoundingClientRect()
         if (e.target === ref.current && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) && !dirty?.()) { e.preventDefault(); onClose() }
       }}
-      className={cn('fixed m-0 max-h-[calc(100dvh-1.5rem)] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-2xl border bg-card text-foreground shadow-2xl backdrop:bg-black/40 md:w-[27rem] md:rounded-2xl md:backdrop:bg-transparent', className)}
+      className={cn('fixed m-0 max-h-[calc(100dvh-1.5rem)] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-2xl border bg-card text-foreground shadow-2xl backdrop:bg-black/40 md:w-[27rem] md:rounded-2xl', at && 'md:backdrop:bg-transparent', className)}
     >
       {children}
     </dialog>

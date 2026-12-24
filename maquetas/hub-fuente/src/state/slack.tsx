@@ -3,7 +3,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useSyncExternalStore } from
 import { toast } from '@/components/toast'
 import { mentionsIn } from '@/data/build'
 import { type Conv, directs, dmId, type Flow, flowsOf, type Msg, type Reminder, type Scheduled, type SlackFile, type Status } from '@/data/slack-extra'
-import type { Dataset, Message, SkinId } from '@/data/types'
+import type { Dataset, SkinId } from '@/data/types'
 import { channelMessages, focusTasks, personOf, unreadCount } from '@/lib/selectors'
 import { type Hub, HubCtx, useHub } from './hub'
 
@@ -158,7 +158,6 @@ export function SlackScope({ children }: { children: ReactNode }) {
     actions: {
       ...hub.actions,
       sendMessage: (id, text, o) => { if (!text.trim()) return; if (!inHub(id) || isAll(text) || sl.left[id]?.includes(hub.me.id) || (o?.threadOf && own(o.threadOf))) sl.post(id, text, o); else hub.actions.sendMessage(id, text, o) },
-      messageToTask: (m: Message, o) => { const t = hub.actions.messageToTask(m, o); if (own(m.id)) sl.link(m.id, { linkedTaskId: t.id, linkedProjectId: t.projectId }); return t },
       linkMessage: (id, projectId) => { hub.actions.linkMessage(id, projectId); if (own(id)) sl.link(id, { linkedProjectId: projectId }) },
       markRead: (id) => { hub.actions.markRead(id); sl.opened(id) },
     },

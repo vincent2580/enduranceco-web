@@ -51,7 +51,7 @@ export function Panel({ day, week, evs, people, setPeople, off, setOff, go, crea
         </section>
         <section>
           <h2 className="mb-1 px-2 font-sans text-[13px] font-semibold tracking-normal text-soft">Calendarios</h2>
-          {CALS.filter((c) => (c.id !== 'publicacion' || modules.trafico) && (c.id !== 'ficha' || modules.clientes || modules.leads)).map((c) => <Casilla key={c.id} on={!off.includes(c.id)} onChange={() => setOff(flip(off, c.id))} dot={c.dot}><span className="truncate">{c.label}</span></Casilla>)}
+          {CALS.filter((c) => (c.id !== 'publicacion' || modules.trafico)).map((c) => <Casilla key={c.id} on={!off.includes(c.id)} onChange={() => setOff(flip(off, c.id))} dot={c.dot}><span className="truncate">{c.label}</span></Casilla>)}
         </section>
       </div>
     </aside>

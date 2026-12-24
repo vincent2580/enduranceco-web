@@ -1,13 +1,12 @@
 /** Todo lo que sale en el calendario, venga de donde venga, con la misma forma. */
 import { toDay } from '@/data/build'
-import { extra, taskWhen } from '@/data/ficha'
-import type { CalendarItem, Day, Person, Task } from '@/data/types'
+import type { Day } from '@/data/types'
 import type { Piece } from '@/data/trafico'
-import { personOf } from '@/lib/selectors'
+import type { Item } from '@/state/tareas'
 import { useHub } from '@/state/hub'
 import { useTrafico } from '@/state/trafico'
 
-export type CalId = 'interna' | 'cliente' | 'reservado' | 'tarea' | 'ficha' | 'hito' | 'publicacion' | 'festivo'
+export type CalId = 'interna' | 'cliente' | 'reservado' | 'tarea' | 'hito' | 'publicacion' | 'festivo'
 export interface Ev {
   id: string
   cal: CalId
@@ -21,8 +20,8 @@ export interface Ev {
   who: string[]
   /** Se puede cambiar, mover y borrar. */
   mine: boolean
-  item?: CalendarItem
-  task?: Task
+  /** Tarea o acción. */
+  acc?: Item
   piece?: Piece
   /** Pantalla de la que viene. */
   go?: string
@@ -49,33 +48,20 @@ export const CALS: { id: CalId; label: string; one: string; look: string; dot: s
   { id: 'interna', label: 'Equipo', one: 'Del equipo', look: 'border-l-muted-foreground bg-muted text-foreground', dot: 'bg-muted-foreground' },
   { id: 'reservado', label: 'Tiempo reservado', one: 'Tiempo reservado', look: 'border-l-primary bg-primary-soft text-primary', dot: 'bg-primary' },
   { id: 'tarea', label: 'Tareas', one: 'Tarea', look: 'border-l-foreground bg-card text-foreground ring-1 ring-inset ring-border', dot: 'bg-foreground' },
-  { id: 'ficha', label: 'Llamadas y avisos', one: 'De una ficha', look: 'border-l-bad bg-bad-soft text-foreground', dot: 'bg-bad' },
   { id: 'hito', label: 'Hitos de proyecto', one: 'Hito', look: 'border-l-warn bg-warn-soft text-warn', dot: 'bg-warn' },
   { id: 'publicacion', label: 'Publicaciones', one: 'Publicación', look: 'border-l-ok bg-ok-soft text-ok', dot: 'bg-ok' },
   { id: 'festivo', label: 'Festivos nacionales', one: 'Festivo', look: '', dot: 'bg-signal' },
 ]
 export const calOf = (id: CalId) => CALS.find((c) => c.id === id)!
 
-export const itemEv = (c: CalendarItem, me: Person, all: boolean): Ev => {
-  const start = new Date(c.start), end = new Date(c.end)
-  const mineToo = c.attendeeIds.includes(me.id) || c.ownerId === me.id
-  return {
-    id: c.id, cal: c.kind === 'interna' || c.kind === 'cliente' ? c.kind : 'reservado', title: c.title, day: toDay(start), last: toDay(new Date(Math.max(start.getTime(), end.getTime() - 1))),
-    at: c.allDay ? null : start.getTime(), min: Math.round((end.getTime() - start.getTime()) / MIN), who: c.attendeeIds, mine: mineToo || (all && !c.private), item: c,
-  }
-}
-
 export function useEvents(): Ev[] {
   const { ds, me, isDirector, modules } = useHub()
-  const { pieces, leads } = useTrafico()
-  const out: Ev[] = ds.calendar.map((c) => itemEv(c, me, isDirector))
-  for (const t of ds.tasks) if (t.due) out.push({ id: t.id, cal: 'tarea', title: t.title, day: t.due, last: t.due, at: t.time ? atTime(t.due, t.time) : null, min: t.estimateMin, who: [t.assigneeId], mine: isDirector || t.assigneeId === me.id, task: t, done: t.status === 'done' })
+  const { pieces } = useTrafico()
+  const out: Ev[] = (ds.items ?? []).filter((i) => i.day).map((i) => ({
+    id: i.id, cal: i.kind === 'tarea' ? 'tarea' : i.kind === 'reservado' ? 'reservado' : i.orgId ? 'cliente' : 'interna', title: i.title, day: i.day!, last: i.last ?? i.day!,
+    at: i.time ? atTime(i.day!, i.time) : null, min: i.min, who: i.who, mine: i.who.includes(me.id) || i.ownerId === me.id || (isDirector && !i.private), acc: i, done: i.kind === 'tarea' && i.done,
+  }))
   for (const p of ds.projects) out.push({ id: `hito-${p.id}`, cal: 'hito', title: p.nextMilestone.title, day: p.nextMilestone.date, last: p.nextMilestone.date, at: null, min: 0, who: p.memberIds ?? [], mine: false, go: `/proyectos/${p.id}`, from: p.name })
-  const ficha = (owner: { id: string; name: string; tasks: ReturnType<typeof extra>['fichaTasks'] }, base: string) => {
-    for (const t of owner.tasks ?? []) if (t.day) { const w = taskWhen(t)!; out.push({ id: `ficha-${t.id}`, cal: 'ficha', title: t.text, day: t.day, last: t.day, at: w.getTime(), min: 30, who: [t.byId], mine: false, go: `${base}/${owner.id}`, from: owner.name, done: t.done }) }
-  }
-  if (modules.clientes) for (const o of ds.orgs) ficha({ id: o.id, name: o.name, tasks: extra(o).fichaTasks }, '/clientes')
-  if (modules.leads) for (const l of leads) ficha({ id: l.id, name: l.name, tasks: l.ficha?.fichaTasks as ReturnType<typeof extra>['fichaTasks'] }, '/leads')
   if (modules.trafico) for (const p of pieces) if (p.date && (p.status === 'programada' || p.status === 'publicada' || p.status === 'revision')) out.push({ id: p.id, cal: 'publicacion', title: p.title, day: p.date, last: p.date, at: atTime(p.date, p.time), min: 30, who: [ds.directorIds[p.owner] ?? ds.directorIds[0]], mine: false, piece: p, go: `/trafico?vista=contenido&pieza=${p.id}`, from: 'Tráfico' })
   return out.sort((a, b) => (a.at ?? 0) - (b.at ?? 0) || a.title.localeCompare(b.title))
 }
@@ -114,7 +100,7 @@ export function quick(now = Date.now()): { label: string; at: number }[] {
 }
 /** Con quién y con qué choca. `not` es el propio evento. */
 export const clashes = (evs: Ev[], who: string[], at: number, min: number, not?: string) =>
-  who.flatMap((id) => evs.filter((e) => e.id !== not && e.at !== null && !e.done && (e.item || e.task) && e.item?.responses?.[id] !== 'no' && e.who.includes(id) && e.at < at + min * MIN && e.at + e.min * MIN > at).slice(0, 1).map((e) => ({ id, e })))
+  who.flatMap((id) => evs.filter((e) => e.id !== not && e.at !== null && !e.done && e.acc && e.acc.responses?.[id] !== 'no' && e.who.includes(id) && e.at < at + min * MIN && e.at + e.min * MIN > at).slice(0, 1).map((e) => ({ id, e })))
 /** El primer rato, de lunes a viernes de 9 a 18, en que todos están libres. */
 export function firstFree(evs: Ev[], who: string[], min: number, not?: string): number | null {
   const start = Math.ceil(Date.now() / (30 * MIN)) * 30 * MIN
@@ -131,4 +117,3 @@ export const whenText = (e: Ev) => {
   if (e.at === null) return e.day === e.last ? `${d}, todo el día` : `${d} al ${long(e.last)}`
   return `${d}, ${hhmm(e.at)} a ${hhmm(e.at + e.min * MIN)}`
 }
-export const shortNameOf = (ds: Parameters<typeof personOf>[0], id: string) => personOf(ds, id)?.name.split(' ')[0] ?? id

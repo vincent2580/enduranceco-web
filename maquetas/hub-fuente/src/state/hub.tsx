@@ -3,7 +3,7 @@ import { IA } from '@/nombre-asistente'
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from '@/components/toast'
 import { DATASETS } from '@/data'
-import type { ActivityKind, Dataset, Decision, Message, ModuleKey, Person, RecordType, SkinId, StageId, Task, TaskStatus } from '@/data/types'
+import type { ActivityKind, Dataset, Decision, ModuleKey, Person, RecordType, SkinId, StageId, TaskStatus } from '@/data/types'
 import { stageLabel, TASK_STATUS } from '@/lib/constants'
 import { personOf } from '@/lib/selectors'
 import { type Skin, SKIN_ORDER, SKINS } from '@/skins'
@@ -51,7 +51,6 @@ export interface HubActions {
   /** Envía un mensaje "vía el asistente a nombre de <persona>". Con `threadOf`, responde en el hilo. En un canal público ajeno, además se une. */
   sendMessage(channelId: string, text: string, opts?: { threadOf?: string }): void
   /** Crea una tarea desde un mensaje y los enlaza. Devuelve la tarea. */
-  messageToTask(message: Message, opts?: { title?: string; projectId?: string; assigneeId?: string }): Task
   linkMessage(messageId: string, projectId: string): void
   /** Marca un canal como leído para la persona actual. No avisa. */
   markRead(channelId: string): void
@@ -176,24 +175,6 @@ export function HubProvider({ children }: { children: ReactNode }) {
           { text: `Mensaje enviado a #${ch.name}`, detail: `Vía ${IA.el}, a nombre de ${personOf(ds, meId)!.name}.${joins ? ' Ya estás en el canal.' : ''}` },
         )
       },
-      messageToTask: (message, opts = {}) => {
-        const { ds, meId } = now()
-        // Un directo o un canal creado en Slack no está en los datos del Hub.
-        const ch = ds.channels.find((c) => c.id === message.channelId)
-        const projectId = opts.projectId ?? message.linkedProjectId ?? ch?.projectId ?? ds.projects.find((p) => p.orgId === null)!.id
-        const plain = message.text.replace(/@\{([\w-]+)\}/g, (_, id: string) => personOf(ds, id)?.name ?? id)
-        const task: Task = {
-          id: nextTaskId(ds, projectId), title: opts.title?.trim() || (plain.length > 80 ? `${plain.slice(0, 77)}…` : plain), projectId,
-          assigneeId: opts.assigneeId ?? meId, status: 'todo', due: null, priority: 'media', estimateMin: 30, checklist: [],
-          source: { kind: 'slack', label: ch ? `mensaje en #${ch.name}` : 'mensaje de Slack' },
-        }
-        commit(
-          (o) => ({ extraTasks: [task, ...o.extraTasks], messageLinks: { ...o.messageLinks, [message.id]: { ...o.messageLinks[message.id], linkedTaskId: task.id, linkedProjectId: projectId } } }),
-          { kind: 'jira', text: `Creó ${task.id} desde Slack`, projectId },
-          { text: `Tarea ${task.id} creada`, detail: task.title },
-        )
-        return task
-      },
       linkMessage: (messageId, projectId) => {
         const p = now().ds.projects.find((x) => x.id === projectId)!
         commit((o) => ({ messageLinks: { ...o.messageLinks, [messageId]: { ...o.messageLinks[messageId], linkedProjectId: projectId } } }), null, { text: 'Mensaje vinculado', detail: p.name })
@@ -219,7 +200,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
         const d = now().ds.deals.find((x) => x.id === dealId)
         if (!d || d.stage === stage) return
         commit((o) => ({ patches: patch(o, 'deal', dealId, { stage, updatedAt: new Date().toISOString() }) }), { kind: 'cliente', text: `Pasó «${d.title}» a ${stageLabel(stage)}`, orgId: d.orgId }, {
-          text: `Negocio en «${stageLabel(stage)}»`, detail: d.title,
+          text: `Oportunidad en «${stageLabel(stage)}»`, detail: d.title,
         })
       },
       updateRecord: (type, id, p, text) => commit((o) => ({ patches: patch(o, type, id, p) }), null, { text }),

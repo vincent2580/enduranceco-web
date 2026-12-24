@@ -1,5 +1,5 @@
 import { IA } from '@/nombre-asistente'
-import { Building2, CalendarDays, Compass, FolderKanban, Hash, House, type LucideIcon, Megaphone, Settings, Sparkles, UserPlus, Users, Workflow } from 'lucide-react'
+import { Building2, CalendarDays, Compass, FolderKanban, Hash, House, ListTodo, type LucideIcon, Megaphone, Settings, Sparkles, UserPlus, Users, Workflow } from 'lucide-react'
 import type { ModuleKey } from '@/data/types'
 import type { Skin } from '@/skins'
 
@@ -15,6 +15,7 @@ export interface NavEntry {
 export const navEntries = (skin: Skin): NavEntry[] => [
   { to: '/hoy', label: 'Hoy', short: 'Hoy', icon: House, group: 'dia' },
   { to: '/direccion', label: skin.directorLabel, short: 'Cabina', icon: Compass, module: 'direccion', group: 'dia' },
+  { to: '/tareas', label: 'Tareas y acciones', short: 'Tareas', icon: ListTodo, group: 'dia' },
   { to: '/calendario', label: 'Calendario', short: 'Calendario', icon: CalendarDays, module: 'calendario', group: 'dia' },
   { to: '/proyectos', label: 'Proyectos', short: 'Proyectos', icon: FolderKanban, group: 'dia' },
   { to: '/equipo', label: 'Equipo', short: 'Equipo', icon: Users, group: 'dia' },
@@ -27,4 +28,4 @@ export const navEntries = (skin: Skin): NavEntry[] => [
   { to: '/ajustes', label: 'Ajustes', short: 'Ajustes', icon: Settings, group: 'demo' },
 ]
 /** Barra del móvil: los 5 primeros que estén encendidos; el resto va en "Más". */
-export const PHONE_ORDER = ['/hoy', '/direccion', '/proyectos', '/slack', '/clientes', '/calendario', '/leads', '/asistente', '/equipo']
+export const PHONE_ORDER = ['/hoy', '/tareas', '/calendario', '/slack', '/clientes', '/direccion', '/proyectos', '/leads', '/asistente', '/equipo']

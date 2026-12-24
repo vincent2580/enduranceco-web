@@ -1,13 +1,15 @@
-import { CalendarDays, FilePenLine, FileText, Hash, ListTodo, Mail, MessageCircle, Mic, NotebookPen, Phone, Plus, Upload } from 'lucide-react'
-import { type ChangeEvent, type FormEvent, useRef, useState } from 'react'
-import { EmptyState, PersonChip, ProjectLink, SourceChip, TaskCheck } from '@/components/shared'
-import { Button, Card, Input, Progress, Tab, TabPanel, Tabs, TabsList } from '@/components/ui'
-import { cn } from '@/lib/utils'
-import { callsOf, chatOf, docsOf, extra, notesOf, type OrgTask, type TaskKind, taskWhen } from '@/data/ficha'
+import { CalendarDays, FilePenLine, FileText, Hash, Mail, MessageCircle, Mic, NotebookPen, Phone, Upload } from 'lucide-react'
+import { type ChangeEvent, useRef, useState } from 'react'
+import { useAbrir } from '@/components/acciones/Acciones'
+import { Lista, Rapida } from '@/components/acciones/Lista'
+import { EmptyState, PersonChip, ProjectLink, SourceChip } from '@/components/shared'
+import { Button, Card, Progress, Tab, TabPanel, Tabs, TabsList } from '@/components/ui'
+import { callsOf, chatOf, docsOf, extra, notesOf } from '@/data/ficha'
 import type { Contact, Org, Source } from '@/data/types'
 import { toDay } from '@/data/build'
 import { capital, daysFromToday, fmtDate, fmtLong, fmtMoney, fmtTime, plural } from '@/lib/format'
 import { orgContracts } from '@/lib/selectors'
+import { useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
 import { story } from '../clientes/extra-data'
 
@@ -64,74 +66,16 @@ function Linea({ items, empty }: { items: Item[]; empty: string }) {
   )
 }
 
-export const TASK_KIND: Record<TaskKind, { label: string; verb: string; icon: typeof Mail; ph: string }> = {
-  tarea: { label: 'Hacer algo', verb: 'Hacer', icon: ListTodo, ph: 'Enviar las fechas a compras' },
-  calendario: { label: 'Al calendario', verb: 'En el calendario', icon: CalendarDays, ph: 'Reunión para revisar la propuesta' },
-  llamada: { label: 'Agendar llamada', verb: 'Llamar', icon: Phone, ph: 'Repasar el precio y cerrar' },
-}
-const fmtTaskWhen = (t: OrgTask) => { const d = taskWhen(t); return d ? `${capital(fmtDate(t.day!))}${t.time ? `, ${t.time}` : ''}` : '' }
-
-/** Tareas del cliente: hacer algo, ponerlo en el calendario o agendar una llamada. Con fecha, avisan en la ficha cuando toca. */
-function Tareas({ org, people }: { org: Org; people: Contact[] }) {
-  const { ds, me, actions } = useHub()
-  const [kind, setKind] = useState<TaskKind>('tarea')
-  const [text, setText] = useState('')
-  const [day, setDay] = useState(toDay(new Date()))
-  const [time, setTime] = useState('10:00')
-  const [personId, setPersonId] = useState(people[0]?.id ?? '')
-  const own = [...(extra(org).fichaTasks ?? [])].sort((a, b) => Number(a.done) - Number(b.done) || (a.day ?? '9').localeCompare(b.day ?? '9') || (a.time ?? '').localeCompare(b.time ?? ''))
-  const tasks = ds.tasks.filter((t) => ds.projects.some((p) => p.id === t.projectId && p.orgId === org.id)).sort((a, b) => Number(a.status === 'done') - Number(b.status === 'done'))
-  const who = people.find((p) => p.id === personId)
-  const add = (e: FormEvent) => {
-    e.preventDefault()
-    const what = text.trim() || (kind === 'llamada' && who ? `Llamar a ${who.name}` : '')
-    if (!what) return
-    const at = new Date().toISOString()
-    const t: OrgTask = { id: `tarea-${at}`, at, byId: me.id, text: what, done: false, kind, day, time, ...(kind === 'llamada' ? { personId } : {}) }
-    actions.updateRecord('org', org.id, { fichaTasks: [t, ...(extra(org).fichaTasks ?? [])] }, kind === 'tarea' ? 'Tarea creada' : kind === 'calendario' ? 'Puesto en el calendario' : 'Llamada agendada')
-    setText('')
-  }
-  const toggle = (t: OrgTask) => actions.updateRecord('org', org.id, { fichaTasks: (extra(org).fichaTasks ?? []).map((x) => (x.id === t.id ? { ...x, done: !x.done } : x)) }, t.done ? 'Tarea abierta' : 'Tarea hecha')
+/** Todo lo pendiente con este cliente o lead, y debajo lo hecho. */
+function Tareas({ org }: { org: Org }) {
+  const { crear } = useAbrir()
+  const all = useAcciones().items.filter((i) => i.orgId === org.id)
+  const done = all.filter((i) => i.done)
   return (
     <>
-      <form onSubmit={add} className="mb-4 rounded-xl border bg-muted/50 p-3">
-        <div role="group" aria-label="Tipo de tarea" className="mb-3 grid grid-cols-3 gap-1 rounded-lg border bg-card p-1">
-          {(Object.keys(TASK_KIND) as TaskKind[]).map((k) => { const I = TASK_KIND[k].icon; return <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className={cn('flex h-9 items-center justify-center gap-1.5 rounded-md text-[13px] font-medium', kind === k ? 'bg-primary text-primary-foreground' : 'text-soft hover:bg-muted')}><I size={14} aria-hidden /><span className="truncate">{TASK_KIND[k].label}</span></button> })}
-        </div>
-        {kind === 'llamada' && (
-          <div role="group" aria-label="A quién llamar" className="mb-2 flex flex-wrap gap-1.5">
-            {people.map((p) => <button key={p.id} type="button" aria-pressed={p.id === personId} onClick={() => setPersonId(p.id)} className={cn('rounded-full border px-3 py-1 text-[13px]', p.id === personId ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input hover:bg-card')}>{p.name}</button>)}
-          </div>
-        )}
-        <Input aria-label="Qué hay que hacer" value={text} onChange={(e) => setText(e.target.value)} placeholder={kind === 'llamada' && who ? `Llamar a ${who.name}: ${TASK_KIND.llamada.ph.toLowerCase()}` : TASK_KIND[kind].ph} />
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <Input type="date" aria-label="Día" value={day} onChange={(e) => setDay(e.target.value)} className="w-auto flex-1 basis-36" />
-          <Input type="time" aria-label="Hora" value={time} onChange={(e) => setTime(e.target.value)} className="w-auto basis-28" />
-          <Button type="submit" disabled={!text.trim() && kind !== 'llamada'} className="max-sm:w-full"><Plus size={15} aria-hidden />{kind === 'tarea' ? 'Crear tarea' : kind === 'calendario' ? 'Poner en el calendario' : 'Agendar llamada'}</Button>
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">Sale en el Calendario. Cuando llegue la hora, aparece un aviso arriba de la ficha.</p>
-      </form>
-      {!own.length && !tasks.length && <EmptyState title="Sin tareas con este cliente" />}
-      <ul className="divide-y">
-        {own.map((t) => {
-          const K = TASK_KIND[t.kind ?? 'tarea']
-          return (
-            <li key={t.id} className="flex items-start gap-3 py-3 text-sm">
-              <input type="checkbox" aria-label={`Hecha: ${t.text}`} checked={t.done} onChange={() => toggle(t)} className="mt-0.5 size-5 shrink-0 accent-primary" />
-              <span className="min-w-0 flex-1">
-                <span className={t.done ? 'text-muted-foreground line-through' : 'font-medium'}>{t.text}</span>
-                <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground"><span className="inline-flex items-center gap-1 text-primary"><K.icon size={13} aria-hidden />{K.verb}</span>{t.day && <span className="tnum">{fmtTaskWhen(t)}</span>}<PersonChip id={t.byId} size={16} /></span>
-              </span>
-            </li>
-          )
-        })}
-        {tasks.map((t) => (
-          <li key={t.id} className="flex items-start gap-3 py-3 text-sm">
-            <TaskCheck task={t} size={20} />
-            <span className="min-w-0 flex-1"><span className={t.status === 'done' ? 'text-muted-foreground line-through' : 'font-medium'}>{t.title}</span><span className="mt-1 flex flex-wrap gap-x-3 text-[13px] text-muted-foreground"><PersonChip id={t.assigneeId} size={16} />{t.due && <span>{fmtDate(t.due)}</span>}<ProjectLink id={t.projectId} /></span></span>
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-wrap gap-2"><div className="min-w-0 flex-1 basis-64"><Rapida orgId={org.id} label="Añadir una tarea para hoy" /></div><Button variant="outline" onClick={() => crear({ orgId: org.id, kind: 'reunion', time: '10:00' })}><CalendarDays size={15} aria-hidden />Añadir acción</Button></div>
+      <div className="mt-2"><Lista sinCliente rows={all.filter((i) => !i.done)} empty="Nada pendiente." /></div>
+      {done.length > 0 && <details className="mt-1 border-t pt-3"><summary className="cursor-pointer text-sm font-medium text-soft">Hechas ({done.length})</summary><Lista sinCliente rows={done} empty="" /></details>}
     </>
   )
 }
@@ -189,9 +133,10 @@ export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Or
   const items = useItems(org, people)
   const of = (k: Kind) => items.filter((i) => i.kind === k)
   const contracts = orgContracts(ds, org.id).length
+  const pending = useAcciones().items.filter((i) => i.orgId === org.id && !i.done).length
   const tabs = [
     { id: 'todo', label: 'Timeline', n: items.length }, { id: 'correo', label: 'Correos', n: of('correo').length }, { id: 'llamada', label: 'Llamadas', n: of('llamada').length },
-    { id: 'mensaje', label: 'Mensajes', n: of('mensaje').length }, { id: 'reunion', label: 'Reuniones', n: of('reunion').length }, { id: 'documentos', label: 'Documentos', n: of('documento').length }, { id: 'tareas', label: 'Tareas', n: (extra(org).fichaTasks ?? []).filter((t) => !t.done).length },
+    { id: 'mensaje', label: 'Mensajes', n: of('mensaje').length }, { id: 'reunion', label: 'Reuniones', n: of('reunion').length }, { id: 'documentos', label: 'Documentos', n: of('documento').length }, { id: 'tareas', label: 'Tareas y acciones', n: pending },
     ...(contracts ? [{ id: 'contratos', label: 'Contratos', n: contracts }] : []),
   ]
   return (
@@ -205,7 +150,7 @@ export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Or
           <TabPanel value="mensaje"><Linea items={of('mensaje')} empty="Sin mensajes todavía" /></TabPanel>
           <TabPanel value="reunion"><Linea items={of('reunion')} empty="Sin reuniones todavía" /></TabPanel>
           <TabPanel value="documentos"><Documentos org={org} /></TabPanel>
-          <TabPanel value="tareas"><Tareas org={org} people={people} /></TabPanel>
+          <TabPanel value="tareas"><Tareas org={org} /></TabPanel>
           <TabPanel value="contratos"><Contratos org={org} /></TabPanel>
         </div>
       </Tabs>
