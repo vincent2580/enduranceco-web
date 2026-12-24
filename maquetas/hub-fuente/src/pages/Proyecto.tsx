@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { AvatarStack, EmptyState, HealthBadge, OrgLink, PageHeader, PersonChip, ProjectStatusBadge } from '@/components/shared'
 import { Button, Card, Progress, Tab, TabPanel, Tabs, TabsList } from '@/components/ui'
@@ -19,11 +18,10 @@ export default function Proyecto() {
   const { ds, modules, skin } = useHub()
   const [params, setParams] = useSearchParams()
   const p = projectOf(ds, id)
-  const back = <Link to="/proyectos" className="inline-flex items-center gap-1 hover:text-foreground hover:underline"><ArrowLeft size={14} aria-hidden />Proyectos</Link>
   if (!p) {
     return (
       <>
-        <PageHeader eyebrow={back} title="Este proyecto no está aquí" />
+        <PageHeader title="Este proyecto no está aquí" />
         <EmptyState title={`${skin.company} no tiene ningún proyecto con esta dirección`} text="Puede ser de otra empresa de la demo. Cada una tiene los suyos." action={<Button asChild><Link to="/proyectos">Ver los proyectos</Link></Button>} />
       </>
     )
@@ -33,7 +31,7 @@ export default function Proyecto() {
   const open = projectTasks(ds, p.id).filter((t) => t.status !== 'done').length
   return (
     <>
-      <PageHeader eyebrow={back} title={p.name} text={p.summary} actions={<><HealthBadge health={p.health} /><ProjectStatusBadge status={p.status} /></>} />
+      <PageHeader title={p.name} text={p.summary} actions={<><HealthBadge health={p.health} /><ProjectStatusBadge status={p.status} /></>} />
       <Card className="mb-4">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 px-5 py-4 text-sm lg:grid-cols-[1.2fr_1fr_1.5fr_1.1fr_auto] [&_dt]:mb-1 [&_dt]:text-[13px] [&_dt]:text-muted-foreground">
           <div className="min-w-0"><dt>Cliente</dt><dd className="font-medium">{p.orgId ? <OrgLink id={p.orgId} /> : 'Proyecto interno'}</dd></div>

@@ -34,7 +34,7 @@ export default function Trafico() {
     setParams({ vista: view === 'panel' || view === 'ideas' ? 'contenido' : view, pieza: id })
     scrollTo(0, 0)
   }
-  if (piece) return <Editor key={piece.id} piece={piece} t={t} onClose={() => go(view)} />
+  if (piece) return <Editor key={piece.id} piece={piece} t={t} />
   return (
     <>
       <PageHeader title="Tráfico" text={`De una idea a un contacto. ${IA.El} busca temas y prepara borradores; vosotros decidís qué se publica.`} />
