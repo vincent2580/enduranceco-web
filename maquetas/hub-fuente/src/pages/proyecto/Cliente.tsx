@@ -46,7 +46,7 @@ export function Cliente({ p }: { p: Project }) {
         </ul>
       </Card>
       <Card>
-        <CardHeader title="Contratos y negocios" action={<Badge tone="warn">Importes inventados</Badge>} />
+        <CardHeader title="Contratos y oportunidades" action={<Badge tone="warn">Importes inventados</Badge>} />
         <ul className="divide-y border-t text-sm">
           {contracts.map((c) => {
             const left = daysFromToday(c.end)
@@ -60,10 +60,10 @@ export function Cliente({ p }: { p: Project }) {
           {deals.map((d) => (
             <li key={d.id} className="px-5 py-3">
               <p className="flex flex-wrap items-center gap-2 font-medium">{d.title}<Badge className={d.stage === 'ganado' ? 'bg-primary text-primary-foreground' : undefined} tone={d.stage === 'ganado' ? 'primary' : d.stage === 'perdido' ? 'bad' : 'info'}>{stageLabel(d.stage)}</Badge></p>
-              <p className="tnum text-[13px] text-muted-foreground">Negocio de {fmtMoney(d.value)}{d.stage !== 'ganado' && d.stage !== 'perdido' && `. ${d.nextStep}. Cierre previsto: ${fmtDay(d.closeDate)}`}</p>
+              <p className="tnum text-[13px] text-muted-foreground">Oportunidad de {fmtMoney(d.value)}{d.stage !== 'ganado' && d.stage !== 'perdido' && `. ${d.nextStep}. Cierre previsto: ${fmtDay(d.closeDate)}`}</p>
             </li>
           ))}
-          {contracts.length + deals.length === 0 && <li className="px-5 py-4 text-muted-foreground">Sin contratos ni negocios.</li>}
+          {contracts.length + deals.length === 0 && <li className="px-5 py-4 text-muted-foreground">Sin contratos ni oportunidades.</li>}
         </ul>
       </Card>
     </div>

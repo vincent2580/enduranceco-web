@@ -1,50 +1,46 @@
+import type { ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 import { EmptyState, PageHeader } from '@/components/shared'
 import { channelOf, myChannels } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
+import { SlackScope } from '@/state/slack'
 import { ChannelView } from './slack/ChannelView'
-import { ListaCanales } from './slack/ListaCanales'
-import { Menciones } from './slack/Menciones'
+import { Lateral, Reunion } from './slack/Lateral'
+import { Actividad, ArchivosTodos, Automatizaciones, Buscar, Guardados, Hilos, Pendientes } from './slack/Vistas'
 import { useWide } from './slack/util'
 
-/** Escritorio: lista y canal a la vez. Móvil: primero la lista, luego el canal a pantalla completa. */
 export default function Slack() {
+  return <SlackScope><Pantalla /></SlackScope>
+}
+
+/** Escritorio: panel oscuro y conversación en una sola pieza. Móvil: primero la lista, luego la conversación a pantalla completa. */
+function Pantalla() {
   const { ds, me } = useHub()
   const wide = useWide()
   const [params] = useSearchParams()
-  const mentions = params.get('filtro') === 'menciones'
-  const channelId = params.get('canal') ?? (wide ? (myChannels(ds, me.id)[0]?.id ?? null) : null)
+  const asked = params.get('vista') ?? (params.get('filtro') === 'menciones' ? 'actividad' : null)
+  const vista = asked === 'lista' ? null : asked
+  const channelId = vista ? null : params.get('canal') ?? (wide ? (myChannels(ds, me.id)[0]?.id ?? null) : null)
   const channel = channelOf(ds, channelId)
-  const current = mentions ? 'menciones' : channelId
+  const q = params.get('q') ?? ''
+  const views: Record<string, () => ReactNode> = {
+    hilos: () => <Hilos />, actividad: () => <Actividad />, guardados: () => <Guardados />, pendientes: () => <Pendientes />, archivos: () => <ArchivosTodos />, automatizaciones: () => <Automatizaciones />, buscar: () => <Buscar q={q} />,
+  }
+  const view = vista && views[vista] ? views[vista]() : channelId ? <ChannelView channelId={channelId} highlightId={params.get('mensaje') ?? undefined} openThread={params.has('hilo')} /> : <div className="grid place-items-center bg-card p-6"><EmptyState title="No estás en ningún canal" text="Elige uno con el + de «Canales»." /></div>
 
-  const view = mentions ? (
-    <Menciones className="h-full" />
-  ) : channelId ? (
-    <ChannelView channelId={channelId} highlightId={params.get('mensaje') ?? undefined} className="h-full" />
-  ) : (
-    <EmptyState title="No estás en ningún canal" text="Elige uno de la lista para leerlo." />
-  )
-  const header = <PageHeader title="Slack" text="Lee y escribe sin salir del Hub. Un mensaje se convierte en tarea con un clic." />
-
-  if (!wide && (mentions || channel))
+  if (!wide && (vista || channelId))
     return (
-      <div className="-mx-4 -mt-6 -mb-28 h-[calc(100dvh-9.8125rem-env(safe-area-inset-bottom))] *:rounded-none *:border-x-0 *:border-t-0 *:shadow-none">
-        <h1 className="sr-only">Slack{channel && !mentions ? `, canal ${channel.name}` : ''}</h1>
+      <div className="-mx-4 -mt-6 -mb-28 grid h-[calc(100dvh-9.8125rem-env(safe-area-inset-bottom))] grid-rows-[auto_minmax(0,1fr)]">
+        <div><h1 className="sr-only">Slack{channel ? `, ${channel.name}` : ''}</h1><Reunion className="m-2" /></div>
         {view}
       </div>
     )
-  if (!wide)
-    return (
-      <>
-        {header}
-        <ListaCanales current={null} />
-      </>
-    )
+  if (!wide) return <><PageHeader title="Slack" /><Lateral current={null} q={q} /></>
   return (
-    <div className="-mb-10 flex h-[calc(100dvh-7rem)] min-h-[34rem] flex-col">
-      {header}
-      <div className="grid min-h-0 flex-1 grid-cols-[14.5rem_minmax(0,1fr)] gap-4">
-        <ListaCanales current={current} />
+    <div className="-mb-10 flex h-[calc(100dvh-6.5rem)] min-h-[34rem] flex-col">
+      <h1 className="mb-4 text-2xl">Slack</h1>
+      <div className="grid min-h-0 flex-1 grid-cols-[15.5rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-xl border shadow-card">
+        <Lateral current={vista ?? channelId} q={q} />
         {view}
       </div>
     </div>

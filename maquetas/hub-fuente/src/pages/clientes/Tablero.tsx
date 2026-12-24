@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Ellipsis, Pencil, X } from 'lucide-react'
 import { type DragEvent, useState } from 'react'
 import { Avatar, OrgLink } from '@/components/shared'
+import { Proximo } from '@/components/acciones/Lista'
 import { ActionMenu, Button } from '@/components/ui'
 import { say, toDay } from '@/data/build'
 import type { Deal, StageId } from '@/data/types'
@@ -42,6 +43,7 @@ function Negocio({ deal: d, onMove, onEdit, onDrag, dragging }: { deal: Deal; on
       </div>
       <p className="truncate text-[13px]"><OrgLink id={d.orgId} /></p>
       {!closed && <p className="mt-1.5 text-[13px] leading-snug text-soft">{d.nextStep}</p>}
+      {!closed && <Proximo soloSiHay orgId={d.orgId} dealId={d.id} className="mt-1.5" />}
       {d.stage === 'perdido' && d.lostReason && <p className="mt-1.5 text-[13px] leading-snug text-soft">{d.lostReason}</p>}
       <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
         <span className="tnum text-sm font-semibold whitespace-nowrap">{fmtMoney(d.value)}</span>
@@ -88,7 +90,7 @@ export function Tablero({ ownerId }: { ownerId: string }) {
     <section
       key={s.stage}
       data-etapa={s.stage}
-      aria-label={`${s.label}: ${plural(s.deals.length, 'negocio')}, ${fmtMoney(s.total)}`}
+      aria-label={`${s.label}: ${plural(s.deals.length, 'oportunidad', 'oportunidades')}, ${fmtMoney(s.total)}`}
       onDragOver={(e) => { e.preventDefault(); if (over !== s.stage) setOver(s.stage) }}
       onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setOver(null)}
       onDrop={(e) => drop(e, s.stage)}
@@ -101,7 +103,7 @@ export function Tablero({ ownerId }: { ownerId: string }) {
       <div className="space-y-2">
         {(isLong(s) ? s.deals.slice(0, CLOSED_SHOWN) : s.deals).map((d) => <Negocio key={d.id} deal={d} dragging={drag === d.id} onDrag={setDrag} onMove={(to) => move(d, to)} onEdit={() => setEdit(d)} />)}
         {isLong(s) && <button type="button" onClick={() => setAll([...all, s.stage])} className="h-9 w-full rounded-lg text-[13px] font-medium text-soft hover:bg-card">Ver los {s.deals.length}</button>}
-        {s.deals.length === 0 && <p className="rounded-lg border border-dashed border-input px-3 py-5 text-center text-[13px] text-muted-foreground">Ningún negocio</p>}
+        {s.deals.length === 0 && <p className="rounded-lg border border-dashed border-input px-3 py-5 text-center text-[13px] text-muted-foreground">Ninguna oportunidad</p>}
       </div>
     </section>
   )

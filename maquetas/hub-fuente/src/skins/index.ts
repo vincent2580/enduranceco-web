@@ -38,8 +38,9 @@ export const SKIN_ORDER: SkinId[] = ['endurance', 'generico']
 
 export const MODULES: { key: ModuleKey; label: string; about: string }[] = [
   { key: 'direccion', label: 'Cabina de dirección', about: 'Decisiones, tiempo y salud de los proyectos para quien dirige.' },
+  { key: 'calendario', label: 'Calendario', about: 'Reuniones, tareas, hitos y publicaciones en una sola agenda.' },
   { key: 'slack', label: 'Slack', about: 'Leer y escribir en los canales sin salir del Hub.' },
-  { key: 'clientes', label: 'Clientes (CRM)', about: 'Organizaciones, negocios, contratos y avisos.' },
+  { key: 'clientes', label: 'Clientes (CRM)', about: 'Organizaciones, oportunidades, contratos y avisos.' },
   { key: 'leads', label: 'Leads', about: 'Interesados en el curso y otros infoproductos.' },
   { key: 'trafico', label: 'Tráfico', about: 'Contenido para redes, ebook y los contactos que llegan.' },
   { key: 'asistente', label: `${IA.El} propone`, about: 'Propone cambios y una persona los aprueba.' },

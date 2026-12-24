@@ -3,10 +3,11 @@ import { IA } from '@/nombre-asistente'
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from '@/components/toast'
 import { DATASETS } from '@/data'
-import type { ActivityKind, Dataset, Decision, Message, ModuleKey, Person, RecordType, SkinId, StageId, Task, TaskStatus } from '@/data/types'
+import type { ActivityKind, Dataset, Decision, ModuleKey, Person, RecordType, SkinId, StageId, TaskStatus } from '@/data/types'
 import { stageLabel, TASK_STATUS } from '@/lib/constants'
 import { personOf } from '@/lib/selectors'
 import { type Skin, SKIN_ORDER, SKINS } from '@/skins'
+import { resetSlack } from './slack'
 import { resetTrafico } from './trafico'
 import { type Answer, applyOverlay, emptyOverlay, forPerson, newMessage, nextTaskId, type Overlay } from './overlay'
 
@@ -19,7 +20,7 @@ interface Saved {
 }
 const defaults = (): Saved => ({
   skin: 'endurance',
-  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, asistente: true },
+  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, asistente: true, calendario: true },
   viewAs: { endurance: DATASETS.endurance.defaultPersonId, generico: DATASETS.generico.defaultPersonId },
   overlays: { endurance: emptyOverlay(), generico: emptyOverlay() },
   tourSeen: false,
@@ -50,7 +51,6 @@ export interface HubActions {
   /** Envía un mensaje "vía el asistente a nombre de <persona>". Con `threadOf`, responde en el hilo. En un canal público ajeno, además se une. */
   sendMessage(channelId: string, text: string, opts?: { threadOf?: string }): void
   /** Crea una tarea desde un mensaje y los enlaza. Devuelve la tarea. */
-  messageToTask(message: Message, opts?: { title?: string; projectId?: string; assigneeId?: string }): Task
   linkMessage(messageId: string, projectId: string): void
   /** Marca un canal como leído para la persona actual. No avisa. */
   markRead(channelId: string): void
@@ -70,6 +70,8 @@ export interface HubActions {
   resolveDraft(id: string, result: 'aprobado' | 'descartado'): void
   /** Protege (o libera) un hueco de foco en la agenda de dirección. */
   toggleBlock(id: string): void
+  /** Calendario: guarda, mueve o borra. Con `msg`, avisa y deja deshacer. */
+  saveCalendar(change: (o: Overlay) => Partial<Overlay>, msg?: { text: string; detail?: string }): void
 }
 
 export interface Hub {
@@ -152,6 +154,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       setModule: (key, on) => update((s) => ({ ...s, modules: { ...s.modules, [key]: on } })),
       reset: () => {
         resetTrafico()
+        resetSlack()
         update((s) => ({ ...defaults(), skin: s.skin, tourSeen: true }))
         toast('Demo restablecida', { detail: 'Los datos vuelven a su estado de partida.' })
       },
@@ -171,23 +174,6 @@ export function HubProvider({ children }: { children: ReactNode }) {
           null,
           { text: `Mensaje enviado a #${ch.name}`, detail: `Vía ${IA.el}, a nombre de ${personOf(ds, meId)!.name}.${joins ? ' Ya estás en el canal.' : ''}` },
         )
-      },
-      messageToTask: (message, opts = {}) => {
-        const { ds, meId } = now()
-        const ch = ds.channels.find((c) => c.id === message.channelId)!
-        const projectId = opts.projectId ?? message.linkedProjectId ?? ch.projectId ?? ds.projects.find((p) => p.orgId === null)!.id
-        const plain = message.text.replace(/@\{([\w-]+)\}/g, (_, id: string) => personOf(ds, id)?.name ?? id)
-        const task: Task = {
-          id: nextTaskId(ds, projectId), title: opts.title?.trim() || (plain.length > 80 ? `${plain.slice(0, 77)}…` : plain), projectId,
-          assigneeId: opts.assigneeId ?? meId, status: 'todo', due: null, priority: 'media', estimateMin: 30, checklist: [],
-          source: { kind: 'slack', label: `mensaje en #${ch.name}` },
-        }
-        commit(
-          (o) => ({ extraTasks: [task, ...o.extraTasks], messageLinks: { ...o.messageLinks, [message.id]: { ...o.messageLinks[message.id], linkedTaskId: task.id, linkedProjectId: projectId } } }),
-          { kind: 'jira', text: `Creó ${task.id} desde Slack`, projectId },
-          { text: `Tarea ${task.id} creada`, detail: task.title },
-        )
-        return task
       },
       linkMessage: (messageId, projectId) => {
         const p = now().ds.projects.find((x) => x.id === projectId)!
@@ -214,7 +200,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
         const d = now().ds.deals.find((x) => x.id === dealId)
         if (!d || d.stage === stage) return
         commit((o) => ({ patches: patch(o, 'deal', dealId, { stage, updatedAt: new Date().toISOString() }) }), { kind: 'cliente', text: `Pasó «${d.title}» a ${stageLabel(stage)}`, orgId: d.orgId }, {
-          text: `Negocio en «${stageLabel(stage)}»`, detail: d.title,
+          text: `Oportunidad en «${stageLabel(stage)}»`, detail: d.title,
         })
       },
       updateRecord: (type, id, p, text) => commit((o) => ({ patches: patch(o, type, id, p) }), null, { text }),
@@ -293,6 +279,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
           text: on ? 'Tiempo protegido' : 'Hueco liberado', detail: on ? 'Está en la agenda. Slack quedará en silencio.' : undefined,
         })
       },
+      saveCalendar: (change, msg) => commit(change, null, msg),
     }
   }, [update])
 

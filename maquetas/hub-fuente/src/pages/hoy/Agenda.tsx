@@ -1,4 +1,5 @@
 import { Lock, MapPin } from 'lucide-react'
+import { useAbrir } from '@/components/acciones/Acciones'
 import { AvatarStack, EmptyState } from '@/components/shared'
 import { Badge, Card, CardHeader } from '@/components/ui'
 import type { CalendarItem } from '@/data/types'
@@ -12,6 +13,7 @@ import { useHub } from '@/state/hub'
 /** Reuniones del día. Las pasadas quedan en gris y la siguiente lleva etiqueta. */
 export function Agenda({ meetings, weekend }: { meetings: CalendarItem[]; weekend: boolean }) {
   const { me } = useHub()
+  const { abrir } = useAbrir()
   const next = meetings.find((m) => !isPast(m.end))
   return (
     <Card>
@@ -33,13 +35,13 @@ export function Agenda({ meetings, weekend }: { meetings: CalendarItem[]; weeken
                 <div className="min-w-0">
                   <p className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium', past && 'text-muted-foreground')}>
                     {m.kind === 'foco' && <Lock size={13} aria-hidden />}
-                    {m.title}
+                    {m.kind === 'foco' ? m.title : <button type="button" onClick={() => abrir(m.id)} className="text-left hover:text-primary">{m.title}</button>}
                     {isNext && !weekend && <Badge tone="primary">{isPast(m.start) ? 'Ahora' : 'Siguiente'}</Badge>}
                     {past && <Badge>Terminada</Badge>}
                   </p>
                   {m.prep && !past && <p className="mt-0.5 text-[13px] text-soft">{m.prep}</p>}
                   <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                    <span className="flex min-w-0 items-center gap-1"><MapPin size={12} className="shrink-0" aria-hidden /><span className="truncate">{m.place}</span></span>
+                    <span className="flex min-w-0 items-center gap-1">{m.place && <MapPin size={12} className="shrink-0" aria-hidden />}<span className="truncate">{m.place}</span></span>
                     {others.length > 0 && <AvatarStack ids={others.slice(0, 5)} size={20} />}
                   </div>
                 </div>

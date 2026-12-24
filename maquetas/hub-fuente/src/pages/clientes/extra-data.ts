@@ -35,10 +35,10 @@ export const isClosed = (d: Deal): boolean => !OPEN_STAGES.includes(d.stage)
 /** Qué hay preparado para cuando acabe un contrato: un negocio abierto, uno ganado después de firmarlo, o nada. */
 export function followUp(ds: Dataset, c: Contract): { text: string; missing: boolean } {
   const open = openDeals(ds, c.orgId)[0]
-  if (open) return { text: `Hay un negocio abierto: «${open.title}», en ${stageLabel(open.stage)}.`, missing: false }
+  if (open) return { text: `Hay una oportunidad abierta: «${open.title}», en ${stageLabel(open.stage)}.`, missing: false }
   const won = orgDeals(ds, c.orgId).find((d) => d.stage === 'ganado' && toDay(new Date(d.updatedAt)) > c.start)
   if (won) return { text: `Ya está ganado: «${won.title}».`, missing: false }
-  return { text: 'No hay ningún negocio abierto para seguir.', missing: true }
+  return { text: 'No hay ninguna oportunidad abierta para seguir.', missing: true }
 }
 
 /** Organización a la que afecta una propuesta del asistente. */

@@ -37,7 +37,7 @@ export const asistenteJobs: AsistenteJob[] = [
 
 const done = (n: number, daysAgo: number, text: string, byId: string, source: AsistenteHistoryItem['source'], result: AsistenteHistoryItem['result'] = 'aceptada'): AsistenteHistoryItem => ({ id: `h${n}`, at: ago(daysAgo), text, byId, source, result })
 export const asistenteHistory: AsistenteHistoryItem[] = [
-  done(1, 1, 'Nuevo negocio: renovación de Mutua Encina', 'iker', src('correo', -2)),
+  done(1, 1, 'Nueva oportunidad: renovación de Mutua Encina', 'iker', src('correo', -2)),
   done(2, 3, 'Hoteles Bahía Larga: cinco hoteles', 'laura', src('reunion', -4)),
   done(3, 4, 'Cerrar «Fase 2: urgencias» como ganado', 'laura', src('reunion', -8), 'rechazada'),
   done(4, 6, 'Editorial Faro Verde: contacto de Simón Vela', 'iker', src('correo', -6)),

@@ -19,12 +19,15 @@ Jira o el correo. Las acciones se simulan y no se guardan: al recargar, la demo 
 |---|---|
 | **Nombre del asistente de IA** | `src/nombre-asistente.ts`, una sola línea (`NOMBRE_ASISTENTE`) |
 | Personas y proyectos de Endurance | `src/data/endurance/team.ts` |
-| Clientes, contactos, negocios y contratos | `src/data/endurance/crm.ts` |
+| Clientes, contactos, oportunidades y contratos | `src/data/endurance/crm.ts` |
 | Tareas, agenda, decisiones, ayudas y horas | `src/data/endurance/work.ts` |
+| Tareas y acciones de partida (reuniones, llamadas, visitas y sus subtareas) | `src/state/tareas.ts`; lo que se puede hacer con ellas, en `src/state/acciones.ts`; la ventana y la tarjeta, en `src/components/acciones/` |
 | Canales y mensajes de Slack | `src/data/endurance/slack.ts` |
 | Propuestas y borradores del asistente | `src/data/endurance/asistente.ts` |
 | Ficha de cliente: CIF, más personas, chats y notas de partida (las dos marcas) | `src/data/ficha.ts` |
 | Tráfico: ideas, piezas, contactos y cifras (las dos marcas) | `src/data/trafico.ts` |
+| Calendario: qué se ve, colores, festivos y botones rápidos | `src/pages/calendario/util.ts` |
+| Slack: directos, emojis, estados y automatizaciones de ejemplo (las dos marcas) | `src/data/slack-extra.ts` |
 | Leads de infoproductos: productos, etapas y conversaciones (las dos marcas) | `src/data/leads.ts` |
 | Flujo de correos del ebook: pasos, condiciones y asuntos (las dos marcas) | `src/data/flujo.ts` |
 | Los mismos datos de la marca genérica («Norte Consultores») | `src/data/generico/` |
@@ -38,10 +41,17 @@ Jira o el correo. Las acciones se simulan y no se guardan: al recargar, la demo 
 Si cambias un color en `styles.css`, cámbialo también en `src/skins/index.ts`: los gráficos lo leen de ahí.
 Las fechas de los datos son relativas a hoy (`0` = hoy, `-1` = ayer), así que la demo siempre parece reciente.
 
+## Tareas y acciones
+
+Todo es una tarea. Si tiene tipo (reunión, llamada, videollamada, visita o evento) es una «acción»: lleva hora y sale en el calendario.
+Cualquiera puede tener subtareas, que heredan cliente y oportunidad y se mueven de día con ella. Se crean con «Crear», arriba, desde
+cualquier pantalla, y también desde un mensaje de Slack, el chat de la ficha o un hueco del calendario. Las tareas de los proyectos y la
+agenda del equipo salen en la misma lista.
+
 ## Pantallas y módulos
 
-- **Siempre están:** Hoy, Proyectos, Equipo, Cómo funciona y Ajustes.
-- **Se encienden y apagan en Ajustes:** Cabina de dirección, Slack, Clientes (CRM), Leads, Tráfico y El asistente propone.
+- **Siempre están:** Hoy, Tareas y acciones, Proyectos, Equipo, Cómo funciona y Ajustes.
+- **Se encienden y apagan en Ajustes:** Cabina de dirección, Calendario, Slack, Clientes (CRM), Leads, Tráfico y El asistente propone.
   Para que uno empiece apagado: `modules` en `src/state/hub.tsx`.
 - **Enlaces directos:** `/maquetas/hub/?skin=generico` abre la marca genérica; `/maquetas/hub/?ver=alejandro` abre como Alejandro.
 
@@ -53,6 +63,9 @@ Hace falta Node 22 o posterior. Desde la raíz del repo:
 bash maquetas/hub-fuente/build.sh      # instala, construye y cambia maquetas/hub/
 python3 tools/web_check.py .           # tiene que decir: web_check: OK
 ```
+
+Sin acceso a npm (por ejemplo, desde el chat de Claude): `node maquetas/hub-fuente/scripts/sin-npm/construir.mjs`. Usa las librerías ya
+extraídas en `piezas.mjs`; si cambia `package.json`, construye con `build.sh`.
 
 Sube juntos los cambios de `hub-fuente/` y de `hub/`. Para verla en local: `python3 -m http.server 8000` y abre
 http://localhost:8000/maquetas/hub/ . Para publicar, sigue `.claude/skills/enduranceco-publicar/SKILL.md`, como en el resto de la web.

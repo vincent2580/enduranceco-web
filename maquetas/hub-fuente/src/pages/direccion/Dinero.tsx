@@ -29,7 +29,7 @@ export function Dinero() {
         </dl>
         <div className="mt-4 border-t pt-4">
           <p className="text-[13px] text-muted-foreground">En negociación, sin firmar</p>
-          <p className="tnum font-semibold">{fmtMoney(m.pipeline)} <span className="text-[13px] font-normal text-muted-foreground">en {plural(deals, 'negocio')}</span></p>
+          <p className="tnum font-semibold">{fmtMoney(m.pipeline)} <span className="text-[13px] font-normal text-muted-foreground">en {plural(deals, 'oportunidad', 'oportunidades')}</span></p>
         </div>
       </div>
       <h3 className="mt-4 border-t px-5 pt-4 text-sm">Facturado por mes, en miles de €</h3>

@@ -2,6 +2,7 @@ import { ArrowRight, Ellipsis, Plus } from 'lucide-react'
 import { type DragEvent, type FormEvent, useState } from 'react'
 import { Link } from 'react-router'
 import { Avatar, PageHeader } from '@/components/shared'
+import { Proximo } from '@/components/acciones/Lista'
 import { ActionMenu, Badge, Button, Dialog, Input } from '@/components/ui'
 import { LEAD_STAGES, originOf, stageOf } from '@/data/leads'
 import type { Lead, LeadStage } from '@/data/trafico'
@@ -82,6 +83,7 @@ export default function Leads() {
         </div>
         {product === 'todos' && <p className="truncate text-[13px] text-soft">{t.products.find((p) => p.id === l.product)?.name}</p>}
         {!l.consent && <Badge tone="warn" className="mt-1.5">Sin permiso</Badge>}
+        <Proximo soloSiHay orgId={l.id} className="mt-1.5" />
         <div className="mt-2 flex items-center gap-2 text-[13px] text-muted-foreground"><span className="min-w-0 flex-1 truncate">{originOf(l)} · {fmtDate(l.at)}</span><Avatar person={owner} size={22} /></div>
       </article>
     )

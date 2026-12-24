@@ -54,7 +54,7 @@ export function Resumen() {
         <div className="px-5 py-4">
           <p className="text-[13px] text-muted-foreground">En negociación</p>
           <p className="tnum font-heading text-xl font-semibold tracking-tight">{fmtMoney(m.pipeline)}</p>
-          <p className="text-[13px] text-muted-foreground">{plural(deals, 'negocio abierto', 'negocios abiertos')}</p>
+          <p className="text-[13px] text-muted-foreground">{plural(deals, 'oportunidad abierta', 'oportunidades abiertas')}</p>
         </div>
         <div className="px-5 py-4">
           <p className="text-[13px] text-muted-foreground">Contratado</p>

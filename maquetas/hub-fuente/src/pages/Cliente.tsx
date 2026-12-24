@@ -2,17 +2,19 @@ import { IA } from '@/nombre-asistente'
 import { Ban, Bell, CalendarClock, Check, Sparkles } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { Link, useParams } from 'react-router'
+import { KIND_ICON, useAbrir } from '@/components/acciones/Acciones'
 import { EmptyState, PageHeader } from '@/components/shared'
 import { Button } from '@/components/ui'
-import { chatOf, extra, firstName, type OrgTask, peopleOf, taskWhen } from '@/data/ficha'
+import { chatOf, extra, firstName, peopleOf } from '@/data/ficha'
 import type { Contract, Org } from '@/data/types'
-import { capital, daysFromToday, fmtDate, plural } from '@/lib/format'
+import { daysFromToday, plural } from '@/lib/format'
 import { orgContracts, orgOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
+import { isDueNow, useAcciones, whenText } from '@/state/acciones'
 import { useHub } from '@/state/hub'
 import { CorreoDialog } from './clientes/Dialogos'
 import { daysSince, followUp, isDue, proposalOrg } from './clientes/extra-data'
-import { Actividad, TASK_KIND } from './cliente/Actividad'
+import { Actividad } from './cliente/Actividad'
 import { Chat } from './cliente/Chat'
 import { LlamadaDialog, PersonaDialog } from './cliente/Dialogos'
 import { Datos } from './cliente/Datos'
@@ -52,7 +54,7 @@ const ZONES: { id: Zone; label: string }[] = [
 
 /** Datos a la izquierda, notas y actividad en el centro, chat a la derecha. En el móvil, una zona cada vez. */
 export function Ficha({ org }: { org: Org }) {
-  const { ds, modules, actions } = useHub()
+  const { ds, modules } = useHub()
   const people = peopleOf(ds, org)
   const { lead } = extra(org)
   const [personId, setPersonId] = useState(people[0].id)
@@ -71,11 +73,12 @@ export function Ficha({ org }: { org: Org }) {
   const ending = orgContracts(ds, org.id).find((c) => daysFromToday(c.end) >= 0 && daysFromToday(c.end) <= 60)
   const proposals = modules.asistente ? ds.proposals.filter((p) => proposalOrg(ds, p) === org.id) : []
   const show = (z: Zone) => zone !== z && 'max-lg:hidden'
-  // Tareas con fecha que ya han llegado: salen como aviso entre los servicios y las tres columnas.
-  const now = Date.now()
-  const due = (extra(org).fichaTasks ?? []).filter((t) => !t.done && (taskWhen(t)?.getTime() ?? Infinity) <= now).sort((a, b) => taskWhen(a)!.getTime() - taskWhen(b)!.getTime())
-  const done = (t: OrgTask) => actions.updateRecord('org', org.id, { fichaTasks: (extra(org).fichaTasks ?? []).map((x) => (x.id === t.id ? { ...x, done: true } : x)) }, 'Tarea hecha')
-  const callPerson = people.find((p) => p.id === callTo)
+  // Lo creado para este cliente que ya ha llegado: sale como aviso entre las oportunidades y las tres columnas.
+  const a = useAcciones()
+  const { abrir } = useAbrir()
+  const due = a.items.filter((i) => i.orgId === org.id && i.from === 'propia' && isDueNow(i))
+  const callItem = a.find(callTo)
+  const callPerson = callItem && (people.find((p) => callItem.title.includes(firstName(p.name))) ?? person)
 
   return (
     <>
@@ -85,18 +88,15 @@ export function Ficha({ org }: { org: Org }) {
         {due.length > 0 && (
           <section aria-label="Avisos de tareas" className="grid gap-2">
             {due.map((t) => {
-              const K = TASK_KIND[t.kind ?? 'tarea']
-              const p = people.find((x) => x.id === t.personId)
-              const today = t.day === new Date().toISOString().slice(0, 10)
+              const I = KIND_ICON[t.kind]
               return (
-                <Aviso key={t.id} tone="primary" icon={<K.icon size={16} aria-hidden />} action={
+                <Aviso key={t.id} tone="primary" icon={<I size={16} aria-hidden />} action={
                   <span className="flex gap-2">
-                    {t.kind === 'llamada' && p && <Button size="sm" onClick={() => { setPersonId(p.id); setCallTo(p.id) }}>Llamar a {firstName(p.name)}</Button>}
-                    {t.kind !== 'llamada' && <Button size="sm" variant="outline" onClick={() => { setTab('tareas'); setZone('actividad') }}>Ver tarea</Button>}
-                    <Button size="sm" variant="outline" onClick={() => done(t)}><Check size={14} aria-hidden />Hecha</Button>
+                    {t.kind === 'llamada' ? <Button size="sm" onClick={() => setCallTo(t.id)}>Apuntar la llamada</Button> : <Button size="sm" variant="outline" onClick={() => abrir(t.id)}>Abrir</Button>}
+                    <Button size="sm" variant="outline" onClick={() => a.toggle(t)}><Check size={14} aria-hidden />Hecha</Button>
                   </span>
                 }>
-                  <strong className="font-semibold">{t.kind === 'llamada' ? `Toca llamar${p ? ` a ${p.name}` : ''}.` : t.kind === 'calendario' ? 'Hoy en el calendario.' : 'Tarea para hoy.'}</strong> {t.text}{t.time && <span className="tnum"> · {today ? 'hoy' : capital(fmtDate(t.day!))}, {t.time}</span>}
+                  <strong className="font-semibold">{t.title}.</strong> <span className="tnum">{whenText(t)}</span>
                 </Aviso>
               )
             })}
@@ -135,7 +135,7 @@ export function Ficha({ org }: { org: Org }) {
       </div>
       {mail && <CorreoDialog org={org} contract={mail.contract} onClose={() => setMail(null)} />}
       {call && <LlamadaDialog org={org} person={person} onClose={() => setCall(false)} />}
-      {callPerson && <LlamadaDialog org={org} person={callPerson} onSaved={() => { const t = due.find((x) => x.personId === callPerson.id && x.kind === 'llamada'); if (t) done(t) }} onClose={() => setCallTo(null)} />}
+      {callPerson && <LlamadaDialog org={org} person={callPerson} onSaved={() => a.toggle(callItem!)} onClose={() => setCallTo(null)} />}
       {add && <PersonaDialog org={org} onAdded={pick} onClose={() => setAdd(false)} />}
     </>
   )

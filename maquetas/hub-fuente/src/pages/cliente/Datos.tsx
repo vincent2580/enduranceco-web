@@ -44,7 +44,7 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
         <Fila label="Sector">{org.sector}</Fila>
         <Fila label="Ciudad">{org.city}</Fila>
         <Fila label="Contacto">{fmtAgo(org.lastContact)}</Fila>
-        <Fila label="En curso">{open.length ? `${plural(open.length, 'negocio')}, ${fmtMoney(total(open))}` : 'Nada abierto'}</Fila>
+        <Fila label="En curso">{open.length ? <>{plural(open.length, 'oportunidad', 'oportunidades')}, <span className="whitespace-nowrap">{fmtMoney(total(open))}</span></> : 'Nada abierto'}</Fila>
       </dl>
       {all && (
         <div className="space-y-3 border-t pt-3 text-sm">

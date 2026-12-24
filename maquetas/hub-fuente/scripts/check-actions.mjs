@@ -31,12 +31,15 @@ for (const skin of ['endurance', 'generico']) {
     H().actions.sendMessage(ch.id, 'En el hilo', { threadOf: list[0].id }); await wait()
     check('responder en hilo', S.channelMessages(H().ds, ch.id)[0].replies.at(-1).text === 'En el hilo' && S.channelMessages(H().ds, ch.id).length === list.length)
 
-    const msg = H().ds.messages.find((m) => m.mentions.includes(directorId) && !m.linkedTaskId) ?? H().ds.messages.find((m) => m.mentions.length)
-    const before = H().ds.tasks.length
-    const t = H().actions.messageToTask(msg); await wait()
-    check('mensaje a tarea: tarea nueva, sin @{id}, enlazada', H().ds.tasks.length === before + 1 && !t.title.includes('@{') && H().ds.messages.find((m) => m.id === msg.id).linkedTaskId === t.id && H().ds.activity[0].text.includes(t.id))
-    const t2 = H().actions.messageToTask(msg); await wait()
-    check('dos tareas seguidas no repiten clave', t2.id !== t.id && new Set(H().ds.tasks.map((x) => x.id)).size === H().ds.tasks.length)
+    const A = () => window.acc, day = A().items.find((x) => x.day).day, first = H().ds.messages[0]
+    A().save({ id: 'prueba', kind: 'reunion', title: 'Prueba', day, time: '10:00', min: 30, who: [directorId], done: false, from: 'propia' }, { extraSubs: ['Una', 'Otra'], meId: directorId, messageId: first.id }); await wait()
+    check('acción nueva: con sus 2 subtareas y enlazada al mensaje', A().subs('prueba').length === 2 && A().links[first.id] === 'prueba')
+    const was = A().subs('prueba').map((x) => x.day)
+    A().move(A().find('prueba'), { day: '2099-01-15', time: '11:00' }); await wait()
+    check('al cambiar de día, sus subtareas van con ella', A().find('prueba').time === '11:00' && A().subs('prueba').every((x, k) => x.day !== was[k]))
+    check('sale en el calendario', H().ds.calendar.some((c) => c.id === 'prueba'))
+    A().toggle(A().subs('prueba')[0]); await wait()
+    check('marcar una subtarea', A().progress('prueba').done === 1)
     H().actions.linkMessage(H().ds.messages[0].id, H().ds.projects[1].id); await wait()
     check('vincular mensaje a proyecto', H().ds.messages[0].linkedProjectId === H().ds.projects[1].id)
 
