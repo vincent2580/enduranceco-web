@@ -21,11 +21,13 @@ Jira o el correo. Las acciones se simulan y no se guardan: al recargar, la demo 
 | Personas y proyectos de Endurance | `src/data/endurance/team.ts` |
 | Clientes, contactos, oportunidades y contratos | `src/data/endurance/crm.ts` |
 | Tareas, agenda, decisiones, ayudas y horas | `src/data/endurance/work.ts` |
-| Tareas y acciones de partida (reuniones, llamadas, visitas y sus subtareas) y sus reglas | `src/state/acciones.ts`; la ventana y la tarjeta, en `src/components/acciones/` |
+| Tareas y acciones de partida (reuniones, llamadas, visitas y sus subtareas) | `src/state/tareas.ts`; lo que se puede hacer con ellas, en `src/state/acciones.ts`; la ventana y la tarjeta, en `src/components/acciones/` |
 | Canales y mensajes de Slack | `src/data/endurance/slack.ts` |
 | Propuestas y borradores del asistente | `src/data/endurance/asistente.ts` |
 | Ficha de cliente: CIF, más personas, chats y notas de partida (las dos marcas) | `src/data/ficha.ts` |
 | Tráfico: ideas, piezas, contactos y cifras (las dos marcas) | `src/data/trafico.ts` |
+| Calendario: qué se ve, colores, festivos y botones rápidos | `src/pages/calendario/util.ts` |
+| Slack: directos, emojis, estados y automatizaciones de ejemplo (las dos marcas) | `src/data/slack-extra.ts` |
 | Leads de infoproductos: productos, etapas y conversaciones (las dos marcas) | `src/data/leads.ts` |
 | Flujo de correos del ebook: pasos, condiciones y asuntos (las dos marcas) | `src/data/flujo.ts` |
 | Los mismos datos de la marca genérica («Norte Consultores») | `src/data/generico/` |
@@ -48,8 +50,8 @@ agenda del equipo salen en la misma lista.
 
 ## Pantallas y módulos
 
-- **Siempre están:** Hoy, Tareas y acciones, Calendario, Proyectos, Equipo, Cómo funciona y Ajustes.
-- **Se encienden y apagan en Ajustes:** Cabina de dirección, Slack, Clientes (CRM), Leads, Tráfico y El asistente propone.
+- **Siempre están:** Hoy, Tareas y acciones, Proyectos, Equipo, Cómo funciona y Ajustes.
+- **Se encienden y apagan en Ajustes:** Cabina de dirección, Calendario, Slack, Clientes (CRM), Leads, Tráfico y El asistente propone.
   Para que uno empiece apagado: `modules` en `src/state/hub.tsx`.
 - **Enlaces directos:** `/maquetas/hub/?skin=generico` abre la marca genérica; `/maquetas/hub/?ver=alejandro` abre como Alejandro.
 

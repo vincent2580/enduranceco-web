@@ -44,7 +44,7 @@ export function Rapida({ orgId, label }: { orgId?: string; label: string }) {
   const add = (e: FormEvent) => {
     e.preventDefault()
     if (!text.trim()) return
-    a.save({ id: newId(), kind: 'tarea', title: text.trim(), day: toDay(new Date()), min: 30, who: [me.id], orgId, dealId: openDeal(ds, orgId)?.id, done: false, from: 'propia' }, [], me.id)
+    a.save({ id: newId(), kind: 'tarea', title: text.trim(), day: toDay(new Date()), min: 30, who: [me.id], orgId, dealId: openDeal(ds, orgId)?.id, done: false, from: 'propia' }, { meId: me.id })
     setText('')
   }
   return <form onSubmit={add} className="flex gap-2"><Input aria-label={label} placeholder={label} value={text} onChange={(e) => setText(e.target.value)} /><Button type="submit" variant="soft" disabled={!text.trim()}>Añadir</Button></form>

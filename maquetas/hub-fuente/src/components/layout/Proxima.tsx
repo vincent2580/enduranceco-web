@@ -30,7 +30,7 @@ export function Proxima({ dark }: { dark?: boolean }) {
     return () => { removeEventListener('pointerdown', out); removeEventListener('keydown', esc) }
   }, [open])
 
-  const due: Item[] = a.items.filter((i) => i.from === 'propia' && i.who.includes(me.id) && isDueNow(i)).map((i) => ({
+  const due: Item[] = a.items.filter((i) => i.from === 'propia' && i.kind !== 'reservado' && i.who.includes(me.id) && isDueNow(i)).map((i) => ({
     id: i.id, title: i.title, text: [a.nameOf(i.orgId), i.time ?? 'hoy'].filter(Boolean).join(' · '), icon: i.kind === 'tarea' ? undefined : KIND_ICON[i.kind],
     go: () => abrir(i.id), goLabel: 'Abrir', done: () => a.toggle(i),
   }))

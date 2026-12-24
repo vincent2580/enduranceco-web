@@ -5,8 +5,8 @@ import { PageHeader } from '@/components/shared'
 import { Card, CardBody, CardHeader } from '@/components/ui'
 import { NOW, TODAY, toDay, WORKDAY } from '@/data/build'
 import { capital, fmtLong, plural } from '@/lib/format'
-import { asksFor, focusTasks, weekMeetings } from '@/lib/selectors'
-import { agendaDe, isDueNow, useAcciones } from '@/state/acciones'
+import { asksFor, focusTasks, todayMeetings } from '@/lib/selectors'
+import { isDueNow, useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
 import { Agenda } from './hoy/Agenda'
 import { EsperaDeMi } from './hoy/EsperaDeMi'
@@ -29,7 +29,7 @@ export default function Hoy() {
   const asks = asksFor(ds, me.id)
   const { items } = useAcciones()
   const day = toDay(WORKDAY)
-  const meetings = [...agendaDe(items, day, me.id), ...weekMeetings(ds, me.id).filter((m) => m.kind === 'foco' && toDay(new Date(m.start)) === day)].sort((a, b) => a.start.localeCompare(b.start))
+  const meetings = todayMeetings(ds, me.id)
   const extra = items.filter((i) => i.from === 'propia' && i.kind === 'tarea' && !i.done && i.who.includes(me.id) && (i.day === day || isDueNow(i)))
   const weekend = TODAY.getTime() !== WORKDAY.getTime()
   const away = me.availability === 'vacaciones'

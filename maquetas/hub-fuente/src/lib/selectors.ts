@@ -25,7 +25,7 @@ export const openTasks = (ds: Dataset, personId: string): Task[] =>
 /** Reuniones del día de trabajo que enseña la demo (hoy, o el lunes si es fin de semana). */
 export const todayMeetings = (ds: Dataset, personId: string): CalendarItem[] => weekMeetings(ds, personId).filter((c) => c.weekday === WEEKDAY)
 export const weekMeetings = (ds: Dataset, personId: string): CalendarItem[] =>
-  ds.calendar.filter((c) => c.attendeeIds.includes(personId)).sort((a, b) => a.start.localeCompare(b.start))
+  ds.calendar.filter((c) => c.weekday >= 0 && c.attendeeIds.includes(personId)).sort((a, b) => a.start.localeCompare(b.start))
 export const isPast = (iso: string): boolean => new Date(iso).getTime() < NOW.getTime()
 export const asksFor = (ds: Dataset, personId: string): Ask[] => ds.asks.filter((a) => a.toId === personId).sort((a, b) => a.since.localeCompare(b.since))
 export const draftsFor = (ds: Dataset, personId: string): Draft[] => ds.drafts.filter((d) => d.forId === personId).sort((a, b) => b.readyAt.localeCompare(a.readyAt))

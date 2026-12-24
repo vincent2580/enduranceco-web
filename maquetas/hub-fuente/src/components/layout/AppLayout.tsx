@@ -4,10 +4,12 @@ import { NavLink, Outlet, useLocation } from 'react-router'
 import { useAbrir } from '@/components/acciones/Acciones'
 import { Avatar } from '@/components/shared'
 import { Button, Dialog, Picker } from '@/components/ui'
-import { myChannels, team, unreadCount } from '@/lib/selectors'
+import { team } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { SKIN_ORDER, SKINS, type Skin } from '@/skins'
 import { useHub } from '@/state/hub'
+import { AvisosCalendario } from '@/pages/calendario/Avisos'
+import { RelojSlack, useSlackUnread } from '@/state/slack'
 import { useTour } from '@/tour/Tour'
 import { Bell } from './Bell'
 import { CommandList } from './CommandList'
@@ -42,10 +44,11 @@ const DemoPill = ({ className }: { className?: string }) => (
 
 /** Avisos pendientes por pantalla, para los números del menú. */
 function useCounts(): Record<string, number> {
-  const { ds, me, isDirector, readAt } = useHub()
+  const { ds, isDirector } = useHub()
+  const slack = useSlackUnread()
   return {
     '/direccion': isDirector ? ds.decisions.length : 0,
-    '/slack': myChannels(ds, me.id).reduce((n, c) => n + unreadCount(ds, c.id, me.id, readAt), 0),
+    '/slack': slack,
     '/asistente': ds.proposals.length,
   }
 }
@@ -144,6 +147,8 @@ export function AppLayout() {
       </aside>
 
       <div className="lg:pl-16">
+        <RelojSlack />
+        <AvisosCalendario />
         <header className="barra sticky top-0 z-30 border-b bg-card">
           {/* Escritorio */}
           <div className="hidden h-14 items-center gap-2 px-6 lg:flex">

@@ -1,128 +1,143 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { type DragEvent, type MouseEvent, useEffect, useRef, useState } from 'react'
-import { KIND_ICON, useAbrir } from '@/components/acciones/Acciones'
-import { Avatar, PageHeader } from '@/components/shared'
-import { Button } from '@/components/ui'
-import { toDay } from '@/data/build'
+import { ChevronLeft, ChevronRight, PanelLeft, Plus } from 'lucide-react'
+import { type MouseEvent as Clic, type PointerEvent as Puntero, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router'
+import { useAbrir } from '@/components/acciones/Acciones'
+import type { Sitio } from '@/components/acciones/Ventana'
+import { PageHeader } from '@/components/shared'
+import { Button, Card } from '@/components/ui'
 import type { Day } from '@/data/types'
-import { capital, fmtLong } from '@/lib/format'
-import { team } from '@/lib/selectors'
+import { capital } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { addDay, type Item, startOf, useAcciones } from '@/state/acciones'
+import { useAcciones } from '@/state/acciones'
+import { today } from '@/state/agenda'
 import { useHub } from '@/state/hub'
-import { useWide } from './slack/util'
+import { Panel } from './calendario/Panel'
+import { type Ghost, HOUR, Mes, Semana } from './calendario/Rejillas'
+import { Tarjeta } from './calendario/Tarjeta'
+import { atTime, type CalId, type Ev, gap, hhmm, holiday, long, MIN, mondayOf, plus, dayDate, quick, useEvents } from './calendario/util'
+import { toDay } from '@/data/build'
 
-const H0 = 8, H1 = 20, ALTO = 50
-const two = (n: number) => String(n).padStart(2, '0')
-const asDate = (d: Day) => new Date(`${d}T12:00:00`)
-const monday = (d: Day) => addDay(d, -((asDate(d).getDay() + 6) % 7))
-const hours = (i: Item) => { const d = startOf(i)!; return d.getHours() + d.getMinutes() / 60 }
+type Base = { at: number; min: number; allDay?: boolean }
+/** Lo elegido en el panel se conserva mientras dura la visita. */
+const memo: Record<string, { people: string[]; off: CalId[]; panel: boolean }> = {}
 
-/** Las que coinciden se reparten el ancho. */
-function lanes(rows: Item[]) {
-  const out: { i: Item; lane: number; of: number }[] = []
-  let group: { i: Item; lane: number }[] = [], end = 0
-  const close = () => { const of = Math.max(0, ...group.map((g) => g.lane)) + 1; group.forEach((g) => out.push({ ...g, of })); group = [] }
-  for (const i of rows) {
-    const s = hours(i), e = s + Math.max(30, i.min) / 60
-    if (s >= end) { close(); end = 0 }
-    let lane = 0
-    while (group.some((g) => g.lane === lane && hours(g.i) + Math.max(30, g.i.min) / 60 > s)) lane++
-    group.push({ i, lane })
-    end = Math.max(end, e)
-  }
-  close()
-  return out
-}
-
+/** Semana o mes con todo lo que tiene fecha. Se pulsa un hueco y se crea; se arrastra y se mueve. */
 export default function Calendario() {
-  const { ds, me } = useHub()
-  const { items, find, move } = useAcciones()
+  const { me, skinId } = useHub()
+  const acc = useAcciones()
   const { abrir, crear } = useAbrir()
-  const wide = useWide()
-  const today = toDay(new Date())
-  const [view, setView] = useState<'semana' | 'mes'>('semana')
-  const [at, setAt] = useState<Day>(today)
-  const [who, setWho] = useState<string[]>([me.id])
-  const grid = useRef<HTMLDivElement>(null)
-  useEffect(() => { if (grid.current) grid.current.scrollTop = ALTO * 0.75 }, [view])
-  const rows = items.filter((i) => i.day && i.who.some((w) => who.includes(w)) && !(i.kind === 'tarea' && i.done))
-  const of = (d: Day) => rows.filter((i) => i.day === d)
-  const first = monday(at)
-  const month = `${at.slice(0, 7)}-01`
-  const week = Array.from({ length: 7 }, (_, k) => addDay(first, k))
-  const days = view === 'semana' ? (wide ? week : [at]) : Array.from({ length: Math.ceil((((asDate(month).getDay() + 6) % 7) + new Date(Number(at.slice(0, 4)), Number(at.slice(5, 7)), 0).getDate()) / 7) * 7 }, (_, k) => addDay(monday(month), k))
-  const fmt = (o: Intl.DateTimeFormatOptions) => (d: Day) => new Intl.DateTimeFormat('es-ES', o).format(asDate(d))
-  const title = view === 'mes' ? capital(fmt({ month: 'long', year: 'numeric' })(at)) : `${fmt(week[0].slice(5, 7) === week[6].slice(5, 7) ? { day: 'numeric' } : { day: 'numeric', month: 'long' })(week[0])} a ${fmt({ day: 'numeric', month: 'long', year: 'numeric' })(week[6])}`
-  const step = (k: number) => setAt(view === 'mes' ? toDay(new Date(Number(at.slice(0, 4)), Number(at.slice(5, 7)) - 1 + k, 1)) : addDay(at, 7 * k))
-  const hourAt = (e: { currentTarget: Element; clientY: number }, less = 0) => { const h = Math.max(H0, Math.min(H1 - 0.5, Math.floor(((e.clientY - less - e.currentTarget.getBoundingClientRect().top) / ALTO + H0) * 2) / 2)); return `${two(Math.floor(h))}:${h % 1 ? '30' : '00'}` }
-  const free = (e: MouseEvent) => !(e.target as Element).closest('button')
-  const drop = (d: Day, timed: boolean) => (e: DragEvent) => {
-    e.preventDefault()
-    const [id, grab] = e.dataTransfer.getData('text/plain').split('|')
-    const i = find(id)
-    if (i) move(i, d, timed ? hourAt(e, i.time ? Number(grab) : 0) : i.time && view === 'mes' ? i.time : undefined)
+  const all = useEvents()
+  const [params, setParams] = useSearchParams()
+  const key = `${skinId}-${me.id}`
+  const [ui, setUi] = useState(() => memo[key] ?? { people: [me.id], off: [], panel: innerWidth >= 1180 })
+  memo[key] = ui
+  const view = params.get('vista') === 'mes' ? 'mes' : 'semana'
+  const asked = params.get('dia')
+  const day: Day = asked && /^\d{4}-\d\d-\d\d$/.test(asked) ? asked : today
+  const nav = (p: { dia?: Day; vista?: string }) => setParams({ vista: view, dia: day, ...p }, { replace: true })
+  const [win, setWin] = useState<{ sitio: Sitio; id: string } | null>(null)
+  const [ghost, setGhost] = useState<Ghost | null>(null)
+
+  const evs = all.filter((e) => !ui.off.includes(e.cal) && (e.cal === 'hito' && !e.who.length ? true : e.who.some((id) => ui.people.includes(id))))
+  const from = mondayOf(view === 'mes' ? `${day.slice(0, 7)}-01` : day)
+  const days = Array.from({ length: 7 }, (_, i) => plus(from, i))
+  const last = new Date(Number(day.slice(0, 4)), Number(day.slice(5, 7)), 0).getDate()
+  const weeks = Math.ceil((gap(from, `${day.slice(0, 7)}-01`) + last) / 7)
+  const step = (n: number) => {
+    if (view === 'semana') return nav({ dia: plus(day, innerWidth < 768 ? n : n * 7) })
+    const d = dayDate(`${day.slice(0, 7)}-01`); d.setMonth(d.getMonth() + n); nav({ dia: toDay(d) })
   }
-  const drag = (i: Item) => ({ draggable: true, onDragStart: (e: DragEvent) => e.dataTransfer.setData('text/plain', `${i.id}|${e.clientY - e.currentTarget.getBoundingClientRect().top}`) })
-  const over = (e: DragEvent) => e.preventDefault()
-  const tone = (i: Item) => (i.done ? 'bg-muted text-soft' : i.kind === 'tarea' ? 'bg-primary-soft text-primary' : 'bg-primary text-primary-foreground')
-  const pill = (i: Item) => { const I = KIND_ICON[i.kind]; return <button key={i.id} type="button" {...drag(i)} title={i.title} onClick={() => abrir(i.id)} className={cn('flex w-full min-w-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-left text-xs font-medium', tone(i))}><I size={11} className="shrink-0" aria-hidden /><span className="truncate">{i.time && <span className="tnum font-normal">{i.time} </span>}{i.title}</span></button> }
-  const now = new Date()
-  const y = (now.getHours() + now.getMinutes() / 60 - H0) * ALTO
-  const cols = { gridTemplateColumns: `3.25rem repeat(${days.length}, minmax(0, 1fr))` }
+  const phone = typeof innerWidth === 'number' && innerWidth < 768
+  const title = view === 'mes' || phone ? long(day, { month: 'long', year: 'numeric' }) : `${long(days[0], days[0].slice(0, 7) === days[6].slice(0, 7) ? { day: 'numeric' } : { day: 'numeric', month: 'long' })} a ${long(days[6], { day: 'numeric', month: 'long', year: 'numeric' })}`
+
+  const create = (b: Base, sitio: Sitio) => crear({ kind: 'reunion', day: toDay(new Date(b.at)), time: b.allDay ? undefined : hhmm(b.at), min: b.min }, { sitio })
+  const createNow = (r: DOMRect) => create({ at: day <= today ? quick()[0].at : atTime(day, '09:00'), min: 30 }, r)
+  const open = (e: Ev, r: DOMRect) => (e.acc ? abrir(e.id, r) : setWin({ sitio: r, id: e.id }))
+  const current = win ? all.find((e) => e.id === win.id) : undefined
+
+  /** Deja una tarea o una acción en otro momento. */
+  const move = (e: Ev, to: { at: number; min: number } | { day: Day }) => {
+    const d = 'day' in to ? to.day : toDay(new Date(to.at)), at = 'day' in to ? (e.at === null || view === 'semana' ? null : atTime(d, hhmm(e.at))) : to.at, min = 'day' in to ? e.min : to.min
+    if (d !== e.day || at !== e.at || min !== e.min) acc.move(e.acc!, { day: d, time: at === null ? undefined : hhmm(at), min })
+  }
+
+  // Ratón: arrastrar en un hueco elige cuánto dura; arrastrar un evento lo mueve, y su borde de abajo lo alarga.
+  const live = useRef({ all, move, create })
+  live.current = { all, move, create }
+  const skip = useRef(false)
+  const box = useRef<HTMLDivElement>(null)
+  const timeAt = (c: HTMLElement, y: number, snap = 15) => Math.max(0, Math.min(24 * 60 - snap, Math.floor(((y - c.getBoundingClientRect().top) / HOUR) * 60 / snap) * snap))
+  const msAt = (c: HTMLElement, m: number) => atTime(c.dataset.horas!, '00:00') + m * MIN
+  const near = (x: number, y: number, q: string) => document.elementsFromPoint(x, y).map((n) => n.closest<HTMLElement>(q)).find((n) => n && box.current?.contains(n)) ?? null
+  const down = (p: Puntero) => {
+    skip.current = false
+    if (p.button || p.pointerType !== 'mouse') return
+    const t = p.target as HTMLElement, hit = t.closest<HTMLElement>('[data-ev]'), col = t.closest<HTMLElement>('[data-horas]')
+    const ev = hit && live.current.all.find((e) => e.id === hit.dataset.ev)
+    if (hit ? !ev?.mine || ev.acc?.private && !ev.who.includes(me.id) : !col) return
+    const x0 = p.clientX, y0 = p.clientY, grab = hit && ev!.at !== null ? y0 - hit.getBoundingClientRect().top : 0, size = !!t.closest('[data-asa]')
+    let on = false, g: Ghost | null = null
+    const mv = (m: PointerEvent) => {
+      if (!on && Math.hypot(m.clientX - x0, m.clientY - y0) < 6) return
+      on = true
+      m.preventDefault()
+      if (!ev) {
+        const a = timeAt(col!, y0, 30), b = timeAt(col!, m.clientY, 30)
+        g = { at: msAt(col!, Math.min(a, b)), min: Math.abs(a - b) + 30 }
+      } else if (size) {
+        const c = hit!.closest<HTMLElement>('[data-horas]')!, end = msAt(c, timeAt(c, m.clientY) + 15)
+        g = { id: ev.id, at: ev.at!, min: Math.max(15, Math.round((end - ev.at!) / MIN)) }
+      } else {
+        const c = near(m.clientX, m.clientY, '[data-dia],[data-horas]')
+        g = !c ? null : c.dataset.horas ? { id: ev.id, at: msAt(c, timeAt(c, m.clientY - grab + 4)), min: ev.at === null ? 30 : ev.min } : { id: ev.id, at: 0, min: 0, allDay: c.dataset.dia }
+      }
+      setGhost(g)
+    }
+    const end = (m: PointerEvent) => {
+      removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); removeEventListener('keydown', esc)
+      setGhost(null)
+      if (!on) return
+      skip.current = true
+      setTimeout(() => { skip.current = false }, 0)
+      if (!g || m.type === 'pointercancel') return
+      if (ev) live.current.move(ev, g.allDay ? { day: g.allDay } : { at: g.at, min: g.min })
+      else { const r = col!.getBoundingClientRect(), y = r.top + ((g.at - msAt(col!, 0)) / MIN / 60) * HOUR; live.current.create({ at: g.at, min: g.min }, { left: r.left, right: r.right, top: y, bottom: y }) }
+    }
+    const esc = (k: KeyboardEvent) => { if (k.key === 'Escape') { g = null; end(new PointerEvent('pointercancel')) } }
+    addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end); addEventListener('keydown', esc)
+  }
+  /** Un clic en un hueco crea ahí mismo. */
+  const click = (c: Clic) => {
+    const t = c.target as HTMLElement
+    if (skip.current || t.closest('button')) return
+    const h = t.closest<HTMLElement>('[data-horas]'), d = t.closest<HTMLElement>('[data-dia]')
+    if (h) { const r = h.getBoundingClientRect(), m = timeAt(h, c.clientY, 30); create({ at: msAt(h, m), min: 30 }, { left: r.left, right: r.right, top: r.top + (m / 60) * HOUR, bottom: c.clientY }) }
+    else if (d) {
+      if (view === 'mes' && innerWidth < 768) return nav({ vista: 'semana', dia: d.dataset.dia! })
+      create({ at: d.dataset.dia === today && view === 'mes' ? quick()[0].at : atTime(d.dataset.dia!, '09:00'), min: 30, allDay: view === 'semana' }, d.getBoundingClientRect())
+    }
+  }
+  const common = { evs, day, people: ui.people, showHoliday: !ui.off.includes('festivo'), ghost, open }
   return (
     <>
       <PageHeader title="Calendario" />
-      <section className="rounded-xl border bg-card p-3 shadow-card sm:p-4">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => setAt(today)}>Hoy</Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Anterior" onClick={() => step(-1)}><ChevronLeft size={18} /></Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Siguiente" onClick={() => step(1)}><ChevronRight size={18} /></Button>
-          <h2 aria-live="polite" className="mr-auto text-base sm:text-lg">{title}</h2>
-          <div role="group" aria-label="Personas" className="flex gap-1">{team(ds).map((p) => { const on = who.includes(p.id); return <button key={p.id} type="button" aria-pressed={on} aria-label={p.name} title={p.name} onClick={() => setWho(on ? who.filter((x) => x !== p.id) : [...who, p.id])} className={cn('rounded-full p-0.5 transition-opacity', on ? 'ring-2 ring-primary' : 'opacity-45 hover:opacity-100')}><Avatar person={p} size={28} /></button> })}</div>
-          <div role="group" aria-label="Vista" className="flex rounded-lg bg-muted p-0.5">{(['semana', 'mes'] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className={cn('h-8 rounded-md px-3 text-[13px] font-medium', view === v ? 'bg-card shadow-sm' : 'text-soft')}>{capital(v)}</button>)}</div>
-        </div>
-        {view === 'semana' ? (
-          <>
-            {!wide && <div className="mb-2 grid grid-cols-7">{week.map((d) => <button key={d} type="button" aria-pressed={d === at} aria-label={fmtLong(d)} onClick={() => setAt(d)} className={cn('flex flex-col items-center rounded-lg py-1.5 text-xs', d === at ? 'bg-primary-soft text-primary' : 'text-muted-foreground')}>{fmt({ weekday: 'narrow' })(d)}<span className={cn('tnum grid size-7 place-items-center rounded-full text-sm font-semibold', d === today && 'bg-primary text-primary-foreground')}>{Number(d.slice(8))}</span></button>)}</div>}
-            {wide && <div className="grid overflow-hidden border-b [scrollbar-gutter:stable]" style={cols}><span />{days.map((d) => <p key={d} className="pb-1.5 text-center text-xs text-muted-foreground">{fmt({ weekday: 'short' })(d)}<span className={cn('tnum mx-auto grid size-8 place-items-center rounded-full font-heading text-base font-semibold text-foreground', d === today && 'bg-primary text-primary-foreground')}>{Number(d.slice(8))}</span></p>)}</div>}
-            <div className="grid overflow-hidden border-b [scrollbar-gutter:stable]" style={cols}>
-              <span className="pt-1.5 pr-2 text-right text-[11px] leading-tight text-muted-foreground">Todo el día</span>
-              {days.map((d) => <div key={d} data-dia={d} onDragOver={over} onDrop={drop(d, false)} onClick={(e) => free(e) && crear({ day: d })} className="min-h-9 cursor-pointer space-y-0.5 border-l p-1 hover:bg-muted/50">{of(d).filter((i) => !i.time).map(pill)}</div>)}
-            </div>
-            <div ref={grid} className="grid overflow-y-auto [scrollbar-gutter:stable] lg:h-[calc(100dvh-20.5rem)] lg:min-h-96" style={cols}>
-              <div>{Array.from({ length: H1 - H0 }, (_, k) => <span key={k} style={{ height: ALTO }} className="tnum block -translate-y-2 pr-2 text-right text-[11px] text-muted-foreground">{k ? `${H0 + k}:00` : ''}</span>)}</div>
-              {days.map((d) => (
-                <div key={d} data-col={d} onDragOver={over} onDrop={drop(d, true)} onClick={(e) => free(e) && crear({ kind: 'reunion', day: d, time: hourAt(e) })} className="relative cursor-pointer border-l hover:bg-muted/40" style={{ height: ALTO * (H1 - H0), backgroundImage: `repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px ${ALTO}px)` }}>
-                  {d === today && y > 0 && y < ALTO * (H1 - H0) && <span aria-hidden className="pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-bad" style={{ top: y }} />}
-                  {lanes(of(d).filter((i) => i.time)).map(({ i, lane, of: total }) => {
-                    const h = Math.max(24, (i.min / 60) * ALTO - 2), I = KIND_ICON[i.kind]
-                    return (
-                      <button key={i.id} type="button" {...drag(i)} title={`${i.time} ${i.title}`} onClick={() => abrir(i.id)} className={cn('absolute flex flex-col justify-start overflow-hidden rounded-md px-1.5 py-0.5 text-left text-xs leading-tight font-medium ring-1 ring-card', tone(i))} style={{ top: Math.max(0, Math.min(H1 - H0 - 0.5, hours(i) - H0)) * ALTO, height: h, left: `${(lane / total) * 100}%`, width: `calc(${100 / total}% - 3px)` }}>
-                        <span className={cn(h < 40 && 'truncate')}><I size={11} className="mr-1 inline align-[-1px]" aria-hidden />{i.title}</span>{h >= 40 && <span className="tnum block font-normal opacity-90">{i.time}</span>}
-                      </button>
-                    )
-                  })}
-                </div>
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className="grid grid-cols-7 border-t border-l">
-            {days.map((d) => {
-              const l = of(d)
-              return (
-                <div key={d} data-dia={d} onDragOver={over} onDrop={drop(d, false)} onClick={(e) => { if (!free(e)) return; if (wide) crear({ day: d }); else { setAt(d); setView('semana') } }} className={cn('min-h-14 cursor-pointer space-y-0.5 border-r border-b p-1 hover:bg-muted/50 lg:min-h-26', d.slice(0, 7) !== at.slice(0, 7) && 'bg-muted/40 text-muted-foreground')}>
-                  <button type="button" aria-label={`Ver la semana del ${fmtLong(d)}`} onClick={() => { setAt(d); setView('semana') }} className={cn('tnum grid size-6 place-items-center rounded-full text-[13px] font-semibold hover:bg-muted', d === today && 'bg-primary text-primary-foreground hover:bg-primary')}>{Number(d.slice(8))}</button>
-                  {wide ? l.slice(0, 3).map(pill) : l.length > 0 && <span aria-hidden className="mx-auto block size-1.5 rounded-full bg-primary" />}
-                  {wide && l.length > 3 && <span className="block px-1.5 text-xs font-medium text-primary">{l.length - 3} más</span>}
-                </div>
-              )
-            })}
+      <Card className="flex flex-col overflow-hidden lg:h-[calc(100dvh-10.5rem)] lg:min-h-[34rem] lg:flex-row" data-calendario>
+        {ui.panel && <Panel day={day} week={view === 'semana'} evs={evs} people={ui.people} setPeople={(people) => setUi({ ...ui, people })} off={ui.off} setOff={(off) => setUi({ ...ui, off })} go={(d) => nav({ dia: d })} create={createNow} />}
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2.5">
+            <Button variant="ghost" size="icon" aria-label="Calendarios y personas" title="Calendarios y personas" aria-pressed={ui.panel} onClick={() => setUi({ ...ui, panel: !ui.panel })}><PanelLeft size={18} /></Button>
+            <Button variant="outline" onClick={() => nav({ dia: today })}>Hoy</Button>
+            <span className="flex"><Button variant="ghost" size="icon" aria-label="Anterior" onClick={() => step(-1)}><ChevronLeft size={18} /></Button><Button variant="ghost" size="icon" aria-label="Siguiente" onClick={() => step(1)}><ChevronRight size={18} /></Button></span>
+            <h2 aria-live="polite" className="mr-auto text-lg max-md:order-1 max-md:text-base">{capital(title)}{phone && view === 'semana' && holiday(day) ? ` · ${holiday(day)}` : ''}</h2>
+            <span role="group" aria-label="Vista" className="flex max-md:order-1 rounded-lg border bg-muted p-0.5">{(['semana', 'mes'] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => nav({ vista: v })} className={cn('h-9 rounded-md px-3 text-sm font-medium max-sm:px-2.5', view === v ? 'bg-card shadow-card' : 'text-soft')}>{capital(v)}</button>)}</span>
+            <Button className={cn('max-md:ml-auto max-sm:size-10 max-sm:px-0', ui.panel && 'lg:hidden')} aria-label="Crear" onClick={(e) => createNow(e.currentTarget.getBoundingClientRect())}><Plus size={17} aria-hidden /><span className="max-sm:hidden">Crear</span></Button>
           </div>
-        )}
-        <p className="mt-2.5 text-right text-[13px] text-muted-foreground max-lg:hidden">Pulsa un hueco para crear. Arrastra para cambiar de día u hora.</p>
-      </section>
+          <div ref={box} onPointerDown={down} onClick={click} onDragStart={(e) => e.preventDefault()} className="flex h-[70dvh] min-h-0 flex-col select-none lg:h-auto lg:flex-1">
+            {view === 'mes' ? <Mes {...common} from={from} weeks={weeks} go={(d) => nav({ vista: 'semana', dia: d })} /> : <Semana {...common} days={days} go={(d) => nav({ dia: d })} />}
+          </div>
+        </div>
+      </Card>
+      {win && current && <Tarjeta ev={current} sitio={win.sitio} onClose={() => setWin(null)} />}
     </>
   )
 }

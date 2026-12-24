@@ -57,7 +57,7 @@ export default function App() {
                 <Route path="/hoy" element={<Hoy />} />
                 <Route path="/direccion" element={<Module is="direccion"><Direccion /></Module>} />
                 <Route path="/tareas" element={<Tareas />} />
-                <Route path="/calendario" element={<Calendario />} />
+                <Route path="/calendario" element={<Module is="calendario"><Calendario /></Module>} />
                 <Route path="/proyectos" element={<Proyectos />} />
                 <Route path="/proyectos/:id" element={<Proyecto />} />
                 <Route path="/equipo" element={<Equipo />} />

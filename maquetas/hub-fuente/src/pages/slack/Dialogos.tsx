@@ -1,16 +1,17 @@
 import { FolderKanban } from 'lucide-react'
-import { MessageText } from '@/components/shared'
 import { Badge, Dialog } from '@/components/ui'
 import type { Message } from '@/data/types'
 import { channelOf, orgOf, personOf } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
+import { Texto } from './Texto'
+import { convLabel } from './util'
 
-function Quote({ message }: { message: Message }) {
+export function Quote({ message }: { message: Message }) {
   const { ds } = useHub()
   return (
     <blockquote className="mb-4 rounded-lg bg-muted px-3 py-2.5 text-sm">
-      <p className="text-[13px] text-muted-foreground">{personOf(ds, message.authorId)?.name} en #{channelOf(ds, message.channelId)?.name}</p>
-      <p className="line-clamp-3"><MessageText text={message.text} /></p>
+      <p className="text-[13px] text-muted-foreground">{personOf(ds, message.authorId)?.name} en {convLabel(channelOf(ds, message.channelId))}</p>
+      <Texto text={message.text} className="line-clamp-3" />
     </blockquote>
   )
 }

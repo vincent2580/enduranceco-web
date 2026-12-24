@@ -16,7 +16,7 @@ export const navEntries = (skin: Skin): NavEntry[] => [
   { to: '/hoy', label: 'Hoy', short: 'Hoy', icon: House, group: 'dia' },
   { to: '/direccion', label: skin.directorLabel, short: 'Cabina', icon: Compass, module: 'direccion', group: 'dia' },
   { to: '/tareas', label: 'Tareas y acciones', short: 'Tareas', icon: ListTodo, group: 'dia' },
-  { to: '/calendario', label: 'Calendario', short: 'Calendario', icon: CalendarDays, group: 'dia' },
+  { to: '/calendario', label: 'Calendario', short: 'Calendario', icon: CalendarDays, module: 'calendario', group: 'dia' },
   { to: '/proyectos', label: 'Proyectos', short: 'Proyectos', icon: FolderKanban, group: 'dia' },
   { to: '/equipo', label: 'Equipo', short: 'Equipo', icon: Users, group: 'dia' },
   { to: '/slack', label: 'Slack', short: 'Slack', icon: Hash, module: 'slack', group: 'dia' },

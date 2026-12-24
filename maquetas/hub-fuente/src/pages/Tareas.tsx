@@ -10,12 +10,12 @@ import { useHub } from '@/state/hub'
 
 /** Todo lo que hay que hacer: arriba lo que ya tiene hora, debajo el resto. */
 export default function Tareas() {
-  const { ds, me } = useHub()
+  const { ds, me, modules } = useHub()
   const { items } = useAcciones()
   const [who, setWho] = useState(me.id)
   const [all, setAll] = useState(false)
   const mine = items.filter((i) => who === 'todos' || i.who.includes(who))
-  const timed = mine.filter((i) => i.kind !== 'tarea' && !i.done && (i.from === 'propia' || !isLate(i)))
+  const timed = mine.filter((i) => i.kind !== 'tarea' && i.kind !== 'reservado' && !i.private && !i.done && (i.from === 'propia' || !isLate(i)))
   const tasks = mine.filter((i) => i.kind === 'tarea' && !i.done)
   const done = mine.filter((i) => i.done && i.from === 'propia')
   return (
@@ -25,7 +25,7 @@ export default function Tareas() {
       } />
       <div className="grid grid-cols-1 gap-4">
         <Card data-visita="acciones">
-          <CardHeader title="Próximas acciones" text={<>Lo que ya tiene hora. <Link to="/calendario" className="text-primary hover:underline">Ver el calendario</Link></>} />
+          <CardHeader title="Próximas acciones" text={<>Lo que ya tiene hora. {modules.calendario && <Link to="/calendario" className="text-primary hover:underline">Ver el calendario</Link>}</>} />
           <CardBody className="pb-3">
             <Lista rows={all ? timed : timed.slice(0, 6)} empty="No hay ninguna a la vista." />
             {timed.length > 6 && <Button variant="ghost" size="sm" onClick={() => setAll(!all)}>{all ? 'Ver menos' : `Ver todas (${timed.length})`}</Button>}

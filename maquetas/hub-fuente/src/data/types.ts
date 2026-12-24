@@ -1,8 +1,10 @@
 /** Tipos de todos los datos de la maqueta. Todo es inventado; las fechas se calculan desde hoy (ver build.ts). */
 
+import type { Item } from '@/state/tareas'
+
 export type SkinId = 'endurance' | 'generico'
 /** Módulos que se pueden apagar en Ajustes. Lo demás es "core" y está siempre. */
-export type ModuleKey = 'direccion' | 'slack' | 'clientes' | 'leads' | 'trafico' | 'asistente'
+export type ModuleKey = 'direccion' | 'calendario' | 'slack' | 'clientes' | 'leads' | 'trafico' | 'asistente'
 
 /** Fecha y hora ISO completa. */
 export type ISO = string
@@ -102,6 +104,9 @@ export interface Task {
   assigneeId: string
   status: TaskStatus
   due: Day | null
+  /** Hora elegida en el Calendario, «09:30». */
+  time?: string
+  notes?: string
   priority: 'alta' | 'media' | 'baja'
   estimateMin: number
   checklist: ChecklistItem[]
@@ -136,6 +141,19 @@ export interface CalendarItem {
   place: string
   /** Lo que conviene saber antes de entrar. */
   prep?: string
+  /** Lo que se puede añadir desde el Calendario. */
+  allDay?: boolean
+  call?: boolean
+  /** Correos de personas de fuera. */
+  guests?: string[]
+  /** Avisos, en minutos antes. */
+  notify?: number[]
+  /** Los demás solo ven «Ocupado». */
+  private?: boolean
+  ownerId?: string
+  responses?: Record<string, 'si' | 'quiza' | 'no'>
+  /** Igual en todos los de una repetición. */
+  series?: string
 }
 
 /** Lo que cambia en los datos al contestar una decisión. */
@@ -386,6 +404,9 @@ export interface Dataset {
   focus: Record<string, string[]>
   asks: Ask[]
   calendar: CalendarItem[]
+  /** Tareas y acciones en una sola lista, y con qué mensaje de Slack se creó cada una. Lo calcula overlay.ts. */
+  items?: Item[]
+  links?: Record<string, string>
   decisions: Decision[]
   help: HelpRow[]
   time: TimeEntry[]

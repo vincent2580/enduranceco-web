@@ -3,11 +3,11 @@ import { IA } from '@/nombre-asistente'
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from '@/components/toast'
 import { DATASETS } from '@/data'
-import type { ActivityKind, Dataset, Decision, Message, ModuleKey, Person, RecordType, SkinId, StageId, Task, TaskStatus } from '@/data/types'
+import type { ActivityKind, Dataset, Decision, ModuleKey, Person, RecordType, SkinId, StageId, TaskStatus } from '@/data/types'
 import { stageLabel, TASK_STATUS } from '@/lib/constants'
 import { personOf } from '@/lib/selectors'
 import { type Skin, SKIN_ORDER, SKINS } from '@/skins'
-import { resetAcciones } from './acciones'
+import { resetSlack } from './slack'
 import { resetTrafico } from './trafico'
 import { type Answer, applyOverlay, emptyOverlay, forPerson, newMessage, nextTaskId, type Overlay } from './overlay'
 
@@ -20,7 +20,7 @@ interface Saved {
 }
 const defaults = (): Saved => ({
   skin: 'endurance',
-  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, asistente: true },
+  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, asistente: true, calendario: true },
   viewAs: { endurance: DATASETS.endurance.defaultPersonId, generico: DATASETS.generico.defaultPersonId },
   overlays: { endurance: emptyOverlay(), generico: emptyOverlay() },
   tourSeen: false,
@@ -70,6 +70,8 @@ export interface HubActions {
   resolveDraft(id: string, result: 'aprobado' | 'descartado'): void
   /** Protege (o libera) un hueco de foco en la agenda de dirección. */
   toggleBlock(id: string): void
+  /** Calendario: guarda, mueve o borra. Con `msg`, avisa y deja deshacer. */
+  saveCalendar(change: (o: Overlay) => Partial<Overlay>, msg?: { text: string; detail?: string }): void
 }
 
 export interface Hub {
@@ -152,7 +154,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       setModule: (key, on) => update((s) => ({ ...s, modules: { ...s.modules, [key]: on } })),
       reset: () => {
         resetTrafico()
-        resetAcciones()
+        resetSlack()
         update((s) => ({ ...defaults(), skin: s.skin, tourSeen: true }))
         toast('Demo restablecida', { detail: 'Los datos vuelven a su estado de partida.' })
       },
@@ -277,6 +279,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
           text: on ? 'Tiempo protegido' : 'Hueco liberado', detail: on ? 'Está en la agenda. Slack quedará en silencio.' : undefined,
         })
       },
+      saveCalendar: (change, msg) => commit(change, null, msg),
     }
   }, [update])
 

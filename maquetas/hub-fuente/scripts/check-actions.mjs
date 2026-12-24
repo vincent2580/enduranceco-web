@@ -32,11 +32,12 @@ for (const skin of ['endurance', 'generico']) {
     check('responder en hilo', S.channelMessages(H().ds, ch.id)[0].replies.at(-1).text === 'En el hilo' && S.channelMessages(H().ds, ch.id).length === list.length)
 
     const A = () => window.acc, day = A().items.find((x) => x.day).day, first = H().ds.messages[0]
-    A().save({ id: 'prueba', kind: 'reunion', title: 'Prueba', day, time: '10:00', min: 30, who: [directorId], done: false, from: 'propia' }, ['Una', 'Otra'], directorId, first.id); await wait()
+    A().save({ id: 'prueba', kind: 'reunion', title: 'Prueba', day, time: '10:00', min: 30, who: [directorId], done: false, from: 'propia' }, { extraSubs: ['Una', 'Otra'], meId: directorId, messageId: first.id }); await wait()
     check('acción nueva: con sus 2 subtareas y enlazada al mensaje', A().subs('prueba').length === 2 && A().links[first.id] === 'prueba')
     const was = A().subs('prueba').map((x) => x.day)
-    A().move(A().find('prueba'), '2099-01-15', '11:00'); await wait()
+    A().move(A().find('prueba'), { day: '2099-01-15', time: '11:00' }); await wait()
     check('al cambiar de día, sus subtareas van con ella', A().find('prueba').time === '11:00' && A().subs('prueba').every((x, k) => x.day !== was[k]))
+    check('sale en el calendario', H().ds.calendar.some((c) => c.id === 'prueba'))
     A().toggle(A().subs('prueba')[0]); await wait()
     check('marcar una subtarea', A().progress('prueba').done === 1)
     H().actions.linkMessage(H().ds.messages[0].id, H().ds.projects[1].id); await wait()

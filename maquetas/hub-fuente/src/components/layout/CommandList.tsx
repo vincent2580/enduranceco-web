@@ -12,7 +12,7 @@ const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\
 
 /** Cmd/Ctrl-K: pantallas, proyectos, clientes, tareas y acciones. */
 export function CommandList({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const { ds, skin, modules } = useHub()
+  const { ds, me, skin, modules } = useHub()
   const go = useNavigate()
   const { items } = useAcciones()
   const { abrir } = useAbrir()
@@ -25,7 +25,7 @@ export function CommandList({ open, onOpenChange }: { open: boolean; onOpenChang
       ...navEntries(skin).filter((e) => !e.module || modules[e.module]).map((e) => ({ to: e.to, label: e.label, kind: 'Pantalla', icon: e.icon })),
       ...ds.projects.map((p) => ({ to: `/proyectos/${p.id}`, label: p.name, kind: 'Proyecto', icon: FolderKanban })),
       ...(modules.clientes ? ds.orgs.map((o) => ({ to: `/clientes/${o.id}`, label: o.name, kind: 'Cliente', icon: Building2 })) : []),
-      ...items.filter((i) => !i.done).map((i) => ({ to: `#${i.id}`, label: i.title, kind: KINDS[i.kind], icon: KIND_ICON[i.kind] })),
+      ...items.filter((i) => !i.done && !(i.private && !i.who.includes(me.id))).map((i) => ({ to: `#${i.id}`, label: i.title, kind: KINDS[i.kind], icon: KIND_ICON[i.kind] })),
     ],
     [ds, skin, modules, items],
   )
