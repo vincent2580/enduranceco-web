@@ -25,6 +25,7 @@ Jira o el correo. Las acciones se simulan y no se guardan: al recargar, la demo 
 | Propuestas y borradores del asistente | `src/data/endurance/asistente.ts` |
 | Ficha de cliente: CIF, más personas, chats y notas de partida (las dos marcas) | `src/data/ficha.ts` |
 | Tráfico: ideas, piezas, contactos y cifras (las dos marcas) | `src/data/trafico.ts` |
+| Calendario: qué se ve, colores, festivos y botones rápidos | `src/pages/calendario/util.ts` |
 | Slack: directos, emojis, estados y automatizaciones de ejemplo (las dos marcas) | `src/data/slack-extra.ts` |
 | Leads de infoproductos: productos, etapas y conversaciones (las dos marcas) | `src/data/leads.ts` |
 | Flujo de correos del ebook: pasos, condiciones y asuntos (las dos marcas) | `src/data/flujo.ts` |

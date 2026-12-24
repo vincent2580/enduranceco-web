@@ -1,4 +1,4 @@
-/** Los 11 pasos de "Visita guiada". Uno por pantalla: título y dos líneas. */
+/** Los 12 pasos de "Visita guiada". Uno por pantalla: título y dos líneas. */
 import { IA } from '@/nombre-asistente'
 import type { Dataset, ModuleKey } from '@/data/types'
 import type { Skin } from '@/skins'
@@ -17,6 +17,7 @@ export interface TourStep {
 export const TOUR_STEPS: TourStep[] = [
   { id: 'hoy', route: () => '/hoy', target: '[data-visita=mis-tres]', title: () => 'Hoy', text: 'Cada persona ve sus 3 tareas y lo que otros esperan de ella. Cambia «Ver como» para ver el día de otra persona.' },
   { id: 'direccion', route: () => '/direccion', module: 'direccion', target: '[data-visita=decisiones]', title: (s) => s.directorLabel, text: `Las decisiones que esperan, con una respuesta recomendada. Se contestan con GO o NO y ${IA.el} avisa a quien preguntó.` },
+  { id: 'calendario', route: () => '/calendario', module: 'calendario', target: '[data-calendario]', title: () => 'Calendario', text: 'Reuniones, tareas, hitos y publicaciones juntos. Pulsa un hueco para crear un evento, o arrástralo para cambiarlo de hora.' },
   { id: 'proyecto', route: (ds) => `/proyectos/${ds.projects[0].id}`, target: 'article', title: () => 'Ficha de proyecto', text: '«Empieza aquí» cuenta para qué es el proyecto, qué se ha decidido y qué sigue. Así cualquiera puede ayudar desde el primer día.' },
   { id: 'equipo', route: () => '/equipo', target: '[data-visita=persona]', title: () => 'Equipo', text: 'En qué está cada uno y sus objetivos de la semana. Nadie cuenta horas: solo se marca quién está fuera.' },
   { id: 'slack', route: () => '/slack', module: 'slack', target: 'section[aria-label^=Canal], nav[aria-label="Canales de Slack"]', title: () => 'Slack dentro del Hub', text: 'Canales, directos, hilos y búsqueda sin cambiar de aplicación. Un mensaje se convierte en tarea con un clic.' },

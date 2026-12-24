@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 
 const [url = 'http://127.0.0.1:8000/maquetas/hub/', out] = process.argv.slice(2)
 if (out) mkdirSync(out, { recursive: true })
-const ROUTES = ['hoy', 'direccion', 'proyectos', 'equipo', 'slack', 'slack?vista=actividad', 'slack?vista=automatizaciones', 'clientes', 'leads', 'leads/l-10', 'trafico', 'trafico?vista=ideas', 'trafico?vista=contenido', 'trafico?vista=contenido&pieza=p-pensar', 'trafico?vista=calendario', 'trafico?vista=ebook', 'trafico?vista=flujo', 'trafico?vista=contactos', 'asistente', 'como-funciona', 'ajustes']
+const ROUTES = ['hoy', 'direccion', 'proyectos', 'equipo', 'calendario', 'calendario?vista=mes', 'slack', 'slack?vista=actividad', 'slack?vista=automatizaciones', 'clientes', 'leads', 'leads/l-10', 'trafico', 'trafico?vista=ideas', 'trafico?vista=contenido', 'trafico?vista=contenido&pieza=p-pensar', 'trafico?vista=calendario', 'trafico?vista=ebook', 'trafico?vista=flujo', 'trafico?vista=contactos', 'asistente', 'como-funciona', 'ajustes']
 const issues = new Set()
 let seen = 0
 const browser = await chromium.launch()

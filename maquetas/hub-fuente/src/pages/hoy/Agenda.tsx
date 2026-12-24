@@ -39,7 +39,7 @@ export function Agenda({ meetings, weekend }: { meetings: CalendarItem[]; weeken
                   </p>
                   {m.prep && !past && <p className="mt-0.5 text-[13px] text-soft">{m.prep}</p>}
                   <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                    <span className="flex min-w-0 items-center gap-1"><MapPin size={12} className="shrink-0" aria-hidden /><span className="truncate">{m.place}</span></span>
+                    <span className="flex min-w-0 items-center gap-1">{m.place && <MapPin size={12} className="shrink-0" aria-hidden />}<span className="truncate">{m.place}</span></span>
                     {others.length > 0 && <AvatarStack ids={others.slice(0, 5)} size={20} />}
                   </div>
                 </div>
