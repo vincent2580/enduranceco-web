@@ -7,6 +7,7 @@ import type { ActivityKind, Dataset, Decision, Message, ModuleKey, Person, Recor
 import { stageLabel, TASK_STATUS } from '@/lib/constants'
 import { personOf } from '@/lib/selectors'
 import { type Skin, SKIN_ORDER, SKINS } from '@/skins'
+import { resetSlack } from './slack'
 import { resetTrafico } from './trafico'
 import { type Answer, applyOverlay, emptyOverlay, forPerson, newMessage, nextTaskId, type Overlay } from './overlay'
 
@@ -152,6 +153,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       setModule: (key, on) => update((s) => ({ ...s, modules: { ...s.modules, [key]: on } })),
       reset: () => {
         resetTrafico()
+        resetSlack()
         update((s) => ({ ...defaults(), skin: s.skin, tourSeen: true }))
         toast('Demo restablecida', { detail: 'Los datos vuelven a su estado de partida.' })
       },
@@ -174,13 +176,14 @@ export function HubProvider({ children }: { children: ReactNode }) {
       },
       messageToTask: (message, opts = {}) => {
         const { ds, meId } = now()
-        const ch = ds.channels.find((c) => c.id === message.channelId)!
-        const projectId = opts.projectId ?? message.linkedProjectId ?? ch.projectId ?? ds.projects.find((p) => p.orgId === null)!.id
+        // Un directo o un canal creado en Slack no está en los datos del Hub.
+        const ch = ds.channels.find((c) => c.id === message.channelId)
+        const projectId = opts.projectId ?? message.linkedProjectId ?? ch?.projectId ?? ds.projects.find((p) => p.orgId === null)!.id
         const plain = message.text.replace(/@\{([\w-]+)\}/g, (_, id: string) => personOf(ds, id)?.name ?? id)
         const task: Task = {
           id: nextTaskId(ds, projectId), title: opts.title?.trim() || (plain.length > 80 ? `${plain.slice(0, 77)}…` : plain), projectId,
           assigneeId: opts.assigneeId ?? meId, status: 'todo', due: null, priority: 'media', estimateMin: 30, checklist: [],
-          source: { kind: 'slack', label: `mensaje en #${ch.name}` },
+          source: { kind: 'slack', label: ch ? `mensaje en #${ch.name}` : 'mensaje de Slack' },
         }
         commit(
           (o) => ({ extraTasks: [task, ...o.extraTasks], messageLinks: { ...o.messageLinks, [message.id]: { ...o.messageLinks[message.id], linkedTaskId: task.id, linkedProjectId: projectId } } }),
