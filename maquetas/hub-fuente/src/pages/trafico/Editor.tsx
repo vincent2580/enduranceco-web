@@ -1,5 +1,5 @@
 import { IA } from '@/nombre-asistente'
-import { ArrowLeft, ChevronLeft, ChevronRight, Copy, Pause, Play, Plus, Sparkles, Trash2, Upload } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Copy, Pause, Play, Plus, Sparkles, Trash2, Upload } from 'lucide-react'
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { PersonChip } from '@/components/shared'
 import { toast } from '@/components/toast'
@@ -33,7 +33,7 @@ function Opciones<T extends string>({ label, value, onChange, options }: { label
   )
 }
 
-export function Editor({ piece: p, t, onClose }: { piece: Piece; t: Trafico; onClose: () => void }) {
+export function Editor({ piece: p, t }: { piece: Piece; t: Trafico }) {
   const owner = useOwners()[p.owner]
   const [step, setStep] = useState<Step>(FIRST[p.status])
   const done = p.status === 'publicada'
@@ -45,7 +45,6 @@ export function Editor({ piece: p, t, onClose }: { piece: Piece; t: Trafico; onC
   }
   return (
     <>
-      <button type="button" onClick={onClose} className="mb-3 inline-flex items-center gap-1.5 text-sm text-primary hover:underline"><ArrowLeft size={15} aria-hidden />Volver a Tráfico</button>
       <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0 flex-1 basis-72">
           <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground"><Badge tone={STATUS[p.status].tone}>{STATUS[p.status].label}</Badge>{FORMATS[p.format].label}<PersonChip id={owner.id} size={18} /></div>

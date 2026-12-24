@@ -70,7 +70,7 @@ export function Flujo() {
 
   const hub = [
     { who: 'Dirección', what: skin.directorLabel },
-    { who: 'Cada persona', what: 'Hoy y Modo foco' },
+    { who: 'Cada persona', what: 'Hoy' },
     { who: 'El equipo', what: 'Proyectos, Equipo, Slack' },
     { who: 'Quien vende', what: 'Clientes' },
   ]

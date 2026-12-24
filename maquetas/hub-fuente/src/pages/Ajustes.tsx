@@ -1,4 +1,4 @@
-import { Check, Compass, Building2, Hash, Megaphone, RotateCcw, Sparkles, Target } from 'lucide-react'
+import { Check, Compass, Building2, Hash, Megaphone, RotateCcw, Sparkles, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { Avatar, PageHeader } from '@/components/shared'
 import { Button, Card, CardHeader, Dialog, Picker, Switch } from '@/components/ui'
@@ -10,7 +10,7 @@ import { MODULES, SKIN_ORDER, SKINS } from '@/skins'
 import { useHub } from '@/state/hub'
 import { MiniHub } from './como/MiniHub'
 
-const ICON: Record<ModuleKey, typeof Hash> = { direccion: Compass, foco: Target, slack: Hash, clientes: Building2, trafico: Megaphone, asistente: Sparkles }
+const ICON: Record<ModuleKey, typeof Hash> = { direccion: Compass, slack: Hash, clientes: Building2, leads: UserPlus, trafico: Megaphone, asistente: Sparkles }
 
 export default function Ajustes() {
   const { ds, me, skin, skinId, modules, actions, actionCount } = useHub()

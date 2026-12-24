@@ -1,6 +1,6 @@
 /** Datos de «Tráfico»: redes, ideas, piezas, contactos y cifras. TODO es inventado. Las fechas se calculan desde hoy. */
 import { ago, day, TODAY, toDay, wd } from './build'
-import type { Day, ISO } from './types'
+import type { ActivityEvent, Day, Deal, ISO, StageId } from './types'
 
 export type NetId = 'linkedin' | 'instagram' | 'youtube' | 'tiktok' | 'facebook' | 'x'
 export const NETS: { id: NetId; name: string; short: string; limit: number }[] = [
@@ -143,6 +143,7 @@ export interface Idea {
   lines: Parameters<typeof script>[0]
 }
 
+export type LeadStage = StageId
 export interface Lead {
   id: string
   name: string
@@ -154,7 +155,17 @@ export interface Lead {
   /** Marcó la casilla para recibir ofertas. */
   consent: boolean
   at: ISO
-  status: 'nuevo' | 'seguimiento' | 'hablando' | 'clientes'
+  status: 'nuevo' | 'seguimiento' | 'hablando' | 'clientes' | 'perdido'
+  /** Infoproducto que le interesa. Con él, la persona sale en «Leads». */
+  product?: string
+  /** Etapa en «Leads», cuando dice más que el estado. */
+  stage?: LeadStage
+  /** Añadido a mano: no ha pasado por el ebook. */
+  manual?: true
+  /** Lo que se cambia en su ficha, como en la de cliente. */
+  ficha?: Record<string, unknown>
+  deal?: Partial<Deal>
+  log?: ActivityEvent[]
 }
 
 const LINES = {
@@ -219,17 +230,21 @@ export const IDEAS = (): Idea[] => [
 ]
 
 const lead = (i: number, name: string, net: NetId, pieceId: string | null, interest: Interest, consent: boolean, days: number, status: Lead['status']): Lead => ({
-  id: `l-${i}`, name, email: `${name.split(' ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}@ejemplo.es`, phone: `600 000 0${10 + i}`, net, pieceId, interest, consent, at: ago(days), status,
+  id: `l-${i}`, name, email: `${name.split(' ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}@ejemplo.es`, phone: `600 000 0${10 + i}`, net, pieceId, interest, consent, at: ago(days), status, ...(interest === 'vender' ? { product: 'curso' } : {}),
 })
 export const LEADS = (): Lead[] => [
   lead(1, 'Nuria Salas', 'linkedin', 'p-p1', 'equipo', true, 1, 'nuevo'),
   lead(2, 'Óscar Medina', 'linkedin', 'p-p1', 'tiempo', true, 2, 'nuevo'),
   lead(3, 'Iris Campos', 'instagram', 'p-p1', 'vender', false, 2, 'nuevo'),
+  lead(9, 'Eva Montero', 'instagram', 'p-p1', 'vender', true, 3, 'nuevo'),
   lead(4, 'Hugo Ferrer', 'tiktok', 'p-p2', 'vender', true, 5, 'seguimiento'),
   lead(5, 'Lidia Roca', 'linkedin', 'p-p1', 'equipo', true, 6, 'hablando'),
   lead(6, 'Tomás Vidal', 'youtube', 'p-p2', 'tiempo', true, 9, 'seguimiento'),
+  { ...lead(10, 'Raúl Nieto', 'linkedin', 'p-p2', 'vender', true, 11, 'hablando'), stage: 'propuesta' },
   lead(7, 'Sara Pons', 'facebook', 'p-p3', 'vender', false, 13, 'nuevo'),
+  { ...lead(11, 'Carmen Osorio', 'youtube', 'p-p2', 'vender', true, 14, 'hablando'), stage: 'negociacion' },
   lead(8, 'Bruno Lago', 'linkedin', 'p-p3', 'equipo', true, 16, 'clientes'),
+  lead(12, 'Diego Luna', 'linkedin', 'p-p3', 'vender', true, 17, 'clientes'),
 ]
 
 // --- Cifras ----------------------------------------------------------------------------------------------------------

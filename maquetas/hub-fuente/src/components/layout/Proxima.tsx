@@ -1,18 +1,20 @@
-import { Check, ListTodo, Phone, Target } from 'lucide-react'
+import { ArrowRight, Check, ListTodo, Phone } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { Button } from '@/components/ui'
-import { extra, taskWhen } from '@/data/ficha'
+import { extra, type OrgTask, taskWhen } from '@/data/ficha'
 import { fmtMinutes, fmtTime } from '@/lib/format'
 import { focusTasks, projectOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
+import { useTrafico } from '@/state/trafico'
 
 interface Item { id: string; title: string; text: string; call?: boolean; go: string; goLabel: string; done: () => void }
 
 /** Lo siguiente que toca, desde cualquier pantalla: primero lo que ya tiene hora con un cliente, después las tareas de hoy. */
 export function Proxima({ dark }: { dark?: boolean }) {
   const { ds, me, modules, actions } = useHub()
+  const { leads, saveLead } = useTrafico()
   const go = useNavigate()
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
@@ -35,9 +37,16 @@ export function Proxima({ dark }: { dark?: boolean }) {
       done: () => actions.updateRecord('org', o.id, { fichaTasks: all.map((x) => (x.id === t.id ? { ...x, done: true } : x)) }, 'Tarea hecha'),
     }))
   })
+  if (modules.leads) for (const l of leads) {
+    const all = (l.ficha?.fichaTasks ?? []) as OrgTask[]
+    for (const x of all) if (!x.done && x.byId === me.id && (taskWhen(x)?.getTime() ?? Infinity) <= now) due.push({
+      id: x.id, title: x.text, text: `${l.name} · ${fmtTime(taskWhen(x)!.toISOString())}`, call: x.kind === 'llamada', go: `/leads/${l.id}`, goLabel: 'Abrir la ficha',
+      done: () => saveLead(l.id, { fichaTasks: all.map((y) => (y.id === x.id ? { ...y, done: true } : y)) }, 'Tarea hecha'),
+    })
+  }
   const items: Item[] = [...due, ...focusTasks(ds, me.id).filter((t) => t.status !== 'done').map((t) => ({
     id: t.id, title: t.title, text: `${projectOf(ds, t.projectId)?.name ?? 'Sin proyecto'} · ${fmtMinutes(t.estimateMin)}`,
-    go: modules.foco ? `/foco?tarea=${t.id}` : '/hoy', goLabel: modules.foco ? 'Empezar' : 'Ver en Hoy', done: () => actions.setTaskStatus(t.id, 'done'),
+    go: t.projectId ? `/proyectos/${t.projectId}` : '/hoy', goLabel: t.projectId ? 'Abrir proyecto' : 'Ver en Hoy', done: () => actions.setTaskStatus(t.id, 'done'),
   }))]
   const [first, ...rest] = items
   return (
@@ -55,7 +64,7 @@ export function Proxima({ dark }: { dark?: boolean }) {
               <p className="mt-0.5 flex items-start gap-2 font-medium">{first.call && <Phone size={16} className="mt-1 shrink-0 text-primary" aria-hidden />}{first.title}</p>
               <p className="tnum mt-0.5 text-[13px] text-muted-foreground">{first.text}</p>
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <Button size="sm" onClick={() => { setOpen(false); go(first.go) }}><Target size={15} aria-hidden />{first.goLabel}</Button>
+                <Button size="sm" onClick={() => { setOpen(false); go(first.go) }}>{first.goLabel}<ArrowRight size={15} aria-hidden /></Button>
                 <Button size="sm" variant="outline" onClick={first.done}><Check size={15} aria-hidden />Hecha</Button>
               </div>
               {rest.length > 0 && (

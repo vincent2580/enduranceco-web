@@ -1,7 +1,6 @@
-import { ArrowRight, Compass, Palmtree, Target } from 'lucide-react'
+import { ArrowRight, Compass, Palmtree } from 'lucide-react'
 import { Link } from 'react-router'
 import { PageHeader } from '@/components/shared'
-import { Button } from '@/components/ui'
 import { NOW, TODAY, WORKDAY } from '@/data/build'
 import { capital, fmtLong, plural } from '@/lib/format'
 import { asksFor, focusTasks, todayMeetings } from '@/lib/selectors'
@@ -40,16 +39,6 @@ export default function Hoy() {
         eyebrow={weekend ? `${capital(fmtLong(TODAY.toISOString()))}. Se muestra el ${fmtLong(WORKDAY.toISOString())}.` : capital(fmtLong(TODAY.toISOString()))}
         title={`${greeting()}, ${me.name.split(' ')[0]}`}
         text={away ? undefined : `Tienes ${summary}.`}
-        actions={
-          modules.foco && open[0] && !away ? (
-            <Button asChild size="lg">
-              <Link to={`/foco?tarea=${open[0].id}`}>
-                <Target size={18} aria-hidden />
-                Entrar en modo foco
-              </Link>
-            </Button>
-          ) : undefined
-        }
       />
 
       {me.availability !== 'disponible' && (

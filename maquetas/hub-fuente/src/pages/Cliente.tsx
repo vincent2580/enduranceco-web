@@ -1,5 +1,5 @@
 import { IA } from '@/nombre-asistente'
-import { ArrowLeft, Bell, CalendarClock, Check, Sparkles } from 'lucide-react'
+import { Ban, Bell, CalendarClock, Check, Sparkles } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { EmptyState, PageHeader } from '@/components/shared'
@@ -16,10 +16,11 @@ import { Actividad, TASK_KIND } from './cliente/Actividad'
 import { Chat } from './cliente/Chat'
 import { LlamadaDialog, PersonaDialog } from './cliente/Dialogos'
 import { Datos } from './cliente/Datos'
+import { DatosLead } from './cliente/DatosLead'
 import { Notas } from './cliente/Notas'
 import { Proceso } from './cliente/Proceso'
 
-function Aviso({ icon, children, action, tone = 'warn' }: { icon: ReactNode; children: ReactNode; action: ReactNode; tone?: 'warn' | 'primary' }) {
+function Aviso({ icon, children, action, tone = 'warn' }: { icon: ReactNode; children: ReactNode; action?: ReactNode; tone?: 'warn' | 'primary' }) {
   return (
     <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-2.5 text-sm', tone === 'warn' ? 'bg-warn-soft text-warn' : 'bg-primary-soft text-primary')}>
       <p className="flex min-w-0 flex-1 basis-72 items-start gap-2.5 [&_svg]:mt-0.5 [&_svg]:shrink-0">{icon}<span>{children}</span></p>
@@ -50,9 +51,10 @@ const ZONES: { id: Zone; label: string }[] = [
 ]
 
 /** Datos a la izquierda, notas y actividad en el centro, chat a la derecha. En el móvil, una zona cada vez. */
-function Ficha({ org }: { org: Org }) {
+export function Ficha({ org }: { org: Org }) {
   const { ds, modules, actions } = useHub()
   const people = peopleOf(ds, org)
+  const { lead } = extra(org)
   const [personId, setPersonId] = useState(people[0].id)
   const [zone, setZone] = useState<Zone>('actividad')
   const [mail, setMail] = useState<{ contract?: Contract } | null>(null)
@@ -77,7 +79,6 @@ function Ficha({ org }: { org: Org }) {
 
   return (
     <>
-      <nav aria-label="Dónde estás" className="mb-3 text-[13px] text-muted-foreground"><Link to="/clientes?vista=organizaciones" className="inline-flex items-center gap-1.5 hover:text-foreground"><ArrowLeft size={14} aria-hidden />Clientes</Link></nav>
       <div className="grid grid-cols-1 gap-4">
         <h1 className="text-2xl lg:sr-only">{org.name}</h1>
         <Proceso org={org} />
@@ -102,12 +103,13 @@ function Ficha({ org }: { org: Org }) {
           </section>
         )}
         <div role="group" aria-label="Zona de la ficha" className="grid grid-cols-3 gap-1 rounded-xl border bg-card p-1 lg:hidden">
-          {ZONES.map((z) => <button key={z.id} type="button" aria-pressed={zone === z.id} onClick={() => setZone(z.id)} className={cn('h-10 rounded-lg text-sm font-medium', zone === z.id ? 'bg-primary text-primary-foreground' : 'text-soft')}>{z.label}{z.id === 'chat' && waiting.size > 0 && <span className="tnum"> · {waiting.size}</span>}</button>)}
+          {ZONES.map((z) => <button key={z.id} type="button" aria-pressed={zone === z.id} onClick={() => setZone(z.id)} className={cn('h-10 rounded-lg text-sm font-medium', zone === z.id ? 'bg-primary text-primary-foreground' : 'text-soft')}>{lead && z.id === 'cliente' ? 'Datos' : z.label}{z.id === 'chat' && waiting.size > 0 && <span className="tnum"> · {waiting.size}</span>}</button>)}
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[15rem_minmax(0,1fr)_22rem] 2xl:grid-cols-[17rem_minmax(0,1fr)_26rem]">
-          <div className={cn('min-w-0', show('cliente'))}><Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} /></div>
+          <div className={cn('min-w-0', show('cliente'))}>{lead ? <DatosLead org={org} lead={lead} /> : <Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} />}</div>
           <div className={cn('grid min-w-0 grid-cols-1 gap-4 max-xl:lg:col-start-1', show('actividad'))}>
+            {lead && !lead.consent && <Aviso icon={<Ban size={16} aria-hidden />}><strong className="font-semibold">No ha dado permiso para recibir ofertas.</strong> Contéstale si escribe, pero no le mandes publicidad.</Aviso>}
             {isDue(org) && (
               <Aviso icon={<Bell size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({})}>Ver correo {IA.del}</Button>}>
                 <strong className="font-semibold">Toca hablar con {firstName(people[0].name)}.</strong> El último contacto fue hace {plural(daysSince(org), 'día')} y lo acordado es cada {org.contactEveryDays}.

@@ -1,15 +1,12 @@
-import { Clock, Target } from 'lucide-react'
-import { Link } from 'react-router'
+import { Clock } from 'lucide-react'
 import { DueText, EmptyState, ProjectLink, SourceChip, TaskCheck } from '@/components/shared'
-import { Badge, Button, Card, CardHeader } from '@/components/ui'
+import { Badge, Card, CardHeader } from '@/components/ui'
 import type { Task } from '@/data/types'
 import { fmtMinutes } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { useHub } from '@/state/hub'
 
 /** Las 3 tareas del día. La primera abierta va destacada. */
 export function MisTres({ tasks }: { tasks: Task[] }) {
-  const { modules } = useHub()
   const left = tasks.filter((t) => t.status !== 'done')
   const total = left.reduce((n, t) => n + t.estimateMin, 0)
   return (
@@ -33,13 +30,8 @@ export function MisTres({ tasks }: { tasks: Task[] }) {
                   {t.checklist.length > 0 && <span className="tnum text-muted-foreground">{steps} de {t.checklist.length} pasos</span>}
                   {t.source && <SourceChip source={t.source} />}
                 </p>
-                {first && modules.foco && (
-                  <Button asChild size="sm" className="mt-3 sm:hidden"><Link to={`/foco?tarea=${t.id}`}><Target size={15} aria-hidden />Empezar</Link></Button>
-                )}
               </div>
-              {done ? <Badge tone="ok" className="mt-0.5">Hecha</Badge> : modules.foco && (
-                <Button asChild size="sm" variant={first ? 'default' : 'outline'} className="hidden sm:inline-flex"><Link to={`/foco?tarea=${t.id}`} aria-label={`Empezar: ${t.title}`}>Empezar</Link></Button>
-              )}
+              {done && <Badge tone="ok" className="mt-0.5">Hecha</Badge>}
             </li>
           )
         })}

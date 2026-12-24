@@ -25,6 +25,7 @@ Jira o el correo. Las acciones se simulan y no se guardan: al recargar, la demo 
 | Propuestas y borradores del asistente | `src/data/endurance/asistente.ts` |
 | Ficha de cliente: CIF, más personas, chats y notas de partida (las dos marcas) | `src/data/ficha.ts` |
 | Tráfico: ideas, piezas, contactos y cifras (las dos marcas) | `src/data/trafico.ts` |
+| Leads de infoproductos: productos, etapas y conversaciones (las dos marcas) | `src/data/leads.ts` |
 | Flujo de correos del ebook: pasos, condiciones y asuntos (las dos marcas) | `src/data/flujo.ts` |
 | Los mismos datos de la marca genérica («Norte Consultores») | `src/data/generico/` |
 | **Colores, letras y esquinas** | `src/styles.css`, bloques `[data-skin='endurance']` y `[data-skin='generico']` |
@@ -40,7 +41,7 @@ Las fechas de los datos son relativas a hoy (`0` = hoy, `-1` = ayer), así que l
 ## Pantallas y módulos
 
 - **Siempre están:** Hoy, Proyectos, Equipo, Cómo funciona y Ajustes.
-- **Se encienden y apagan en Ajustes:** Cabina de dirección, Modo foco, Slack, Clientes (CRM), Tráfico y El asistente propone.
+- **Se encienden y apagan en Ajustes:** Cabina de dirección, Slack, Clientes (CRM), Leads, Tráfico y El asistente propone.
   Para que uno empiece apagado: `modules` en `src/state/hub.tsx`.
 - **Enlaces directos:** `/maquetas/hub/?skin=generico` abre la marca genérica; `/maquetas/hub/?ver=alejandro` abre como Alejandro.
 
