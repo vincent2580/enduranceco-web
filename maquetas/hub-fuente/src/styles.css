@@ -44,37 +44,62 @@
 :root,
 [data-skin='endurance'] {
   --radius: 0.875rem;
-  --background: #f2f5f9;
+  --background: #e6ecf3;
   --foreground: #0b1220;
-  --soft: #2a3447;
+  --soft: #1d2739;
   --card: #fff;
-  --primary: #0072a3;
-  --primary-hover: #005f8a;
+  --primary: #00658f;
+  --primary-hover: #00507a;
   --primary-foreground: #fff;
-  --primary-soft: #e3f3fa;
-  --muted: #edf1f6;
-  --muted-foreground: #566275;
-  --border: #dce3ec;
-  --input: #c3cdd9;
-  --ring: #0072a3;
+  --primary-soft: #c9e6f4;
+  --muted: #e1e8f0;
+  --muted-foreground: #434f63;
+  --border: #bfcbd9;
+  --input: #8797ab;
+  --ring: #00658f;
   --sidebar: #0b1220;
   --sidebar-raised: #1a2439;
   --sidebar-foreground: #fff;
   --sidebar-muted: #a7b3c5;
   --signal: #3fd0ff;
   --ok: oklch(0.46 0.1 165);
-  --ok-soft: oklch(0.955 0.03 165);
-  --warn: oklch(0.5 0.1 70);
-  --warn-soft: #f6f1e7;
+  --ok-soft: #cdeedd;
+  --warn: #7a4a00;
+  --warn-soft: #f5e3bf;
   --bad: oklch(0.51 0.17 22);
-  --bad-soft: oklch(0.96 0.02 22);
+  --bad-soft: #f9d5d8;
   --info: #244d9e;
-  --info-soft: #e3ecfd;
+  --info-soft: #cfdefb;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-display: 'Outfit', 'Inter', system-ui, sans-serif;
   --font-code: 'Geist Mono', ui-monospace, Menlo, monospace;
   --heading-tracking: -0.02em;
-  --card-shadow: 0 1px 2px rgb(11 18 32 / 0.06);
+  --card-shadow: 0 1px 2px rgb(11 18 32 / 0.1), 0 2px 8px rgb(11 18 32 / 0.06);
+}
+
+/* Cabecera de Endurance en azul noche, unida al menú. Lo que se abre desde ella vuelve a ser claro. */
+[data-skin='endurance'] .barra {
+  --card: #0b1220;
+  --background: #1a2439;
+  --foreground: #fff;
+  --soft: #dbe3ee;
+  --muted: #1a2439;
+  --muted-foreground: #b4c0d1;
+  --border: #26324a;
+  --input: #46556f;
+  --warn-soft: #3a2e14;
+  --warn: #f3cd83;
+  color: var(--foreground);
+}
+[data-skin='endurance'] .barra [role='dialog'] {
+  --card: #fff;
+  --background: #e6ecf3;
+  --foreground: #0b1220;
+  --soft: #1d2739;
+  --muted: #e1e8f0;
+  --muted-foreground: #434f63;
+  --border: #bfcbd9;
+  --input: #8797ab;
 }
 
 /* Genérico: gris neutro y un azul sobrio, para que se vea que la marca la pone el cliente. */
