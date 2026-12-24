@@ -14,7 +14,7 @@ import { MiniHub } from './como/MiniHub'
 const NEEDS: { piece: string; here: string; need: string }[] = [
   { piece: 'Proyectos y tareas', here: 'Fichas, tablero e historial con datos inventados', need: 'Conectar la herramienta de tareas o empezar una lista nueva' },
   { piece: 'Slack', here: 'Leer, escribir y crear tareas, todo simulado', need: 'Permiso del espacio de Slack' },
-  { piece: 'Clientes', here: 'Organizaciones, negocios y contratos inventados', need: 'Importar la lista de clientes y contratos' },
+  { piece: 'Clientes', here: 'Organizaciones, oportunidades y contratos inventados', need: 'Importar la lista de clientes y contratos' },
   { piece: `${IA.El} propone`, here: 'Ocho propuestas de ejemplo', need: 'Acceso al correo, el calendario y las actas' },
   { piece: 'Cabina de dirección', here: 'Decisiones, agenda, dinero y ayudas', need: 'Decidir quién dirige y quién ve el dinero' },
   { piece: 'Marca', here: 'Nombre, colores y letra de cada empresa', need: 'Logo y colores' },

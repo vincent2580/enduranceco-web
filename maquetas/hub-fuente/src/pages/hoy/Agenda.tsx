@@ -1,4 +1,5 @@
 import { Lock, MapPin } from 'lucide-react'
+import { useAbrir } from '@/components/acciones/Acciones'
 import { AvatarStack, EmptyState } from '@/components/shared'
 import { Badge, Card, CardHeader } from '@/components/ui'
 import type { CalendarItem } from '@/data/types'
@@ -12,6 +13,7 @@ import { useHub } from '@/state/hub'
 /** Reuniones del día. Las pasadas quedan en gris y la siguiente lleva etiqueta. */
 export function Agenda({ meetings, weekend }: { meetings: CalendarItem[]; weekend: boolean }) {
   const { me } = useHub()
+  const { abrir } = useAbrir()
   const next = meetings.find((m) => !isPast(m.end))
   return (
     <Card>
@@ -33,7 +35,7 @@ export function Agenda({ meetings, weekend }: { meetings: CalendarItem[]; weeken
                 <div className="min-w-0">
                   <p className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium', past && 'text-muted-foreground')}>
                     {m.kind === 'foco' && <Lock size={13} aria-hidden />}
-                    {m.title}
+                    {m.kind === 'foco' ? m.title : <button type="button" onClick={() => abrir(m.id)} className="text-left hover:text-primary">{m.title}</button>}
                     {isNext && !weekend && <Badge tone="primary">{isPast(m.start) ? 'Ahora' : 'Siguiente'}</Badge>}
                     {past && <Badge>Terminada</Badge>}
                   </p>

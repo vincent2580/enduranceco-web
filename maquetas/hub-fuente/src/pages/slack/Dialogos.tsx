@@ -1,12 +1,9 @@
 import { FolderKanban } from 'lucide-react'
-import { useState } from 'react'
 import { MessageText } from '@/components/shared'
-import { Badge, Button, Dialog, Textarea } from '@/components/ui'
+import { Badge, Dialog } from '@/components/ui'
 import type { Message } from '@/data/types'
-import { channelOf, orgOf, personOf, team } from '@/lib/selectors'
+import { channelOf, orgOf, personOf } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
-import { Campo, Select } from './campos'
-import { plainText } from './util'
 
 function Quote({ message }: { message: Message }) {
   const { ds } = useHub()
@@ -15,34 +12,6 @@ function Quote({ message }: { message: Message }) {
       <p className="text-[13px] text-muted-foreground">{personOf(ds, message.authorId)?.name} en #{channelOf(ds, message.channelId)?.name}</p>
       <p className="line-clamp-3"><MessageText text={message.text} /></p>
     </blockquote>
-  )
-}
-
-/** "Convertir en tarea": título, proyecto y persona ya rellenos. */
-export function TareaDialog({ message, onClose }: { message: Message; onClose: () => void }) {
-  const { ds, me, actions } = useHub()
-  const channel = channelOf(ds, message.channelId)
-  const internal = ds.projects.find((p) => p.orgId === null) ?? ds.projects[0]
-  const [title, setTitle] = useState(() => plainText(ds, message.text))
-  const [projectId, setProject] = useState(message.linkedProjectId ?? channel?.projectId ?? internal.id)
-  const [assigneeId, setAssignee] = useState(me.id)
-  const create = () => {
-    actions.messageToTask(message, { title, projectId, assigneeId })
-    onClose()
-  }
-  return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title="Convertir en tarea" text="La tarea queda enlazada con el mensaje. En el producto real también se crea en Jira.">
-      <Quote message={message} />
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Campo label="Tarea" className="sm:col-span-2"><Textarea rows={2} value={title} onChange={(e) => setTitle(e.target.value)} /></Campo>
-        <Campo label="Proyecto"><Select value={projectId} onChange={setProject} options={ds.projects.map((p) => ({ value: p.id, label: p.name }))} /></Campo>
-        <Campo label="Quién la hace"><Select value={assigneeId} onChange={setAssignee} options={team(ds).map((p) => ({ value: p.id, label: p.id === me.id ? `${p.name} (tú)` : p.name }))} /></Campo>
-      </div>
-      <div className="mt-5 flex justify-end gap-2">
-        <Button variant="ghost" onClick={onClose}>Cancelar</Button>
-        <Button disabled={!title.trim()} onClick={create}>Crear tarea</Button>
-      </div>
-    </Dialog>
   )
 }
 

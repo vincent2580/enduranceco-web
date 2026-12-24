@@ -23,14 +23,14 @@ export function ServicioDialog({ org, deal, onSave, onClose }: { org: Org; deal?
     onClose()
   }
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title={lead ? 'Siguiente paso' : deal ? 'Editar el servicio' : `Servicio nuevo para ${org.name}`} text={deal ? org.name : 'Empieza en «Nuevo» y pasa por sus propias fases, aparte de los demás.'}>
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={lead ? 'Siguiente paso' : deal ? 'Editar la oportunidad' : `Oportunidad nueva para ${org.name}`} text={deal ? org.name : 'Empieza en «Nuevo» y pasa por sus propias fases, aparte de las demás.'}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {!lead && <><Campo label="Servicio" className="sm:col-span-2"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Taller para el equipo de ventas" /></Campo>
+        {!lead && <><Campo label="Oportunidad" className="sm:col-span-2"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Taller para el equipo de ventas" /></Campo>
         <Campo label="Importe (euros)"><Input type="number" min={0} step={100} value={value} onChange={(e) => setValue(e.target.value)} className="tnum" /></Campo>
         <Campo label="Fecha de cierre"><Input type="date" value={closeDate} onChange={(e) => setCloseDate(e.target.value)} /></Campo></>}
         <Campo label="Siguiente paso" className="sm:col-span-2"><Input value={nextStep} onChange={(e) => setNextStep(e.target.value)} placeholder="Llamar para ver fechas" /></Campo>
       </div>
-      <div className="mt-5 flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button disabled={!ok} onClick={save}>{deal ? 'Guardar' : 'Añadir servicio'}</Button></div>
+      <div className="mt-5 flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button disabled={!ok} onClick={save}>{deal ? 'Guardar' : 'Añadir oportunidad'}</Button></div>
     </Dialog>
   )
 }

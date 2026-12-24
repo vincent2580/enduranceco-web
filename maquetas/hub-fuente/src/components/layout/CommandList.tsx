@@ -3,15 +3,19 @@ import { Building2, FolderKanban, Search } from 'lucide-react'
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { cn } from '@/lib/utils'
+import { KINDS, useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
+import { KIND_ICON, useAbrir } from '../acciones/Acciones'
 import { navEntries } from './nav'
 
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
-/** Cmd/Ctrl-K: pantallas, proyectos y clientes. */
+/** Cmd/Ctrl-K: pantallas, proyectos, clientes, tareas y acciones. */
 export function CommandList({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const { ds, skin, modules } = useHub()
   const go = useNavigate()
+  const { items } = useAcciones()
+  const { abrir } = useAbrir()
   const [q, setQ] = useState('')
   const [at, setAt] = useState(0)
   const list = useRef<HTMLUListElement>(null)
@@ -21,8 +25,9 @@ export function CommandList({ open, onOpenChange }: { open: boolean; onOpenChang
       ...navEntries(skin).filter((e) => !e.module || modules[e.module]).map((e) => ({ to: e.to, label: e.label, kind: 'Pantalla', icon: e.icon })),
       ...ds.projects.map((p) => ({ to: `/proyectos/${p.id}`, label: p.name, kind: 'Proyecto', icon: FolderKanban })),
       ...(modules.clientes ? ds.orgs.map((o) => ({ to: `/clientes/${o.id}`, label: o.name, kind: 'Cliente', icon: Building2 })) : []),
+      ...items.filter((i) => !i.done).map((i) => ({ to: `#${i.id}`, label: i.title, kind: KINDS[i.kind], icon: KIND_ICON[i.kind] })),
     ],
-    [ds, skin, modules],
+    [ds, skin, modules, items],
   )
   const hits = q.trim() ? all.filter((x) => plain(`${x.label} ${x.kind}`).includes(plain(q.trim()))).slice(0, 12) : all.filter((x) => x.kind === 'Pantalla')
 
@@ -36,7 +41,8 @@ export function CommandList({ open, onOpenChange }: { open: boolean; onOpenChang
 
   const pick = (to: string) => {
     onOpenChange(false)
-    go(to)
+    if (to.startsWith('#')) abrir(to.slice(1))
+    else go(to)
   }
   const onKey = (e: KeyboardEvent) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setAt((a) => Math.min(a + 1, hits.length - 1)) }
@@ -53,7 +59,7 @@ export function CommandList({ open, onOpenChange }: { open: boolean; onOpenChang
           <div className="flex items-center gap-3 border-b px-4">
             <Search size={17} className="shrink-0 text-muted-foreground" aria-hidden />
             <input
-              autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Pantalla, proyecto o cliente"
+              autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder="Pantalla, cliente, proyecto o tarea"
               role="combobox" aria-expanded aria-controls="cmd-lista" aria-activedescendant={hits[at] ? `cmd-${at}` : undefined} aria-label="Buscar"
               className="h-13 w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
             />
