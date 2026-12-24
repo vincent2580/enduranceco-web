@@ -24,8 +24,8 @@ export const SKINS: Record<SkinId, Skin> = {
   endurance: {
     id: 'endurance', company: 'Endurance & Co', wordmark: 'Endurance & Co', suffix: 'Hub', logo: './brand/endurance-mark-white.svg', directorLabel: 'Cabina de dirección',
     tagline: 'Endurance & Co gestiona a sus clientes',
-    colors: { sidebar: '#0B1220', primary: '#0072A3', signal: '#3FD0FF', ground: '#F2F5F9' },
-    chart: ['#244D9E', '#0072A3', '#8A6A35', '#8E99AB', '#6B4FD8'], headingFont: 'Outfit',
+    colors: { sidebar: '#0B1220', primary: '#00658F', signal: '#3FD0FF', ground: '#E6ECF3' },
+    chart: ['#244D9E', '#00658F', '#8A6A35', '#8E99AB', '#6B4FD8'], headingFont: 'Outfit',
   },
   generico: {
     id: 'generico', company: 'Norte Consultores', wordmark: 'Hub', suffix: '', hint: 'tu marca aquí', logo: null, directorLabel: 'Cabina de dirección',

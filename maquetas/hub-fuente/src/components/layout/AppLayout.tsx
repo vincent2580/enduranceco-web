@@ -142,7 +142,7 @@ export function AppLayout() {
       </aside>
 
       <div className="lg:pl-16">
-        <header className="sticky top-0 z-30 border-b bg-card">
+        <header className="barra sticky top-0 z-30 border-b bg-card">
           {/* Escritorio */}
           <div className="hidden h-14 items-center gap-2 px-6 lg:flex">
             <button type="button" onClick={() => setCmd(true)} className="flex h-9 w-full max-w-[25rem] min-w-32 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm text-muted-foreground hover:border-ring">
