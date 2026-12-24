@@ -41,17 +41,19 @@ export function Semana({ evs, day, people, showHoliday, ghost, open, go, days }:
   const grid = 'grid grid-cols-[3rem_minmax(0,1fr)] md:grid-cols-[3.25rem_repeat(7,minmax(0,1fr))]'
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="grid grid-cols-7 border-b pr-(--barra) md:grid-cols-[3.25rem_repeat(7,minmax(0,1fr))]">
-        <span className="max-md:hidden" />
-        {days.map((d) => (
-          <button key={d} type="button" onClick={() => go(d)} aria-label={long(d)} aria-current={d === today ? 'date' : undefined} className="grid justify-items-center gap-0.5 py-2 text-xs text-muted-foreground hover:bg-muted">
-            {dayDate(d).toLocaleDateString('es-ES', { weekday: 'short' })}
-            <span className={cn('tnum grid size-8 place-items-center rounded-full font-heading text-lg font-semibold', d === today ? 'bg-primary text-primary-foreground' : 'text-foreground', d === day && d !== today && 'max-md:ring-2 max-md:ring-primary')}>{Number(d.slice(8))}</span>
-          </button>
-        ))}
-      </div>
       <div ref={box} className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-rejilla>
-        <div className={cn(grid, 'sticky top-0 z-20 border-b bg-card')}>
+        {/* Días y «Todo el día», fijos arriba y dentro de la misma caja: así cuadran con las columnas. */}
+        <div className="sticky top-0 z-30 bg-card">
+          <div className="grid grid-cols-7 border-b md:grid-cols-[3.25rem_repeat(7,minmax(0,1fr))]">
+            <span className="max-md:hidden" />
+            {days.map((d) => (
+              <button key={d} type="button" onClick={() => go(d)} aria-label={long(d)} aria-current={d === today ? 'date' : undefined} className="grid justify-items-center gap-0.5 py-2 text-xs text-muted-foreground hover:bg-muted">
+                {dayDate(d).toLocaleDateString('es-ES', { weekday: 'short' })}
+                <span className={cn('tnum grid size-8 place-items-center rounded-full font-heading text-lg font-semibold', d === today ? 'bg-primary text-primary-foreground' : 'text-foreground', d === day && d !== today && 'max-md:ring-2 max-md:ring-primary')}>{Number(d.slice(8))}</span>
+              </button>
+            ))}
+          </div>
+        <div className={cn(grid, 'border-b')}>
           <span className="py-1.5 pr-1 text-right text-[11px] leading-4 text-muted-foreground">Todo el día</span>
           {days.map((d) => (
             <div key={d} data-dia={d} className={cn('min-h-9 min-w-0 cursor-pointer space-y-0.5 border-l p-1 pb-3', col(d), ghost?.allDay === d && 'bg-primary-soft')}>
@@ -59,6 +61,7 @@ export function Semana({ evs, day, people, showHoliday, ghost, open, go, days }:
               {onDay(evs, d).filter((e) => e.at === null).map((e) => <Linea key={e.id} e={e} ghost={ghost} open={open} />)}
             </div>
           ))}
+        </div>
         </div>
         <div className={cn(grid, 'relative')} style={{ height: 24 * HOUR }}>
           <div aria-hidden className="relative">{Array.from({ length: 23 }, (_, i) => <span key={i} className="tnum absolute right-1.5 -translate-y-1/2 text-[11px] text-muted-foreground" style={{ top: (i + 1) * HOUR }}>{`${i + 1}:00`}</span>)}</div>
