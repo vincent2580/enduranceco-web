@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, ListChecks } from 'lucide-react'
 import { useState } from 'react'
+import { Lista } from '@/components/acciones/Lista'
 import { DueText, PersonChip, SourceChip, TaskStatusBadge } from '@/components/shared'
 import { Badge, Button, Dialog } from '@/components/ui'
 import type { Project, Task, TaskStatus } from '@/data/types'
@@ -7,6 +8,7 @@ import { TASK_STATUS } from '@/lib/constants'
 import { fmtMinutes } from '@/lib/format'
 import { projectTasks, taskOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
+import { useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
 
 const COLUMNS: { id: TaskStatus; title: string }[] = [
@@ -19,6 +21,7 @@ const PRIORITY = { alta: 'Prioridad alta', media: 'Prioridad media', baja: 'Prio
 /** Tablero de tareas. Se mueven con las flechas o arrastrando. Un clic en el título abre el detalle. */
 export function Tareas({ p }: { p: Project }) {
   const { ds, actions } = useHub()
+  const { items } = useAcciones()
   const [openId, setOpenId] = useState<string | null>(null)
   const [over, setOver] = useState<TaskStatus | null>(null)
   const tasks = projectTasks(ds, p.id).sort((a, b) => (a.due ?? '9').localeCompare(b.due ?? '9'))
@@ -49,6 +52,12 @@ export function Tareas({ p }: { p: Project }) {
           )
         })}
       </div>
+      {p.orgId && (
+        <section className="mt-6">
+          <h2 className="text-base">Con el cliente</h2>
+          <Lista sinCliente rows={items.filter((i) => i.orgId === p.orgId && i.from !== 'proyecto' && !i.done)} empty="Sin tareas ni acciones pendientes." />
+        </section>
+      )}
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpenId(null)} title={open?.title ?? ''} text={open ? `${open.id}, ${p.name}` : undefined}>
         {open && <Detalle t={open} />}
       </Dialog>

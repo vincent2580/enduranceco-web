@@ -82,7 +82,7 @@ export const decisions: Decision[] = [
   { id: 'dec-2', code: 'D2', question: '¿Enviamos la propuesta a Software Tildea por 7.800 €?', context: 'Cuatro sesiones y un mes de seguimiento para 5 vendedores.', recommended: 'Enviarla hoy, con inicio el mes que viene.', ifNo: 'Se baja a tres sesiones.', askedById: 'elisa', since: past(-1, '10:00'), orgId: 'tildea', dealId: 'd-tildea',
   effects: {
     go: { result: 'Propuesta enviada (simulado). La ficha del cliente espera respuesta y la tarea PRO-11 queda hecha.', done: ['PRO-11'], asks: ['ask-4'], drafts: ['b1'], set: [['deal', 'd-tildea', { nextStep: 'Enviada. Esperar la respuesta de Óscar Beltrán' }]] },
-    no: { result: 'El importe del negocio baja a 5.900 € y la propuesta se rehace con tres sesiones.', asks: ['ask-4'], drafts: ['b1'], set: [['deal', 'd-tildea', { value: 5900, nextStep: 'Rehacer la propuesta con tres sesiones' }], ['task', 'PRO-11', { title: 'Propuesta para Software Tildea, con tres sesiones', due: wd(1) }]] },
+    no: { result: 'El importe de la oportunidad baja a 5.900 € y la propuesta se rehace con tres sesiones.', asks: ['ask-4'], drafts: ['b1'], set: [['deal', 'd-tildea', { value: 5900, nextStep: 'Rehacer la propuesta con tres sesiones' }], ['task', 'PRO-11', { title: 'Propuesta para Software Tildea, con tres sesiones', due: wd(1) }]] },
   } },
   { id: 'dec-3', code: 'D3', question: '¿El curso en vídeo va dentro de los programas o aparte?', context: 'Hay 3 lecciones montadas. Dos clientes han preguntado.', recommended: 'Incluirlo en los programas y no venderlo aparte por ahora.', ifNo: 'Se prepara una página para venderlo solo.', askedById: 'hugo', since: past(-4, '16:00'), projectId: 'curso-video',
   effects: {
@@ -91,8 +91,8 @@ export const decisions: Decision[] = [
   } },
   { id: 'dec-4', code: 'D4', question: '¿Ofrecemos dos sesiones de repaso a Norteluz?', context: 'Su contrato acaba en menos de tres semanas y lo han pedido.', recommended: 'Ofrecerlas por 2.900 € junto al informe final.', ifNo: 'Se cierra sin repaso.', askedById: 'elisa', since: past(-1, '12:20'), projectId: 'cierre-norteluz', orgId: 'norteluz', dealId: 'd-norteluz-2',
   effects: {
-    go: { result: 'Precio enviado con el informe final (simulado). El negocio pasa a «Negociación».', help: ['ayuda-2'], set: [['deal', 'd-norteluz-2', { stage: 'negociacion', nextStep: 'Precio enviado. Acordar las dos fechas con Eva Lozano' }]] },
-    no: { result: 'El negocio pasa a «Perdido» y el proyecto se cierra sin repaso.', set: [['deal', 'd-norteluz-2', { stage: 'perdido', nextStep: 'Ninguno', lostReason: 'Decidimos no ofrecerlo' }], ['project', 'cierre-norteluz', { 'startHere.nextSteps': ['Enviar informe final', 'Entregar certificados'] }]] },
+    go: { result: 'Precio enviado con el informe final (simulado). La oportunidad pasa a «Negociación».', help: ['ayuda-2'], set: [['deal', 'd-norteluz-2', { stage: 'negociacion', nextStep: 'Precio enviado. Acordar las dos fechas con Eva Lozano' }]] },
+    no: { result: 'La oportunidad pasa a «Perdido» y el proyecto se cierra sin repaso.', set: [['deal', 'd-norteluz-2', { stage: 'perdido', nextStep: 'Ninguno', lostReason: 'Decidimos no ofrecerlo' }], ['project', 'cierre-norteluz', { 'startHere.nextSteps': ['Enviar informe final', 'Entregar certificados'] }]] },
   } },
   { id: 'dec-5', code: 'D5', question: '¿Reservamos la sala para la jornada de primavera?', context: 'La sala de 60 plazas está libre dos días. Hay que contestar esta semana.', recommended: 'Reservar el primero de los dos días.', ifNo: 'Se busca una sala más pequeña.', askedById: 'elisa', since: past(-2, '13:00'),
   effects: {
@@ -101,8 +101,8 @@ export const decisions: Decision[] = [
   } },
   { id: 'dec-6', code: 'D6', question: '¿Rubén pasa un día en la calle con Energía Mirasol?', context: 'Es un día sin facturar, antes de la propuesta.', recommended: 'Sí, un día con dos comerciales.', ifNo: 'Se prepara la propuesta solo con la reunión.', askedById: 'ruben', since: past(-3, '11:10'), orgId: 'mirasol', dealId: 'd-mirasol',
   effects: {
-    go: { result: 'Siguiente paso del negocio: un día en la calle con dos comerciales.', set: [['deal', 'd-mirasol', { nextStep: 'Rubén pasa un día en la calle. Después, la propuesta' }]] },
-    no: { result: 'Siguiente paso del negocio: preparar la propuesta con lo hablado en la reunión.', set: [['deal', 'd-mirasol', { nextStep: 'Preparar la propuesta con lo hablado en la reunión' }]] },
+    go: { result: 'Siguiente paso de la oportunidad: un día en la calle con dos comerciales.', set: [['deal', 'd-mirasol', { nextStep: 'Rubén pasa un día en la calle. Después, la propuesta' }]] },
+    no: { result: 'Siguiente paso de la oportunidad: preparar la propuesta con lo hablado en la reunión.', set: [['deal', 'd-mirasol', { nextStep: 'Preparar la propuesta con lo hablado en la reunión' }]] },
   } },
 ]
 

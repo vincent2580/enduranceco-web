@@ -1,3 +1,4 @@
+import { useAbrir } from '@/components/acciones/Acciones'
 import { IA } from '@/nombre-asistente'
 import { CheckCheck, FileText, ListPlus, Mail, MessageCircle, Mic, Paperclip, Pencil, Phone, Send, Smile, Sparkles, X, Zap } from 'lucide-react'
 import { type ChangeEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react'
@@ -60,6 +61,7 @@ function ContactLine({ org, i, role }: { org: Org; i: number; role: string }) {
 
 function Conversacion({ org, people, person }: { org: Org; people: Contact[]; person: Contact }) {
   const { ds, me, actions } = useHub()
+  const { crear } = useAbrir()
   const { msgs, reply } = chatOf(ds, org, people, person)
   const [text, setText] = useState('')
   const [hidden, setHidden] = useState(false)
@@ -86,10 +88,7 @@ function Conversacion({ org, people, person }: { org: Org; people: Contact[]; pe
     actions.updateRecord('org', org.id, { lastContact: at, fichaChats: { ...all, [person.id]: [...(all[person.id] ?? []), msg] } }, 'Mensaje enviado (simulado)')
     setText('')
   }
-  const task = (m: ChatMsg) => {
-    const at = new Date().toISOString()
-    actions.updateRecord('org', org.id, { fichaTasks: [{ id: `tarea-${at}`, at, byId: me.id, text: `${person.name}: ${m.text}`, done: false }, ...(extra(org).fichaTasks ?? [])] }, 'Tarea creada desde el chat')
-  }
+  const task = (m: ChatMsg) => crear({ orgId: org.id, title: (m.text || m.file || '').slice(0, 90), note: `${person.name}: «${m.text || m.file}»` })
   const key = (e: KeyboardEvent) => {
     if (e.key !== 'Enter' || e.shiftKey) return
     e.preventDefault()
@@ -123,7 +122,7 @@ function Conversacion({ org, people, person }: { org: Org; people: Contact[]; pe
                   {m.text && <p className="break-words whitespace-pre-wrap">{m.text}</p>}
                   <p className={cn('tnum mt-0.5 flex items-center justify-end gap-1 text-xs', by ? 'text-primary-foreground/85' : 'text-muted-foreground')}>{by && <span className="mr-auto pr-3">{by.name}</span>}{fmtTime(m.at)}{by && <CheckCheck size={13} aria-hidden />}</p>
                 </div>
-                {!by && <Button variant="ghost" size="icon-sm" className="lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100" aria-label="Convertir en tarea" title="Convertir en tarea" onClick={() => task(m)}><ListPlus size={16} /></Button>}
+                {!by && <Button variant="ghost" size="icon-sm" className="lg:opacity-0 lg:group-hover:opacity-100 lg:focus-visible:opacity-100" aria-label="Crear tarea o acción" title="Crear tarea o acción" onClick={() => task(m)}><ListPlus size={16} /></Button>}
               </div>
             </div>
           )

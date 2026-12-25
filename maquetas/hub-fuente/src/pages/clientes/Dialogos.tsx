@@ -19,7 +19,7 @@ export function CorreoDialog({ org, contract, onClose }: { org: Org; contract?: 
     onClose()
   }
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Correo para ${org.name}`} text={`Para: ${draft.to}. Lo ha preparado ${IA.el} con la ficha del cliente.`} className="sm:w-[min(38rem,calc(100vw-2rem))]">
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Correo para ${org.name}`} text={`Para: ${draft.to}. Lo ha preparado ${IA.el} con su ficha.`} className="sm:w-[min(38rem,calc(100vw-2rem))]">
       <Textarea aria-label="Texto del correo" rows={11} value={body} onChange={(e) => setBody(e.target.value)} className="leading-relaxed max-lg:text-base" />
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <Badge tone="warn" className="mr-auto">Envío simulado</Badge>
@@ -35,7 +35,7 @@ export function PerdidoDialog({ deal, onClose }: { deal: Deal; onClose: () => vo
   const { actions } = useHub()
   const [reason, setReason] = useState(LOST_REASONS[0])
   const save = () => {
-    actions.updateRecord('deal', deal.id, { stage: 'perdido', lostReason: reason, updatedAt: new Date().toISOString() }, 'Negocio en «Perdido»')
+    actions.updateRecord('deal', deal.id, { stage: 'perdido', lostReason: reason, updatedAt: new Date().toISOString() }, 'Oportunidad en «Perdido»')
     onClose()
   }
   return (
@@ -57,7 +57,7 @@ export function NegocioDialog({ deal, onClose }: { deal: Deal; onClose: () => vo
   const [closeDate, setCloseDate] = useState(deal.closeDate)
   const ok = Number(value) > 0 && nextStep.trim() && closeDate
   const save = () => {
-    actions.updateRecord('deal', deal.id, { value: Number(value), nextStep: nextStep.trim(), closeDate, updatedAt: new Date().toISOString() }, 'Negocio actualizado')
+    actions.updateRecord('deal', deal.id, { value: Number(value), nextStep: nextStep.trim(), closeDate, updatedAt: new Date().toISOString() }, 'Oportunidad actualizada')
     onClose()
   }
   return (

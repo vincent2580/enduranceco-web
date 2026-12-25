@@ -27,7 +27,7 @@ export function targetOf(ds: Dataset, p: Proposal, clientes: boolean): { kind: s
   const orgId = proposalOrg(ds, p)
   const orgTo = clientes && orgId ? `/clientes/${orgId}` : null
   if (type === 'org') return { kind: p.createContact ? 'Contacto nuevo' : 'Organización', name: orgOf(ds, id)?.name ?? '', to: orgTo }
-  if (type === 'deal' || type === 'contract') return { kind: type === 'deal' ? 'Negocio' : 'Contrato', name: orgOf(ds, orgId)?.name ?? '', to: orgTo }
+  if (type === 'deal' || type === 'contract') return { kind: type === 'deal' ? 'Oportunidad' : 'Contrato', name: orgOf(ds, orgId)?.name ?? '', to: orgTo }
   const project = projectOf(ds, type === 'project' ? id : taskOf(ds, id)?.projectId)
   return { kind: p.createTask ? 'Tarea nueva' : type === 'task' ? 'Tarea' : 'Proyecto', name: project?.name ?? '', to: project ? `/proyectos/${project.id}` : null }
 }

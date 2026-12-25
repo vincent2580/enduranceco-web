@@ -1,23 +1,27 @@
 import type { ReactNode } from 'react'
 import { HashRouter, Link, Navigate, Outlet, Route, Routes } from 'react-router'
+import { AccionesProvider } from '@/components/acciones/Acciones'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { EmptyState } from '@/components/shared'
 import { Toaster } from '@/components/toast'
 import { Button } from '@/components/ui'
 import type { ModuleKey } from '@/data/types'
 import Ajustes from '@/pages/Ajustes'
+import Calendario from '@/pages/Calendario'
 import Cliente from '@/pages/Cliente'
 import Clientes from '@/pages/Clientes'
 import ComoFunciona from '@/pages/ComoFunciona'
 import Direccion from '@/pages/Direccion'
 import Equipo from '@/pages/Equipo'
-import Foco from '@/pages/Foco'
+import Lead from '@/pages/Lead'
+import Leads from '@/pages/Leads'
 import Hoy from '@/pages/Hoy'
 import NoEncontrada from '@/pages/NoEncontrada'
 import Proyecto from '@/pages/Proyecto'
 import Proyectos from '@/pages/Proyectos'
 import Slack from '@/pages/Slack'
 import Asistente from '@/pages/Asistente'
+import Tareas from '@/pages/Tareas'
 import Trafico from '@/pages/Trafico'
 import { MODULES } from '@/skins'
 import { HubProvider, useHub } from '@/state/hub'
@@ -48,19 +52,20 @@ export default function App() {
         <TourProvider>
           <Routes>
             <Route path="/" element={<Navigate to="/hoy" replace />} />
-            <Route element={<Fresh />}>
-              <Route path="/foco" element={<Module is="foco"><Foco /></Module>} />
-            </Route>
-            <Route element={<AppLayout />}>
+            <Route element={<AccionesProvider><AppLayout /></AccionesProvider>}>
               <Route element={<Fresh />}>
                 <Route path="/hoy" element={<Hoy />} />
                 <Route path="/direccion" element={<Module is="direccion"><Direccion /></Module>} />
+                <Route path="/tareas" element={<Tareas />} />
+                <Route path="/calendario" element={<Module is="calendario"><Calendario /></Module>} />
                 <Route path="/proyectos" element={<Proyectos />} />
                 <Route path="/proyectos/:id" element={<Proyecto />} />
                 <Route path="/equipo" element={<Equipo />} />
                 <Route path="/slack" element={<Module is="slack"><Slack /></Module>} />
                 <Route path="/clientes" element={<Module is="clientes"><Clientes /></Module>} />
                 <Route path="/clientes/:id" element={<Module is="clientes"><Cliente /></Module>} />
+                <Route path="/leads" element={<Module is="leads"><Leads /></Module>} />
+                <Route path="/leads/:id" element={<Module is="leads"><Lead /></Module>} />
                 <Route path="/trafico" element={<Module is="trafico"><Trafico /></Module>} />
                 <Route path="/asistente" element={<Module is="asistente"><Asistente /></Module>} />
                 <Route path="/como-funciona" element={<ComoFunciona />} />

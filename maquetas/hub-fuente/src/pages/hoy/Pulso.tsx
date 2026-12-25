@@ -9,7 +9,7 @@ import { useTrafico } from '@/state/trafico'
 export function Pulso() {
   const t = useTrafico()
   const week = sumRows(SERIES.slice(-7), 'todas')
-  const waiting = t.leads.filter((l) => l.status === 'nuevo' && l.consent).length
+  const waiting = t.leads.filter((l) => l.status === 'nuevo' && l.consent && !l.manual).length
   const cells = [
     { n: week.leads + t.added.length, label: 'descargas' },
     { n: week.consent + t.added.filter((l) => l.consent).length, label: 'con permiso' },

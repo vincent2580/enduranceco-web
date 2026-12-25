@@ -1,6 +1,8 @@
 /** Cambios simulados de la demo, guardados aparte y aplicados encima de los datos de partida. Sin React: se puede probar solo. */
 import { mentionsIn } from '@/data/build'
 import type { ActivityKind, CalendarItem, Contact, Dataset, Message, RecordType, AsistenteHistoryItem, Task } from '@/data/types'
+import { conPrivados } from './agenda'
+import { type Estado, estado, mezclar } from './tareas'
 
 export interface LogEntry {
   id: string
@@ -38,6 +40,8 @@ export interface Overlay {
   joined: Record<string, string[]>
   drafts: Record<string, 'aprobado' | 'descartado'>
   blocks: string[]
+  /** Tareas y acciones creadas o cambiadas. Falta mientras no se toca nada: valen las de partida. */
+  acciones?: Estado
   readAt: Record<string, Record<string, string>>
   log: LogEntry[]
 }
@@ -85,7 +89,7 @@ export function applyOverlay(base: Dataset, o: Overlay): Dataset {
     projects: withPatch('project', base.projects, o.patches),
     orgs: withPatch('org', base.orgs, o.patches),
     contacts: [...base.contacts, ...o.extraContacts],
-    calendar: [...base.calendar, ...blockItems],
+    ...mezclar(base, tasks, [...base.calendar, ...blockItems], estado(o, base.skin)),
     decisions: base.decisions.filter((d) => !o.decisions[d.id]),
     proposals: base.proposals.filter((p) => !o.proposals[p.id]),
     asistenteHistory: [...history, ...base.asistenteHistory].sort((a, b) => b.at.localeCompare(a.at)),
@@ -103,7 +107,8 @@ export function applyOverlay(base: Dataset, o: Overlay): Dataset {
 }
 
 /** Lo que ve una persona en Slack: los canales públicos y los privados de los que es miembro. */
-export function forPerson(ds: Dataset, personId: string): Dataset {
+export function forPerson(all: Dataset, personId: string): Dataset {
+  const ds = conPrivados(all, personId)
   const hidden = new Set(ds.channels.filter((c) => c.private && !c.memberIds.includes(personId)).map((c) => c.id))
   return hidden.size ? { ...ds, channels: ds.channels.filter((c) => !hidden.has(c.id)), messages: ds.messages.filter((m) => !hidden.has(m.channelId)) } : ds
 }

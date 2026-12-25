@@ -1,12 +1,15 @@
-import { Ellipsis, Info, Route, Search } from 'lucide-react'
+import { Ellipsis, Info, Plus, Route, Search } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
+import { useAbrir } from '@/components/acciones/Acciones'
 import { Avatar } from '@/components/shared'
 import { Button, Dialog, Picker } from '@/components/ui'
-import { myChannels, team, unreadCount } from '@/lib/selectors'
+import { team } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { SKIN_ORDER, SKINS, type Skin } from '@/skins'
 import { useHub } from '@/state/hub'
+import { AvisosCalendario } from '@/pages/calendario/Avisos'
+import { RelojSlack, useSlackUnread } from '@/state/slack'
 import { useTour } from '@/tour/Tour'
 import { Bell } from './Bell'
 import { CommandList } from './CommandList'
@@ -24,7 +27,7 @@ export function Wordmark({ skin, className, textClass }: { skin: Skin; className
       <span className={cn('min-w-0 leading-tight', textClass)}>
         <span className="font-heading block truncate text-[17px] font-semibold tracking-tight">
           {skin.wordmark}
-          {skin.suffix && <span className="font-medium text-sidebar-muted">{skin.id === 'endurance' ? ' · ' : ' '}{skin.suffix}</span>}
+          {skin.suffix && <span className="font-medium text-sidebar-muted max-sm:hidden">{skin.id === 'endurance' ? ' · ' : ' '}{skin.suffix}</span>}
         </span>
         {skin.hint && <span className="block text-xs text-sidebar-muted">{skin.hint}</span>}
       </span>
@@ -41,10 +44,11 @@ const DemoPill = ({ className }: { className?: string }) => (
 
 /** Avisos pendientes por pantalla, para los números del menú. */
 function useCounts(): Record<string, number> {
-  const { ds, me, isDirector, readAt } = useHub()
+  const { ds, isDirector } = useHub()
+  const slack = useSlackUnread()
   return {
     '/direccion': isDirector ? ds.decisions.length : 0,
-    '/slack': myChannels(ds, me.id).reduce((n, c) => n + unreadCount(ds, c.id, me.id, readAt), 0),
+    '/slack': slack,
     '/asistente': ds.proposals.length,
   }
 }
@@ -71,6 +75,7 @@ function SideLink({ entry, count }: { entry: NavEntry; count?: number }) {
 export function AppLayout() {
   const { skin, skinId, ds, me, modules, actions } = useHub()
   const tour = useTour()
+  const { crear } = useAbrir()
   const { pathname } = useLocation()
   const [cmd, setCmd] = useState(false)
   const [more, setMore] = useState(false)
@@ -142,7 +147,9 @@ export function AppLayout() {
       </aside>
 
       <div className="lg:pl-16">
-        <header className="sticky top-0 z-30 border-b bg-card">
+        <RelojSlack />
+        <AvisosCalendario />
+        <header className="barra sticky top-0 z-30 border-b bg-card">
           {/* Escritorio */}
           <div className="hidden h-14 items-center gap-2 px-6 lg:flex">
             <button type="button" onClick={() => setCmd(true)} className="flex h-9 w-full max-w-[25rem] min-w-32 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm text-muted-foreground hover:border-ring">
@@ -151,6 +158,7 @@ export function AppLayout() {
               <kbd className="font-mono text-xs">⌘K</kbd>
             </button>
             <DemoPill className="mr-auto" />
+            <Button variant="outline" size="sm" className="shrink-0" title="Crear una tarea o una acción" onClick={() => crear()}><Plus size={16} aria-hidden />Crear</Button>
             <Proxima />
             <Button variant="ghost" size="sm" aria-label="Visita guiada" title="Visita guiada" className="max-xl:px-2" onClick={tour.start}><Route size={15} aria-hidden /><span className="max-xl:hidden">Visita guiada</span></Button>
             {skinPicker('shrink-0 max-xl:px-2', <>{skins.find((s) => s.value === skinId)!.icon}<span className="max-xl:hidden">{skin.company}</span></>)}
@@ -162,6 +170,7 @@ export function AppLayout() {
             <div className="flex h-14 items-center gap-1 px-4">
               <Wordmark skin={skin} className="mr-auto" />
               <Button variant="dark" size="icon" className="border-0" aria-label="Buscar" onClick={() => setCmd(true)}><Search size={19} /></Button>
+              <Button variant="dark" size="icon" className="border-0" aria-label="Crear una tarea o una acción" onClick={() => crear()}><Plus size={21} /></Button>
               <Proxima dark />
               <Bell dark />
             </div>
