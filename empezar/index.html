@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/empezar/empezar.css?v=20261228e">
+<link rel="stylesheet" href="/empezar/empezar.css?v=20261228f">
 </head>
 <body>
 <!-- Landing de captación (28 dic): una sola página para todos los servicios. ?servicio=charla|taller|consultoria|crm cambia el titular
@@ -29,7 +29,7 @@
 <main>
   <section class="lp-hero" aria-labelledby="lp-h">
     <p class="lp-pill"><span aria-hidden="true"></span>Para empresas con equipo comercial propio</p>
-    <h1 class="lp-h1" id="lp-h" data-lp-h>Descubre cómo <em>vender más</em> con el equipo y los contactos que <em>ya tienes</em>.</h1>
+    <h1 class="lp-h1" id="lp-h" data-lp-h>Descubre cómo <em>vender más</em> con el equipo y los contactos que <em>ya tienes.</em></h1>
     <p class="lp-sub" data-lp-sub>Charla, taller, consultoría o un CRM a medida: mira el vídeo y déjanos tus datos. Te contamos en 15 minutos qué encaja con tu empresa.</p>
 
     <figure class="lp-video">
@@ -73,7 +73,7 @@
   var T = {
     charla: ['Una charla de 2 horas para que tu equipo <em>venda más</em> desde el día siguiente.', 'Nuestra forma de entender la venta, contada a dos voces y preparada para tu sector. Mira el vídeo y déjanos tus datos.'],
     taller: ['Un día con tu equipo para que <em>cierre más</em> con los clientes que ya tiene.', 'Vemos qué funciona y qué no, y damos a tus comerciales herramientas hechas para ellos. Mira el vídeo y déjanos tus datos.'],
-    consultoria: ['Si trabajáis más y facturáis lo mismo, <em>el problema es el proceso</em>.', 'Revisamos contigo la venta, la imagen y el día a día, y te decimos qué optimizar, qué automatizar y cómo escalar.'],
+    consultoria: ['Si trabajáis más y facturáis lo mismo, <em>el problema es el proceso.</em>', 'Revisamos contigo la venta, la imagen y el día a día, y te decimos qué optimizar, qué automatizar y cómo escalar.'],
     crm: ['Un CRM a medida, con <em>IA integrada</em>, para vender más y mejor.', 'Quítate a ti y a tus vendedores de lo repetitivo y controla cada parte de tu negocio desde un solo sitio.']
   };
   var s = (location.search.match(/[?&]servicio=([a-z-]+)/) || [])[1], f = document.querySelector('[data-lp-form]');
@@ -94,6 +94,15 @@
       });
     };
     wrap(h, false); h.style.setProperty('--n', k); h.classList.add('lp-anim');
+    // El azul es un degradado continuo a lo largo de cada grupo destacado, aunque cada palabra sea su propio bloque
+    var grad = function () {
+      [].slice.call(h.querySelectorAll('em')).forEach(function (em) {
+        var ws = [].slice.call(em.querySelectorAll('.lp-hi')), tot = 0, gap = parseFloat(getComputedStyle(em).fontSize) * .25;
+        ws.forEach(function (w) { w.style.setProperty('--gx', tot + 'px'); tot += w.getBoundingClientRect().width + gap; });
+        ws.forEach(function (w) { w.style.setProperty('--gw', tot + 'px'); });
+      });
+    };
+    grad(); addEventListener('resize', grad); if (document.fonts) document.fonts.ready.then(grad);
     document.querySelectorAll('.lp-sub, .lp-video, .lp-hero .lp-btn, .lp-note').forEach(function (e) { e.classList.add('lp-rise'); });
   }
   var NAME = { charla: 'Charla', taller: 'Taller', consultoria: 'Consultoría', crm: 'CRM a medida' };
