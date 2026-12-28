@@ -884,23 +884,25 @@
     var l = $('[data-qh-list]'); if (!l) return; var v = (location.search.match(/[?&]lista=([abc])\b/) || [])[1] || l.getAttribute('data-v') || 'a'; l.setAttribute('data-v', v);
   }
 
-  // ------------------------------------------------------------------------------------------------ contacto · formulario corto (sin servicios externos: abre el correo con los datos)
+  // ------------------------------------------------------------------------------------------------ contacto · los formularios llegan a la pestaña «Clientes» de la Bitácora
+  // (28 dic) Único envío de la web: solo al pulsar el botón, y solo a nuestra propia Bitácora. Devuelve una promesa; si falla, trae el texto para el visitante.
+  W.enduranceLead = function (d) {
+    var id = W.crypto && crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, function (c) { return (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16); });
+    var MAL = 'No se ha podido enviar. Prueba otra vez en un momento o escríbenos a info@enduranceco.es.';
+    var send = function () { return fetch('https://bitacora.enduranceco.es/api/publico/contacto', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: d.nombre, telefono: d.telefono || '', correo: d.correo, interes: d.interes || [], marcado: d.marcado || [], acepto: d.acepto === true, web: d.web || '', request_id: id }) }); };
+    return send().catch(send).then(function (r) {
+      if (r.ok) return true;
+      return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(r.status === 429 || (r.status === 400 && /^(correo|telefono)$/.test(j.field || '')) ? j.error || MAL : MAL); });
+    }, function () { throw new Error(MAL); });
+  };
   function leadForm() {
     var f = $('[data-lead-form]'); if (!f) return;
     var msg = $('.lf-msg', f);
-    // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van en el correo
-    var picks = $$('[data-mpicks] [data-servicio]'), box = $('[data-mp-pasa]'), dat = $('#pasa-datos'), esc = $('[data-escribenos]'), P = {}, sel = [];
+    // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van con sus datos a «Clientes»
+    var picks = $$('[data-mpicks] [data-servicio]'), box = $('[data-mp-pasa]'), dat = $('#pasa-datos'), P = {}, sel = [];
     if (dat) { try { P = JSON.parse(dat.textContent); } catch (e) { P = {}; } }
     var par = function (n) { return ((location.search.match(new RegExp('[?&]' + n + '=([a-z0-9.]+)')) || [])[1] || '').split('.').filter(Boolean); };
-    function temas() { return picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.textContent.trim(); }); }
-    function resumen() {
-      var t = temas(), r = '';
-      if (t.length) r += 'Me interesa: ' + t.join(', ') + '\n';
-      if (sel.length) r += '\nLo que le pasa a mi equipo:\n' + sel.map(function (c) { return '- [' + P[c][0] + '] ' + P[c][1]; }).join('\n') + '\n';
-      return r;
-    }
-    function asunto(a) { var t = temas(); return t.length ? t.join(', ') + ' · ' + a : a; }
-    function correo(a, b) { return 'mailto:info@enduranceco.es?subject=' + encodeURIComponent(a) + '&body=' + encodeURIComponent(b.replace(/\n/g, '\r\n')); }
     function pinta() {
       if (box) {
         var ul = $('ul', box); ul.textContent = ''; box.hidden = !sel.length;
@@ -911,7 +913,6 @@
           li.appendChild(s); li.appendChild(b); ul.appendChild(li);
         });
       }
-      if (esc) esc.href = correo(asunto('¿Hablamos 15 minutos?'), 'Hola:\n\n' + resumen());
     }
     if (picks.length) {
       var sv = par('servicio'); sel = par('pasa').filter(function (c, i, a) { return Object.prototype.hasOwnProperty.call(P, c) && a.indexOf(c) === i; });
@@ -924,12 +925,15 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = null;
-      $$('input', f).forEach(function (i) { var ok = i.checkValidity() && (i.type === 'checkbox' || i.value.trim() !== ''); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
+      $$('input:not(.hp)', f).forEach(function (i) { var ok = i.checkValidity() && (i.type === 'checkbox' || i.value.trim() !== ''); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
       if (bad) { msg.className = 'lf-msg is-err'; msg.textContent = bad.type === 'checkbox' ? 'Para contactarte necesitamos que aceptes la política de privacidad.' : 'Revisa el campo marcado, por favor.'; bad.focus(); return; }
       var v = function (n) { return f.elements[n].value.trim(); };
-      var body = 'Hola, quiero que me contactéis.\n\nNombre: ' + v('nombre') + '\nCorreo: ' + v('correo') + '\nTeléfono: ' + v('telefono') + '\n' + (resumen() ? '\n' + resumen() : '');
-      location.href = correo(asunto('Contacto desde la web: ' + v('nombre')), body);
-      msg.className = 'lf-msg'; msg.textContent = 'Se ha abierto tu correo con tus datos: solo falta pulsar «Enviar».';
+      var btn = $('[type="submit"]', f); if (btn.disabled) return; btn.disabled = true; msg.className = 'lf-msg'; msg.textContent = 'Enviando…';
+      W.enduranceLead({ nombre: v('nombre'), telefono: v('telefono'), correo: v('correo'), acepto: f.elements.acepto.checked, web: f.elements.web ? f.elements.web.value : '',
+        interes: picks.length ? picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.dataset.servicio; }) : (f.dataset.interes ? [f.dataset.interes] : []),
+        marcado: sel.map(function (c) { return P[c][0] + ': ' + P[c][1]; }) }).then(function () {
+        msg.className = 'lf-msg is-ok'; msg.textContent = '¡Gracias, ' + v('nombre').split(' ')[0] + '! Ya tenemos tus datos. Te contactamos muy pronto.'; f.reset();
+      }, function (er) { msg.className = 'lf-msg is-err'; msg.textContent = er.message; }).then(function () { btn.disabled = false; });
     });
     $$('input', f).forEach(function (i) { i.addEventListener('input', function () { i.removeAttribute('aria-invalid'); }); });
   }
