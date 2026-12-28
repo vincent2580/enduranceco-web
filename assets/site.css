@@ -4538,3 +4538,19 @@ html, body { overflow-x: clip; }
 .fx-pc2, .fx-pc-wm { transition-duration: .25s; }
 .fx-pc-wm { right: 14px; bottom: -10px; width: 118px; height: 118px; }
 @media (max-width: 760px) { .fx-pc-wm { right: 8px; bottom: -8px; width: 92px; height: 92px; } }
+
+/* (28 dic) Contacto: temas que se eligen (uno o varios) y lista de lo que el visitante ha marcado en Servicios */
+#formulario { scroll-margin-top: 96px; }
+button.mpick { width: 100%; cursor: pointer; text-align: left; }
+.mpick[aria-pressed="true"] { background: var(--data); border-color: var(--data); color: #fff; }
+.mpick[aria-pressed="true"]:hover, .mpick[aria-pressed="true"]:focus-visible { background: #005F8A; }
+.mpick[aria-pressed="true"] i { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .25); }
+.mpick.is-crm[aria-pressed="true"] { background: var(--ai); border-color: var(--ai); }
+.mpick.is-crm[aria-pressed="true"]:hover, .mpick.is-crm[aria-pressed="true"]:focus-visible { background: #5A40C0; }
+.mpick.is-crm[aria-pressed="true"] i { background: #fff; }
+.mp-pasa { margin-top: 18px; } .mp-pasa[hidden] { display: none; }
+.mp-pasa-h { font: 600 15px/1.3 var(--body); color: var(--ink); margin-bottom: 8px; }
+.mp-pasa ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mp-pasa li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 4px 14px; border-radius: 12px; background: #F2F6FD; font-size: 14.5px; line-height: 1.35; color: var(--ink2); }
+.mp-pasa button { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 400 20px/1 var(--body); cursor: pointer; }
+.mp-pasa button:hover, .mp-pasa button:focus-visible { background: #DCE7F9; color: var(--ink); }
