@@ -4541,3 +4541,6 @@ html, body { overflow-x: clip; }
 
 /* (28 dic) Las fichas del CRM en claro, más luminosas: que se lea como pantalla, pero sin el tono apagado */
 .crm-scr > video[data-src*="-claro"], .crm-scr > video[src*="-claro"] { filter: brightness(1.07) contrast(1.06) saturate(1.12); }
+
+/* (28 dic) ¿Quién eres?: el subtítulo de cada perfil en la letra de texto de la web (Inter), no en la monoespaciada */
+.qe-cap em { font: 400 clamp(14.5px, 1.15vw, 16px)/1.35 var(--body); letter-spacing: 0; }
