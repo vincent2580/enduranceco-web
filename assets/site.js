@@ -886,14 +886,47 @@
   function leadForm() {
     var f = $('[data-lead-form]'); if (!f) return;
     var msg = $('.lf-msg', f);
+    // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van en el correo
+    var picks = $$('[data-mpicks] [data-servicio]'), box = $('[data-mp-pasa]'), dat = $('#pasa-datos'), esc = $('[data-escribenos]'), P = {}, sel = [];
+    if (dat) { try { P = JSON.parse(dat.textContent); } catch (e) { P = {}; } }
+    var par = function (n) { return ((location.search.match(new RegExp('[?&]' + n + '=([a-z0-9.]+)')) || [])[1] || '').split('.').filter(Boolean); };
+    function temas() { return picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.textContent.trim(); }); }
+    function resumen() {
+      var t = temas(), r = '';
+      if (t.length) r += 'Me interesa: ' + t.join(', ') + '\n';
+      if (sel.length) r += '\nLo que le pasa a mi equipo:\n' + sel.map(function (c) { return '- [' + P[c][0] + '] ' + P[c][1]; }).join('\n') + '\n';
+      return r;
+    }
+    function asunto(a) { var t = temas(); return t.length ? t.join(', ') + ' · ' + a : a; }
+    function correo(a, b) { return 'mailto:info@enduranceco.es?subject=' + encodeURIComponent(a) + '&body=' + encodeURIComponent(b.replace(/\n/g, '\r\n')); }
+    function pinta() {
+      if (box) {
+        var ul = $('ul', box); ul.textContent = ''; box.hidden = !sel.length;
+        sel.forEach(function (c) {
+          var li = D.createElement('li'), s = D.createElement('span'), b = D.createElement('button');
+          s.textContent = P[c][1]; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Quitar: ' + P[c][1]);
+          b.addEventListener('click', function () { sel = sel.filter(function (x) { return x !== c; }); pinta(); });
+          li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+        });
+      }
+      if (esc) esc.href = correo(asunto('¿Hablamos 15 minutos?'), 'Hola:\n\n' + resumen());
+    }
+    if (picks.length) {
+      var sv = par('servicio'); sel = par('pasa').filter(function (c, i, a) { return Object.prototype.hasOwnProperty.call(P, c) && a.indexOf(c) === i; });
+      picks.forEach(function (b) {
+        if (sv.indexOf(b.dataset.servicio) >= 0) b.setAttribute('aria-pressed', 'true');
+        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); pinta(); });
+      });
+      pinta();
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = null;
       $$('input', f).forEach(function (i) { var ok = i.checkValidity() && (i.type === 'checkbox' || i.value.trim() !== ''); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
       if (bad) { msg.className = 'lf-msg is-err'; msg.textContent = bad.type === 'checkbox' ? 'Para contactarte necesitamos que aceptes la política de privacidad.' : 'Revisa el campo marcado, por favor.'; bad.focus(); return; }
       var v = function (n) { return f.elements[n].value.trim(); };
-      var body = 'Hola, quiero que me contactéis.\n\nNombre: ' + v('nombre') + '\nCorreo: ' + v('correo') + '\nTeléfono: ' + v('telefono') + '\n';
-      location.href = 'mailto:info@enduranceco.es?subject=' + encodeURIComponent('Contacto desde la web: ' + v('nombre')) + '&body=' + encodeURIComponent(body);
+      var body = 'Hola, quiero que me contactéis.\n\nNombre: ' + v('nombre') + '\nCorreo: ' + v('correo') + '\nTeléfono: ' + v('telefono') + '\n' + (resumen() ? '\n' + resumen() : '');
+      location.href = correo(asunto('Contacto desde la web: ' + v('nombre')), body);
       msg.className = 'lf-msg'; msg.textContent = 'Se ha abierto tu correo con tus datos: solo falta pulsar «Enviar».';
     });
     $$('input', f).forEach(function (i) { i.addEventListener('input', function () { i.removeAttribute('aria-invalid'); }); });

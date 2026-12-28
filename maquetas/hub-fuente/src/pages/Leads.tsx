@@ -1,11 +1,13 @@
 import { ArrowRight, Ellipsis, Plus } from 'lucide-react'
-import { type DragEvent, type FormEvent, useState } from 'react'
-import { Link } from 'react-router'
-import { Avatar, PageHeader } from '@/components/shared'
+import { type FormEvent, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { Avatar, PageHeader, PersonChip } from '@/components/shared'
+import { BarraTablero, type Col, FaseTablero, ListaTablero, useArrastre, useTablero } from '@/components/tablero'
 import { Proximo } from '@/components/acciones/Lista'
 import { ActionMenu, Badge, Button, Dialog, Input } from '@/components/ui'
 import { LEAD_STAGES, originOf, stageOf } from '@/data/leads'
 import type { Lead, LeadStage } from '@/data/trafico'
+import { toDay } from '@/data/build'
 import { fmtDate, plural } from '@/lib/format'
 import { personOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
@@ -60,23 +62,30 @@ export default function Leads() {
   const owners = useOwners()
   const [product, setProduct] = useState('todos')
   const [phone, setPhone] = useState<LeadStage>('nuevo')
-  const [over, setOver] = useState<LeadStage | null>(null)
+  const go = useNavigate()
   const [dialog, setDialog] = useState<'lead' | 'producto' | null>(null)
   const all = t.leads.filter((l) => l.product)
-  const rows = all.filter((l) => product === 'todos' || l.product === product)
   const move = (l: Lead, s: LeadStage) => { if (stageOf(l) !== s) t.moveLead(l.id, s, me.id) }
-  const drop = (e: DragEvent, s: LeadStage) => {
-    e.preventDefault()
-    setOver(null)
-    const l = t.leads.find((x) => x.id === e.dataTransfer.getData('text/plain'))
-    if (l) move(l, s)
-  }
+  const arrastre = useArrastre((id, s) => { const l = t.leads.find((x) => x.id === id); if (l) move(l, s as LeadStage) })
+  const ownerOf = (l: Lead) => personOf(ds, l.ficha?.ownerId as string) ?? owners[ownerIndex(l.id)]
+  const etapa = (l: Lead) => LEAD_STAGES.find((s) => s.id === stageOf(l))!.label
+  const cols: Col<Lead>[] = [
+    { id: 'nombre', label: 'Nombre', tipo: 'texto', valor: (l) => l.name, ver: (l) => <Link to={`/leads/${l.id}`} className="font-medium hover:text-primary hover:underline">{l.name}</Link> },
+    { id: 'producto', label: 'Infoproducto', tipo: 'lista', valor: (l) => t.products.find((p) => p.id === l.product)?.name },
+    { id: 'etapa', label: 'Etapa', tipo: 'lista', valor: etapa, orden: LEAD_STAGES.map((s) => s.label), ver: (l) => <FaseTablero valor={stageOf(l)} fases={LEAD_STAGES} nombre={l.name} mover={(s) => move(l, s as LeadStage)} /> },
+    { id: 'origen', label: 'Origen', tipo: 'lista', valor: originOf },
+    { id: 'entrada', label: 'Entró', tipo: 'fecha', valor: (l) => toDay(new Date(l.at)), ver: (l) => fmtDate(l.at) },
+    { id: 'permiso', label: 'Permiso', tipo: 'lista', valor: (l) => (l.consent ? 'Con permiso' : 'Sin permiso'), ver: (l) => (l.consent ? 'Con permiso' : <Badge tone="warn">Sin permiso</Badge>) },
+    { id: 'responsable', label: 'Responsable', tipo: 'lista', valor: (l) => ownerOf(l).name, ver: (l) => <PersonChip id={ownerOf(l).id} /> },
+  ]
+  const tb = useTablero({ id: 'leads', filas: all.filter((l) => product === 'todos' || l.product === product), cols })
+  const rows = tb.filas
   const chip = (on: boolean) => cn('h-9 rounded-full border px-3.5 text-sm', on ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-card')
 
   const card = (l: Lead) => {
-    const owner = personOf(ds, l.ficha?.ownerId as string) ?? owners[ownerIndex(l.id)]
+    const owner = ownerOf(l)
     return (
-      <article key={l.id} draggable onDragStart={(e: DragEvent) => e.dataTransfer.setData('text/plain', l.id)} className="rounded-lg border bg-card p-3 shadow-card lg:cursor-grab">
+      <article key={l.id} {...arrastre.tarjeta(l.id)} className="rounded-lg border bg-card p-3 shadow-card">
         <div className="flex items-start gap-1">
           <h3 className="min-w-0 flex-1 font-sans text-sm leading-snug font-medium tracking-normal"><Link to={`/leads/${l.id}`} className="hover:text-primary hover:underline">{l.name}</Link></h3>
           <ActionMenu label={`Mover: ${l.name}`} trigger={<Button variant="ghost" size="icon-sm" className="-mt-1.5 -mr-1.5 -mb-2 text-muted-foreground"><Ellipsis size={16} /></Button>} items={LEAD_STAGES.filter((s) => s.id !== stageOf(l)).map((s) => ({ label: `Pasar a ${s.label}`, icon: <ArrowRight size={15} className="text-muted-foreground" />, onSelect: () => move(l, s.id) }))} />
@@ -91,7 +100,7 @@ export default function Leads() {
   const column = (s: (typeof LEAD_STAGES)[number]) => {
     const list = rows.filter((l) => stageOf(l) === s.id)
     return (
-      <section key={s.id} data-etapa={s.id} aria-label={`${s.label}: ${plural(list.length, 'lead')}`} onDragOver={(e: DragEvent) => { e.preventDefault(); if (over !== s.id) setOver(s.id) }} onDrop={(e: DragEvent) => drop(e, s.id)} className={cn('min-w-0 rounded-xl p-2 transition-colors', over === s.id ? 'bg-primary-soft ring-2 ring-primary' : 'bg-foreground/[0.045]', phone !== s.id && 'max-lg:hidden')}>
+      <section key={s.id} data-etapa={s.id} aria-label={`${s.label}: ${plural(list.length, 'lead')}`} {...arrastre.columna(s.id)} className={cn('min-w-0 rounded-xl bg-foreground/[0.045] p-2', phone !== s.id && 'max-lg:hidden')}>
         <h2 className={cn('px-1.5 pt-1 pb-2.5 font-sans text-sm tracking-normal', s.id === 'ganado' && 'text-primary')}>{s.label} <span className="tnum font-normal text-muted-foreground">{list.length}</span></h2>
         <div className="space-y-2">{list.map(card)}{!list.length && <p className="rounded-lg border border-dashed border-input px-3 py-5 text-center text-[13px] text-muted-foreground">Ningún lead</p>}</div>
       </section>
@@ -104,15 +113,18 @@ export default function Leads() {
         {[{ id: 'todos', name: 'Todos' }, ...t.products].map((p) => <button key={p.id} type="button" aria-pressed={product === p.id} onClick={() => setProduct(p.id)} className={chip(product === p.id)}>{p.name} <span className="tnum font-normal opacity-80">{p.id === 'todos' ? all.length : all.filter((l) => l.product === p.id).length}</span></button>)}
         <button type="button" onClick={() => setDialog('producto')} className="inline-flex h-9 items-center gap-1.5 rounded-full border border-dashed border-input px-3.5 text-sm text-primary hover:bg-card"><Plus size={14} aria-hidden />Infoproducto</button>
       </div>
+      <BarraTablero tb={tb} />
+      {tb.vista === 'lista' ? <ListaTablero tb={tb} clave={(l) => l.id} abrir={(l) => go(`/leads/${l.id}`)} nada="Ningún lead" /> : <>
       <div role="group" aria-label="Etapa" className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden">
         {LEAD_STAGES.map((s) => <button key={s.id} type="button" aria-pressed={phone === s.id} onClick={() => setPhone(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm font-medium', phone === s.id ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-soft')}>{s.label} <span className="tnum font-normal">{rows.filter((l) => stageOf(l) === s.id).length}</span></button>)}
       </div>
-      <div className="lg:-m-1 lg:overflow-x-auto lg:p-1" onDragEnd={() => setOver(null)}>
+      <div className="lg:-m-1 lg:overflow-x-auto lg:p-1">
         <div className="grid grid-cols-1 gap-3 lg:min-w-[58rem] lg:grid-cols-5 lg:items-start">
           {LEAD_STAGES.slice(0, 4).map(column)}
           <div className="grid grid-cols-1 gap-3">{LEAD_STAGES.slice(4).map(column)}</div>
         </div>
       </div>
+      </>}
       {dialog === 'lead' && <NuevoLead product={product === 'todos' ? t.products[0].id : product} onClose={() => setDialog(null)} />}
       {dialog === 'producto' && <NuevoProducto onAdded={setProduct} onClose={() => setDialog(null)} />}
     </>
