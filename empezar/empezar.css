@@ -98,6 +98,18 @@ a { color: inherit; }
 .lp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding: 26px clamp(20px, 5vw, 60px); background: var(--mid); color: #8FA0B5; font-size: 13.5px; }
 .lp-foot nav { display: flex; flex-wrap: wrap; gap: 8px 20px; } .lp-foot a { color: #C9D3E0; text-decoration: none; } .lp-foot a:hover { color: #fff; }
 
+/* (28 dic) Vincent a la izquierda y Alejandro a la derecha del formulario, en la franja clara: el mismo margen (72 px) hasta el
+   formulario, hasta el borde de la franja oscura y hasta el final de la franja; solo donde caben */
+.lp-socio { display: none; }
+@media (min-width: 1180px) {
+  .lp-form-sec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr); column-gap: 72px; }
+  .lp-form-sec > .lp-card { grid-column: 2; grid-row: 1; width: 100%; }
+  .lp-socio { display: block; grid-row: 1; align-self: stretch; box-sizing: border-box; padding: 168px 0 0; position: relative; z-index: 1; }
+  .lp-socio img { display: block; height: 100%; width: auto; max-width: none; filter: drop-shadow(0 18px 22px rgba(11, 18, 32, .18)); }
+  .lp-socio--v { grid-column: 1; justify-self: end; }
+  .lp-socio--a { grid-column: 3; justify-self: start; }
+}
+
 /* (28 dic) el recuadro del vídeo entero en la primera pantalla: se ajusta a la altura de la ventana */
 @media (min-width: 561px) { .lp-video { width: min(100%, 880px, max(480px, calc((100vh - var(--lp-vtop, 430px) - 24px) * 16 / 9))); } }
 
