@@ -112,7 +112,7 @@ export function useTablero<T>({ id, filas, cols, guardar, soloLista }: { id: str
       for (const r of filas) { const v = String(c.valor(r) ?? VACIO); n.set(v, (n.get(v) ?? 0) + (pasa(r, c.id) ? 1 : 0)) }
       return [...n].sort(([a], [b]) => (c.orden ? c.orden.indexOf(a) - c.orden.indexOf(b) : a.localeCompare(b, 'es', { numeric: true })))
     },
-    ver: (vista: Estado['vista']) => set({ vista }),
+    ver: (vista: Estado['vista'], filtros?: Record<string, Filtro>) => set({ vista, ...(filtros && { filtros }) }),
     filtra: (col: string, f: Filtro) => set({ filtros: { ...e.filtros, [col]: f } }),
     limpia: () => set({ filtros: {} }),
     ordena: (col: string | null, desc = false) => set({ por: col, desc }),
@@ -178,8 +178,8 @@ export function BarraTablero<T>({ tb, children }: { tb: Tb<T>; children?: ReactN
       </Panel>
       {activos.map((c) => <button key={c.id} type="button" className="tb-chip" aria-label={`Quitar filtro: ${c.label}`} onClick={() => tb.filtra(c.id, {})}><span>{c.label}: {resumen(tb.filtros[c.id])}</span><Svg d={I.x} t={12} /></button>)}
       {activos.length > 1 && <button type="button" className="tb-quita" onClick={tb.limpia}>Quitar todos</button>}
-      <span className="tb-n" role="status">{tb.filas.length === tb.total ? tb.total : `${tb.filas.length} de ${tb.total}`}</span>
       {children}
+      <span className="tb-n" role="status">{tb.filas.length === tb.total ? tb.total : `${tb.filas.length} de ${tb.total}`}</span>
     </div>
   )
 }
