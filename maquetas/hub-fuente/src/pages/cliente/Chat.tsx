@@ -36,7 +36,7 @@ export function Chat({ org, people, person, onMail, onCall }: { org: Org; people
     }
   }, [])
   return (
-    <section ref={box} aria-label={`Chat con ${person.name}`} className="flex h-[calc(100dvh-15rem)] min-h-[32rem] flex-col lg:min-h-[28rem] overflow-hidden rounded-xl border bg-card shadow-card">
+    <section ref={box} aria-label={`Chat con ${person.name}`} className="flex h-[calc(100dvh-15rem)] lg:h-[calc(100dvh-15.5rem)] min-h-[32rem] flex-col lg:min-h-[28rem] overflow-hidden rounded-xl border bg-card shadow-card">
       <header className="shrink-0 border-b px-4 py-3">
         <div className="flex items-center gap-3">
           <Inicial name={person.name} className="size-10 text-sm" />

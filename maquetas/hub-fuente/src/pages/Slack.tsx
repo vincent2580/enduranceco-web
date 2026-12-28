@@ -37,7 +37,7 @@ function Pantalla() {
     )
   if (!wide) return <><PageHeader title="Slack" /><Lateral current={null} q={q} /></>
   return (
-    <div className="-mb-10 flex h-[calc(100dvh-6.5rem)] min-h-[34rem] flex-col">
+    <div className="-mb-10 flex h-[calc(100dvh-6.5rem)] lg:h-[calc(100dvh-7rem)] min-h-[34rem] flex-col">
       <h1 className="mb-4 text-2xl">Slack</h1>
       <div className="grid min-h-0 flex-1 grid-cols-[15.5rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-xl border shadow-card">
         <Lateral current={vista ?? channelId} q={q} />

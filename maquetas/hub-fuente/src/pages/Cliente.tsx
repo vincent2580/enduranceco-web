@@ -128,7 +128,7 @@ export function Ficha({ org }: { org: Org }) {
             <Notas org={org} people={people} />
             <Actividad org={org} people={people} onMail={() => setMail({})} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
           </div>
-          <div className={cn('min-w-0 lg:sticky lg:top-[4.5rem] max-xl:lg:col-start-2 max-xl:lg:row-span-2 max-xl:lg:row-start-1', show('chat'))}>
+          <div className={cn('min-w-0 lg:sticky lg:top-20 max-xl:lg:col-start-2 max-xl:lg:row-span-2 max-xl:lg:row-start-1', show('chat'))}>
             <Chat org={org} people={people} person={person} onMail={() => setMail({})} onCall={() => setCall(true)} />
           </div>
         </div>
