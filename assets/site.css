@@ -4538,3 +4538,6 @@ html, body { overflow-x: clip; }
 .fx-pc2, .fx-pc-wm { transition-duration: .25s; }
 .fx-pc-wm { right: 14px; bottom: -10px; width: 118px; height: 118px; }
 @media (max-width: 760px) { .fx-pc-wm { right: 8px; bottom: -8px; width: 92px; height: 92px; } }
+
+/* (28 dic) Las fichas del CRM en claro, más luminosas: que se lea como pantalla, pero sin el tono apagado */
+.crm-scr > video[data-src*="-claro"], .crm-scr > video[src*="-claro"] { filter: brightness(1.07) contrast(1.06) saturate(1.12); }
