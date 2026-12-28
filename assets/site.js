@@ -559,6 +559,7 @@
     }
     var LINE = tone === 'dark' ? '80,190,240' : tone === 'mid' ? '45,160,215' : '0,114,163', DOT = tone === 'dark' ? '110,210,250' : tone === 'mid' ? '60,175,228' : '0,114,163', K = tone === 'dark' ? 1.5 : 1.35;
     var GLOW = tone === 'dark' ? '63,208,255' : '0,150,210';
+    var SOLO = sec.hasAttribute('data-net-solo-ola');
     var fo = (sec.getAttribute('data-net-focus') || '0.82,0.5').split(','), FX = +fo[0] || .82, FY = +fo[1] || .5;
     var cv = D.createElement('canvas'); cv.className = 'net-bg'; cv.setAttribute('aria-hidden', 'true'); sec.insertBefore(cv, sec.firstChild);
     var ctx = cv.getContext('2d'), w = 0, h = 0, lastW = 0, dpr = 1, pts = [], back = [], rings = [], sig = [], nextSig = 0, fire = 0, OFF = 0, T = 0, fx = 0, fy = 0, ex = 0;
@@ -642,6 +643,7 @@
     function draw(t, dt) {
       var r = sec.getBoundingClientRect(); OFF = 0; T = t;   // (18 dic) sin parallax: la red no se desplaza al bajar
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+      if (SOLO) { waveGrid(0, RECTA ? 0 : 1); return; }   // (28 dic) data-net-solo-ola: solo la retícula de puntos que ondula (sin red recta, ondas ni sonar)
       if (!RECTA) background(dt); else if (!(sec.hasAttribute('data-ola') || sec.classList.contains('ola-clip') || sec.querySelector('.ola-clip'))) waveGrid(OFF * .35, 0);   // con data-ola, la retícula ya la pone la ola fija (sin dos retículas que no casan)
       var i, j, p, q, F = [fx, fy + OFF];
       for (i = 0; i < pts.length; i++) {
