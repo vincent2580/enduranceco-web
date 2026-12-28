@@ -7,7 +7,7 @@
   var secs = [], ticking = false;
   function lum(c) { var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(c); if (!m || (m[4] !== undefined && +m[4] < .5)) return -1; return (.2126 * m[1] + .7152 * m[2] + .0722 * m[3]) / 255; }
   function collect() {
-    secs = [].slice.call(D.querySelectorAll('main section, main > div > section, footer')).filter(function (s) { return lum(getComputedStyle(s).backgroundColor) > .6; });
+    secs = [].slice.call(D.querySelectorAll('main section, main > div > section, footer')).filter(function (s) { return s.getAttribute('data-ola') === 'light' || lum(getComputedStyle(s).backgroundColor) > .6; });   // (28 dic) también las franjas claras con fondo degradado (p. ej. «IA integrada…»)
   }
   function set() {
     ticking = false;
@@ -15,7 +15,7 @@
     if (h > 0) secs.forEach(function (s) {
       var q = s.getBoundingClientRect(); if (q.bottom <= a || q.top >= b) return;
       var t = Math.max(0, q.top - a), u = Math.max(0, b - q.bottom);
-      if (t + u < top + bot) { top = t; bot = u; }
+      top = Math.min(top, t); bot = Math.min(bot, u);   // (28 dic) dos franjas claras seguidas: el símbolo, oscuro de punta a punta
     });
     mark.style.clipPath = 'inset(' + top.toFixed(1) + 'px 0 ' + Math.min(h, bot).toFixed(1) + 'px 0)';
   }
