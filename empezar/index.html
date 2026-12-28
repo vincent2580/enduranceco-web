@@ -19,16 +19,15 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/empezar/empezar.css?v=20261228h">
+<link rel="stylesheet" href="/empezar/empezar.css?v=20261228i">
 </head>
 <body>
 <!-- Landing de captación (28 dic): una sola página para todos los servicios. ?servicio=charla|taller|consultoria|crm cambia el titular
      y deja marcado el servicio. El formulario no envía nada a terceros: abre el correo con los datos ya escritos (como en /contacto/). -->
-<header class="lp-top"><a href="/" aria-label="Endurance &amp; Co, inicio"><img src="/shared/brand/proa-lockup-horizontal-dark.svg" width="190" height="38" alt="Endurance &amp; Co"></a></header>
+<header class="lp-top"><a href="/" aria-label="Endurance &amp; Co, inicio"><img src="/shared/brand/proa-lockup-horizontal-dark.svg" width="617" height="124" alt="Endurance &amp; Co · Build to Endure"></a></header>
 
 <main>
   <section class="lp-hero" aria-labelledby="lp-h" data-net-bg="dark" data-net-focus="0.52,0.5" data-net-solo-ola>
-    <p class="lp-pill"><span aria-hidden="true"></span>Para empresas con equipo comercial propio</p>
     <h1 class="lp-h1" id="lp-h" data-lp-h>Descubre cómo <em>vender más</em> con el equipo y los contactos que <em>ya tienes.</em></h1>
     <p class="lp-sub" data-lp-sub>Mira el vídeo, déjanos tu contacto y te contamos en 15 minutos cómo encaja con tu empresa o proyecto.</p>
 
@@ -132,6 +131,13 @@
     if (!si) document.querySelector('.lp-video').scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 })();
+
+  // (28 dic) el recuadro del vídeo, entero en la primera pantalla: el CSS lo ajusta a lo que queda de alto bajo el título
+  (function () {
+    var v = document.querySelector('.lp-video'); if (!v) return;
+    function fit() { v.style.setProperty('--lp-vtop', Math.round(v.getBoundingClientRect().top + window.scrollY) + 'px'); }
+    fit(); window.addEventListener('resize', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
 </script>
 <!-- La misma red de puntos animada que la portada (netBg de site.js, data-net-bg) -->
 <script src="/assets/site.js?v=20261228a"></script>
