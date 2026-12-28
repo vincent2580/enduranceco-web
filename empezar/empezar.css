@@ -140,3 +140,6 @@ a { color: inherit; }
 .lp-rise { animation: lpRise .8s var(--ease) backwards; }
 .lp-sub.lp-rise { animation-delay: .9s; } .lp-video.lp-rise { animation-delay: 1.15s; } .lp-hero .lp-btn.lp-rise { animation-delay: 1.35s; } .lp-note.lp-rise { animation-delay: 1.45s; }
 @keyframes lpRise { from { opacity: 0; transform: translateY(14px); } }
+
+/* (28 dic) casilla trampa para robots: nadie la ve (esta página no carga site.css, donde está la misma regla) */
+.lp-card .hp { position: absolute !important; left: -9999px; width: 1px !important; height: 1px !important; padding: 0 !important; border: 0 !important; opacity: 0; pointer-events: none; }
