@@ -4560,25 +4560,8 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .mp-pasa button { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 400 20px/1 var(--body); cursor: pointer; }
 .mp-pasa button:hover, .mp-pasa button:focus-visible { background: #DCE7F9; color: var(--ink); }
 
-/* (28 dic) Charla: su nombre, «1 to 100», junto al título. Opciones para comparar: ?nombre=a|b|c|d|e */
-.ch-h[data-nombre="0"] .ch-nom { display: none; }
-.ch-nom { white-space: nowrap; } .ch-nom b, .ch-nom i { font: inherit; letter-spacing: inherit; }
+/* (28 dic) Charla: su nombre, «1 to 100», junto al título: cifras con peso y «to» fino */
 .fx2--charla .ch-h { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .3em; }
-/* a · fina: el mismo tamaño que «Charla», en Outfit Light */
-[data-nombre="a"] .ch-nom { font-weight: 300; letter-spacing: -.03em; color: var(--data); }
-/* b · separada: una línea vertical fina y el nombre a media altura */
-.ch-h[data-nombre="b"] { align-items: center; }
-[data-nombre="b"] .ch-nom { font-weight: 300; font-size: .62em; letter-spacing: -.01em; color: var(--muted); padding-left: .55em; border-left: 1.5px solid #B9C7D8; line-height: 1.25; }
-/* c · recorrido: del 1 al 100, con una línea que crece por debajo */
-[data-nombre="c"] .ch-nom { position: relative; font-weight: 500; font-size: .56em; letter-spacing: -.01em; color: var(--data); padding-bottom: .22em; }
-[data-nombre="c"] .ch-nom i { font-weight: 300; color: var(--muted); }
-[data-nombre="c"] .ch-nom::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(63, 208, 255, .15), var(--cyan) 60%, var(--data)); }
-[data-nombre="c"] .ch-nom::after { content: ""; position: absolute; right: -4px; bottom: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--data); }
-/* d · contraste: cifras con peso y un «to» pequeño en monoespaciada */
-[data-nombre="d"] .ch-nom { font-weight: 600; font-size: .66em; letter-spacing: -.03em; color: var(--data); }
-[data-nombre="d"] .ch-nom i { font: 500 .42em/1 var(--mono); letter-spacing: .04em; color: var(--muted); vertical-align: .32em; margin: 0 .1em; }
-/* e · al fondo: grande y en contorno a la derecha del todo, en el sitio del «01» */
-.fx2--charla:has([data-nombre="e"]) .fx2-n { display: none; }
-[data-nombre="e"] .ch-nom { position: absolute; right: 0; top: 0; font-weight: 300; font-size: clamp(64px, 8.6vw, 124px); line-height: 1; letter-spacing: -.05em; color: rgba(0, 114, 163, .3); }
-@media (max-width: 1000px) { [data-nombre="e"] .ch-nom { font-size: 60px; } }
-@media (max-width: 600px) { [data-nombre="e"] .ch-nom { position: static; font-size: .72em; color: rgba(0, 114, 163, .55); } }
+.ch-nom { white-space: nowrap; font-weight: 600; font-size: .66em; letter-spacing: -.03em; color: var(--data); }
+.ch-nom b { font: inherit; letter-spacing: inherit; }
+.ch-nom i { font-style: normal; font-weight: 300; letter-spacing: -.01em; color: var(--muted); }
