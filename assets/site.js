@@ -898,27 +898,15 @@
     var f = $('[data-lead-form]'); if (!f) return;
     var msg = $('.lf-msg', f);
     // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van con sus datos a «Clientes»
-    var picks = $$('[data-mpicks] [data-servicio]'), box = $('[data-mp-pasa]'), dat = $('#pasa-datos'), P = {}, sel = [];
+    var picks = $$('[data-mpicks] [data-servicio]'), dat = $('#pasa-datos'), P = {}, sel = [];
     if (dat) { try { P = JSON.parse(dat.textContent); } catch (e) { P = {}; } }
     var par = function (n) { return ((location.search.match(new RegExp('[?&]' + n + '=([a-z0-9.]+)')) || [])[1] || '').split('.').filter(Boolean); };
-    function pinta() {
-      if (box) {
-        var ul = $('ul', box); ul.textContent = ''; box.hidden = !sel.length;
-        sel.forEach(function (c) {
-          var li = D.createElement('li'), s = D.createElement('span'), b = D.createElement('button');
-          s.textContent = P[c][1]; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Quitar: ' + P[c][1]);
-          b.addEventListener('click', function () { sel = sel.filter(function (x) { return x !== c; }); pinta(); });
-          li.appendChild(s); li.appendChild(b); ul.appendChild(li);
-        });
-      }
-    }
     if (picks.length) {
       var sv = par('servicio'); sel = par('pasa').filter(function (c, i, a) { return Object.prototype.hasOwnProperty.call(P, c) && a.indexOf(c) === i; });
       picks.forEach(function (b) {
         if (sv.indexOf(b.dataset.servicio) >= 0) b.setAttribute('aria-pressed', 'true');
-        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); pinta(); });
+        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
       });
-      pinta();
     }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
