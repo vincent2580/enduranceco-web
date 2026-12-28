@@ -1,5 +1,5 @@
-import { Ellipsis, Info, Plus, Route, Search } from 'lucide-react'
-import { type ReactNode, useEffect, useState } from 'react'
+import { Ellipsis, PanelLeftClose, PanelLeftOpen, Plus, Route, Search } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { useAbrir } from '@/components/acciones/Acciones'
 import { Avatar } from '@/components/shared'
@@ -35,12 +35,7 @@ export function Wordmark({ skin, className, textClass }: { skin: Skin; className
   )
 }
 
-const DemoPill = ({ className }: { className?: string }) => (
-  <span className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-full bg-warn-soft px-2.5 py-1 text-xs font-medium whitespace-nowrap text-warn', className)}>
-    <Info size={12} aria-hidden />
-    Datos de demostración
-  </span>
-)
+const DemoNota = ({ className }: { className?: string }) => <span className={cn('shrink-0 text-[13px] whitespace-nowrap text-muted-foreground', className)}>Datos de demostración</span>
 
 /** Avisos pendientes por pantalla, para los números del menú. */
 function useCounts(): Record<string, number> {
@@ -53,13 +48,17 @@ function useCounts(): Record<string, number> {
   }
 }
 
-/** Textos del menú: solo se ven con el menú abierto, al pasar el cursor o al llegar con el teclado. */
+/** Textos del menú: solo se ven con el menú abierto. */
 const ABIERTO = 'opacity-0 transition-opacity duration-150 group-data-[abierto=true]/menu:opacity-100'
 
-function SideLink({ entry, count }: { entry: NavEntry; count?: number }) {
+/** Botón del pie del menú, igual que un enlace. */
+const PIE = 'flex h-10 w-full items-center gap-3 rounded-lg px-[11px] text-sm font-medium text-sidebar-muted transition-colors hover:bg-white/5 hover:text-sidebar-foreground'
+
+function SideLink({ entry, count, open }: { entry: NavEntry; count?: number; open: boolean }) {
   return (
     <NavLink
       to={entry.to}
+      title={open ? undefined : entry.label}
       className={({ isActive }) =>
         cn('relative flex h-10 items-center gap-3 rounded-lg px-[11px] text-sm font-medium transition-colors', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
       }
@@ -79,7 +78,7 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const [cmd, setCmd] = useState(false)
   const [more, setMore] = useState(false)
-  const [menu, setMenu] = useState(false)
+  const [menu, setMenu] = useState(() => innerWidth >= 1280)
   const counts = useCounts()
   const entries = navEntries(skin).filter((e) => !e.module || modules[e.module])
   const phone = PHONE_ORDER.map((to) => entries.find((e) => e.to === to)).filter((e): e is NavEntry => !!e).slice(0, 5)
@@ -105,19 +104,19 @@ export function AppLayout() {
     value: id, label: SKINS[id].company, hint: SKINS[id].tagline,
     icon: <span aria-hidden className="size-5 shrink-0 rounded-md border-4" style={{ background: SKINS[id].colors.primary, borderColor: SKINS[id].colors.sidebar }} />,
   }))
-  const personPicker = (className?: string, withPrefix = true) => (
+  const personPicker = (
     <Picker
-      label="Ver como" value={me.id} onChange={actions.setPerson} options={people} align="end" className={className}
+      label="Ver como" value={me.id} onChange={actions.setPerson} options={people} align="end" className="h-12 shrink-0 gap-2.5 border-0 bg-transparent px-2 max-lg:h-10"
       trigger={
         <>
-          <Avatar person={me} size={22} />
-          {withPrefix && <span className="font-normal text-muted-foreground max-xl:hidden">Ver como</span>}
-          <span className="max-w-32 truncate">{me.name}</span>
+          <Avatar person={me} size={32} />
+          <span className="grid max-w-36 text-left leading-tight max-lg:hidden"><span className="truncate font-semibold">{me.name}</span><span className="truncate text-xs font-normal text-muted-foreground">{me.role}</span></span>
+          <span className="max-w-32 truncate lg:hidden">{me.name}</span>
         </>
       }
     />
   )
-  const skinPicker = (className?: string, trigger?: ReactNode) => <Picker trigger={trigger} label="Aspecto y empresa" value={skinId} onChange={actions.setSkin} options={skins} align="end" className={className} />
+  const skinPicker = (className?: string) => <Picker label="Aspecto y empresa" value={skinId} onChange={actions.setSkin} options={skins} align="end" className={className} />
 
   return (
     <div className="min-h-dvh">
@@ -125,44 +124,47 @@ export function AppLayout() {
         Saltar al contenido
       </a>
 
-      {/* Solo iconos. Se abre por encima de la pantalla, sin mover el contenido, y se cierra al elegir. */}
+      {/* Completo o solo iconos. Solo cambia con su botón, y el contenido ocupa el resto. */}
       <aside
         data-abierto={menu}
-        onMouseEnter={() => setMenu(true)}
-        onMouseLeave={() => setMenu(false)}
-        onClick={() => setMenu(false)}
-        onFocus={(e) => { if (e.target.matches(':focus-visible')) setMenu(true) }}
-        onBlur={() => setMenu(false)}
-        className="group/menu on-dark fixed inset-y-0 left-0 z-40 hidden w-16 flex-col overflow-hidden bg-sidebar text-sidebar-foreground transition-[width,box-shadow] duration-200 data-[abierto=true]:w-68 data-[abierto=true]:shadow-2xl lg:flex"
+        className="group/menu on-dark fixed inset-y-0 left-0 z-40 hidden w-16 flex-col overflow-hidden bg-sidebar text-sidebar-foreground transition-[width] duration-200 data-[abierto=true]:w-68 lg:flex"
       >
-        <NavLink to="/hoy" aria-label={`${skin.company} Hub, ir a Hoy`} className="px-4 pt-3 pb-5">
+        <NavLink to="/hoy" aria-label={`${skin.company} Hub, ir a Hoy`} className="px-4 pt-4 pb-5">
           <Wordmark skin={skin} className="w-60" textClass={ABIERTO} />
         </NavLink>
         <nav aria-label="Principal" className="flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto px-3 pt-1 [scrollbar-width:none]">
-          {entries.filter((e) => e.group === 'dia').map((e) => <SideLink key={e.to} entry={e} count={counts[e.to]} />)}
+          {entries.filter((e) => e.group === 'dia').map((e) => <SideLink key={e.to} entry={e} count={counts[e.to]} open={menu} />)}
         </nav>
         <nav aria-label="Sobre la demo" className="space-y-0.5 border-t border-white/10 px-3 py-3">
-          {entries.filter((e) => e.group === 'demo').map((e) => <SideLink key={e.to} entry={e} />)}
+          {entries.filter((e) => e.group === 'demo').map((e) => <SideLink key={e.to} entry={e} open={menu} />)}
+          <button type="button" title={menu ? undefined : 'Visita guiada'} onClick={tour.start} className={PIE}>
+            <Route size={18} className="shrink-0" aria-hidden />
+            <span className={cn('truncate', ABIERTO)}>Visita guiada</span>
+          </button>
         </nav>
+        <div className="border-t border-white/10 px-3 py-3">
+          <button type="button" aria-expanded={menu} aria-label={menu ? 'Ocultar menú' : 'Mostrar menú'} title={menu ? 'Ocultar menú' : 'Mostrar menú'} onClick={() => setMenu(!menu)} className={PIE}>
+            {menu ? <PanelLeftClose size={18} className="shrink-0" aria-hidden /> : <PanelLeftOpen size={18} className="shrink-0" aria-hidden />}
+            <span className={cn('truncate', ABIERTO)}>Ocultar menú</span>
+          </button>
+        </div>
       </aside>
 
-      <div className="lg:pl-16">
+      <div className={cn('transition-[padding] duration-200', menu ? 'lg:pl-68' : 'lg:pl-16')}>
         <RelojSlack />
         <AvisosCalendario />
         <header className="barra sticky top-0 z-30 border-b bg-card">
           {/* Escritorio */}
-          <div className="hidden h-14 items-center gap-2 px-6 lg:flex">
-            <button type="button" onClick={() => setCmd(true)} className="flex h-9 w-full max-w-[25rem] min-w-32 items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm text-muted-foreground hover:border-ring">
-              <Search size={15} className="shrink-0" aria-hidden />
+          <div className="hidden h-16 items-center gap-3 px-6 lg:flex">
+            <button type="button" onClick={() => setCmd(true)} className="flex h-10 w-full max-w-[25rem] min-w-10 items-center gap-2.5 overflow-hidden rounded-lg border bg-background px-3 text-sm text-muted-foreground hover:border-ring">
+              <Search size={16} className="shrink-0" aria-hidden />
               <span className="flex-1 truncate text-left">Buscar</span>
               <kbd className="font-mono text-xs">⌘K</kbd>
             </button>
-            <DemoPill className="mr-auto" />
-            <Button variant="outline" size="sm" className="shrink-0" title="Crear una tarea o una acción" onClick={() => crear()}><Plus size={16} aria-hidden />Crear</Button>
+            <DemoNota className="mr-auto" />
             <Proxima />
-            <Button variant="ghost" size="sm" aria-label="Visita guiada" title="Visita guiada" className="max-xl:px-2" onClick={tour.start}><Route size={15} aria-hidden /><span className="max-xl:hidden">Visita guiada</span></Button>
-            {skinPicker('shrink-0 max-xl:px-2', <>{skins.find((s) => s.value === skinId)!.icon}<span className="max-xl:hidden">{skin.company}</span></>)}
-            {personPicker()}
+            <button type="button" aria-label="Crear una tarea o una acción" title="Crear una tarea o una acción" onClick={() => crear()} className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted hover:brightness-125"><Plus size={20} aria-hidden /></button>
+            {personPicker}
             <Bell />
           </div>
           {/* Móvil y tableta */}
@@ -176,8 +178,8 @@ export function AppLayout() {
             </div>
           </div>
           <div className="flex h-11 items-center gap-2 px-4 lg:hidden">
-            <DemoPill className="mr-auto" />
-            {personPicker('h-8 px-2 text-[13px]', false)}
+            <DemoNota className="mr-auto" />
+            {personPicker}
           </div>
         </header>
 

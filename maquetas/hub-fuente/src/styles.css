@@ -87,8 +87,7 @@
   --muted-foreground: #b4c0d1;
   --border: #26324a;
   --input: #46556f;
-  --warn-soft: #3a2e14;
-  --warn: #f3cd83;
+  border-color: transparent;
   color: var(--foreground);
 }
 [data-skin='endurance'] .barra [role='dialog'] {

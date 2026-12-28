@@ -121,7 +121,7 @@ export default function Calendario() {
   return (
     <>
       <PageHeader title="Calendario" />
-      <Card className="flex flex-col overflow-hidden lg:h-[calc(100dvh-10.5rem)] lg:min-h-[34rem] lg:flex-row" data-calendario>
+      <Card className="flex flex-col overflow-hidden lg:h-[calc(100dvh-11rem)] lg:min-h-[34rem] lg:flex-row" data-calendario>
         {ui.panel && <Panel day={day} week={view === 'semana'} evs={evs} people={ui.people} setPeople={(people) => setUi({ ...ui, people })} off={ui.off} setOff={(off) => setUi({ ...ui, off })} go={(d) => nav({ dia: d })} create={createNow} />}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2.5">
