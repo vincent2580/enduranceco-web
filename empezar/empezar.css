@@ -5,7 +5,6 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 16px/1.55 var(--body); color: var(--ink); background: var(--mist); }
 main { position: relative; }
-main::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 640px; bottom: 0; pointer-events: none; opacity: .55; background: url(../shared/img/lp-puntos-claro.svg) center / cover no-repeat fixed; }
 main { isolation: isolate; }
 img, video { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -18,9 +17,12 @@ a { color: inherit; }
 /* cabecera oscura con el vídeo */
 .lp-hero { position: relative; overflow: hidden; padding: 112px 20px 150px; text-align: center; color: #fff;
   background: radial-gradient(60% 55% at 50% 30%, rgba(63, 208, 255, .13), transparent 70%), radial-gradient(40% 40% at 90% 90%, rgba(0, 114, 163, .25), transparent 70%), var(--mid); }
-.lp-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 1; background: url(../shared/img/lp-puntos-oscuro.svg) center / cover no-repeat fixed;
-  -webkit-mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, .8) 70%, rgba(0, 0, 0, .4)); mask-image: linear-gradient(to bottom, #000, rgba(0, 0, 0, .8) 70%, rgba(0, 0, 0, .4)); }
-.lp-hero > * { position: relative; }
+.lp-hero > * { position: relative; z-index: 1; }
+/* fondo: la red de puntos animada de la portada (site.js · netBg), con la misma transparencia */
+.lp-hero > .net-bg, .lp-form-sec > .net-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.lp-form-sec > .lp-card { position: relative; z-index: 1; }
+.lp-form-sec > .net-bg { -webkit-mask-image: linear-gradient(180deg, transparent 0 96px, #000 220px); mask-image: linear-gradient(180deg, transparent 0 96px, #000 220px); }
+.scroll-line { display: none; }
 .lp-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(63, 208, 255, .3);
   background: rgba(63, 208, 255, .07); font: 500 12px/1.3 var(--mono); letter-spacing: .06em; color: #D6E4F0; }
 .lp-pill span { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(63, 208, 255, .18); }
