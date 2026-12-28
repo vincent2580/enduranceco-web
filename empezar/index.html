@@ -19,11 +19,11 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/empezar/empezar.css?v=20261228j">
+<link rel="stylesheet" href="/empezar/empezar.css?v=20261228k">
 </head>
 <body>
 <!-- Landing de captación (28 dic): una sola página para todos los servicios. ?servicio=charla|taller|consultoria|crm cambia el titular
-     y deja marcado el servicio. El formulario no envía nada a terceros: abre el correo con los datos ya escritos (como en /contacto/). -->
+     y deja marcado el servicio. El formulario llega a «Clientes» de la Bitácora, como el de /contacto/ (site.js · enduranceLead). -->
 <header class="lp-top"><a href="/" aria-label="Endurance &amp; Co, inicio"><img src="/shared/brand/proa-lockup-horizontal-dark.svg" width="617" height="124" alt="Endurance &amp; Co · Build to Endure"></a></header>
 
 <main>
@@ -45,6 +45,7 @@
       <h2 class="lp-h2" id="lp-fh">Tus datos de contacto</h2>
       <form class="lp-form" data-lp-form novalidate>
         <input type="hidden" name="servicio" value="">
+        <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="lp-f"><span>Nombre <b>*</b></span><input name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellidos" required></label>
         <label class="lp-f"><span>Teléfono <b>*</b></span><span class="lp-tel"><span class="lp-pre"><select name="prefijo" aria-label="Prefijo del país"><option value="+34" selected>🇪🇸 +34 · España</option><option value="+351">🇵🇹 +351 · Portugal</option><option value="+33">🇫🇷 +33 · Francia</option><option value="+39">🇮🇹 +39 · Italia</option><option value="+49">🇩🇪 +49 · Alemania</option><option value="+44">🇬🇧 +44 · Reino Unido</option><option value="+353">🇮🇪 +353 · Irlanda</option><option value="+31">🇳🇱 +31 · Países Bajos</option><option value="+32">🇧🇪 +32 · Bélgica</option><option value="+41">🇨🇭 +41 · Suiza</option><option value="+376">🇦🇩 +376 · Andorra</option><option value="+212">🇲🇦 +212 · Marruecos</option><option value="+1">🇺🇸 +1 · Estados Unidos / Canadá</option><option value="+52">🇲🇽 +52 · México</option><option value="+57">🇨🇴 +57 · Colombia</option><option value="+58">🇻🇪 +58 · Venezuela</option><option value="+54">🇦🇷 +54 · Argentina</option><option value="+56">🇨🇱 +56 · Chile</option><option value="+51">🇵🇪 +51 · Perú</option><option value="+593">🇪🇨 +593 · Ecuador</option><option value="+598">🇺🇾 +598 · Uruguay</option><option value="+595">🇵🇾 +595 · Paraguay</option><option value="+591">🇧🇴 +591 · Bolivia</option><option value="+506">🇨🇷 +506 · Costa Rica</option><option value="+507">🇵🇦 +507 · Panamá</option><option value="+502">🇬🇹 +502 · Guatemala</option><option value="+1">🇩🇴 +1 · República Dominicana</option><option value="+55">🇧🇷 +55 · Brasil</option></select><span class="lp-pre-v" aria-hidden="true">🇪🇸 +34</span></span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Número con WhatsApp" required pattern="[0-9 ]{6,15}"></span></label>
         <label class="lp-f"><span>Correo <b>*</b></span><input name="correo" type="email" autocomplete="email" placeholder="tu@empresa.es" required></label>
@@ -126,11 +127,13 @@
     if (!ok) { msg.textContent = 'Revisa los campos marcados.'; msg.className = 'lp-msg is-bad'; var first = f.querySelector('.is-bad input'); if (first) first.focus(); return; }
     var d = new FormData(f), sv = d.get('servicio');
     var si = d.get('interes') === 'si';
-    var body = 'Servicio: ' + sv + '\nNombre: ' + d.get('nombre') + '\nTeléfono: ' + d.get('prefijo') + ' ' + d.get('telefono') + '\nCorreo: ' + d.get('correo') + '\n¿Quiere que se lo expliquemos?: ' + (si ? 'Sí, por WhatsApp' : 'No, de momento solo el vídeo') + '\n';
-    location.href = 'mailto:info@enduranceco.es?subject=' + encodeURIComponent('Landing · ' + sv + ' · ' + d.get('nombre')) + '&body=' + encodeURIComponent(body);
-    msg.className = 'lp-msg is-ok';
-    msg.textContent = si ? '¡Gracias! Se ha abierto tu correo con los datos: envíalo y te escribimos por WhatsApp.' : '¡Gracias! Se ha abierto tu correo con los datos: envíalo y, mientras, mira el vídeo.';
-    if (!si) document.querySelector('.lp-video').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var btn = f.querySelector('[type="submit"]'); if (btn.disabled) return; btn.disabled = true; msg.className = 'lp-msg'; msg.textContent = 'Enviando…';
+    window.enduranceLead({ nombre: d.get('nombre').trim(), telefono: d.get('prefijo') + ' ' + d.get('telefono').trim(), correo: d.get('correo').trim(), acepto: true, web: d.get('web'),
+      interes: NAME[s] ? [s] : [], marcado: ['Landing: ' + (si ? 'quiere que le escribamos por WhatsApp' : 'de momento solo quiere ver el vídeo')] }).then(function () {
+      msg.className = 'lp-msg is-ok';
+      msg.textContent = si ? '¡Gracias! Ya tenemos tus datos. Te escribimos por WhatsApp muy pronto.' : '¡Gracias! Ya tenemos tus datos. Mientras, mira el vídeo.';
+      if (!si) document.querySelector('.lp-video').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, function (er) { msg.className = 'lp-msg is-bad'; msg.textContent = er.message; }).then(function () { btn.disabled = false; });
   });
 })();
 
@@ -142,6 +145,6 @@
   })();
 </script>
 <!-- La misma red de puntos animada que la portada (netBg de site.js, data-net-bg) -->
-<script src="/assets/site.js?v=20261228y"></script>
+<script src="/assets/site.js?v=20261229a"></script>
 </body>
 </html>
