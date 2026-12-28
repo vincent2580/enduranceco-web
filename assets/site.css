@@ -4560,3 +4560,5 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .ch-nom { white-space: nowrap; font-weight: 600; font-size: .66em; letter-spacing: -.03em; color: var(--data); }
 .ch-nom b { font: inherit; letter-spacing: inherit; }
 .ch-nom i { font-style: normal; font-weight: 300; letter-spacing: -.01em; color: var(--muted); }
+/* (28 dic) Las fichas del CRM en claro, más luminosas: que se lea como pantalla, pero sin el tono apagado */
+.crm-scr > video[data-src*="-claro"], .crm-scr > video[src*="-claro"] { filter: brightness(1.07) contrast(1.06) saturate(1.12); }
