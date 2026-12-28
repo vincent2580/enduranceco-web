@@ -19,7 +19,7 @@
 <link rel="icon" href="/shared/brand/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/empezar/empezar.css?v=20261228d">
+<link rel="stylesheet" href="/empezar/empezar.css?v=20261228e">
 </head>
 <body>
 <!-- Landing de captación (28 dic): una sola página para todos los servicios. ?servicio=charla|taller|consultoria|crm cambia el titular
@@ -36,7 +36,7 @@
       <video src="/shared/img/lp-video-ejemplo.mp4" poster="/shared/img/lp-video-ejemplo.webp" width="1280" height="720" preload="none" playsinline aria-label="Vídeo de presentación de Endurance &amp; Co"></video>
       <button class="lp-play" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></i><span>Ver el vídeo</span><small class="mono">0:10</small></button>
     </figure>
-    <a class="lp-btn" href="#datos">Quiero que me llaméis <span aria-hidden="true">→</span></a>
+    <a class="lp-btn" href="#datos">Quiero que me llaméis</a>
     <p class="lp-note">Sin compromiso. Te respondemos nosotros, Vincent o Alejandro.</p>
   </section>
 
@@ -64,16 +64,6 @@
     </div>
   </section>
 
-  <section class="lp-svc" aria-labelledby="lp-sh">
-    <h2 class="lp-h2" id="lp-sh">Qué podemos hacer por tu equipo</h2>
-    <ul>
-      <li><a href="/talleres/#f-charla"><b>Charla</b><small class="mono">2 h</small><span>Nuestra forma de entender la venta, contada a dos voces y preparada para tu sector.</span></a></li>
-      <li><a href="/talleres/#f-taller"><b>Taller</b><small class="mono">1 día</small><span>Un día con tu equipo: vemos qué funciona y qué no, y le damos herramientas hechas para ellos.</span></a></li>
-      <li><a href="/talleres/#f-consultoria"><b>Consultoría</b><small class="mono">3–5 días</small><span>Revisamos todo el camino de la venta para que, con la misma gente, llegues a más clientes.</span></a></li>
-      <li class="is-crm"><a href="/crm-a-medida/"><b>CRM a medida</b><small class="mono">Personalizado</small><span>Quítate a ti y a tus vendedores de lo repetitivo y accede a todo desde un solo sitio.</span></a></li>
-    </ul>
-    <a class="lp-btn" href="#datos">Quiero que me llaméis <span aria-hidden="true">→</span></a>
-  </section>
 </main>
 
 <footer class="lp-foot"><span>© 2026 Endurance &amp; Co · Madrid</span><nav aria-label="Legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="mailto:info@enduranceco.es">info@enduranceco.es</a></nav></footer>
@@ -87,7 +77,25 @@
     crm: ['Un CRM a medida, con <em>IA integrada</em>, para vender más y mejor.', 'Quítate a ti y a tus vendedores de lo repetitivo y controla cada parte de tu negocio desde un solo sitio.']
   };
   var s = (location.search.match(/[?&]servicio=([a-z-]+)/) || [])[1], f = document.querySelector('[data-lp-form]');
-  if (T[s]) { document.querySelector('[data-lp-h]').innerHTML = T[s][0]; document.querySelector('[data-lp-sub]').textContent = T[s][1]; }
+  var h = document.querySelector('[data-lp-h]');
+  if (T[s]) { h.innerHTML = T[s][0]; document.querySelector('[data-lp-sub]').textContent = T[s][1]; }
+  // Titular: las palabras aparecen una a una; las destacadas salen en blanco y se llenan de azul
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var k = 0, wrap = function (node, hi) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var f = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return; if (/^\s+$/.test(t)) { f.appendChild(document.createTextNode(t)); return; }
+            var w = document.createElement('span'); w.className = 'lp-w' + (hi ? ' lp-hi' : ''); w.textContent = t; w.style.setProperty('--i', k++); f.appendChild(w);
+          });
+          n.parentNode.replaceChild(f, n);
+        } else if (n.nodeType === 1) wrap(n, hi || n.tagName === 'EM');
+      });
+    };
+    wrap(h, false); h.style.setProperty('--n', k); h.classList.add('lp-anim');
+    document.querySelectorAll('.lp-sub, .lp-video, .lp-hero .lp-btn, .lp-note').forEach(function (e) { e.classList.add('lp-rise'); });
+  }
   var NAME = { charla: 'Charla', taller: 'Taller', consultoria: 'Consultoría', crm: 'CRM a medida' };
   f.servicio.value = NAME[s] || 'General';
   // Prefijo: el desplegable es invisible encima de la bandera y el código, que se actualizan al elegir
