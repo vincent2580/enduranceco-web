@@ -108,6 +108,8 @@ export interface Piece {
   captions: Partial<Record<NetId, string>>
   date: Day | null
   time: string
+  /** Oferta a la que lleva. Si falta, el ebook. */
+  offer?: string
   /** Solo publicadas. */
   stats?: { reach: number; visits: number; leads: number }
 }
@@ -141,6 +143,8 @@ export interface Idea {
   format: Format
   interest: Interest
   lines: Parameters<typeof script>[0]
+  /** Oferta a la que lleva. Si falta, el ebook. */
+  offer?: string
 }
 
 export type LeadStage = StageId

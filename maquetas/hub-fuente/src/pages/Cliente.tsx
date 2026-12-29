@@ -12,7 +12,7 @@ import { orgContracts, orgOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { isDueNow, useAcciones, whenText } from '@/state/acciones'
 import { useHub } from '@/state/hub'
-import { CorreoVentana } from './cliente/Correo'
+import { CorreoVentana, type Modo } from './cliente/Correo'
 import { daysSince, followUp, isDue, proposalOrg } from './clientes/extra-data'
 import { Actividad } from './cliente/Actividad'
 import { Chat } from './cliente/Chat'
@@ -62,7 +62,7 @@ export function Ficha({ org }: { org: Org }) {
   const { lead } = extra(org)
   const [personId, setPersonId] = useState(people[0].id)
   const [zone, setZone] = useState<Zone>('actividad')
-  const [mail, setMail] = useState<{ contract?: Contract; hilo?: string; asistente?: boolean } | null>(null)
+  const [mail, setMail] = useState<{ contract?: Contract; hilo?: string; modo?: Modo; msg?: string; asistente?: boolean } | null>(null)
   const [call, setCall] = useState(false)
   const [add, setAdd] = useState(false)
   const [tab, setTab] = useState('actividad')
@@ -114,22 +114,22 @@ export function Ficha({ org }: { org: Org }) {
           <div className={cn('grid min-w-0 grid-cols-1 gap-4 max-xl:lg:col-start-1', show('actividad'))}>
             {lead && !lead.consent && <Aviso icon={<Ban size={16} aria-hidden />}><strong className="font-semibold">No ha dado permiso para recibir ofertas.</strong> Contéstale si escribe, pero no le mandes publicidad.</Aviso>}
             {isDue(org) && (
-              <Aviso icon={<Bell size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({ asistente: true })}>Ver correo {IA.del}</Button>}>
+              <Aviso icon={<Bell size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" onClick={() => setMail({ asistente: true })}>Ver correo {IA.del}</Button>}>
                 <strong className="font-semibold">Toca hablar con {firstName(people[0].name)}.</strong> El último contacto fue hace {plural(daysSince(org), 'día')} y lo acordado es cada {org.contactEveryDays}.
               </Aviso>
             )}
             {ending && (
-              <Aviso icon={<CalendarClock size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({ contract: ending, asistente: true })}>Ver correo {IA.del}</Button>}>
+              <Aviso icon={<CalendarClock size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" onClick={() => setMail({ contract: ending, asistente: true })}>Ver correo {IA.del}</Button>}>
                 <strong className="font-semibold">El contrato acaba en {plural(daysFromToday(ending.end), 'día')}.</strong> {followUp(ds, ending).text}
               </Aviso>
             )}
             {proposals.length > 0 && (
-              <Aviso tone="primary" icon={<Sparkles size={16} aria-hidden />} action={<Button size="sm" variant="outline" asChild><Link to={`/asistente?propuesta=${proposals[0].id}`}>Revisar</Link></Button>}>
+              <Aviso tone="primary" icon={<Sparkles size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" asChild><Link to={`/asistente?propuesta=${proposals[0].id}`}>Revisar</Link></Button>}>
                 <strong className="font-semibold">{IA.El} propone {plural(proposals.length, 'cambio')}.</strong> {proposals[0].title}
               </Aviso>
             )}
             <NotasArriba org={org} people={people} />
-            <Actividad org={org} people={people} onMail={(hilo) => setMail({ hilo })} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
+            <Actividad org={org} people={people} onMail={(hilo, modo, msg) => setMail({ hilo, modo, msg })} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
           </div>
           <div className={cn('min-w-0 lg:sticky lg:top-20 max-xl:lg:col-start-2 max-xl:lg:row-span-2 max-xl:lg:row-start-1', show('chat'))}>
             <Chat org={org} people={people} person={person} onMail={() => setMail({})} onCall={() => setCall(true)} />

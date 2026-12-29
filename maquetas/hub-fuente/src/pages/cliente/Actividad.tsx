@@ -16,7 +16,7 @@ import { useHub } from '@/state/hub'
 import { story } from '../clientes/extra-data'
 import { FacturasDe } from '../facturacion/FacturasDe'
 import { useDocumento } from '@/components/documento'
-import { Conversaciones } from './Correo'
+import { type AbreCorreo, Conversaciones } from './Correo'
 import { NotasTab } from './Notas'
 import { SlackTab } from '../proyecto/SlackTab'
 
@@ -210,7 +210,7 @@ const FILTROS: { id: Filtro; label: string; test: (i: Item) => boolean }[] = [
 ]
 
 /** Lo que ha pasado, con filtros y en dos vistas. */
-function Historia({ org, items, onMail, onCall }: { org: Org; items: Item[]; onMail: (hilo?: string) => void; onCall: () => void }) {
+function Historia({ org, items, onMail, onCall }: { org: Org; items: Item[]; onMail: AbreCorreo; onCall: () => void }) {
   const [filtro, setFiltro] = useState<Filtro>('todo')
   const [vista, setVista] = useState<'dias' | 'lista'>('dias')
   const rows = items.filter(FILTROS.find((f) => f.id === filtro)!.test)
@@ -221,13 +221,13 @@ function Historia({ org, items, onMail, onCall }: { org: Org; items: Item[]; onM
   return (
     <>
       <div role="group" aria-label="Filtrar la actividad" className="flex flex-wrap gap-1.5">
-        {FILTROS.map((f) => { const n = f.id === 'correo' ? correos : items.filter(f.test).length; return <button key={f.id} type="button" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)} className={cn('h-8 rounded-full border px-3 text-[13px] max-lg:h-10', filtro === f.id ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-muted')}>{f.label}{!!n && <span className="tnum ml-1.5 opacity-80">{n}</span>}</button> })}
+        {FILTROS.map((f) => { const n = f.id === 'correo' ? correos : items.filter(f.test).length; return <button key={f.id} type="button" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)} className={cn('h-8 rounded-full border px-3 text-[13px] max-lg:h-10', filtro === f.id ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>{f.label}{!!n && <span className="tnum ml-1.5 opacity-80">{n}</span>}</button> })}
       </div>
       <div className="mt-3 mb-5 flex flex-wrap items-center gap-2">
         <Button variant="outline" size="sm" onClick={nota}><NotebookPen size={14} aria-hidden />Nota</Button>
         <Button variant="outline" size="sm" onClick={() => onMail()}><Mail size={14} aria-hidden />Correo</Button>
         <Button variant="outline" size="sm" onClick={onCall}><Phone size={14} aria-hidden />Llamada</Button>
-        <div role="group" aria-label="Vista" className={cn('ml-auto inline-flex rounded-lg border bg-muted p-0.5', filtro === 'correo' && 'hidden')}>
+        <div role="group" aria-label="Vista" className={cn('ml-auto inline-flex rounded-lg bg-boton p-[3px]', filtro === 'correo' && 'hidden')}>
           {(['dias', 'lista'] as const).map((v) => <button key={v} type="button" aria-pressed={vista === v} onClick={() => setVista(v)} className={cn('h-7 rounded-md px-2.5 text-[13px] font-medium max-lg:h-9', vista === v ? 'bg-card text-primary shadow-sm' : 'text-soft')}>{v === 'dias' ? 'Por días' : 'Lista'}</button>)}
         </div>
       </div>
@@ -237,7 +237,7 @@ function Historia({ org, items, onMail, onCall }: { org: Org; items: Item[]; onM
 }
 
 /** El centro de la ficha: se elige un apartado arriba y cambia lo de abajo. */
-export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: (hilo?: string) => void; onCall: () => void; tab: string; onTab: (t: string) => void }) {
+export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: AbreCorreo; onCall: () => void; tab: string; onTab: (t: string) => void }) {
   const { ds, modules } = useHub()
   const client = isClient(ds, org.id), facturas = client && modules.facturacion
   const items = useItems(org, people)
@@ -254,7 +254,7 @@ export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Or
   return (
     <Card>
       <Tabs value={tab} onValueChange={onTab}>
-        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1">{tabs.map((t) => <Tab key={t.id} value={t.id} className="lg:px-1.5 min-[1560px]:px-2.5">{t.label}{!!t.n && <span className="tnum ml-1 rounded-full bg-muted lg:max-[1559px]:hidden px-1.5 text-xs leading-5 font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
+        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1">{tabs.map((t) => <Tab key={t.id} value={t.id} className="lg:px-1.5 min-[1560px]:px-2.5">{t.label}{!!t.n && <span className="tnum ml-1.5 rounded-full bg-muted lg:max-[1559px]:hidden px-1.5 text-xs leading-[18px] font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
         <div className="px-5 pb-5">
           <TabPanel value="actividad"><Historia org={org} items={items} onMail={onMail} onCall={onCall} /></TabPanel>
           <TabPanel value="tareas"><Tareas org={org} /></TabPanel>

@@ -1,8 +1,9 @@
 import { ArrowRight, Ellipsis, Plus, UserRoundCheck, X } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Proximo } from '@/components/acciones/Lista'
 import { ConvertirDialog } from '@/components/convertir'
+import { Fechas, useReservar } from '@/components/fechas'
 import { Responsables, useNombres } from '@/components/responsables'
 import { type FiltroServicio, ServicioChip, Servicios } from '@/components/servicio'
 import { PageHeader } from '@/components/shared'
@@ -14,6 +15,7 @@ import type { LeadStage } from '@/data/trafico'
 import type { Servicio } from '@/data/types'
 import { OPEN_STAGES } from '@/lib/constants'
 import { fmtDate, fmtMoney, plural } from '@/lib/format'
+import type { Hueco } from '@/lib/huecos'
 import { personOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
@@ -28,9 +30,12 @@ function NuevoLead({ service, onClose }: { service: Servicio; onClose: () => voi
   const [f, setF] = useState({ name: '', email: '', phone: '', value: '' })
   const [prod, setProd] = useState(service)
   const [consent, setConsent] = useState(false)
+  const [hueco, setHueco] = useState<Hueco | null>(null)
+  const reservar = useReservar()
   const save = (e: FormEvent) => {
     e.preventDefault()
-    t.addManual({ name: f.name.trim(), email: f.email.trim(), phone: f.phone.trim(), product: prod, consent, ownerId: me.id, ...(Number(f.value) > 0 ? { deal: { value: Number(f.value) } } : {}) })
+    const id = t.addManual({ name: f.name.trim(), email: f.email.trim(), phone: f.phone.trim(), product: prod, consent, ownerId: me.id, ...(Number(f.value) > 0 ? { deal: { value: Number(f.value) } } : {}) })
+    if (hueco) reservar(t.offer(prod)!, hueco, f.name.trim(), id)
     onClose()
   }
   return (
@@ -40,8 +45,9 @@ function NuevoLead({ service, onClose }: { service: Servicio; onClose: () => voi
           <Campo label="Empresa o persona" className="sm:col-span-2"><Input autoFocus required value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Campo>
           <Campo label="Correo"><Input required type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></Campo>
           <Campo label="Teléfono"><Input type="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} /></Campo>
-          <Campo label="Servicio"><Select value={prod} onChange={setProd} options={SERVICIOS.map((s) => ({ value: s.id, label: s.label }))} /></Campo>
+          <Campo label="Servicio"><Select value={prod} onChange={(s) => { setProd(s); setHueco(null) }} options={SERVICIOS.map((s) => ({ value: s.id, label: s.label }))} /></Campo>
           <Campo label="Importe (si se sabe)"><Input type="number" min={0} step={10} value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} className="tnum" /></Campo>
+          <Fechas oferta={t.offer(prod)} value={hueco} onChange={setHueco} className="sm:col-span-2" />
         </div>
         <label className="mt-4 flex items-center gap-3 text-sm"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="size-5 accent-primary" />Ha dado permiso para recibir ofertas</label>
         <div className="mt-5 flex justify-end gap-2"><Button type="button" variant="ghost" onClick={onClose}>Cancelar</Button><Button type="submit" disabled={!f.name.trim() || !f.email.trim()}>Añadir lead</Button></div>
@@ -59,7 +65,7 @@ export default function Leads() {
   const { rows, move, assign, add } = useLeads()
   const nombres = useNombres()
   const go = useNavigate()
-  const [service, setService] = useState<FiltroServicio>('todos')
+  const [service, setService] = useState<FiltroServicio>(useSearchParams()[0].get('servicio') ?? 'todos')
   const [phone, setPhone] = useState<LeadStage>('nuevo')
   const [nuevo, setNuevo] = useState(false)
   const [win, setWin] = useState<FilaLead | null>(null)
@@ -71,7 +77,7 @@ export default function Leads() {
     { id: 'nombre', label: 'Lead', tipo: 'texto', valor: (l) => l.name, ver: (l) => <Link to={`/leads/${l.orgId}`} className="font-medium hover:text-primary hover:underline">{l.name}</Link> },
     { id: 'oportunidad', label: 'Oportunidad', tipo: 'texto', valor: (l) => l.deal.title },
     { id: 'servicio', label: 'Servicio', tipo: 'lista', valor: (l) => servicio(l.service), orden: SERVICIOS.map((s) => s.label), ver: (l) => <ServicioChip id={l.service} /> },
-    { id: 'etapa', label: 'Etapa', tipo: 'lista', valor: (l) => leadStageLabel(l.stage), orden: LEAD_STAGES.map((s) => s.label), ver: (l) => <FaseTablero valor={l.stage} fases={LEAD_STAGES} nombre={l.name} mover={(s) => to(l, s as LeadStage)} /> },
+    { id: 'etapa', label: 'Etapa', tipo: 'lista', valor: (l) => leadStageLabel(l.stage), orden: LEAD_STAGES.map((s) => s.label), ver: (l) => <FaseTablero valor={l.stage} fases={LEAD_STAGES} nombre={l.name} nuevo={l.stage === 'nuevo'} mover={(s) => to(l, s as LeadStage)} /> },
     { id: 'importe', label: 'Importe', tipo: 'num', unidad: '€', valor: (l) => l.value || null, ver: (l) => <b className="font-semibold">{importe(l)}</b>, suma: fmtMoney },
     { id: 'responsable', label: 'Responsable', tipo: 'lista', valor: (l) => nombres(l.ownerIds), varios: (l) => l.ownerIds.map((id) => personOf(ds, id)!.name), ver: (l) => <Responsables ids={l.ownerIds} de={l.name} onChange={(ids) => assign(l, ids)} align="start" className="-ml-1.5" /> },
     { id: 'origen', label: 'Origen', tipo: 'lista', valor: (l) => l.origin },
@@ -110,12 +116,12 @@ export default function Leads() {
   const column = (s: (typeof LEAD_STAGES)[number]) => {
     const list = tb.filas.filter((l) => l.stage === s.id)
     return (
-      <section key={s.id} data-etapa={s.id} aria-label={`${s.label}: ${plural(list.length, 'lead')}`} {...arrastre.columna(s.id)} className={cn('min-w-0 rounded-xl bg-foreground/[0.045] p-2', phone !== s.id && 'max-lg:hidden')}>
+      <section key={s.id} data-etapa={s.id} aria-label={`${s.label}: ${plural(list.length, 'lead')}`} {...arrastre.columna(s.id)} className={cn('min-w-0 rounded-xl p-2', s.id === 'nuevo' ? 'bg-ok-soft/75' : 'bg-foreground/[0.045]', phone !== s.id && 'max-lg:hidden')}>
         <header className="flex flex-wrap items-baseline justify-between gap-x-2 px-1.5 pt-1 pb-2.5">
-          <h2 className="font-sans text-sm tracking-normal">{s.label} <span className="tnum font-normal text-muted-foreground">{list.length}</span></h2>
+          <h2 className={cn('font-sans text-sm tracking-normal', s.id === 'nuevo' && 'rounded-md bg-ok px-2 py-0.5 text-white')}>{s.label} <span className={cn('tnum font-normal', s.id !== 'nuevo' && 'text-muted-foreground')}>{list.length}</span></h2>
           {suma(list) > 0 && <span className="tnum text-[13px] font-semibold text-soft">{fmtMoney(suma(list))}</span>}
         </header>
-        <div className="space-y-2">{list.map(card)}{!list.length && <p className="rounded-lg border border-dashed border-input px-3 py-5 text-center text-[13px] text-muted-foreground">Ningún lead</p>}</div>
+        <div className="space-y-2">{list.map(card)}{!list.length && <p className="px-3 py-5 text-center text-[13px] text-muted-foreground">Ningún lead</p>}</div>
       </section>
     )
   }
@@ -127,13 +133,13 @@ export default function Leads() {
       <BarraTablero tb={tb} />
       {tb.vista === 'lista' ? <ListaTablero tb={tb} clave={(l) => l.id} abrir={(l) => go(`/leads/${l.orgId}`)} nada="Ningún lead" /> : <>
       <div role="group" aria-label="Etapa" className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden">
-        {[...ABIERTAS, perdido].map((s) => <button key={s.id} type="button" aria-pressed={phone === s.id} onClick={() => setPhone(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm font-medium', phone === s.id ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-soft')}>{s.label} <span className="tnum font-normal">{tb.filas.filter((l) => l.stage === s.id).length}</span></button>)}
+        {[...ABIERTAS, perdido].map((s) => <button key={s.id} type="button" aria-pressed={phone === s.id} onClick={() => setPhone(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm font-medium', phone === s.id ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>{s.label} <span className="tnum font-normal">{tb.filas.filter((l) => l.stage === s.id).length}</span></button>)}
       </div>
       <div className="lg:-m-1 lg:overflow-x-auto lg:p-1">
         <div className="grid grid-cols-1 gap-3 lg:min-w-[58rem] lg:grid-cols-5 lg:items-start">
           {ABIERTAS.map(column)}
           <div className="grid grid-cols-1 gap-3">
-            <section {...arrastre.columna('ganado')} aria-label="Convertir en cliente" className="grid min-h-32 place-items-center rounded-xl border-2 border-dashed border-primary/40 bg-primary-soft/40 px-4 py-5 text-center text-primary max-lg:hidden">
+            <section {...arrastre.columna('ganado')} aria-label="Convertir en cliente" className="grid min-h-32 place-items-center punteado rounded-xl px-4 py-5 text-center text-primary max-lg:hidden">
               <p className="text-sm"><UserRoundCheck size={20} className="mx-auto mb-1.5" aria-hidden /><strong className="block font-semibold">Convertir en cliente</strong>Suelta aquí un lead</p>
             </section>
             {column(perdido)}

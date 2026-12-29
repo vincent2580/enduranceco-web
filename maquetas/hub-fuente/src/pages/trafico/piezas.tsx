@@ -15,7 +15,7 @@ export function Cabecera({ title, text, actions }: { title: string; text?: React
 export type Dias = '30' | '90'
 export const antesDe = (d: Dias) => (d === '30' ? 'que el mes anterior' : 'que el trimestre anterior')
 export const Periodo = ({ value, onChange }: { value: Dias; onChange: (d: Dias) => void }) => (
-  <Picker label="Periodo" value={value} onChange={onChange} align="end" options={[{ value: '30', label: 'Último mes (30 días)' }, { value: '90', label: 'Último trimestre (90 días)' }]} />
+  <Picker className="h-10" label="Periodo" value={value} onChange={onChange} align="end" options={[{ value: '30', label: 'Último mes (30 días)' }, { value: '90', label: 'Último trimestre (90 días)' }]} />
 )
 
 const cent = new Intl.NumberFormat('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })

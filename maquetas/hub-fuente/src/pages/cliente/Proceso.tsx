@@ -1,4 +1,5 @@
-import { Ban, Check, Pencil, Plus } from 'lucide-react'
+import { Nuevo } from '@/components/nuevo'
+import { Ban, Check, Pencil } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Proximo } from '@/components/acciones/Lista'
 import { Button, Card } from '@/components/ui'
@@ -58,15 +59,15 @@ export function Proceso({ org }: { org: Org }) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div role="group" aria-label="Oportunidades" className="flex min-w-0 flex-1 basis-72 gap-2 overflow-x-auto p-0.5">
           {deals.map((x) => (
-            <button key={x.id} type="button" aria-pressed={x.id === d.id} onClick={() => setDealId(x.id)} className={cn('max-w-64 min-w-44 rounded-lg border px-3 py-2 text-left', x.id === d.id ? 'border-primary bg-primary-soft ring-1 ring-primary' : 'border-dashed hover:bg-muted')}>
+            <button key={x.id} type="button" aria-pressed={x.id === d.id} onClick={() => setDealId(x.id)} className={cn('max-w-64 min-w-44 rounded-lg border px-3 py-2 text-left transition-colors', x.id === d.id ? 'border-primary bg-primary-soft ring-1 ring-primary' : 'border-transparent bg-muted hover:bg-boton')}>
               <span className="block truncate text-sm font-medium">{x.title}</span>
               <span className="tnum block text-[13px] text-muted-foreground">{servicio(x.service)}{x.value > 0 && <>, {fmtMoney(x.value)}</>} · <span className={x.stage === 'perdido' ? 'text-bad' : x.stage === 'ganado' ? 'text-primary' : undefined}>{label(x.stage)}</span></span>
             </button>
           ))}
-          <button type="button" onClick={() => setDialog('nuevo')} className="flex min-w-36 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-2 text-sm font-medium text-primary hover:bg-primary-soft"><Plus size={15} aria-hidden />Nueva oportunidad</button>
+          <Nuevo onClick={() => setDialog('nuevo')} className="shrink-0">Nueva oportunidad</Nuevo>
         </div>
         <div className="flex gap-2 max-sm:w-full max-sm:[&>button]:flex-1 max-sm:[&>button]:px-2">
-          {d && <Button variant="outline" size="icon" title={base ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} aria-label={base ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} onClick={() => setDialog('editar')} className="max-sm:!flex-none"><Pencil size={15} aria-hidden /></Button>}
+          {d && <Button variant="soft" size="icon" title={base ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} aria-label={base ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} onClick={() => setDialog('editar')} className="max-sm:!flex-none"><Pencil size={15} aria-hidden /></Button>}
           {d && d.stage !== 'ganado' && <Button onClick={() => move('ganado')}><Check size={16} strokeWidth={2.5} aria-hidden />{client ? 'Ganado' : 'Convertir en cliente'}</Button>}
           {d && d.stage !== 'perdido' && <Button variant="danger" onClick={() => setDialog('perdido')}><Ban size={16} aria-hidden />Perdido</Button>}
         </div>

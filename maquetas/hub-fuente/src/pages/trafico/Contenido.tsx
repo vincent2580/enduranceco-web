@@ -1,9 +1,10 @@
-import { Plus } from 'lucide-react'
+import { Nuevo } from '@/components/nuevo'
 import type { HTMLAttributes } from 'react'
+import { ServicioChip } from '@/components/servicio'
+import { servicio } from '@/data/servicios'
 import { Avatar, PersonChip } from '@/components/shared'
 import { BarraTablero, type Col, FaseTablero, ListaTablero, useArrastre, useTablero } from '@/components/tablero'
 import { toast } from '@/components/toast'
-import { Button } from '@/components/ui'
 import { FORMATS, MEDIA_IA, netOf, type Piece, type PieceStatus } from '@/data/trafico'
 import { fmtDay } from '@/lib/format'
 import type { Trafico } from '@/state/trafico'
@@ -20,7 +21,7 @@ function Tarjeta({ p, t, open, arrastre }: { p: Piece; t: Trafico; open: (id: st
       <span className="block p-3.5">
         <span className="block text-sm font-medium">{p.title}</span>
         <span className="mt-1 block text-[13px] text-muted-foreground">{p.date ? `${p.status === 'publicada' ? 'Publicada' : 'Sale'} ${fmtDay(p.date)}${p.status === 'publicada' ? '' : `, ${p.time}`}` : FORMATS[p.format].label}</span>
-        <span className="mt-3 flex items-end justify-between gap-2"><NetList ids={p.nets} /><Avatar person={owner} size={22} /></span>
+        <ServicioChip id={p.offer ?? 'ebook'} className="mt-2" /><span className="mt-3 flex items-end justify-between gap-2"><NetList ids={p.nets} /><Avatar person={owner} size={22} /></span>
       </span>
     </button>
   )
@@ -42,6 +43,7 @@ export function Contenido({ t, go, open }: { t: Trafico; go: (v: View) => void; 
     { id: 'pieza', label: 'Pieza', tipo: 'texto', valor: (p) => p.title, ver: (p) => <button type="button" onClick={() => open(p.id)} className="text-left font-medium hover:text-primary hover:underline">{p.title}</button> },
     { id: 'fase', label: 'Fase', tipo: 'lista', valor: (p) => STATUS[p.status].label, orden: ORDER.map((s) => STATUS[s].label), ver: (p) => (p.status === 'publicada' ? STATUS[p.status].label : <FaseTablero valor={p.status} fases={ORDER.slice(0, 4).map((id) => ({ id, label: STATUS[id].label }))} nombre={p.title} mover={(s) => move(p, s as PieceStatus)} />) },
     { id: 'formato', label: 'Formato', tipo: 'lista', valor: (p) => FORMATS[p.format].label },
+    { id: 'oferta', label: 'Lleva a', tipo: 'lista', valor: (p) => servicio(p.offer ?? 'ebook'), ver: (p) => <ServicioChip id={p.offer ?? 'ebook'} /> },
     { id: 'redes', label: 'Redes', tipo: 'texto', valor: (p) => p.nets.map((n) => netOf(n).name).join(', '), ver: (p) => <NetList ids={p.nets} /> },
     { id: 'fecha', label: 'Sale', tipo: 'fecha', valor: (p) => p.date, ver: (p) => (p.date ? `${fmtDay(p.date)}, ${p.time}` : '') },
     { id: 'responsable', label: 'Responsable', tipo: 'lista', valor: (p) => owners[p.owner].name, ver: (p) => <PersonChip id={owners[p.owner].id} /> },
@@ -60,8 +62,8 @@ export function Contenido({ t, go, open }: { t: Trafico; go: (v: View) => void; 
               <h2 className="flex items-center gap-2 px-1.5 pt-1 pb-2.5 font-sans text-sm font-medium tracking-normal">{STATUS[s].label}<span className="tnum font-normal text-muted-foreground">{list.length}</span></h2>
               <div className="grid gap-3">
                 {list.map((p) => <Tarjeta key={p.id} p={p} t={t} open={open} arrastre={p.status === 'publicada' ? undefined : arrastre.tarjeta(p.id)} />)}
-                {s === 'guion' && <Button variant="outline" className="border-dashed" onClick={() => go('ideas')}><Plus size={15} aria-hidden />Desde una idea</Button>}
-                {!list.length && s !== 'guion' && <p className="rounded-xl border border-dashed border-input px-3 py-5 text-center text-[13px] text-muted-foreground">Nada en esta fase</p>}
+                {s === 'guion' && <Nuevo onClick={() => go('ideas')} className="h-11">Desde una idea</Nuevo>}
+                {!list.length && s !== 'guion' && <p className="px-3 py-5 text-center text-[13px] text-muted-foreground">Nada en esta fase</p>}
               </div>
             </section>
           )

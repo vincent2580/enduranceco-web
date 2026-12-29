@@ -83,7 +83,7 @@ export function TabsList({ className, ...p }: ComponentProps<typeof TabsP.List>)
 }
 export const Tab = ({ className, ...p }: ComponentProps<typeof TabsP.Trigger>) => (
   <TabsP.Trigger
-    className={cn('-mb-px shrink-0 border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-muted-foreground -outline-offset-2 transition-colors hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground', className)}
+    className={cn('-mb-px inline-flex h-11 shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-medium text-muted-foreground -outline-offset-2 transition-colors hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground', className)}
     {...p}
   />
 )
@@ -136,7 +136,7 @@ export function Picker<T extends string>({ value, onChange, options, label, trig
   const cur = options.find((o) => o.value === value)
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger aria-label={`${label}: ${cur?.label ?? 'elegir'}`} className={cn('inline-flex h-9 items-center gap-2 rounded-lg border border-input bg-card px-3 text-sm font-medium whitespace-nowrap hover:bg-muted', className)}>
+      <Menu.Trigger aria-label={`${label}: ${cur?.label ?? 'elegir'}`} className={cn('inline-flex h-9 items-center gap-2 rounded-lg bg-boton px-3 text-sm font-medium whitespace-nowrap hover:bg-boton-hover', className)}>
         {trigger ?? (
           <>
             {cur?.icon}

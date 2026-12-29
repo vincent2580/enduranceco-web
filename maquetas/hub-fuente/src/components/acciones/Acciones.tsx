@@ -116,7 +116,7 @@ function Editor({ edit, onClose }: { edit: Edit; onClose: () => void }) {
             <Button variant="ghost" size="icon-sm" aria-label="Cerrar" onClick={onClose}><X size={17} /></Button>
           </div>
           <div role="group" aria-label="Qué es" className="flex flex-wrap gap-1.5">
-            {(Object.keys(KINDS) as Kind[]).filter((k) => k !== 'reservado' || edit.sitio || f.kind === k).map((k) => { const I = KIND_ICON[k]; return <button key={k} type="button" aria-pressed={f.kind === k} onClick={() => { setTouched(true); setKind(k) }} className={cn('inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[13px] font-medium', f.kind === k ? 'border-primary bg-primary text-primary-foreground' : 'border-input hover:bg-muted')}><I size={14} aria-hidden />{KINDS[k]}</button> })}
+            {(Object.keys(KINDS) as Kind[]).filter((k) => k !== 'reservado' || edit.sitio || f.kind === k).map((k) => { const I = KIND_ICON[k]; return <button key={k} type="button" aria-pressed={f.kind === k} onClick={() => { setTouched(true); setKind(k) }} className={cn('inline-flex h-8 items-center gap-1.5 rounded-full border px-2.5 text-[13px] font-medium', f.kind === k ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton hover:bg-boton-hover')}><I size={14} aria-hidden />{KINDS[k]}</button> })}
           </div>
           <Linea icon={Clock}>
             <div className="flex flex-wrap gap-2">
@@ -128,7 +128,7 @@ function Editor({ edit, onClose }: { edit: Edit; onClose: () => void }) {
             {(warn || fine) && <p role="status" className={cn('mt-1.5 text-[13px]', warn ? 'font-medium text-warn' : 'text-soft')}>{warn || fine}</p>}
           </Linea>
           <Linea icon={Users}>
-            <div role="group" aria-label="Quién" className="flex flex-wrap gap-1.5 py-1">{team(ds).map((p) => { const on = f.who.includes(p.id); return <button key={p.id} type="button" aria-pressed={on} onClick={() => set({ who: on ? f.who.filter((x) => x !== p.id) : [...f.who, p.id] })} className={cn('inline-flex items-center gap-1.5 rounded-full border py-0.5 pr-3 pl-0.5 text-[13px] font-medium', on ? 'border-primary bg-primary-soft text-primary' : 'border-input text-soft hover:bg-muted')}><Avatar person={p} size={24} />{p.name.split(' ')[0]}</button> })}</div>
+            <div role="group" aria-label="Quién" className="flex flex-wrap gap-1.5 py-1">{team(ds).map((p) => { const on = f.who.includes(p.id); return <button key={p.id} type="button" aria-pressed={on} onClick={() => set({ who: on ? f.who.filter((x) => x !== p.id) : [...f.who, p.id] })} className={cn('inline-flex items-center gap-1.5 rounded-full border py-0.5 pr-3 pl-0.5 text-[13px] font-medium', on ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}><Avatar person={p} size={24} />{p.name.split(' ')[0]}</button> })}</div>
           </Linea>
           {(f.kind === 'reunion' || f.kind === 'visita' || f.kind === 'evento') && <Linea icon={MapPin}><input aria-label="Dónde" placeholder="Dónde" maxLength={90} value={f.place ?? ''} onChange={(e) => set({ place: e.target.value })} className={control} /></Linea>}
           {f.kind !== 'reservado' && (

@@ -1,18 +1,24 @@
 import { ArrowRight, Mail, Phone, Plus, X } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
+import { Link } from 'react-router'
+import { Nuevo as Anadir } from '@/components/nuevo'
+import { useReservar } from '@/components/fechas'
 import { ServicioChip } from '@/components/servicio'
 import { Badge, Button, Card, CardHeader, Dialog, Input, Picker, Switch, Textarea } from '@/components/ui'
 import { organico, pagado } from '@/data/captacion'
+import { masDias } from '@/data/facturacion'
 import { claveCorreo, flujoDe } from '@/data/flujo'
 import type { Formulario, Pregunta } from '@/data/formularios'
-import { SERVICIOS } from '@/data/servicios'
+import { chipDe, SERVICIOS } from '@/data/servicios'
 import { type Interest, INTERESTS, type NetId, NETS } from '@/data/trafico'
 import type { Servicio } from '@/data/types'
 import { fmtDate, plural } from '@/lib/format'
+import { type Hueco, huecos, quien, textoHueco } from '@/lib/huecos'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
 import type { Trafico } from '@/state/trafico'
 import { Campo, Select } from '../slack/campos'
+import { Portada } from '../ofertas/Pagina'
 import { Contactos } from './Contactos'
 import { fmtPct, type View } from './util'
 
@@ -31,12 +37,12 @@ export function Eleccion({ t, form, onPick, onNew }: { t: Trafico; form: Formula
         const n = respuestas(t, f.id).total
         return (
           <button key={f.id} type="button" aria-pressed={f.id === form.id} onClick={() => onPick(f.id)} className={cn('rounded-xl border bg-card px-4 py-3 text-left transition-colors', f.id === form.id ? 'border-primary ring-1 ring-primary' : 'hover:border-ring')}>
-            <span className="block truncate text-sm font-medium">{f.name}</span>
+            <span className="flex items-center gap-2 text-sm font-medium">{t.offer(f.id) && <span aria-hidden className={cn('size-2.5 shrink-0 rounded-full border border-black/15', chipDe(f.id))} />}<span className="truncate">{f.name}</span></span>
             <span className="tnum block text-[13px] text-muted-foreground">{f.on ? plural(n, 'respuesta') : 'Apagado'}</span>
           </button>
         )
       })}
-      {onNew && <button type="button" onClick={onNew} className="flex min-h-15 items-center justify-center gap-1.5 rounded-xl border border-dashed border-input text-sm font-medium text-primary hover:bg-primary-soft"><Plus size={15} aria-hidden />Nuevo</button>}
+      {onNew && <Anadir onClick={onNew} className="min-h-15">Nuevo</Anadir>}
     </div>
   )
 }
@@ -89,6 +95,7 @@ function Pasos({ t, form }: { t: Trafico; form: Formulario }) {
 /** Textos y preguntas. Se ven al momento en la página. */
 function Ajustes({ t, form }: { t: Trafico; form: Formulario }) {
   const [otra, setOtra] = useState('')
+  const oferta = t.offer(form.id)
   const pon = (questions: Pregunta[]) => t.setForm(form.id, { questions })
   const add = (e: FormEvent) => {
     e.preventDefault()
@@ -100,14 +107,14 @@ function Ajustes({ t, form }: { t: Trafico; form: Formulario }) {
     <Card>
       <CardHeader title="Qué pregunta" action={<label className="flex items-center gap-2 pt-0.5 text-[13px] text-soft"><Switch checked={form.on} onCheckedChange={(on: boolean) => t.setForm(form.id, { on }, { text: on ? 'Formulario encendido' : 'Formulario apagado', detail: form.name })} aria-label="Formulario encendido" />{form.on ? 'Encendido' : 'Apagado'}</label>} />
       <div className="grid gap-3 border-t px-5 py-4">
-        <Campo label="Título"><Input value={form.title} onChange={(e) => t.setForm(form.id, { title: e.target.value })} /></Campo>
+        {oferta ? <p className="text-[13px] text-muted-foreground">El título, la duración y lo que incluye se cambian en <Link to={`/trafico/contenido?vista=ofertas&oferta=${form.id}`} className="font-medium text-primary hover:underline">su oferta</Link>.</p> : <Campo label="Título"><Input value={form.title} onChange={(e) => t.setForm(form.id, { title: e.target.value })} /></Campo>}
         <Campo label="Texto del botón"><Input value={form.button} onChange={(e) => t.setForm(form.id, { button: e.target.value })} /></Campo>
       </div>
       <ul className="divide-y border-t">
         <li className="flex items-center gap-3 px-5 py-2.5 text-sm"><span className="flex-1">Nombre, correo y teléfono</span><span className="text-[13px] text-muted-foreground">Siempre</span></li>
         {form.questions.map((q) => (
           <li key={q.id} className="flex items-center gap-3 px-5 py-2.5 text-sm">
-            <span className="min-w-0 flex-1"><span className="block">{q.label}</span>{q.options && <span className="block truncate text-[13px] text-muted-foreground">{q.options.join(' · ')}</span>}</span>
+            <span className="min-w-0 flex-1"><span className="block">{q.label}</span>{(q.options || q.type === 'agenda') && <span className="block truncate text-[13px] text-muted-foreground">{q.options?.join(' · ') ?? 'Enseña las fechas libres de la agenda'}</span>}</span>
             {q.id.startsWith('p-') && <Button variant="ghost" size="icon-sm" aria-label={`Quitar «${q.label}»`} onClick={() => pon(form.questions.filter((x) => x.id !== q.id))}><X size={15} /></Button>}
             <Switch checked={q.on} onCheckedChange={(on: boolean) => pon(form.questions.map((x) => (x.id === q.id ? { ...x, on } : x)))} aria-label={`Preguntar «${q.label}»`} />
           </li>
@@ -126,31 +133,40 @@ function Vista({ t, form, go }: { t: Trafico; form: Formulario; go: (v: View, fo
   const [resp, setResp] = useState<Record<string, string>>({})
   const [consent, setConsent] = useState(false)
   const [net, setNet] = useState<NetId>('linkedin')
-  const [sent, setSent] = useState<{ name: string; consent: boolean } | null>(null)
-  const de = (q: Pregunta) => resp[q.id] ?? q.options?.[0] ?? ''
+  const [sent, setSent] = useState<{ name: string; consent: boolean; fechas?: string } | null>(null)
+  const { ds } = useHub()
+  const reservar = useReservar()
+  const oferta = t.offer(form.id) ?? t.offer(form.service ?? ''), landing = t.offer(form.id) && t.landings.find((l) => l.id === oferta?.landing)
+  const libres = huecos(ds, oferta, 4)
+  const de = (q: Pregunta) => (q.type === 'agenda' ? resp[q.id] ?? '' : resp[q.id] ?? q.options?.[0] ?? '')
+  /** Días elegidos: un hueco de la lista o, en una charla, la fecha del evento si está libre. */
+  const elegido = (): Hueco | undefined => { for (const q of preguntas) { const v = de(q); if (q.type === 'agenda') { const h = libres.find((x) => x.from === v); if (h) return h } if (q.type === 'fecha' && v && oferta) { const personId = quien(ds, oferta, v); if (personId) return { from: v, to: masDias(v, (oferta.dias?.[0] ?? 1) - 1), personId } } } }
   const field = (key: keyof typeof data, label: string, type: string) => <label className="block text-sm font-medium">{label}<Input required type={type} autoComplete="off" value={data[key]} onChange={(e) => setData({ ...data, [key]: e.target.value })} className="mt-1 h-11 font-normal" /></label>
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    const answers = preguntas.map((q) => (q.type === 'fecha' && de(q) ? fmtDate(de(q)) : de(q))).filter(Boolean)
-    t.addLead({ ...data, interest: interesDe(resp.interes), consent, net }, form, answers)
-    setSent({ name: data.name.split(' ')[0], consent })
+    const hueco = elegido()
+    const answers = preguntas.map((q) => (q.type === 'agenda' ? (hueco ? textoHueco(hueco) : 'Fechas por ver') : q.type === 'fecha' && de(q) ? fmtDate(de(q)) : de(q))).filter(Boolean)
+    const id = t.addLead({ ...data, interest: interesDe(resp.interes), consent, net }, form, answers)
+    if (hueco && oferta) reservar(oferta, hueco, data.name, id)
+    setSent({ name: data.name.split(' ')[0], consent, fechas: hueco && textoHueco(hueco) })
   }
   const primero = flujoDe(form.flow, interesDe(resp.interes)).find((p) => p.col === 2 && p.row === 0)!
   return (
     <section aria-label="Página del formulario" className="min-w-0">
       <div className="overflow-hidden rounded-xl border bg-card shadow-card">
-        <div className="on-dark grid items-center gap-5 bg-sidebar p-6 text-sidebar-foreground sm:grid-cols-[minmax(0,1fr)_11rem]">
+        {landing && oferta ? <Portada t={t} landing={landing} oferta={oferta} onPick={(id) => go('formularios', id)} /> : <div className="on-dark grid items-center gap-5 bg-sidebar p-6 text-sidebar-foreground sm:grid-cols-[minmax(0,1fr)_11rem]">
           <div>
             <p className="text-sm text-sidebar-muted">{skin.company}</p>
             <p className="font-heading mt-2 text-2xl leading-tight font-semibold tracking-tight">{form.title}</p>
             <p className="mt-2 text-sm text-sidebar-muted">{form.text}</p>
           </div>
           <img src={`/shared/img/${form.img}.webp`} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" />
-        </div>
+        </div>}
         {!form.on ? <p className="p-6 text-soft">Este formulario está apagado: quien entra ve la página, pero no puede enviarlo.</p> : sent ? (
           <div role="status" className="p-6">
             <p className="font-heading text-lg font-semibold">Gracias, {sent.name}</p>
             <p className="mt-1 text-soft">{form.flow === 'ebook' ? (sent.consent ? 'Recibe el ebook y, después, los correos de su flujo.' : 'No ha marcado la casilla: recibe el ebook y nada más.') : `Lo siguiente es «${primero.title}», ${primero.when.toLowerCase()}. ${sent.consent ? 'Ha dado permiso para recibir otras ofertas.' : 'Solo se le contesta a lo que ha pedido.'}`}</p>
+            {sent.fechas && <p className="mt-2 text-sm"><strong className="font-semibold">{sent.fechas}</strong> queda apartado en el calendario, por confirmar.</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <Button onClick={() => go('flujo', form.id)}>Ver su recorrido<ArrowRight size={15} aria-hidden /></Button>
               <Button variant="outline" onClick={() => { setSent(null); setConsent(false) }}>Probar otra vez</Button>
@@ -172,7 +188,8 @@ function Vista({ t, form, go }: { t: Trafico; form: Formulario; go: (v: View, fo
                   ))}
                 </div>
               </fieldset>
-            ) : <label key={q.id} className="block text-sm font-medium">{q.label}<Input type={q.type === 'fecha' ? 'date' : 'text'} value={de(q)} onChange={(e) => setResp({ ...resp, [q.id]: e.target.value })} className="mt-1 h-11 font-normal" /></label>)}
+            ) : q.type === 'agenda' ? (libres.length > 0 && <fieldset key={q.id} data-agenda className="sm:col-span-2"><legend className="mb-1.5 text-sm font-medium">{q.label}</legend><div className="flex flex-wrap gap-2">{[...libres.map((h) => ({ v: h.from, label: textoHueco(h) })), { v: '', label: 'Otras fechas' }].map((o) => <label key={o.v} className={cn('tnum cursor-pointer rounded-lg border px-3 py-2 text-sm has-focus-visible:outline-2 has-focus-visible:outline-ring', de(q) === o.v ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input')}><input type="radio" name={q.id} className="sr-only" checked={de(q) === o.v} onChange={() => setResp({ ...resp, [q.id]: o.v })} />{o.label}</label>)}</div></fieldset>
+            ) : <label key={q.id} className="block text-sm font-medium">{q.label}<Input type={q.type === 'fecha' ? 'date' : 'text'} value={de(q)} onChange={(e) => setResp({ ...resp, [q.id]: e.target.value })} className="mt-1 h-11 font-normal" />{q.type === 'fecha' && de(q) && oferta?.dias && <span className={cn('mt-1 block text-[13px] font-normal', quien(ds, oferta, de(q)) ? 'text-ok' : 'text-warn')}>{quien(ds, oferta, de(q)) ? 'Ese día está libre' : 'Ese día no podemos: te propondremos otros'}</span>}</label>)}
             <label className="flex cursor-pointer items-start gap-3 text-sm sm:col-span-2">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-primary" />
               <span>Quiero recibir también consejos y ofertas de {skin.company} por correo. Puedo darme de baja cuando quiera. <span className="text-muted-foreground">(Opcional)</span></span>

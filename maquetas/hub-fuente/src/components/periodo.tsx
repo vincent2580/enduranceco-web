@@ -27,14 +27,14 @@ export function usePeriodo(inicio: Tramo = 'mes') {
 export type Periodo = ReturnType<typeof usePeriodo>
 
 export function BarraPeriodo({ p, tramos = ['dia', 'mes', 'año', 'todo'], className }: { p: Periodo; tramos?: Tramo[]; className?: string }) {
-  const flecha = 'grid size-9 place-items-center rounded-lg text-soft hover:bg-muted'
+  const flecha = 'grid size-9 place-items-center rounded-lg text-soft hover:bg-boton-hover'
   return (
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
-      <div role="group" aria-label="Periodo" className="inline-flex rounded-lg border bg-muted p-0.5">
+      <div role="group" aria-label="Periodo" className="inline-flex rounded-lg bg-boton p-[3px]">
         {tramos.map((t) => <button key={t} type="button" aria-pressed={p.tramo === t} onClick={() => p.setTramo(t)} className={cn('h-8 rounded-md px-3 text-sm font-medium', p.tramo === t ? 'bg-card text-primary shadow-sm' : 'text-soft')}>{NOMBRE[t]}</button>)}
       </div>
       {p.tramo !== 'todo' && (
-        <div className="inline-flex items-center rounded-lg border bg-card">
+        <div className="inline-flex h-[38px] items-center rounded-lg bg-boton">
           <button type="button" aria-label="Anterior" className={flecha} onClick={() => p.mueve(-1)}><ChevronLeft size={16} aria-hidden /></button>
           {p.tramo === 'dia'
             ? <input type="date" aria-label="Día" value={toDay(p.ref)} onChange={(e) => { const [y, m, d] = e.target.value.split('-').map(Number); if (d) p.setRef(new Date(y, m - 1, d)) }} className="tnum h-9 bg-transparent px-1 text-sm font-medium" />

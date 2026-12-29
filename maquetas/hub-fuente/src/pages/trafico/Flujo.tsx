@@ -52,7 +52,7 @@ export function Flujo({ t, form, go, interes, paso }: { t: Trafico; form: Formul
         <div className="flex flex-wrap items-center gap-3 border-b px-5 py-3.5">
           {!ebook && <h2 className="min-w-0 text-base">Cuando alguien rellena «{form.name}»</h2>}
           {ebook && <div role="group" aria-label="Qué quiere mejorar" className="flex flex-wrap gap-1.5">
-            {KEYS.map((k) => <button key={k} type="button" aria-pressed={interest === k} onClick={() => { setInterest(k); setPath([]) }} className={cn('rounded-full border px-3.5 py-1.5 text-sm', interest === k ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-muted')}>{INTERESTS[k].label}</button>)}
+            {KEYS.map((k) => <button key={k} type="button" aria-pressed={interest === k} onClick={() => { setInterest(k); setPath([]) }} className={cn('rounded-full border px-3.5 py-1.5 text-sm', interest === k ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>{INTERESTS[k].label}</button>)}
           </div>}
           <span className="ml-auto flex items-center gap-2.5 text-sm font-medium max-sm:ml-0"><Switch checked={t.auto.correos} onCheckedChange={(v: boolean) => t.setAuto('correos', v)} aria-label="Correos automáticos" />Correos automáticos</span>
         </div>
