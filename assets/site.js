@@ -944,6 +944,16 @@
     W.barcoListo = true;
     var cv = D.createElement('canvas'); cv.className = 'hero-agua'; cv.setAttribute('aria-hidden', 'true'); hero.appendChild(cv);
     var c = cv.getContext('2d'), w = 0, h = 0, cx = 0, sw = 0, t0 = 0, last = 0, raf = 0, vis = false, ver = false, cargado = false, gotas = [], FIN = 6500, lanzadas = 0;
+    // Sube como antes y, sin pararse, se endereza en un vaivén que se amortigua hasta quedar en el balanceo de reposo (suma de curvas suaves: ningún tramo empieza ni acaba en seco)
+    var SUBE = 2.3, ASIENTA = 9.8, VUELTA = 7;
+    function bez(u) { var a = 0, b = 1, t = u, i; for (i = 0; i < 22; i++) { t = (a + b) / 2; if (3 * (1 - t) * (1 - t) * t * .36 + 3 * (1 - t) * t * t * .36 + t * t * t < u) a = t; else b = t; } return 3 * (1 - t) * (1 - t) * t * .12 + 3 * (1 - t) * t * t + t * t * t; }
+    function s5(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * v * (v * (v * 6 - 15) + 10); }
+    function pose(t) {
+      var b = bez(Math.min(1, t / SUBE)), am = s5(1.6, 2.1, t) * Math.exp(-Math.max(0, t - 2) / 2.6) * (1 - s5(6.5, ASIENTA, t)), f = s5(2.6, 7, t), q = 6.2832 * t / VUELTA, o = 6.2832 / 3.87;
+      return { y: 104 - 99 * b - 3 * s5(1.9, 5.17, t) + am * 2.2 * (1 - Math.cos(o * (t - 2.4))) + f * .5 * Math.sin(q), r: -17 + 10 * b + 7.1 * s5(1.31, 5.17, t) + am * 2.4 * Math.sin(o * (t - 2.8)) + f * .6 * Math.sin(q - .9) };
+    }
+    function pasos(a, b) { var k = [], n = Math.round((b - a) * 24), i, p; for (i = 0; i <= n; i++) { p = pose(a + (b - a) * i / n); k.push({ transform: 'translateY(' + p.y.toFixed(3) + '%) rotate(' + p.r.toFixed(3) + 'deg)' }); } return k; }
+    function navega() { img.animate(pasos(0, ASIENTA), { duration: ASIENTA * 1000, fill: 'both' }); img.animate(pasos(ASIENTA, ASIENTA + VUELTA), { duration: VUELTA * 1000, delay: ASIENTA * 1000, iterations: Infinity }); }
     function mide() { var d = Math.min(W.devicePixelRatio || 1, TOQUE ? 1.5 : 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = Math.round(w * d); cv.height = Math.round(h * d); c.setTransform(d, 0, 0, d, 0, 0); sw = img.offsetWidth; cx = img.offsetLeft + sw * .44; }
     function ss(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
     // altura de la superficie en x (px sobre la franja), en el segundo s
@@ -952,7 +962,7 @@
       var joroba = 46 * k * ss(0, .45, s) * (1 - ss(.5, 1.5, s)) * Math.exp(-Math.pow(d / (R * 1.15), 2));             // el agua se abomba antes de romper
       var frente = (s - .5) * sw * .62, y = 0;                                                                          // tren de ondas que se aleja del casco
       if (s > .5) { var q = (d - frente) / (sw * .3); y = 24 * k * Math.exp(-q * q) * Math.exp(-(s - .5) * .62) * (1 + Math.cos((d - frente) / (sw * .052))) * .5; }
-      var golpe = 20 * k * ss(2, 2.4, s) * (1 - ss(2.5, 3.8, s)) * Math.exp(-Math.pow((d - R * .9) / (R * .5), 2));       // la proa vuelve a caer
+      var golpe = 11 * k * ss(1.7, 2.7, s) * (1 - ss(2.7, 4.6, s)) * Math.exp(-Math.pow((d - R * .9) / (R * .5), 2));       // la proa se asienta
       var calma = ss(1.2, 3.2, s) * Math.exp(-Math.pow(d / (R * 1.5), 2)) * k * (7 + 3.2 * Math.sin(x / (34 * k) - s * 1.5) + 2.2 * Math.sin(x / (19 * k) + s * 1.1));
       return joroba + y + golpe + calma;
     }
@@ -962,7 +972,7 @@
       var s = (now - t0) / 1350, dt = Math.min(.05, (now - last) / 1000);
       if (now - t0 > FIN && now - last < (TOQUE ? 48 : 31)) { raf = requestAnimationFrame(pinta); return; }              // en calma, a 30 (20 en táctil)
       last = now; c.clearRect(0, 0, w, h);
-      if (!lanzadas && s > .34) { lanzadas = 1; salpica(TOQUE ? 26 : 46, cx, 1); } else if (lanzadas === 1 && s > 2.2) { lanzadas = 2; salpica(TOQUE ? 10 : 18, cx + sw * .16, .62); }
+      if (!lanzadas && s > .34) { lanzadas = 1; salpica(TOQUE ? 26 : 46, cx, 1); }
       // estela cian detrás del agua y agua blanca delante del casco
       [['rgba(63,208,255,.5)', 1.14, .05], ['#fff', 1, 0]].forEach(function (m) {
         c.beginPath(); c.moveTo(0, h);
@@ -972,7 +982,7 @@
       gotas = gotas.filter(function (g) { g.x += g.vx * dt; g.vy -= 430 * dt; g.y += g.vy * dt; if (g.y < 0) return false; c.beginPath(); c.arc(g.x, h - g.y, g.r, 0, 6.2832); c.fillStyle = g.a ? '#3FD0FF' : '#fff'; c.fill(); return true; });
       raf = requestAnimationFrame(pinta);
     }
-    function corre() { if (ver && cargado && !t0) { mide(); t0 = last = performance.now(); H.classList.remove('barco-espera'); img.classList.add('emerge'); } if (t0 && vis && !D.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(pinta); } }
+    function corre() { if (ver && cargado && !t0) { mide(); t0 = last = performance.now(); H.classList.remove('barco-espera'); img.classList.add('emerge'); navega(); } if (t0 && vis && !D.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(pinta); } }
     new IntersectionObserver(function (e) { var u = e[e.length - 1]; vis = u.isIntersecting; if (u.intersectionRatio >= .6) ver = true; corre(); }, { threshold: [0, .1, .6] }).observe(cv);
     function listo() { if (cargado) return; cargado = true; setTimeout(corre, 300);
       setTimeout(function () { if (hero.getBoundingClientRect().top + img.offsetTop < W.innerHeight) { ver = true; corre(); } }, 1400); }   // pantallas bajas: si asoma el hueco del barco, sale igual

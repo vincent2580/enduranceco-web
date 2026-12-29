@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229y">
-<link rel="stylesheet" href="/assets/site.css?v=20261229y">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229z">
+<link rel="stylesheet" href="/assets/site.css?v=20261229z">
 <script>document.documentElement.classList.add('txv-b');</script>
 <script>
 /* (19 dic) Formación: números de marca de agua por servicio (01 talleres, 02 charla, 03 consultoría) */
@@ -76,17 +76,40 @@ document.addEventListener('DOMContentLoaded',function(){
     box.addEventListener('click',function(ev){var b=ev.target.closest('.fx-qb');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);pasa();
       var n=box.querySelectorAll('.fx-qb[aria-pressed="true"]').length;out.innerHTML=n?('<b>'+n+' de '+all+'</b> '+(n>=2?'· Esto es lo que trabajamos en '+N[box.dataset.k]+'. <a target="_blank" rel="noopener" href="'+btn.getAttribute('href')+'">Cuéntanos tu caso →</a>':'· Sigue marcando lo que te pase.')):'';box.classList.toggle('has-sel',n>0)})});
   document.querySelectorAll('.fx-pc2').forEach(function(li){var b=li.querySelector('.fx-pc-b');li.addEventListener('click',function(ev){if(ev.target.closest('a'))return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);pasa();li.classList.toggle('is-on',on)})});
-  /* «Así empezamos»: un punto recorre la línea, enciende cada paso y al final sube la gráfica */
+  /* «Así empezamos» (29 dic): un solo recorrido. El punto avanza por la línea, enciende cada paso al pasar y, en el 04, se vuelve flecha y dibuja la curva sin pararse */
   var w=document.querySelector('.fx-tlw');if(!w)return;
   var still=/[?&]still=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lis=w.querySelectorAll('.fx-tl li');
-  function arr(){var pth=w.querySelector('.fx-up-l'),a=w.querySelector('.fx-up-arr');if(!pth||!a||!pth.getScreenCTM())return;var L=pth.getTotalLength(),m=pth.getScreenCTM(),r=w.getBoundingClientRect();
-    function pt(l){var q=pth.getPointAtLength(l);return {x:m.a*q.x+m.c*q.y+m.e-r.left,y:m.b*q.x+m.d*q.y+m.f-r.top}}
-    var p1=pt(L),p0=pt(L-3),ang=Math.atan2(p1.y-p0.y,p1.x-p0.x)*180/Math.PI;a.style.left=p1.x+'px';a.style.top=p1.y+'px';a.style.setProperty('--ang',ang+'deg')}
-  arr();addEventListener('resize',arr);
-  function run(){w.classList.add('is-run');lis.forEach(function(li,i){setTimeout(function(){li.classList.add('is-on')},350+i*1350)});setTimeout(function(){w.classList.add('is-up')},350+(lis.length-1)*1350+375)}
-  if(still||!('IntersectionObserver' in window)){w.classList.add('is-run','is-up');lis.forEach(function(li){li.classList.add('is-on')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();run()}})},{threshold:.45});io.observe(w)});
+  var lis=[].slice.call(w.querySelectorAll('.fx-tl li')),svg=w.querySelector('.fx-up'),lin=w.querySelector('.fx-up-l'),are=w.querySelector('.fx-up-a'),cab=w.querySelector('.fx-up-arr'),trk=w.querySelector('.fx-track');
+  var BASE=lin.getAttribute('d'),P=[],L=0,F=0,ox=0,oy=0,alto=0,ancho=false,paso=[],s=0,raf=0;
+  svg.insertAdjacentHTML('afterbegin','<defs><linearGradient id="fxArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FD0FF" stop-opacity=".26"/><stop offset="1" stop-color="#3FD0FF" stop-opacity="0"/></linearGradient></defs>');
+  function mide(){var r=svg.getBoundingClientRect(),c=w.getBoundingClientRect(),x=0;alto=r.height;ox=r.left-c.left;oy=r.top-c.top;ancho=getComputedStyle(trk).display!=='none';
+    svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+    lin.setAttribute('d',BASE.replace(/[\d.]+/g,function(n){return (n*(x++%2?r.height/100:r.width/200)).toFixed(2)}));
+    L=lin.getTotalLength();P=[];for(var k=0;k<=160;k++){var q=lin.getPointAtLength(L*k/160);P.push(q)}
+    are.setAttribute('fill','url(#fxArea)');var t=trk.getBoundingClientRect();F=ancho?t.width:0;
+    paso=lis.map(function(li){return ancho?li.getBoundingClientRect().left-t.left+9:0})}
+  function en(l){var k=Math.max(0,Math.min(1,l/L))*160,a=Math.min(159,Math.floor(k)),f=k-a,p=P[a],q=P[a+1];return {x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f,a:a,f:f}}
+  function sua(a,b,v){v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)}
+  function pinta(d){s=d;var l=d-F;                                                    // d = camino recorrido, en px, contando la línea y la curva
+    if(ancho){trk.style.setProperty('--fx-w',Math.min(F,d).toFixed(2)+'px');trk.style.setProperty('--fx-o',(d<=0?0:1-sua(4,24,l)).toFixed(3))}
+    if(l<=0){lin.style.strokeDasharray='0 9999';lin.style.opacity=0;are.setAttribute('d','');cab.style.opacity=0;return}
+    var p=en(l),q=en(Math.max(0,l-9)),g=Math.atan2(p.y-q.y,p.x-q.x)*180/Math.PI,z='M0 '+alto,k;
+    lin.style.opacity=1;lin.style.strokeDasharray=Math.max(0,l-2).toFixed(2)+' 9999';
+    for(k=0;k<=p.a;k++)z+='L'+P[k].x.toFixed(1)+' '+P[k].y.toFixed(1);are.setAttribute('d',z+'L'+p.x.toFixed(1)+' '+p.y.toFixed(1)+'L'+p.x.toFixed(1)+' '+alto+'Z');
+    cab.style.opacity=sua(0,12,l);cab.style.transform='translate('+(ox+p.x).toFixed(2)+'px,'+(oy+p.y).toFixed(2)+'px) rotate('+g.toFixed(2)+'deg) scale('+(.45+.55*sua(0,60,l)).toFixed(3)+')'}
+  function enciende(d){lis.forEach(function(li,i){if(d>=paso[i]-(i?48:0))li.classList.add('is-on')})}
+  /* arranca suave, va a paso constante y frena poco a poco: la velocidad no se corta en ningún punto */
+  function ritmo(u){var a=.14,b=.42,v=1/(1-a/2-b/2);return u<a?v*u*u/(2*a):u<1-b?v*(u-a/2):1-v*(1-u)*(1-u)/(2*b)}
+  function corre(ms,de,a,cada,fin){var t0=0;function f(t){t0=t0||t;var u=Math.min(1,(t-t0)/ms),d=de()+(a()-de())*ritmo(u);pinta(d);if(cada)cada(d);if(u<1)raf=requestAnimationFrame(f);else{raf=0;if(fin)fin()}}raf=requestAnimationFrame(f)}
+  function cero(){return 0} function todo(){return F+L}
+  mide();pinta(still||!('IntersectionObserver' in window)?todo():0);var hecho=false;
+  addEventListener('resize',function(){var r=s/(todo()||1);mide();pinta(hecho?todo():raf?s:r*todo())});
+  if(still||!('IntersectionObserver' in window)){hecho=true;lis.forEach(function(li){li.classList.add('is-on')});return}
+  function ve(el,n,fn){var io=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){io.disconnect();fn()}},{threshold:n});io.observe(el)}
+  ve(w,.45,function(){mide();
+    if(ancho)corre(6800,cero,todo,enciende,function(){hecho=true});
+    else{lis.forEach(function(li,i){setTimeout(function(){li.classList.add('is-on')},250+i*750)});
+      setTimeout(function(){ve(svg,.5,function(){mide();corre(3200,cero,todo,null,function(){hecho=true})})},250+3*750+250)}})});
 </script>
 <section class="sec fx-s fx-dolor" id="dolor" data-ola="light" aria-labelledby="fx-do-1">
   <div class="wrap">
@@ -257,7 +280,7 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div class="foot-base"><span><b>Build to last.</b> &nbsp;© 2026 Endurance &amp; Co</span></div>
 </div></footer>
-<script src="/assets/site.js?v=20261229y"></script>
+<script src="/assets/site.js?v=20261229z"></script>
 <script>
   /* Consultorías: la lupa recorre el proceso y amplía lo que tiene debajo */
   (function () {
@@ -270,7 +293,7 @@ document.addEventListener('DOMContentLoaded',function(){
     (function f(t) { if (vis) put(70 + 270 * (.5 - .5 * Math.cos(2 * Math.PI * t / T))); requestAnimationFrame(f); })(0);
   })();
 </script>
-<script src="/assets/fondo-ola.js?v=20261229y"></script>
+<script src="/assets/fondo-ola.js?v=20261229z"></script>
 <script>
   /* «Taller personalizado»: las pestañas del fichero cambian solas (y al pulsarlas); se paran si no se ve la sección */
   (function () {
