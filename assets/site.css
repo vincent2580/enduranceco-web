@@ -3229,3 +3229,28 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .lf-msg.is-ok { font-weight: 600; } .px-msg.is-err { color: #C2410C !important; }
 .lf-capa { font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* (29 dic) Portada: el barco emerge de la franja de abajo, de proa, cabecea y se queda flotando (el agua la pinta site.js · barcoEmerge) */
+.barco-espera .hero-ship { visibility: hidden; }
+.hero-ship.emerge { transform-origin: 46% 100%; will-change: transform; animation: barco-sale 4.6s linear both, barco-flota 7s ease-in-out 4.6s infinite alternate; }
+@keyframes barco-sale {
+  0% { transform: translateY(104%) rotate(-17deg); animation-timing-function: cubic-bezier(.36, .12, .36, 1); }
+  50% { transform: translateY(5%) rotate(-7deg); animation-timing-function: cubic-bezier(.42, 0, .5, 1); }
+  72% { transform: translateY(8%) rotate(2.6deg); animation-timing-function: cubic-bezier(.42, 0, .5, 1); }
+  88% { transform: translateY(2.4%) rotate(-1.3deg); animation-timing-function: cubic-bezier(.42, 0, .58, 1); }
+  100% { transform: translateY(1.6%) rotate(-.5deg); }
+}
+@keyframes barco-flota { from { transform: translateY(1.6%) rotate(-.5deg); } to { transform: translateY(3%) rotate(.7deg); } }
+.hero-agua { position: absolute; left: 0; bottom: -1px; width: 100%; height: 170px; z-index: -1; pointer-events: none; }
+@media (max-width: 960px) { .hero-agua { height: 110px; } }
+
+/* (29 dic) Portada: el texto deja a la izquierda el mismo margen que el último píxel del barco deja a la derecha (la imagen no tiene transparencia a la derecha) */
+.hero-red { --mb: max(2vw, calc((100vw - 1320px) / 2 - 40px)); }
+.hero-red .hero-ship { right: var(--mb); }
+.hero-red .hero-in { max-width: none; padding-left: var(--mb); }
+.hero-red .hero-title { margin-left: -.045em; }   /* la «R» empieza justo en el margen */
+@media (max-width: 960px) {
+  .hero-red { --mb: clamp(18px, 4vw, 40px); }
+  .hero-red .hero-ship { right: auto; margin-right: var(--mb); }
+}
+@media (min-width: 1600px) { .hero-red .hero-copy { max-width: min(600px, max(460px, calc(100vw - 2 * var(--mb) - 66.5svh - 24px))); } }   /* que el texto no toque el barco */
