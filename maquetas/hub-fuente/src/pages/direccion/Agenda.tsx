@@ -82,7 +82,7 @@ export function Agenda({ lead }: { lead: Person }) {
                   </>
                 )
                 return isDirector ? (
-                  <button key={b.id} type="button" onClick={() => actions.toggleBlock(b.id)} title={b.reason} aria-label={`Proteger en la agenda: ${l.toLowerCase()}, ${fmtTime(b.start)} a ${fmtTime(b.end)}`} className={cn(look, 'transition-colors hover:bg-primary-soft')} style={pos(b)}>{body}</button>
+                  <button key={b.id} type="button" onClick={() => actions.toggleBlock(b.id)} title={b.reason} aria-label={`Proteger en la agenda: ${l.toLowerCase()}, ${fmtTime(b.start)} a ${fmtTime(b.end)}`} className={cn(look, 'transition-[background-color,border-color,box-shadow] duration-150 hover:border-solid hover:border-primary hover:bg-primary-soft hover:inset-ring hover:inset-ring-primary focus-visible:border-solid focus-visible:bg-primary-soft')} style={pos(b)}>{body}</button>
                 ) : (
                   <div key={b.id} className={look} style={pos(b)}>{body}</div>
                 )

@@ -8,6 +8,7 @@
   var FLIP_MODE = 'none';
 
   var D = document, H = D.documentElement, W = window;
+  var TOQUE = W.matchMedia && W.matchMedia('(pointer: coarse)').matches;   // móvil y tableta: fondos animados más ligeros
   var STILL = /[?&]still=1/.test(location.search);
   var REDUCED = STILL || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (REDUCED) H.classList.add('still');
@@ -571,7 +572,7 @@
       p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; p.sp = rnd(.4, 1.8); if (SN) { p.k = Math.random() < .5 ? 0 : 1; p.lane = (Math.random() + Math.random() - 1); } if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
     }
     function size() {
-      dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
+      dpr = Math.min(W.devicePixelRatio || 1, TOQUE ? 1.25 : 1.5); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = RECTA ? w + 60 : FX * w; fy = FY * h; ex = w + 30;
       if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
       var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330) * (SN === 'f' ? .75 : SN === 'b' ? 1.1 : SN === 'z' ? .8 : SN ? 1.15 : 1)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
@@ -703,7 +704,8 @@
     if (REDUCED) { draw(9, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .05) : 0; lastT = now;
+      if (lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
+      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .1) : 0; lastT = now;
       draw((now - t0) / 1000 + 5, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
     }
@@ -752,7 +754,7 @@
       for (i = 0; i < 3; i++) { var t = { ax: w + 40, ay: last.ay + (i - 1) * rnd(40, 90), z: 1, ph: 0, fire: 0, out: [], ghost: true }; var e = { a: last, b: t, bend: (i - 1) * .12, heat: 0, ghost: true }; outs.push(e); }
     }
     function size() {
-      dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
+      dpr = Math.min(W.devicePixelRatio || 1, TOQUE ? 1.25 : 1.5); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       if (nodes.length && Math.abs(w - lastW) < 2) return; lastW = w; build();
     }
@@ -813,7 +815,8 @@
     if (REDUCED) { draw(0, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .05) : 0; lastT = now;
+      if (lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
+      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .1) : 0; lastT = now;
       draw((now - t0) / 1000, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
     }
@@ -882,52 +885,44 @@
     var l = $('[data-qh-list]'); if (!l) return; var v = (location.search.match(/[?&]lista=([abc])\b/) || [])[1] || l.getAttribute('data-v') || 'a'; l.setAttribute('data-v', v);
   }
 
-  // ------------------------------------------------------------------------------------------------ contacto · formulario corto (sin servicios externos: abre el correo con los datos)
+  // ------------------------------------------------------------------------------------------------ contacto · los formularios llegan a la pestaña «Clientes» de la Bitácora
+  // (28 dic) Único envío de la web: solo al pulsar el botón, y solo a nuestra propia Bitácora. Devuelve una promesa; si falla, trae el texto para el visitante.
+  W.enduranceLead = function (d) {
+    var id = W.crypto && crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, function (c) { return (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16); });
+    var MAL = 'No se ha podido enviar. Prueba otra vez en un momento o escríbenos a info@enduranceco.es.';
+    var send = function () { return fetch('https://bitacora.enduranceco.es/api/publico/contacto', { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre: d.nombre, telefono: d.telefono || '', correo: d.correo, interes: d.interes || [], marcado: d.marcado || [], acepto: d.acepto === true, web: d.web || '', request_id: id }) }); };
+    return send().catch(send).then(function (r) {
+      if (r.ok) return true;
+      return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(r.status === 429 || (r.status === 400 && /^(correo|telefono)$/.test(j.field || '')) ? j.error || MAL : MAL); });
+    }, function () { throw new Error(MAL); });
+  };
   function leadForm() {
     var f = $('[data-lead-form]'); if (!f) return;
     var msg = $('.lf-msg', f);
-    // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van en el correo
-    var picks = $$('[data-mpicks] [data-servicio]'), box = $('[data-mp-pasa]'), dat = $('#pasa-datos'), esc = $('[data-escribenos]'), P = {}, sel = [];
+    // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van con sus datos a «Clientes»
+    var picks = $$('[data-mpicks] [data-servicio]'), dat = $('#pasa-datos'), P = {}, sel = [];
     if (dat) { try { P = JSON.parse(dat.textContent); } catch (e) { P = {}; } }
     var par = function (n) { return ((location.search.match(new RegExp('[?&]' + n + '=([a-z0-9.]+)')) || [])[1] || '').split('.').filter(Boolean); };
-    function temas() { return picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.textContent.trim(); }); }
-    function resumen() {
-      var t = temas(), r = '';
-      if (t.length) r += 'Me interesa: ' + t.join(', ') + '\n';
-      if (sel.length) r += '\nLo que le pasa a mi equipo:\n' + sel.map(function (c) { return '- [' + P[c][0] + '] ' + P[c][1]; }).join('\n') + '\n';
-      return r;
-    }
-    function asunto(a) { var t = temas(); return t.length ? t.join(', ') + ' · ' + a : a; }
-    function correo(a, b) { return 'mailto:info@enduranceco.es?subject=' + encodeURIComponent(a) + '&body=' + encodeURIComponent(b.replace(/\n/g, '\r\n')); }
-    function pinta() {
-      if (box) {
-        var ul = $('ul', box); ul.textContent = ''; box.hidden = !sel.length;
-        sel.forEach(function (c) {
-          var li = D.createElement('li'), s = D.createElement('span'), b = D.createElement('button');
-          s.textContent = P[c][1]; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Quitar: ' + P[c][1]);
-          b.addEventListener('click', function () { sel = sel.filter(function (x) { return x !== c; }); pinta(); });
-          li.appendChild(s); li.appendChild(b); ul.appendChild(li);
-        });
-      }
-      if (esc) esc.href = correo(asunto('¿Hablamos 15 minutos?'), 'Hola:\n\n' + resumen());
-    }
     if (picks.length) {
       var sv = par('servicio'); sel = par('pasa').filter(function (c, i, a) { return Object.prototype.hasOwnProperty.call(P, c) && a.indexOf(c) === i; });
       picks.forEach(function (b) {
         if (sv.indexOf(b.dataset.servicio) >= 0) b.setAttribute('aria-pressed', 'true');
-        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); pinta(); });
+        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
       });
-      pinta();
     }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = null;
-      $$('input', f).forEach(function (i) { var ok = i.checkValidity() && (i.type === 'checkbox' || i.value.trim() !== ''); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
+      $$('input:not(.hp)', f).forEach(function (i) { var ok = i.checkValidity() && (i.type === 'checkbox' || i.value.trim() !== ''); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
       if (bad) { msg.className = 'lf-msg is-err'; msg.textContent = bad.type === 'checkbox' ? 'Para contactarte necesitamos que aceptes la política de privacidad.' : 'Revisa el campo marcado, por favor.'; bad.focus(); return; }
       var v = function (n) { return f.elements[n].value.trim(); };
-      var body = 'Hola, quiero que me contactéis.\n\nNombre: ' + v('nombre') + '\nCorreo: ' + v('correo') + '\nTeléfono: ' + v('telefono') + '\n' + (resumen() ? '\n' + resumen() : '');
-      location.href = correo(asunto('Contacto desde la web: ' + v('nombre')), body);
-      msg.className = 'lf-msg'; msg.textContent = 'Se ha abierto tu correo con tus datos: solo falta pulsar «Enviar».';
+      var btn = $('[type="submit"]', f); if (btn.disabled) return; btn.disabled = true; msg.className = 'lf-msg'; msg.textContent = 'Enviando…';
+      W.enduranceLead({ nombre: v('nombre'), telefono: v('telefono'), correo: v('correo'), acepto: f.elements.acepto.checked, web: f.elements.web ? f.elements.web.value : '',
+        interes: picks.length ? picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.dataset.servicio; }) : (f.dataset.interes ? [f.dataset.interes] : []),
+        marcado: sel.map(function (c) { return P[c][0] + ': ' + P[c][1]; }) }).then(function () {
+        msg.className = 'lf-msg is-ok'; msg.textContent = '¡Gracias, ' + v('nombre').split(' ')[0] + '! Ya tenemos tus datos. Te contactamos muy pronto.'; f.reset();
+      }, function (er) { msg.className = 'lf-msg is-err'; msg.textContent = er.message; }).then(function () { btn.disabled = false; });
     });
     $$('input', f).forEach(function (i) { i.addEventListener('input', function () { i.removeAttribute('aria-invalid'); }); });
   }
