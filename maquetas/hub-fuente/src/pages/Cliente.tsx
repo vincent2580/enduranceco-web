@@ -38,12 +38,12 @@ export default function Cliente() {
   const org = orgOf(ds, id)
   const own = ds.projects.filter((p) => p.orgId === id)
   const p = own.find((x) => x.status !== 'terminado') ?? own[0]
-  if (p) return <Navigate to={`/proyectos/${p.id}?pestana=cliente`} replace />
+  if (p) return <Navigate to={`/proyectos/${p.id}`} replace />
   if (org) return <Navigate to={`/leads/${org.id}`} replace />
   return (
     <>
       <PageHeader title="Ficha no encontrada" />
-      <EmptyState title="Este cliente no está aquí" text="Puede ser de otra empresa. Cada empresa ve solo a sus clientes." action={<Button asChild><Link to="/proyectos">Ver clientes y proyectos</Link></Button>} />
+      <EmptyState title="Este cliente no está aquí" text="Puede ser de otra empresa. Cada empresa ve solo a sus clientes." action={<Button asChild><Link to="/proyectos">Ver los proyectos</Link></Button>} />
     </>
   )
 }
@@ -56,7 +56,7 @@ const ZONES: { id: Zone; label: string }[] = [
 ]
 
 /** Datos a la izquierda, notas y actividad en el centro, chat a la derecha. En el móvil, una zona cada vez. */
-export function Ficha({ org, dentro }: { org: Org; /** Dentro de la pantalla del proyecto, que ya lleva el título. */ dentro?: boolean }) {
+export function Ficha({ org }: { org: Org }) {
   const { ds, modules } = useHub()
   const people = peopleOf(ds, org)
   const { lead } = extra(org)
@@ -86,7 +86,7 @@ export function Ficha({ org, dentro }: { org: Org; /** Dentro de la pantalla del
   return (
     <>
       <div className="grid grid-cols-1 gap-4">
-        {!dentro && <h1 className="text-2xl lg:sr-only">{org.name}</h1>}
+        <h1 className="text-2xl lg:sr-only">{org.name}</h1>
         <Proceso org={org} />
         {due.length > 0 && (
           <section aria-label="Avisos de tareas" className="grid gap-2">

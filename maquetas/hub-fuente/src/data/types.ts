@@ -75,7 +75,7 @@ export interface Project {
   ownerId: string
   ownerIds?: string[]
   service: Servicio
-  /** Bolsa de tareas propias: no sale en «Clientes y proyectos». */
+  /** Bolsa de tareas propias: no sale en «Proyectos». */
   interno?: boolean
   memberIds: string[]
   status: ProjectStatus

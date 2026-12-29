@@ -10,7 +10,7 @@ import { porMes, resumen, suma, totalOf, vencidas } from '@/lib/dinero'
 import { capital, fmtDate, fmtLong, fmtMoney, plural } from '@/lib/format'
 import { contractsEndingSoon, isClient, orgOf, ownersOf, personOf, realProjects, team } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
-import { useLeads } from '@/state/leads'
+import { cuantos, useLeads } from '@/state/leads'
 import { GraficoMeses, Leyenda } from './facturacion/piezas'
 import { HEALTH_ORDER } from './proyecto/util'
 
@@ -46,7 +46,7 @@ export default function Dashboard() {
     <>
       <PageHeader eyebrow={capital(fmtLong(TODAY.toISOString()))} title="Dashboard" text="Cómo va el negocio hoy." />
       <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Dato to="/leads" label="Leads abiertos" value={String(open.length)} note={`${fmtMoney(suma(open, (l) => l.value))} en juego`} />
+        <Dato to="/leads" label="Leads abiertos" value={String(cuantos(open))} note={`${fmtMoney(suma(open, (l) => l.value))} en juego`} />
         <Dato to="/proyectos" label="Clientes" value={String(ds.orgs.filter((o) => isClient(ds, o.id)).length)} note={`${plural(marcha.length, 'proyecto')} en marcha`} />
         <Dato to="/facturacion" label="Facturado este mes" value={fmtMoney(m.facturado)} note={`Margen: ${fmtMoney(m.margen)}`} />
         <Dato to="/facturacion/cobros" label="Por cobrar" value={fmtMoney(suma(debe, totalOf))} note={`${plural(debe.length, 'factura')}, con IVA`} />

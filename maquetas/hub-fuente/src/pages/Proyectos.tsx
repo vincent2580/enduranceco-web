@@ -68,7 +68,7 @@ export default function Proyectos() {
   }
   return (
     <>
-      <PageHeader title="Clientes y proyectos" text={`${plural(clients, 'cliente')} y ${plural(all.length, 'proyecto')}. Cada tarjeta es un cliente con su trabajo en marcha.`} actions={<Button asChild variant="outline"><Link to="/leads">Convertir un lead<ArrowRight size={15} aria-hidden /></Link></Button>} />
+      <PageHeader title="Proyectos" text={`${plural(clients, 'cliente')} y ${plural(all.length, 'proyecto')}. Cada tarjeta es un cliente con su trabajo en marcha.`} actions={<Button asChild variant="outline"><Link to="/leads">Convertir un lead<ArrowRight size={15} aria-hidden /></Link></Button>} />
       <Resumen />
       <Servicios value={service} onChange={setService} count={(s) => all.filter((p) => s === 'todos' || p.service === s).length} />
       <BarraTablero tb={tb} />

@@ -8,7 +8,7 @@ import type { ActivityEvent, Contact, Dataset, Deal, ISO, Org, Servicio, TouchPo
 export interface Product { id: Servicio; name: string }
 export const PRODUCTS: Product[] = SERVICIOS.map((s) => ({ id: s.id, name: s.label }))
 
-/** Las etapas de todos los leads, empresas y personas. Al convertirlo sale de Leads y pasa a Clientes y proyectos. */
+/** Las etapas de todos los leads, empresas y personas. Al convertirlo sale de Leads y pasa a Proyectos. */
 export const LEAD_STAGES: { id: LeadStage; label: string; next: string }[] = [
   { id: 'nuevo', label: 'Nuevo', next: 'Preguntarle qué quiere mejorar' },
   { id: 'cualificado', label: 'Cualificado', next: 'Ver si contesta a los correos' },
