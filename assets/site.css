@@ -3232,15 +3232,7 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 
 /* (29 dic) Portada: el barco emerge de la franja de abajo, de proa, cabecea y se queda flotando (el agua la pinta site.js · barcoEmerge) */
 .barco-espera .hero-ship { visibility: hidden; }
-.hero-ship.emerge { transform-origin: 46% 100%; will-change: transform; animation: barco-sale 4.6s linear both, barco-flota 7s ease-in-out 4.6s infinite alternate; }
-@keyframes barco-sale {
-  0% { transform: translateY(104%) rotate(-17deg); animation-timing-function: cubic-bezier(.36, .12, .36, 1); }
-  50% { transform: translateY(5%) rotate(-7deg); animation-timing-function: cubic-bezier(.42, 0, .5, 1); }
-  72% { transform: translateY(8%) rotate(2.6deg); animation-timing-function: cubic-bezier(.42, 0, .5, 1); }
-  88% { transform: translateY(2.4%) rotate(-1.3deg); animation-timing-function: cubic-bezier(.42, 0, .58, 1); }
-  100% { transform: translateY(1.6%) rotate(-.5deg); }
-}
-@keyframes barco-flota { from { transform: translateY(1.6%) rotate(-.5deg); } to { transform: translateY(3%) rotate(.7deg); } }
+.hero-ship.emerge { transform-origin: 46% 100%; will-change: transform; }   /* el movimiento lo calcula site.js · barcoEmerge */
 .hero-agua { position: absolute; left: 0; bottom: -1px; width: 100%; height: 170px; z-index: -1; pointer-events: none; }
 @media (max-width: 960px) { .hero-agua { height: 110px; } }
 
@@ -3254,3 +3246,15 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
   .hero-red .hero-ship { right: auto; margin-right: var(--mb); }
 }
 @media (min-width: 1600px) { .hero-red .hero-copy { max-width: min(600px, max(460px, calc(100vw - 2 * var(--mb) - 66.5svh - 24px))); } }   /* que el texto no toque el barco */
+
+/* (29 dic) Servicios · «Así empezamos»: línea, punto, flecha y curva las mueve un solo recorrido (script de talleres/) */
+.fx-tlw .fx-track::before { width: var(--fx-w, 0px) !important; animation: none !important; }
+.fx-tlw .fx-track .fx-dot { left: var(--fx-w, 0px) !important; opacity: var(--fx-o, 0) !important; animation: none !important; transition: none !important; }
+.fx-tlw .fx-up-l { transition: none !important; stroke-dashoffset: 0 !important; }
+.fx-tlw .fx-up-a { opacity: 1; transition: none !important; fill: url(#fxArea); }
+.fx-tlw .fx-up-arr { display: block; position: absolute; left: 0 !important; top: 0 !important; right: auto; margin: 0; width: 0; height: 0; border: 0; opacity: 0; transition: none !important; transform-origin: 0 0; filter: drop-shadow(0 0 7px rgba(63, 208, 255, .7)); z-index: 2; pointer-events: none; }
+.fx-tlw .fx-up-arr::before, .fx-tlw .fx-up-arr::after { content: ""; position: absolute; left: -14px; top: -1.5px; width: 15.5px; height: 3px; border-radius: 3px; background: var(--cyan); transform-origin: calc(100% - 1.5px) 50%; }
+.fx-tlw .fx-up-arr::before { transform: rotate(36deg); } .fx-tlw .fx-up-arr::after { transform: rotate(-36deg); }
+.fx-tl li { transition: opacity 1s cubic-bezier(.3, 0, .2, 1); } .fx-tl li .fx-ic, .fx-tl li::before { transition-duration: .9s; transition-timing-function: cubic-bezier(.3, 0, .2, 1); }
+@keyframes fxJump { from { transform: translateY(7px); } to { transform: none; } }
+.fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: 1s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
