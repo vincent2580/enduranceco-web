@@ -4,7 +4,7 @@
 @font-face { font-family: "Outfit"; font-weight: 600; font-style: normal; font-display: swap; src: url("outfit-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Outfit"; font-weight: 300; font-style: normal; font-display: swap; src: url("outfit-latin-300-normal.woff2") format("woff2"); }
 @font-face { font-family: "Outfit"; font-weight: 500; font-style: normal; font-display: swap; src: url("outfit-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "Geist Mono"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("GeistMono-Variable.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-weight: 500 700; font-style: normal; font-display: swap; src: url("geist-mono-latin-500-700.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("inter-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("inter-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("inter-latin-500-normal.woff2") format("woff2"); }

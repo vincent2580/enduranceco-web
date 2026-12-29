@@ -8,6 +8,7 @@
   var FLIP_MODE = 'none';
 
   var D = document, H = D.documentElement, W = window;
+  var TOQUE = W.matchMedia && W.matchMedia('(pointer: coarse)').matches;   // móvil y tableta: fondos animados más ligeros
   var STILL = /[?&]still=1/.test(location.search);
   var REDUCED = STILL || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if (REDUCED) H.classList.add('still');
@@ -571,7 +572,7 @@
       p.si = S ? Math.floor(Math.random() * S) : 0; p.fire = 0; p.sp = rnd(.4, 1.8); if (SN) { p.k = Math.random() < .5 ? 0 : 1; p.lane = (Math.random() + Math.random() - 1); } if (RECTA) { p.x = anywhere ? rnd(-40, w + 40) : rnd(-60, -20); p.vx = rnd(9, 20); } return p;
     }
     function size() {
-      dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
+      dpr = Math.min(W.devicePixelRatio || 1, TOQUE ? 1.25 : 1.5); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); fx = RECTA ? w + 60 : FX * w; fy = FY * h; ex = w + 30;
       if (pts.length && Math.abs(w - lastW) < 2) return; lastW = w;
       var n = RECTA ? Math.round(clamp(w * h / 3400, 60, 330) * (SN === 'f' ? .75 : SN === 'b' ? 1.1 : SN === 'z' ? .8 : SN ? 1.15 : 1)) : Math.round(clamp(fx * h / 3600, 50, 240) * (1 + .7 * (ex - fx) / Math.max(fx, 1))); pts = []; for (var i = 0; i < n; i++) pts.push(spawn({}, true));
@@ -703,7 +704,8 @@
     if (REDUCED) { draw(9, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .05) : 0; lastT = now;
+      if (lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
+      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .1) : 0; lastT = now;
       draw((now - t0) / 1000 + 5, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
     }
@@ -752,7 +754,7 @@
       for (i = 0; i < 3; i++) { var t = { ax: w + 40, ay: last.ay + (i - 1) * rnd(40, 90), z: 1, ph: 0, fire: 0, out: [], ghost: true }; var e = { a: last, b: t, bend: (i - 1) * .12, heat: 0, ghost: true }; outs.push(e); }
     }
     function size() {
-      dpr = Math.min(W.devicePixelRatio || 1, 2); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
+      dpr = Math.min(W.devicePixelRatio || 1, TOQUE ? 1.25 : 1.5); var r = sec.getBoundingClientRect(); w = r.width; h = r.height;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
       if (nodes.length && Math.abs(w - lastW) < 2) return; lastW = w; build();
     }
@@ -813,7 +815,8 @@
     if (REDUCED) { draw(0, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .05) : 0; lastT = now;
+      if (lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
+      if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .1) : 0; lastT = now;
       draw((now - t0) / 1000, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
     }
