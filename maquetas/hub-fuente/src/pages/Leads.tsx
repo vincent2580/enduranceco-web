@@ -118,7 +118,7 @@ export default function Leads() {
     return (
       <section key={s.id} data-etapa={s.id} aria-label={`${s.label}: ${plural(list.length, 'lead')}`} {...arrastre.columna(s.id)} className={cn('min-w-0 rounded-xl p-2', s.id === 'nuevo' ? 'bg-ok-soft/75' : 'bg-foreground/[0.045]', phone !== s.id && 'max-lg:hidden')}>
         <header className="flex flex-wrap items-baseline justify-between gap-x-2 px-1.5 pt-1 pb-2.5">
-          <h2 className={cn('font-sans text-sm tracking-normal', s.id === 'nuevo' && 'rounded-md bg-ok px-2 py-0.5 text-white')}>{s.label} <span className={cn('tnum font-normal', s.id !== 'nuevo' && 'text-muted-foreground')}>{list.length}</span></h2>
+          <h2 className={cn('font-sans text-sm tracking-normal', s.id === 'nuevo' && '-my-0.5 -ml-1 rounded-md bg-ok px-2 py-0.5 text-white')}>{s.label} <span className={cn('tnum font-normal', s.id !== 'nuevo' && 'text-muted-foreground')}>{list.length}</span></h2>
           {suma(list) > 0 && <span className="tnum text-[13px] font-semibold text-soft">{fmtMoney(suma(list))}</span>}
         </header>
         <div className="space-y-2">{list.map(card)}{!list.length && <p className="px-3 py-5 text-center text-[13px] text-muted-foreground">Ningún lead</p>}</div>

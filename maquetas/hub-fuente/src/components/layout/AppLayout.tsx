@@ -56,14 +56,16 @@ const ABIERTO = 'opacity-0 transition-opacity duration-150 group-data-[abierto=t
 /** Botón del pie del menú, igual que un enlace. */
 const PIE = 'flex h-10 w-full items-center gap-3 rounded-lg px-[11px] text-sm font-medium text-sidebar-muted transition-colors hover:bg-white/5 hover:text-sidebar-foreground'
 
-function SideLink({ entry, count, open, end }: { entry: Pick<NavEntry, 'to' | 'label' | 'icon'>; count?: number; open: boolean; end?: boolean }) {
+function SideLink({ entry, count, open, end, expanded, onClick }: { entry: Pick<NavEntry, 'to' | 'label' | 'icon'>; count?: number; open: boolean; end?: boolean; expanded?: boolean; onClick?: () => void }) {
   return (
     <NavLink
       to={entry.to}
       end={end}
+      aria-expanded={expanded}
+      onClick={onClick}
       title={open ? undefined : entry.label}
       className={({ isActive }) =>
-        cn('relative flex h-10 items-center gap-3 rounded-lg px-[11px] text-sm font-medium transition-colors', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
+        cn('relative flex h-10 items-center gap-3 rounded-lg px-[11px] text-sm font-medium -outline-offset-2 transition-colors duration-200', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
       }
     >
       <entry.icon size={18} className="shrink-0" aria-hidden />
@@ -74,14 +76,18 @@ function SideLink({ entry, count, open, end }: { entry: Pick<NavEntry, 'to' | 'l
   )
 }
 
-/** Apartado con subapartados: al entrar se despliegan dentro de un recuadro, alineados con el resto. Pulsar el de arriba vuelve a su resumen. */
+/** Apartado con subapartados: al entrar se despliegan con una transición, dentro de un recuadro. Pulsar otra vez el de arriba lo pliega (y vuelve a su resumen). */
 function SideGroup({ entry, count, open }: { entry: NavEntry; count?: number; open: boolean }) {
   const inside = useLocation().pathname.startsWith(entry.to)
-  if (!inside) return <SideLink entry={entry} count={count} open={open} />
+  const [plegado, setPlegado] = useState(false)
+  useEffect(() => { if (!inside) setPlegado(false) }, [inside])
+  const abierto = inside && !plegado
   return (
-    <div role="group" aria-label={entry.label} className="my-1 space-y-0.5 rounded-xl bg-white/[0.05] ring-1 ring-white/15">
-      <SideLink entry={entry} count={count} open={open} end />
-      {entry.children!.map((c) => <SideLink key={c.to} entry={c} open={open} />)}
+    <div role="group" aria-label={entry.label} data-desplegado={abierto} className={cn('rounded-xl ring-1 transition-[background-color,box-shadow,margin] duration-300 ease-out', abierto ? 'my-1 bg-white/[0.05] ring-white/15' : 'bg-transparent ring-transparent')}>
+      <SideLink entry={entry} count={count} open={open} end={abierto} expanded={abierto} onClick={() => inside && setPlegado(!plegado)} />
+      <div className={cn('grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]', abierto ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0')}>
+        <div className="min-h-0 overflow-hidden">{entry.children!.map((c) => <div key={c.to} className="pt-0.5"><SideLink entry={c} open={open} /></div>)}</div>
+      </div>
     </div>
   )
 }
