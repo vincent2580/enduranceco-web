@@ -1,7 +1,7 @@
 import { Minus, TrendingDown, TrendingUp } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { SubNav } from '@/components/layout/SubNav'
+import { LeyendaSeries, Lineas } from '@/components/graficas'
 import { PageHeader } from '@/components/shared'
 import { Picker } from '@/components/ui'
 import { type semanas } from '@/data/captacion'
@@ -72,26 +72,10 @@ export function Dona({ partes, centro, texto, titulo }: { partes: Parte[]; centr
 
 export function LeyendaOrigen() {
   const c = useColores()
-  return <ul className="flex gap-4 pt-0.5 text-[13px] text-soft"><li className="flex items-center gap-1.5"><Punto color={c.organico} />Orgánico</li><li className="flex items-center gap-1.5"><Punto color={c.pagado} />Pagado</li></ul>
+  return <LeyendaSeries series={[{ name: 'Orgánico', color: c.organico }, { name: 'Pagado', color: c.pagado }]} />
 }
 /** Leads por semana: lo que llega solo y lo que llega de los anuncios. */
 export function GraficoSemanas({ data }: { data: ReturnType<typeof semanas> }) {
   const c = useColores()
-  return (
-    <div data-chart="organico-pagado" className="h-60" role="img" aria-label={`Leads por semana. ${data.map((d) => `${fmtDate(d.day)}: ${d.organico} orgánicos y ${d.pagado} pagados`).join('. ')}`}>
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 4, left: 0, bottom: 0 }} barGap={2} barCategoryGap="26%" accessibilityLayer={false}>
-          <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} />
-          <XAxis dataKey="day" tickFormatter={(v: string) => fmtDate(v)} tickLine={false} axisLine={{ stroke: 'var(--input)' }} tick={{ fontSize: 12, fill: 'var(--soft)' }} minTickGap={14} />
-          <YAxis width={32} allowDecimals={false} tickLine={false} axisLine={false} tick={{ fontSize: 12, fill: 'var(--muted-foreground)' }} />
-          <Tooltip isAnimationActive={false} cursor={{ fill: 'var(--muted)' }} content={({ active, payload }) => {
-            const d = payload?.[0]?.payload as (typeof data)[number] | undefined
-            return active && d ? <dl className="tnum grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 rounded-lg border bg-card px-3 py-2 text-[13px] shadow-lg"><dt className="col-span-2 font-medium">Semana del {fmtDate(d.day)}</dt><dt>Orgánico</dt><dd className="text-right font-semibold">{d.organico}</dd><dt>Pagado</dt><dd className="text-right font-semibold">{d.pagado}</dd></dl> : null
-          }} />
-          <Bar dataKey="organico" name="Orgánico" fill={c.organico} maxBarSize={20} radius={[4, 4, 0, 0]} isAnimationActive={false} />
-          <Bar dataKey="pagado" name="Pagado" fill={c.pagado} maxBarSize={20} radius={[4, 4, 0, 0]} isAnimationActive={false} />
-        </BarChart>
-      </ResponsiveContainer>
-    </div>
-  )
+  return <Lineas aria="Leads por semana." labels={data.map((d) => fmtDate(d.day).split(' ').slice(0, 2).join(' '))} titulos={data.map((d) => `Semana del ${fmtDate(d.day)}`)} series={[{ name: 'Orgánico', color: c.organico, data: data.map((d) => d.organico) }, { name: 'Pagado', color: c.pagado, data: data.map((d) => d.pagado) }]} />
 }
