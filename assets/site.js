@@ -937,6 +937,48 @@
     v.forEach(function (x) { io.observe(x); });
   })();
   quienEres(); if (!$('#duo')) netBg($('#para-quien'), 'light'); netBg($('#como-funciona'), 'dark'); if (D.body.classList.contains('p-index')) { if ($('#duo')) { netBg($('#como'), 'mid'); }   /* (19 dic) la red de líneas, solo en «De la primera señal…»; «¿Quién eres?» se queda con la ola de puntos */ else netBg($('#como'), 'light'); netBg($('#inicio'), 'dark'); } aiWidget(); qhList(); leadForm(); if (D.body.classList.contains('p-contacto')) netBg($('#hablamos'), 'light'); $$('[data-net-bg]').forEach(function (s) { netBg(s, s.getAttribute('data-net-bg')); }); parallaxBg(); crmTour(); comoFunciona(); metodo(); ruler(); reveal(); echo();
+  // ------------------------------------------------------------------------------------------------ portada: el barco emerge de la franja blanca (Alejandro, 29 dic)
+  // La franja hace de superficie del agua: sube en ondas que salen del casco, salpica al romper la proa y se calma; después, un oleaje leve junto al casco.
+  (function () {
+    var img = $('#inicio .hero-ship'), hero = $('#inicio'); if (!img || !H.classList.contains('barco-espera')) return;
+    W.barcoListo = true;
+    var cv = D.createElement('canvas'); cv.className = 'hero-agua'; cv.setAttribute('aria-hidden', 'true'); hero.appendChild(cv);
+    var c = cv.getContext('2d'), w = 0, h = 0, cx = 0, sw = 0, t0 = 0, last = 0, raf = 0, vis = false, ver = false, cargado = false, gotas = [], FIN = 6500, lanzadas = 0;
+    function mide() { var d = Math.min(W.devicePixelRatio || 1, TOQUE ? 1.5 : 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = Math.round(w * d); cv.height = Math.round(h * d); c.setTransform(d, 0, 0, d, 0, 0); sw = img.offsetWidth; cx = img.offsetLeft + sw * .44; }
+    function ss(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+    // altura de la superficie en x (px sobre la franja), en el segundo s
+    function ola(x, s) {
+      var d = Math.abs(x - cx), R = sw * .3, k = sw / 560;
+      var joroba = 46 * k * ss(0, .45, s) * (1 - ss(.5, 1.5, s)) * Math.exp(-Math.pow(d / (R * 1.15), 2));             // el agua se abomba antes de romper
+      var frente = (s - .5) * sw * .62, y = 0;                                                                          // tren de ondas que se aleja del casco
+      if (s > .5) { var q = (d - frente) / (sw * .3); y = 24 * k * Math.exp(-q * q) * Math.exp(-(s - .5) * .62) * (1 + Math.cos((d - frente) / (sw * .052))) * .5; }
+      var golpe = 20 * k * ss(2, 2.4, s) * (1 - ss(2.5, 3.8, s)) * Math.exp(-Math.pow((d - R * .9) / (R * .5), 2));       // la proa vuelve a caer
+      var calma = ss(1.2, 3.2, s) * Math.exp(-Math.pow(d / (R * 1.5), 2)) * k * (7 + 3.2 * Math.sin(x / (34 * k) - s * 1.5) + 2.2 * Math.sin(x / (19 * k) + s * 1.1));
+      return joroba + y + golpe + calma;
+    }
+    function salpica(n, x, fuerza) { for (var i = 0; i < n; i++) { var l = Math.random() < .5 ? -1 : 1, k = sw / 560; gotas.push({ x: x + l * sw * (.05 + Math.random() * .2), y: 6, vx: l * (30 + Math.random() * 150) * k, vy: (150 + Math.random() * 210) * k * fuerza, r: (1.1 + Math.random() * 2.2) * Math.max(.75, k), a: Math.random() < .3 }); } }
+    function pinta(now) {
+      raf = 0; if (!vis || D.hidden) return;
+      var s = (now - t0) / 1350, dt = Math.min(.05, (now - last) / 1000);
+      if (now - t0 > FIN && now - last < (TOQUE ? 48 : 31)) { raf = requestAnimationFrame(pinta); return; }              // en calma, a 30 (20 en táctil)
+      last = now; c.clearRect(0, 0, w, h);
+      if (!lanzadas && s > .34) { lanzadas = 1; salpica(TOQUE ? 26 : 46, cx, 1); } else if (lanzadas === 1 && s > 2.2) { lanzadas = 2; salpica(TOQUE ? 10 : 18, cx + sw * .16, .62); }
+      // estela cian detrás del agua y agua blanca delante del casco
+      [['rgba(63,208,255,.5)', 1.14, .05], ['#fff', 1, 0]].forEach(function (m) {
+        c.beginPath(); c.moveTo(0, h);
+        for (var x = 0; x <= w + 4; x += 4) { var y = ola(x, Math.max(0, s - m[2])) * m[1]; c.lineTo(x, h - y); }
+        c.lineTo(w, h); c.closePath(); c.fillStyle = m[0]; c.fill();
+      });
+      gotas = gotas.filter(function (g) { g.x += g.vx * dt; g.vy -= 430 * dt; g.y += g.vy * dt; if (g.y < 0) return false; c.beginPath(); c.arc(g.x, h - g.y, g.r, 0, 6.2832); c.fillStyle = g.a ? '#3FD0FF' : '#fff'; c.fill(); return true; });
+      raf = requestAnimationFrame(pinta);
+    }
+    function corre() { if (ver && cargado && !t0) { mide(); t0 = last = performance.now(); H.classList.remove('barco-espera'); img.classList.add('emerge'); } if (t0 && vis && !D.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(pinta); } }
+    new IntersectionObserver(function (e) { var u = e[e.length - 1]; vis = u.isIntersecting; if (u.intersectionRatio >= .6) ver = true; corre(); }, { threshold: [0, .1, .6] }).observe(cv);
+    function listo() { if (cargado) return; cargado = true; setTimeout(corre, 300);
+      setTimeout(function () { if (hero.getBoundingClientRect().top + img.offsetTop < W.innerHeight) { ver = true; corre(); } }, 1400); }   // pantallas bajas: si asoma el hueco del barco, sale igual
+    if (img.complete) listo(); else { img.addEventListener('load', listo); img.addEventListener('error', listo); setTimeout(listo, 6000); }
+    W.addEventListener('resize', function () { if (t0) mide(); }); D.addEventListener('visibilitychange', corre);
+  })();
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { W.dispatchEvent(new Event('resize')); });
   if (REDUCED) { var w0 = $('[data-cy-word]'); if (w0) w0.textContent = 'talleres a dos voces'; }
 })();
