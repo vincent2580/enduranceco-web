@@ -41,7 +41,7 @@ export const MODULES: { key: ModuleKey; label: string; about: string }[] = [
   { key: 'calendario', label: 'Calendario', about: 'Reuniones, tareas, hitos y publicaciones en una sola agenda.' },
   { key: 'slack', label: 'Slack', about: 'Leer y escribir en los canales sin salir del Hub.' },
   { key: 'leads', label: 'Leads', about: 'Quien aún no es cliente, por etapa.' },
-  { key: 'trafico', label: 'Tráfico', about: 'Contenido para redes, ebook y los contactos que llegan.' },
+  { key: 'trafico', label: 'Tráfico', about: 'Anuncios, redes, correos y contenido, con los leads que traen.' },
   { key: 'facturacion', label: 'Facturación', about: 'Facturas, cobros, gastos e impuestos.' },
   { key: 'asistente', label: `${IA.El} propone`, about: 'Propone cambios y una persona los aprueba.' },
 ]

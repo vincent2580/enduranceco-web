@@ -3,10 +3,12 @@ import { type ReactNode, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Card, CardHeader, Picker } from '@/components/ui'
 import { add, type NetId, netOf, NETS, SERIES, sumRows, type Totals } from '@/data/trafico'
+import { useNavigate } from 'react-router'
 import { fmtDate, fmtDay, plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
-import type { Trafico } from '@/state/trafico'
+import { useTrafico } from '@/state/trafico'
+import { Cabecera } from './piezas'
 import { fmtNum, fmtPct, KEYS, Net, NetList, type View } from './util'
 
 type Period = '7' | '30' | '90'
@@ -31,7 +33,11 @@ function Pendiente({ icon, title, text, onClick }: { icon: ReactNode; title: str
   )
 }
 
-export function Panel({ t, go, open }: { t: Trafico; go: (v: View) => void; open: (id: string) => void }) {
+/** Lo orgánico, red por red. */
+export function Redes() {
+  const t = useTrafico()
+  const nav = useNavigate()
+  const go = (v: View) => nav(`/trafico/contenido?vista=${v}`), open = (id: string) => nav(`/trafico/contenido?vista=piezas&pieza=${id}`)
   const { skin } = useHub()
   const [period, setPeriod] = useState<Period>('30')
   const [net, setNet] = useState<NetId | 'todas'>('todas')
@@ -59,6 +65,8 @@ export function Panel({ t, go, open }: { t: Trafico; go: (v: View) => void; open
   const fresh = t.leads.filter((l) => l.status === 'nuevo' && l.consent && !l.manual)
 
   return (
+    <>
+    <Cabecera title="Redes sociales" text="Lo que llega sin pagar: a cuánta gente alcanza cada red y cuántas descargas del ebook trae." />
     <div className="grid grid-cols-1 gap-5">
       <Card>
         <CardHeader title={`${top.name} es la red que más contactos trae`} text={top.id === reachTop.id ? 'También es la que tiene más alcance.' : `${reachTop.name} llega a más gente, pero trae ${plural(reachTop.total.leads, 'descarga')} frente a ${top.total.leads}.`} action={<Picker label="Periodo" value={period} onChange={setPeriod} options={PERIODS} align="end" />} />
@@ -69,7 +77,7 @@ export function Panel({ t, go, open }: { t: Trafico; go: (v: View) => void; open
               <li key={key} className={cn('px-5 py-4', i > 1 && 'max-lg:border-t', i % 2 === 1 && 'max-lg:border-l')}>
                 <p className="text-[13px] text-muted-foreground">{label}</p>
                 <p className="tnum font-heading text-2xl font-semibold tracking-tight">{fmtNum(total[key])}</p>
-                <p className="tnum text-[13px] text-muted-foreground">{change >= 0 ? '+' : '−'}{Math.abs(change)} % que antes{i > 0 && <span className="block">{fmtPct(total[key], total[KEYS[i - 1].key])} del paso anterior</span>}</p>
+                <p className="tnum text-[13px] text-muted-foreground"><span className={cn('font-semibold', change > 0 ? 'text-ok' : change < 0 ? 'text-bad' : 'text-soft')}>{change >= 0 ? '+' : '−'}{Math.abs(change)} %</span> que antes{i > 0 && <span className="block">{fmtPct(total[key], total[KEYS[i - 1].key])} del paso anterior</span>}</p>
               </li>
             )
           })}
@@ -100,8 +108,8 @@ export function Panel({ t, go, open }: { t: Trafico; go: (v: View) => void; open
         <Card>
           <CardHeader title="Os espera" />
           <ul className="divide-y border-t">
-            <Pendiente icon={<ClipboardCheck size={18} aria-hidden />} title={review.length ? `${plural(review.length, 'pieza')} por aprobar` : 'Nada por aprobar'} text={review[0]?.title ?? 'Todo al día'} onClick={() => (review.length === 1 ? open(review[0].id) : go('contenido'))} />
-            <Pendiente icon={<UserPlus size={18} aria-hidden />} title={fresh.length ? `${plural(fresh.length, 'contacto nuevo', 'contactos nuevos')} con permiso` : 'Ningún contacto sin atender'} text={fresh.map((l) => l.name).join(', ') || 'Todo al día'} onClick={() => go('contactos')} />
+            <Pendiente icon={<ClipboardCheck size={18} aria-hidden />} title={review.length ? `${plural(review.length, 'pieza')} por aprobar` : 'Nada por aprobar'} text={review[0]?.title ?? 'Todo al día'} onClick={() => (review.length === 1 ? open(review[0].id) : go('piezas'))} />
+            <Pendiente icon={<UserPlus size={18} aria-hidden />} title={fresh.length ? `${plural(fresh.length, 'contacto nuevo', 'contactos nuevos')} con permiso` : 'Ningún contacto sin atender'} text={fresh.map((l) => l.name).join(', ') || 'Todo al día'} onClick={() => go('formularios')} />
             <Pendiente icon={<CalendarClock size={18} aria-hidden />} title={next ? `Se publica ${fmtDay(next.date!)}, ${next.time}` : 'Nada programado'} text={next?.title ?? 'Aprueba una pieza y ponle fecha'} onClick={() => (next ? open(next.id) : go('calendario'))} />
           </ul>
         </Card>
@@ -151,5 +159,6 @@ export function Panel({ t, go, open }: { t: Trafico; go: (v: View) => void; open
       </div>
       <p className="text-[13px] text-muted-foreground">Cifras inventadas. Con datos reales, cada red y cada pieza llevaría su propio enlace para saber de dónde viene la visita.</p>
     </div>
+    </>
   )
 }

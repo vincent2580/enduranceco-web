@@ -29,6 +29,10 @@ import Slack from '@/pages/Slack'
 import Asistente from '@/pages/Asistente'
 import Tareas from '@/pages/Tareas'
 import Trafico from '@/pages/Trafico'
+import { Anuncios } from '@/pages/trafico/Anuncios'
+import { Email } from '@/pages/trafico/Email'
+import { ContenidoTrafico } from '@/pages/trafico/Inicio'
+import { Redes } from '@/pages/trafico/Panel'
 import { MODULES } from '@/skins'
 import { HubProvider, useHub } from '@/state/hub'
 import { TourProvider } from '@/tour/Tour'
@@ -81,6 +85,10 @@ export default function App() {
                 <Route path="/leads" element={<Module is="leads"><Leads /></Module>} />
                 <Route path="/leads/:id" element={<Module is="leads"><Lead /></Module>} />
                 <Route path="/trafico" element={<Module is="trafico"><Trafico /></Module>} />
+                <Route path="/trafico/anuncios" element={<Module is="trafico"><Anuncios /></Module>} />
+                <Route path="/trafico/redes" element={<Module is="trafico"><Redes /></Module>} />
+                <Route path="/trafico/email" element={<Module is="trafico"><Email /></Module>} />
+                <Route path="/trafico/contenido" element={<Module is="trafico"><ContenidoTrafico /></Module>} />
                 <Route path="/asistente" element={<Module is="asistente"><Asistente /></Module>} />
                 <Route path="/como-funciona" element={<ComoFunciona />} />
                 <Route path="/ajustes" element={<Ajustes />} />

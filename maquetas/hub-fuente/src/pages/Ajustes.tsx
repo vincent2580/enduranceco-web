@@ -1,7 +1,6 @@
 import { Check, Compass, CalendarDays, Hash, Megaphone, Receipt, RotateCcw, Route, Sparkles, UserPlus, Users, Workflow } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { IA } from '@/nombre-asistente'
 import { useTour } from '@/tour/Tour'
 import { Avatar, PageHeader } from '@/components/shared'
 import { Button, Card, CardHeader, Dialog, Picker, Switch } from '@/components/ui'
@@ -80,7 +79,6 @@ export default function Ajustes() {
             <div className="flex flex-wrap gap-2 px-5 pb-5">
               <Button variant="outline" onClick={tour.start}><Route size={15} aria-hidden />Visita guiada</Button>
               <Button variant="outline" asChild><Link to="/como-funciona"><Workflow size={15} aria-hidden />Cómo funciona</Link></Button>
-              {modules.asistente && <Button variant="outline" asChild><Link to="/asistente"><Sparkles size={15} aria-hidden />{IA.El} propone</Link></Button>}
             </div>
           </Card>
 
