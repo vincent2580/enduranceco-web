@@ -321,33 +321,23 @@
   function metodo() {
     var sec = $('[data-metodo]'); if (!sec) return;
     var track = $('.m-track', sec), content = $('.m-content', sec), mj = $('[data-mj]', sec), items = $$('li', mj), anchor = $('.m-anchor', sec), cv = $('[data-sea]', sec);
-    var N = items.length, OBJ = 5, pinned = false, s = 0, sScene = 0, pinH = 0, Dist = 0, Extra = 0, lastNow = -1;
+    var N = items.length, OBJ = 5, auto = false, s = 0, sScene = 0, lastNow = -1, play = -1, rafA = 0, SEG = 5.6;   // (Alejandro, 29 dic) ya no se fija la ventana: con las etapas en fila, el recorrido avanza solo (SEG segundos) al llegar a la vista
     function layout() {
-      var vw = W.innerWidth, vh = W.innerHeight, off = bars();
-      pinH = vh - off;
-      var want = !REDUCED && vw > 1060 && vh >= 640;
-      sec.classList.toggle('pinned', want);
-      if (want && content.offsetHeight > pinH) want = false;
-      sec.classList.toggle('pinned', want);
-      pinned = want;
-      if (pinned) { Dist = Math.round((N - 1) * .26 * vh); Extra = Math.round(.9 * vh); track.style.setProperty('--track-h', (pinH + Dist + Extra) + 'px'); }   // Extra: tramo final fijado mientras las ondas del 100 llegan al borde derecho
-      else track.style.removeProperty('--track-h');
+      auto = !REDUCED && Math.abs(items[0].getBoundingClientRect().top - items[N - 1].getBoundingClientRect().top) < 4;
+      sec.classList.toggle('auto', auto);
       sizeCanvas(); update();
     }
     // posición del ancla «Objeciones» (regleta 62) y punto de llegada al pulsarla
     function placeAnchor() {
-      var vh = W.innerHeight, off = bars();
-      if (pinned) anchor.style.top = ((OBJ - .3) / (N - 1) * Dist + .3 * (vh - off)) + 'px';
-      else anchor.style.top = (items[OBJ].getBoundingClientRect().top - track.getBoundingClientRect().top) + 'px';
+      anchor.style.top = (items[OBJ].getBoundingClientRect().top - track.getBoundingClientRect().top) + 'px';
     }
     anchor._goto = function () {
-      var off = bars(), tTop = track.getBoundingClientRect().top + W.scrollY;
-      if (pinned) return tTop - off + (OBJ + .15) / (N - 1) * Dist;
+      if (auto) return sec.getBoundingClientRect().top + W.scrollY - bars();
       return items[OBJ].getBoundingClientRect().top + W.scrollY - W.innerHeight * .55;
     };
     function compute() {
       if (REDUCED) return N - 1;
-      if (pinned) { var r = track.getBoundingClientRect(); W.__metodoOla = clamp((bars() - r.top - Dist) / Math.max(1, Extra), 0, 1); return clamp((bars() - r.top) / Math.max(1, Dist), 0, 1) * (N - 1); }
+      if (auto) { W.__metodoOla = -1; return play < 0 ? 0 : clamp(play / SEG, 0, 1) * (N - 1); }
       W.__metodoOla = -1;
       var lineY = W.innerHeight * .62, tops = items.map(function (li) { return li.getBoundingClientRect().top; });
       if (tops[0] > lineY) return clamp(-(tops[0] - lineY) / 400, -1, 0);
@@ -355,8 +345,18 @@
       if (k >= N - 1) return N - 1;
       return k + clamp((lineY - tops[k]) / Math.max(1, tops[k + 1] - tops[k]), 0, 1);
     }
+    // arranca una sola vez, cuando la línea de etapas entra en pantalla; se puede seguir bajando en cualquier momento
+    function avanza() {
+      if (!auto || rafA || play >= SEG) return;
+      var b = mj.getBoundingClientRect(); if (play < 0 && (b.top > W.innerHeight * .8 || b.bottom < bars())) return;
+      var prev = 0; if (play < 0) play = 0;
+      rafA = requestAnimationFrame(function paso(t) {
+        play += prev ? Math.min((t - prev) / 1000, .1) : 0; prev = t; update();
+        rafA = auto && play < SEG ? requestAnimationFrame(paso) : 0;
+      });
+    }
     function update() {
-      s = compute(); placeAnchor();
+      avanza(); s = compute(); placeAnchor();
       var sc = Math.max(0, s), now = REDUCED ? -1 : Math.min(N - 1, Math.floor(sc + .02));
       mj.style.setProperty('--fill', (sc / (N - 1)).toFixed(4));
       if (now !== lastNow || REDUCED) {
@@ -517,7 +517,7 @@
     if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec); else { vis = true; }
     D.addEventListener('visibilitychange', go);
     layout(); sScene = Math.max(0, s); drawScene(0); go();
-    W.__metodo = function () { return { pinned: pinned, s: s, now: lastNow, fill: mj.style.getPropertyValue('--fill') }; };
+    W.__metodo = function () { return { auto: auto, s: s, now: lastNow, fill: mj.style.getPropertyValue('--fill') }; };
   }
 
   // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones
@@ -899,16 +899,50 @@
   function leadForm() {
     var f = $('[data-lead-form]'); if (!f) return;
     var msg = $('.lf-msg', f);
+<<<<<<< HEAD
     // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van con sus datos a «Clientes»
     var picks = $$('[data-mpicks] [data-servicio]'), dat = $('#pasa-datos'), P = {}, sel = [];
     if (dat) { try { P = JSON.parse(dat.textContent); } catch (e) { P = {}; } }
     var par = function (n) { return ((location.search.match(new RegExp('[?&]' + n + '=([a-z0-9.]+)')) || [])[1] || '').split('.').filter(Boolean); };
+=======
+    // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van en el correo
+    var picks = $$('[data-mpicks] [data-servicio]'), box = $('[data-mp-pasa]'), dat = $('#pasa-datos'), esc = $('[data-escribenos]'), P = {}, sel = [];
+    if (dat) { try { P = JSON.parse(dat.textContent); } catch (e) { P = {}; } }
+    var par = function (n) { return ((location.search.match(new RegExp('[?&]' + n + '=([a-z0-9.]+)')) || [])[1] || '').split('.').filter(Boolean); };
+    function temas() { return picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.textContent.trim(); }); }
+    function resumen() {
+      var t = temas(), r = '';
+      if (t.length) r += 'Me interesa: ' + t.join(', ') + '\n';
+      if (sel.length) r += '\nLo que le pasa a mi equipo:\n' + sel.map(function (c) { return '- [' + P[c][0] + '] ' + P[c][1]; }).join('\n') + '\n';
+      return r;
+    }
+    function asunto(a) { var t = temas(); return t.length ? t.join(', ') + ' · ' + a : a; }
+    function correo(a, b) { return 'mailto:info@enduranceco.es?subject=' + encodeURIComponent(a) + '&body=' + encodeURIComponent(b.replace(/\n/g, '\r\n')); }
+    function pinta() {
+      if (box) {
+        var ul = $('ul', box); ul.textContent = ''; box.hidden = !sel.length;
+        sel.forEach(function (c) {
+          var li = D.createElement('li'), s = D.createElement('span'), b = D.createElement('button');
+          s.textContent = P[c][1]; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Quitar: ' + P[c][1]);
+          b.addEventListener('click', function () { sel = sel.filter(function (x) { return x !== c; }); pinta(); });
+          li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+        });
+      }
+      if (esc) esc.href = correo(asunto('¿Hablamos 15 minutos?'), 'Hola:\n\n' + resumen());
+    }
+>>>>>>> claude/metodo-sin-bloqueo
     if (picks.length) {
       var sv = par('servicio'); sel = par('pasa').filter(function (c, i, a) { return Object.prototype.hasOwnProperty.call(P, c) && a.indexOf(c) === i; });
       picks.forEach(function (b) {
         if (sv.indexOf(b.dataset.servicio) >= 0) b.setAttribute('aria-pressed', 'true');
+<<<<<<< HEAD
         b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
       });
+=======
+        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); pinta(); });
+      });
+      pinta();
+>>>>>>> claude/metodo-sin-bloqueo
     }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -916,12 +950,18 @@
       $$('input:not(.hp)', f).forEach(function (i) { var ok = i.checkValidity() && (i.type === 'checkbox' || i.value.trim() !== ''); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
       if (bad) { msg.className = 'lf-msg is-err'; msg.textContent = bad.type === 'checkbox' ? 'Para contactarte necesitamos que aceptes la política de privacidad.' : 'Revisa el campo marcado, por favor.'; bad.focus(); return; }
       var v = function (n) { return f.elements[n].value.trim(); };
+<<<<<<< HEAD
       var btn = $('[type="submit"]', f); if (btn.disabled) return; btn.disabled = true; msg.className = 'lf-msg'; msg.textContent = 'Enviando…';
       W.enduranceLead({ nombre: v('nombre'), telefono: v('telefono'), correo: v('correo'), acepto: f.elements.acepto.checked, web: f.elements.web ? f.elements.web.value : '',
         interes: picks.length ? picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.dataset.servicio; }) : (f.dataset.interes ? [f.dataset.interes] : []),
         marcado: sel.map(function (c) { return P[c][0] + ': ' + P[c][1]; }) }).then(function () {
         msg.className = 'lf-msg is-ok'; msg.textContent = '¡Gracias, ' + v('nombre').split(' ')[0] + '! Ya tenemos tus datos. Te contactamos muy pronto.'; f.reset();
       }, function (er) { msg.className = 'lf-msg is-err'; msg.textContent = er.message; }).then(function () { btn.disabled = false; });
+=======
+      var body = 'Hola, quiero que me contactéis.\n\nNombre: ' + v('nombre') + '\nCorreo: ' + v('correo') + '\nTeléfono: ' + v('telefono') + '\n' + (resumen() ? '\n' + resumen() : '');
+      location.href = correo(asunto('Contacto desde la web: ' + v('nombre')), body);
+      msg.className = 'lf-msg'; msg.textContent = 'Se ha abierto tu correo con tus datos: solo falta pulsar «Enviar».';
+>>>>>>> claude/metodo-sin-bloqueo
     });
     $$('input', f).forEach(function (i) { i.addEventListener('input', function () { i.removeAttribute('aria-invalid'); }); });
   }

@@ -1438,12 +1438,10 @@ html.still .cf-txt, html.still .cf-vis, html.still .cf-vis *, html.still .cf-sum
 @supports (height: 100svh) { .m-bg { height: calc(100svh - var(--bar) - var(--rul)); margin-bottom: calc(-1 * (100svh - var(--bar) - var(--rul))); } }
 .m-sea { display: block; width: 100%; height: 100%; opacity: .62; }
 .m-content { position: relative; z-index: 1; padding-top: 40px; padding-bottom: 42px; }
-/* modo fijado (escritorio con altura suficiente; lo decide r3.js) */
-.metodo.pinned .m-track { height: var(--track-h, 300vh); }
-.metodo.pinned .m-pin { position: sticky; top: calc(var(--bar) + var(--rul)); height: calc(100vh - var(--bar) - var(--rul)); overflow: hidden; display: flex; align-items: center; }
-@supports (height: 100svh) { .metodo.pinned .m-pin { height: calc(100svh - var(--bar) - var(--rul)); } }
-.metodo.pinned .m-bg { position: absolute; inset: 0; height: auto; margin: 0; }
-.metodo.pinned .m-content { padding-top: 24px; padding-bottom: 24px; }
+/* etapas en fila (29 dic): la franja mide como mucho una pantalla y se pasa bajando con normalidad; el recorrido avanza solo (lo decide site.js) */
+.metodo.auto .m-pin { min-height: min(760px, calc(100vh - var(--bar) - var(--rul))); display: flex; align-items: center; }
+.metodo.auto .m-bg { position: absolute; inset: 0; height: auto; margin: 0; }
+.metodo.auto .m-content { padding-top: 48px; padding-bottom: 48px; }
 .metodo .sec-head { margin-bottom: 30px; }
 /* la línea: base blanca, relleno azul que avanza; títulos alcanzados en azul; texto blanco que se resalta */
 .mj { --fill: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); position: relative; margin: 6px 0 30px; }
@@ -4539,7 +4537,11 @@ html, body { overflow-x: clip; }
 .fx-pc-wm { right: 14px; bottom: -10px; width: 118px; height: 118px; }
 @media (max-width: 760px) { .fx-pc-wm { right: 8px; bottom: -8px; width: 92px; height: 92px; } }
 
+<<<<<<< HEAD
 /* (28 dic) Contacto: temas que se eligen (uno o varios) */
+=======
+/* (28 dic) Contacto: temas que se eligen (uno o varios) y lista de lo que el visitante ha marcado en Servicios */
+>>>>>>> claude/metodo-sin-bloqueo
 #formulario { scroll-margin-top: 96px; }
 button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .mpick[aria-pressed="true"] { background: var(--data); border-color: var(--data); color: #fff; }
@@ -4548,6 +4550,15 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .mpick.is-crm[aria-pressed="true"] { background: var(--ai); border-color: var(--ai); }
 .mpick.is-crm[aria-pressed="true"]:hover, .mpick.is-crm[aria-pressed="true"]:focus-visible { background: #5A40C0; }
 .mpick.is-crm[aria-pressed="true"] i { background: #fff; }
+<<<<<<< HEAD
+=======
+.mp-pasa { margin-top: 18px; } .mp-pasa[hidden] { display: none; }
+.mp-pasa-h { font: 600 15px/1.3 var(--body); color: var(--ink); margin-bottom: 8px; }
+.mp-pasa ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mp-pasa li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 6px 4px 14px; border-radius: 12px; background: #F2F6FD; font-size: 14.5px; line-height: 1.35; color: var(--ink2); }
+.mp-pasa button { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font: 400 20px/1 var(--body); cursor: pointer; }
+.mp-pasa button:hover, .mp-pasa button:focus-visible { background: #DCE7F9; color: var(--ink); }
+>>>>>>> claude/metodo-sin-bloqueo
 
 /* (28 dic) Charla: su nombre, «1 to 100», junto al título: cifras con peso y «to» fino */
 .fx2--charla .ch-h { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .3em; }
@@ -4558,8 +4569,11 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .crm-scr > video[data-src*="-claro"], .crm-scr > video[src*="-claro"] { filter: brightness(1.07) contrast(1.06) saturate(1.12); }
 /* (28 dic) ¿Quién eres?: el subtítulo de cada perfil en la letra de texto de la web (Inter), no en la monoespaciada */
 .qe-cap em { font: 400 clamp(14.5px, 1.15vw, 16px)/1.35 var(--body); letter-spacing: 0; }
+<<<<<<< HEAD
 
 /* (28 dic) formularios: casilla trampa para robots (nadie la ve) y confirmación de envío */
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .lf-msg.is-ok { font-weight: 600; } .px-msg.is-err { color: #C2410C !important; }
 .lf-capa { font-size: 13px; line-height: 1.5; color: var(--muted); }
+=======
+>>>>>>> claude/metodo-sin-bloqueo
