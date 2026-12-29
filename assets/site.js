@@ -899,50 +899,16 @@
   function leadForm() {
     var f = $('[data-lead-form]'); if (!f) return;
     var msg = $('.lf-msg', f);
-<<<<<<< HEAD
     // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van con sus datos a «Clientes»
     var picks = $$('[data-mpicks] [data-servicio]'), dat = $('#pasa-datos'), P = {}, sel = [];
     if (dat) { try { P = JSON.parse(dat.textContent); } catch (e) { P = {}; } }
     var par = function (n) { return ((location.search.match(new RegExp('[?&]' + n + '=([a-z0-9.]+)')) || [])[1] || '').split('.').filter(Boolean); };
-=======
-    // (28 dic) temas elegidos y problemas marcados en Servicios: llegan en la dirección (?servicio=charla&pasa=c1.g3) y van en el correo
-    var picks = $$('[data-mpicks] [data-servicio]'), box = $('[data-mp-pasa]'), dat = $('#pasa-datos'), esc = $('[data-escribenos]'), P = {}, sel = [];
-    if (dat) { try { P = JSON.parse(dat.textContent); } catch (e) { P = {}; } }
-    var par = function (n) { return ((location.search.match(new RegExp('[?&]' + n + '=([a-z0-9.]+)')) || [])[1] || '').split('.').filter(Boolean); };
-    function temas() { return picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.textContent.trim(); }); }
-    function resumen() {
-      var t = temas(), r = '';
-      if (t.length) r += 'Me interesa: ' + t.join(', ') + '\n';
-      if (sel.length) r += '\nLo que le pasa a mi equipo:\n' + sel.map(function (c) { return '- [' + P[c][0] + '] ' + P[c][1]; }).join('\n') + '\n';
-      return r;
-    }
-    function asunto(a) { var t = temas(); return t.length ? t.join(', ') + ' · ' + a : a; }
-    function correo(a, b) { return 'mailto:info@enduranceco.es?subject=' + encodeURIComponent(a) + '&body=' + encodeURIComponent(b.replace(/\n/g, '\r\n')); }
-    function pinta() {
-      if (box) {
-        var ul = $('ul', box); ul.textContent = ''; box.hidden = !sel.length;
-        sel.forEach(function (c) {
-          var li = D.createElement('li'), s = D.createElement('span'), b = D.createElement('button');
-          s.textContent = P[c][1]; b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Quitar: ' + P[c][1]);
-          b.addEventListener('click', function () { sel = sel.filter(function (x) { return x !== c; }); pinta(); });
-          li.appendChild(s); li.appendChild(b); ul.appendChild(li);
-        });
-      }
-      if (esc) esc.href = correo(asunto('¿Hablamos 15 minutos?'), 'Hola:\n\n' + resumen());
-    }
->>>>>>> claude/metodo-sin-bloqueo
     if (picks.length) {
       var sv = par('servicio'); sel = par('pasa').filter(function (c, i, a) { return Object.prototype.hasOwnProperty.call(P, c) && a.indexOf(c) === i; });
       picks.forEach(function (b) {
         if (sv.indexOf(b.dataset.servicio) >= 0) b.setAttribute('aria-pressed', 'true');
-<<<<<<< HEAD
         b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
       });
-=======
-        b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); pinta(); });
-      });
-      pinta();
->>>>>>> claude/metodo-sin-bloqueo
     }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -950,18 +916,12 @@
       $$('input:not(.hp)', f).forEach(function (i) { var ok = i.checkValidity() && (i.type === 'checkbox' || i.value.trim() !== ''); i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !bad) bad = i; });
       if (bad) { msg.className = 'lf-msg is-err'; msg.textContent = bad.type === 'checkbox' ? 'Para contactarte necesitamos que aceptes la política de privacidad.' : 'Revisa el campo marcado, por favor.'; bad.focus(); return; }
       var v = function (n) { return f.elements[n].value.trim(); };
-<<<<<<< HEAD
       var btn = $('[type="submit"]', f); if (btn.disabled) return; btn.disabled = true; msg.className = 'lf-msg'; msg.textContent = 'Enviando…';
       W.enduranceLead({ nombre: v('nombre'), telefono: v('telefono'), correo: v('correo'), acepto: f.elements.acepto.checked, web: f.elements.web ? f.elements.web.value : '',
         interes: picks.length ? picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.dataset.servicio; }) : (f.dataset.interes ? [f.dataset.interes] : []),
         marcado: sel.map(function (c) { return P[c][0] + ': ' + P[c][1]; }) }).then(function () {
         msg.className = 'lf-msg is-ok'; msg.textContent = '¡Gracias, ' + v('nombre').split(' ')[0] + '! Ya tenemos tus datos. Te contactamos muy pronto.'; f.reset();
       }, function (er) { msg.className = 'lf-msg is-err'; msg.textContent = er.message; }).then(function () { btn.disabled = false; });
-=======
-      var body = 'Hola, quiero que me contactéis.\n\nNombre: ' + v('nombre') + '\nCorreo: ' + v('correo') + '\nTeléfono: ' + v('telefono') + '\n' + (resumen() ? '\n' + resumen() : '');
-      location.href = correo(asunto('Contacto desde la web: ' + v('nombre')), body);
-      msg.className = 'lf-msg'; msg.textContent = 'Se ha abierto tu correo con tus datos: solo falta pulsar «Enviar».';
->>>>>>> claude/metodo-sin-bloqueo
     });
     $$('input', f).forEach(function (i) { i.addEventListener('input', function () { i.removeAttribute('aria-invalid'); }); });
   }
