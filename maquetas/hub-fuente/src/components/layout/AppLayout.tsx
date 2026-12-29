@@ -5,6 +5,7 @@ import { useAbrir } from '@/components/acciones/Acciones'
 import { Avatar } from '@/components/shared'
 import { Button, Dialog, Picker } from '@/components/ui'
 import { team } from '@/lib/selectors'
+import { vencidas } from '@/lib/dinero'
 import { cn } from '@/lib/utils'
 import { SKIN_ORDER, SKINS, type Skin } from '@/skins'
 import { useHub } from '@/state/hub'
@@ -44,6 +45,7 @@ function useCounts(): Record<string, number> {
   return {
     '/direccion': isDirector ? ds.decisions.length : 0,
     '/slack': slack,
+    '/facturacion': vencidas(ds).length,
     '/asistente': ds.proposals.length,
   }
 }
@@ -54,13 +56,16 @@ const ABIERTO = 'opacity-0 transition-opacity duration-150 group-data-[abierto=t
 /** Botón del pie del menú, igual que un enlace. */
 const PIE = 'flex h-10 w-full items-center gap-3 rounded-lg px-[11px] text-sm font-medium text-sidebar-muted transition-colors hover:bg-white/5 hover:text-sidebar-foreground'
 
-function SideLink({ entry, count, open }: { entry: NavEntry; count?: number; open: boolean }) {
+function SideLink({ entry, count, open, end, expanded, onClick }: { entry: Pick<NavEntry, 'to' | 'label' | 'icon'>; count?: number; open: boolean; end?: boolean; expanded?: boolean; onClick?: () => void }) {
   return (
     <NavLink
       to={entry.to}
+      end={end}
+      aria-expanded={expanded}
+      onClick={onClick}
       title={open ? undefined : entry.label}
       className={({ isActive }) =>
-        cn('relative flex h-10 items-center gap-3 rounded-lg px-[11px] text-sm font-medium transition-colors', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
+        cn('relative flex h-10 items-center gap-3 rounded-lg px-[11px] text-sm font-medium -outline-offset-2 transition-colors duration-200', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
       }
     >
       <entry.icon size={18} className="shrink-0" aria-hidden />
@@ -68,6 +73,22 @@ function SideLink({ entry, count, open }: { entry: NavEntry; count?: number; ope
       <span className={cn('flex-1 truncate', ABIERTO)}>{entry.label}</span>
       {!!count && <span className={cn('tnum rounded-full bg-white/12 px-1.5 text-xs text-sidebar-foreground', ABIERTO)}>{count}</span>}
     </NavLink>
+  )
+}
+
+/** Apartado con subapartados: al entrar se despliegan con una transición, dentro de un recuadro. Pulsar otra vez el de arriba lo pliega (y vuelve a su resumen). */
+function SideGroup({ entry, count, open }: { entry: NavEntry; count?: number; open: boolean }) {
+  const inside = useLocation().pathname.startsWith(entry.to)
+  const [plegado, setPlegado] = useState(false)
+  useEffect(() => { if (!inside) setPlegado(false) }, [inside])
+  const abierto = inside && !plegado
+  return (
+    <div role="group" aria-label={entry.label} data-desplegado={abierto} className={cn('rounded-xl ring-1 transition-[background-color,box-shadow,margin] duration-300 ease-out', abierto ? 'my-1 bg-white/[0.05] ring-white/15' : 'bg-transparent ring-transparent')}>
+      <SideLink entry={entry} count={count} open={open} end={abierto} expanded={abierto} onClick={() => inside && setPlegado(!plegado)} />
+      <div className={cn('grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]', abierto ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0')}>
+        <div className="min-h-0 overflow-hidden">{entry.children!.map((c) => <div key={c.to} className="pt-0.5"><SideLink entry={c} open={open} /></div>)}</div>
+      </div>
+    </div>
   )
 }
 
@@ -133,16 +154,10 @@ export function AppLayout() {
           <Wordmark skin={skin} className="w-60" textClass={ABIERTO} />
         </NavLink>
         <nav aria-label="Principal" className="flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto px-3 pt-1 [scrollbar-width:none]">
-          {entries.filter((e) => e.group === 'dia').map((e) => <SideLink key={e.to} entry={e} count={counts[e.to]} open={menu} />)}
+          {entries.filter((e) => e.group === 'dia').map((e) => (e.children ? <SideGroup key={e.to} entry={e} count={counts[e.to]} open={menu} /> : <SideLink key={e.to} entry={e} count={counts[e.to]} open={menu} />))}
         </nav>
-        <nav aria-label="Sobre la demo" className="space-y-0.5 border-t border-white/10 px-3 py-3">
-          {entries.filter((e) => e.group === 'demo').map((e) => <SideLink key={e.to} entry={e} open={menu} />)}
-          <button type="button" title={menu ? undefined : 'Visita guiada'} onClick={tour.start} className={PIE}>
-            <Route size={18} className="shrink-0" aria-hidden />
-            <span className={cn('truncate', ABIERTO)}>Visita guiada</span>
-          </button>
-        </nav>
-        <div className="border-t border-white/10 px-3 py-3">
+        <div className="space-y-0.5 border-t border-white/10 px-3 py-3">
+          {entries.filter((e) => e.group === 'fin').map((e) => <SideLink key={e.to} entry={e} open={menu} />)}
           <button type="button" aria-expanded={menu} aria-label={menu ? 'Ocultar menú' : 'Mostrar menú'} title={menu ? 'Ocultar menú' : 'Mostrar menú'} onClick={() => setMenu(!menu)} className={PIE}>
             {menu ? <PanelLeftClose size={18} className="shrink-0" aria-hidden /> : <PanelLeftOpen size={18} className="shrink-0" aria-hidden />}
             <span className={cn('truncate', ABIERTO)}>Ocultar menú</span>
@@ -163,7 +178,7 @@ export function AppLayout() {
             </button>
             <DemoNota className="mr-auto" />
             <Proxima />
-            <button type="button" aria-label="Crear una tarea o una acción" title="Crear una tarea o una acción" onClick={() => crear()} className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted hover:brightness-125"><Plus size={20} aria-hidden /></button>
+            <button type="button" aria-label="Crear una tarea o una reunión" title="Crear una tarea o una reunión" onClick={() => crear()} className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted hover:brightness-125"><Plus size={20} aria-hidden /></button>
             {personPicker}
             <Bell />
           </div>
@@ -172,7 +187,7 @@ export function AppLayout() {
             <div className="flex h-14 items-center gap-1 px-4">
               <Wordmark skin={skin} className="mr-auto" />
               <Button variant="dark" size="icon" className="border-0" aria-label="Buscar" onClick={() => setCmd(true)}><Search size={19} /></Button>
-              <Button variant="dark" size="icon" className="border-0" aria-label="Crear una tarea o una acción" onClick={() => crear()}><Plus size={21} /></Button>
+              <Button variant="dark" size="icon" className="border-0" aria-label="Crear una tarea o una reunión" onClick={() => crear()}><Plus size={21} /></Button>
               <Proxima dark />
               <Bell dark />
             </div>

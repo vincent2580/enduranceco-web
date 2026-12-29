@@ -4,7 +4,7 @@ import type { Item } from '@/state/tareas'
 
 export type SkinId = 'endurance' | 'generico'
 /** Módulos que se pueden apagar en Ajustes. Lo demás es "core" y está siempre. */
-export type ModuleKey = 'direccion' | 'calendario' | 'slack' | 'clientes' | 'leads' | 'trafico' | 'asistente'
+export type ModuleKey = 'direccion' | 'calendario' | 'slack' | 'clientes' | 'leads' | 'trafico' | 'facturacion' | 'asistente'
 
 /** Fecha y hora ISO completa. */
 export type ISO = string
@@ -44,7 +44,9 @@ export interface Person {
   isAgent?: boolean
 }
 
-export type ProjectStatus = 'activo' | 'en_pausa' | 'cerrando'
+export type ProjectStatus = 'por_empezar' | 'activo' | 'en_pausa' | 'cerrando' | 'terminado'
+/** Id de una oferta: charla, taller, consultoria, crm, curso o una creada en la demo. Todo proyecto, oportunidad y factura es de una. */
+export type Servicio = string
 export type Health = 'verde' | 'ambar' | 'rojo'
 
 export interface ProjectDecision {
@@ -69,7 +71,12 @@ export interface Project {
   name: string
   /** null = proyecto interno. */
   orgId: string | null
+  /** Responsable principal. Si hay varios, están todos en `ownerIds` y este es el primero. */
   ownerId: string
+  ownerIds?: string[]
+  service: Servicio
+  /** Bolsa de tareas propias: no sale en «Proyectos». */
+  interno?: boolean
   memberIds: string[]
   status: ProjectStatus
   health: Health
@@ -289,6 +296,9 @@ export interface Org {
   city: string
   kind: 'cliente' | 'prospecto' | 'antiguo cliente'
   ownerId: string
+  ownerIds?: string[]
+  /** Lead del que viene, si llegó como persona interesada. */
+  leadId?: string
   about: string
   lastContact: ISO
   /** Cada cuántos días conviene hablar. */
@@ -304,7 +314,9 @@ export interface Deal {
   stage: StageId
   /** Euros, inventado. */
   value: number
+  service: Servicio
   ownerId: string
+  ownerIds?: string[]
   nextStep: string
   closeDate: Day
   updatedAt: ISO
@@ -391,6 +403,54 @@ export interface Draft {
   readyAt: ISO
 }
 
+/** Factura emitida. Los importes, en euros. */
+export interface Invoice {
+  id: string
+  number: string
+  orgId: string | null
+  client: string
+  projectId?: string
+  contractId?: string
+  service: Servicio
+  concept: string
+  date: Day
+  due: Day
+  base: number
+  vat: number
+  paidOn: Day | null
+}
+export type ExpenseCategory = 'Nóminas' | 'Seguridad Social' | 'Alquiler' | 'Programas' | 'Publicidad' | 'Viajes' | 'Gestoría' | 'Material'
+export interface Expense {
+  id: string
+  date: Day
+  concept: string
+  provider: string
+  category: ExpenseCategory
+  base: number
+  vat: number
+  /** IRPF que se retiene y se ingresa en Hacienda: nóminas y alquiler. */
+  withheld: number
+}
+export type AbsenceKind = 'vacaciones' | 'baja' | 'permiso'
+export interface Absence {
+  id: string
+  personId: string
+  kind: AbsenceKind
+  from: Day
+  to: Day
+}
+/** Tramos de un día: [['09:00', '14:00'], ['15:00', '18:00']]. */
+export type Shift = [from: string, to: string][] | null
+export interface Hr {
+  /** Día en que entró cada persona. */
+  since: Record<string, Day>
+  vacationDays: number
+  openings: { id: string; title: string; about: string; since: Day }[]
+  candidates: { id: string; openingId: string; name: string; step: 'Recibida' | 'Entrevista' | 'Prueba'; date: Day; note: string }[]
+  /** Quien se ha ido en los últimos 12 meses. */
+  left: { role: string; date: Day }[]
+}
+
 export interface Dataset {
   skin: SkinId
   /** De quién es la Cabina. En Endurance, de los dos socios. El primero es el que sale si nadie elige. */
@@ -419,8 +479,14 @@ export interface Dataset {
   deals: Deal[]
   contracts: Contract[]
   touchpoints: TouchPoint[]
-  /** Facturado en los últimos 6 meses, del más antiguo al actual. Suma = suma de `invoiced` de los contratos. */
-  invoicedByMonth: number[]
+  invoices: Invoice[]
+  expenses: Expense[]
+  /** Modelos de impuestos marcados como presentados en la demo. */
+  filed?: string[]
+  absences: Absence[]
+  /** Horario de cada persona, de lunes a viernes. null = ese día no trabaja. */
+  shifts: Record<string, Shift[]>
+  hr: Hr
   proposals: Proposal[]
   asistenteJobs: AsistenteJob[]
   asistenteHistory: AsistenteHistoryItem[]

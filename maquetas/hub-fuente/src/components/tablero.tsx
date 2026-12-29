@@ -9,10 +9,14 @@ export interface Col<T> {
   /** lista: se elige entre los valores que hay. num y fecha (AAAA-MM-DD): desde y hasta. texto: contiene. */
   tipo: 'texto' | 'lista' | 'num' | 'fecha'
   valor: (r: T) => string | number | null | undefined
+  /** Para una columna de lista con varios valores por fila (varias personas): se filtra por cualquiera de ellos. Solo en el Hub. */
+  varios?: (r: T) => string[]
   /** Cómo se ve en la lista. Si falta, el valor tal cual. */
   ver?: (r: T) => ReactNode
   /** Orden propio de los valores, por ejemplo el de las fases. */
   orden?: string[]
+  /** Columna de botones: sin orden ni filtro. Solo en el Hub. */
+  acciones?: boolean
   /** Suma al pie de la lista. */
   suma?: (n: number) => string
   /** Unidad que se enseña junto al filtro. */
@@ -88,7 +92,7 @@ export function useTablero<T>({ id, filas, cols, guardar, soloLista }: { id: str
     const f = e.filtros[c.id], v = c.valor(r)
     if (c.id === menos || !usado(f)) return true
     if (c.tipo === 'texto') return norm(v).includes(norm(f.texto!.trim()))
-    if (c.tipo === 'lista') return f.lista!.includes(String(v ?? VACIO))
+    if (c.tipo === 'lista') return (c.varios?.(r) ?? [String(v ?? VACIO)]).some((x) => f.lista!.includes(x))
     if (v === null || v === undefined || v === '') return false
     return c.tipo === 'num' ? (!f.de || Number(v) >= Number(f.de)) && (!f.a || Number(v) <= Number(f.a)) : (!f.de || String(v) >= f.de) && (!f.a || String(v) <= f.a)
   })
@@ -109,7 +113,7 @@ export function useTablero<T>({ id, filas, cols, guardar, soloLista }: { id: str
     /** Valores que se pueden elegir en una columna, con cuántas filas tiene cada uno según los demás filtros. */
     valores(c: Col<T>) {
       const n = new Map<string, number>()
-      for (const r of filas) { const v = String(c.valor(r) ?? VACIO); n.set(v, (n.get(v) ?? 0) + (pasa(r, c.id) ? 1 : 0)) }
+      for (const r of filas) for (const v of c.varios?.(r) ?? [String(c.valor(r) ?? VACIO)]) n.set(v, (n.get(v) ?? 0) + (pasa(r, c.id) ? 1 : 0))
       return [...n].sort(([a], [b]) => (c.orden ? c.orden.indexOf(a) - c.orden.indexOf(b) : a.localeCompare(b, 'es', { numeric: true })))
     },
     ver: (vista: Estado['vista'], filtros?: Record<string, Filtro>) => set({ vista, ...(filtros && { filtros }) }),
@@ -168,12 +172,12 @@ export function BarraTablero<T>({ tb, children }: { tb: Tb<T>; children?: ReactN
         </div>
       )}
       <Panel nombre="Filtrar" clase="tb-bt" activo={activos.length > 0} boton={<><Svg d={I.filtro} />Filtrar{activos.length > 0 && <b>{activos.length}</b>}</>}>
-        {tb.cols.map((c, i) => <details key={c.id} open={i < 3 || usado(tb.filtros[c.id])}><summary>{c.label}{usado(tb.filtros[c.id]) && <i />}</summary><FiltroCol tb={tb} c={c} /></details>)}
+        {tb.cols.filter((c) => !c.acciones).map((c, i) => <details key={c.id} open={i < 3 || usado(tb.filtros[c.id])}><summary>{c.label}{usado(tb.filtros[c.id]) && <i />}</summary><FiltroCol tb={tb} c={c} /></details>)}
       </Panel>
       <Panel nombre="Ordenar" clase="tb-bt" activo={!!por} boton={<><Svg d={por ? (tb.desc ? I.baja : I.sube) : I.orden} />{por ? por.label : 'Ordenar'}</>}>
         <div className="tb-menu">
           <button type="button" aria-pressed={!por} onClick={() => tb.ordena(null)}>Orden de partida</button>
-          {tb.cols.map((c) => <button key={c.id} type="button" aria-pressed={tb.por === c.id} onClick={() => tb.ordena(c.id, tb.por === c.id && !tb.desc)}>{c.label}{tb.por === c.id && <Svg d={tb.desc ? I.baja : I.sube} />}</button>)}
+          {tb.cols.filter((c) => !c.acciones).map((c) => <button key={c.id} type="button" aria-pressed={tb.por === c.id} onClick={() => tb.ordena(c.id, tb.por === c.id && !tb.desc)}>{c.label}{tb.por === c.id && <Svg d={tb.desc ? I.baja : I.sube} />}</button>)}
         </div>
       </Panel>
       {activos.map((c) => <button key={c.id} type="button" className="tb-chip" aria-label={`Quitar filtro: ${c.label}`} onClick={() => tb.filtra(c.id, {})}><span>{c.label}: {resumen(tb.filtros[c.id])}</span><Svg d={I.x} t={12} /></button>)}
@@ -194,7 +198,7 @@ export function ListaTablero<T>({ tb, clave, abrir, nada = 'Nada que enseñar' }
       <table className="tb-tabla">
         <thead>
           <tr>
-            {tb.cols.map((c, i) => (
+            {tb.cols.map((c, i) => c.acciones ? <th key={c.id} scope="col"><span className="sr-only">{c.label}</span></th> : (
               <th
                 key={c.id} scope="col" data-tipo={c.tipo} data-sobre={sobre === c.id && lleva !== c.id ? (tb.cols.findIndex((x) => x.id === lleva) < i ? 'der' : 'izq') : undefined} data-lleva={lleva === c.id || undefined}
                 aria-sort={tb.por === c.id ? (tb.desc ? 'descending' : 'ascending') : undefined}
@@ -234,8 +238,8 @@ export function ListaTablero<T>({ tb, clave, abrir, nada = 'Nada que enseñar' }
 }
 
 /** Cambiar de fase desde la lista (y desde la tarjeta, sin arrastrar). */
-export const FaseTablero = ({ valor, fases, nombre, mover }: { valor: string; fases: { id: string; label: string }[]; nombre: string; mover: (fase: string) => void }) => (
-  <select className="tb-fase" aria-label={`Fase de ${nombre}`} value={valor} onChange={(e) => mover(e.target.value)}>{fases.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
+export const FaseTablero = ({ valor, fases, nombre, mover, nuevo }: { valor: string; fases: { id: string; label: string }[]; nombre: string; mover: (fase: string) => void; /** En verde. Solo en el Hub. */ nuevo?: boolean }) => (
+  <select className="tb-fase" data-nuevo={nuevo || undefined} aria-label={`Fase de ${nombre}`} value={valor} onChange={(e) => mover(e.target.value)}>{fases.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
 )
 
 /** Arrastrar tarjetas entre columnas: la tarjeta se aclara, la columna de destino se resalta y, al soltar, la tarjeta se marca un momento. */

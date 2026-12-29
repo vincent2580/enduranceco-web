@@ -128,7 +128,7 @@ export function EstadoDialog({ onClose }: Close) {
   const tomorrow = () => { const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(9, 0, 0, 0); return d.toISOString() }
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} title="Tu estado">
-      <div className="flex flex-wrap gap-2">{STATUSES.map(([emoji, text, m]) => <button key={text} type="button" onClick={() => { setF({ emoji, text }); setMin(m ? String(m) : '0') }} className={cn('h-9 rounded-full border px-3 text-sm', f.text === text ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input hover:bg-muted')}>{emoji} {text}</button>)}</div>
+      <div className="flex flex-wrap gap-2">{STATUSES.map(([emoji, text, m]) => <button key={text} type="button" onClick={() => { setF({ emoji, text }); setMin(m ? String(m) : '0') }} className={cn('h-9 rounded-full border px-3 text-sm', f.text === text ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton hover:bg-boton-hover')}>{emoji} {text}</button>)}</div>
       <div className="mt-4 grid grid-cols-[4rem_1fr] gap-3 sm:grid-cols-[4rem_1fr_10rem]">
         <Campo label="Emoji"><Input value={f.emoji} onChange={(e) => setF({ ...f, emoji: e.target.value })} /></Campo>
         <Campo label="Qué haces"><Input value={f.text} onChange={(e) => setF({ ...f, text: e.target.value })} /></Campo>

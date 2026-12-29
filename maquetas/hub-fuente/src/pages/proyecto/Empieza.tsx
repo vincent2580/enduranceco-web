@@ -2,7 +2,7 @@ import { IA } from '@/nombre-asistente'
 import { FileText, LayoutTemplate, Link2, NotebookPen, Presentation, Table2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Avatar } from '@/components/shared'
-import { toast } from '@/components/toast'
+import { useDocumento } from '@/components/documento'
 import { Badge, Card } from '@/components/ui'
 import type { Project, ProjectDocument } from '@/data/types'
 import { capital, fmtDate, fmtDay } from '@/lib/format'
@@ -35,7 +35,7 @@ export function Empieza({ p }: { p: Project }) {
   const doc = s.documents[0]
   const free = projectTasks(ds, p.id).filter((t) => t.status === 'todo').sort((a, b) => (a.due ?? '9').localeCompare(b.due ?? '9'))[0]
   const updated = [...s.decisions.map((d) => d.date), ...s.history.map((h) => h.date), ...s.documents.map((d) => d.updated)].sort().at(-1)!
-  const openDoc = (title: string) => toast('Documento de ejemplo', { detail: `«${title}» se abriría en su carpeta. En la maqueta no hay archivos.` })
+  const ver = useDocumento()
 
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22.5rem] lg:items-start">
@@ -120,7 +120,7 @@ export function Empieza({ p }: { p: Project }) {
               const Icon = DOC_ICON[d.kind]
               return (
                 <li key={d.title}>
-                  <button type="button" onClick={() => openDoc(d.title)} className="flex w-full items-start gap-3 rounded-lg px-2 py-2 text-left text-sm hover:bg-muted">
+                  <button type="button" onClick={() => ver({ title: d.title, kind: d.kind, at: `${d.updated}T09:00:00`, byId: d.byId, orgId: p.orgId, projectId: p.id })} className="flex w-full items-start gap-3 rounded-lg px-2 py-2 text-left text-sm hover:bg-muted">
                     <Icon size={17} className="mt-0.5 shrink-0 text-primary" aria-hidden />
                     <span className="min-w-0"><span className="block font-medium">{d.title}</span><span className="block text-[13px] text-muted-foreground">{capital(d.kind)} de {shortName(personOf(ds, d.byId)!)}, {fmtDate(d.updated)}</span></span>
                   </button>

@@ -1,6 +1,6 @@
 /** Datos de «Tráfico»: redes, ideas, piezas, contactos y cifras. TODO es inventado. Las fechas se calculan desde hoy. */
 import { ago, day, TODAY, toDay, wd } from './build'
-import type { ActivityEvent, Day, Deal, ISO, StageId } from './types'
+import type { ActivityEvent, Day, Deal, ISO, StageId, Servicio } from './types'
 
 export type NetId = 'linkedin' | 'instagram' | 'youtube' | 'tiktok' | 'facebook' | 'x'
 export const NETS: { id: NetId; name: string; short: string; limit: number }[] = [
@@ -108,6 +108,8 @@ export interface Piece {
   captions: Partial<Record<NetId, string>>
   date: Day | null
   time: string
+  /** Oferta a la que lleva. Si falta, el ebook. */
+  offer?: string
   /** Solo publicadas. */
   stats?: { reach: number; visits: number; leads: number }
 }
@@ -141,6 +143,8 @@ export interface Idea {
   format: Format
   interest: Interest
   lines: Parameters<typeof script>[0]
+  /** Oferta a la que lleva. Si falta, el ebook. */
+  offer?: string
 }
 
 export type LeadStage = StageId
@@ -156,10 +160,17 @@ export interface Lead {
   consent: boolean
   at: ISO
   status: 'nuevo' | 'seguimiento' | 'hablando' | 'clientes' | 'perdido'
-  /** Infoproducto que le interesa. Con él, la persona sale en «Leads». */
-  product?: string
+  /** Servicio que le interesa. */
+  product: Servicio
   /** Etapa en «Leads», cuando dice más que el estado. */
   stage?: LeadStage
+  /** Formulario que rellenó. Si falta, el del ebook. */
+  form?: string
+  formName?: string
+  /** Lo que contestó. */
+  answers?: string[]
+  /** Llegó por un anuncio. */
+  paid?: boolean
   /** Añadido a mano: no ha pasado por el ebook. */
   manual?: true
   /** Lo que se cambia en su ficha, como en la de cliente. */
@@ -229,21 +240,23 @@ export const IDEAS = (): Idea[] => [
   { id: 'i-4', title: 'Volver a llamar sin molestar', hook: '«Solo llamaba por si lo habías visto.» Borra esa frase.', why: 'Las frases que hay que dejar de decir reciben muchas respuestas en X y LinkedIn.', signal: 'sube', nets: ['linkedin', 'x', 'instagram'], format: 'vertical', interest: 'vender', lines: [['«Solo llamaba por si lo habías visto.» Borra esa frase.', 'Borra esta frase', 'A cámara.', 'nudo'], ['Le estás pidiendo que haga memoria. No le das nada.', 'No le das nada', 'Teléfono en la mano.', 'taller'], ['Vuelve siempre con algo: un dato, una respuesta o una fecha.', 'Un dato, una respuesta o una fecha', 'A cámara.', 'charla'], ['—Me preguntaste por el plazo. Ya lo tengo. ¿Te lo cuento?', '«Ya lo tengo. ¿Te lo cuento?»', 'Llamada a dos voces.', 'manos']] },
 ]
 
+/** Qué servicio le interesa a cada uno, según lo que marcó al pedir el ebook. */
+export const SERVICIO_DE: Record<Interest, Servicio> = { vender: 'curso', tiempo: 'crm', equipo: 'taller' }
 const lead = (i: number, name: string, net: NetId, pieceId: string | null, interest: Interest, consent: boolean, days: number, status: Lead['status']): Lead => ({
-  id: `l-${i}`, name, email: `${name.split(' ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}@ejemplo.es`, phone: `600 000 0${10 + i}`, net, pieceId, interest, consent, at: ago(days), status, ...(interest === 'vender' ? { product: 'curso' } : {}),
+  id: `l-${i}`, name, email: `${name.split(' ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}@ejemplo.es`, phone: `600 000 0${10 + i}`, net, pieceId, interest, consent, at: ago(days), status, product: SERVICIO_DE[interest],
 })
 export const LEADS = (): Lead[] => [
-  lead(1, 'Nuria Salas', 'linkedin', 'p-p1', 'equipo', true, 1, 'nuevo'),
-  lead(2, 'Óscar Medina', 'linkedin', 'p-p1', 'tiempo', true, 2, 'nuevo'),
+  { ...lead(1, 'Nuria Salas', 'linkedin', null, 'equipo', true, 1, 'nuevo'), form: 'taller', formName: 'Taller', answers: ['6 a 15', 'Objeciones', 'Este trimestre'], paid: true },
+  { ...lead(2, 'Óscar Medina', 'linkedin', 'p-p1', 'tiempo', true, 2, 'nuevo'), form: 'crm', formName: 'CRM', answers: ['Pasar correos a una hoja', '6 a 20'] },
   lead(3, 'Iris Campos', 'instagram', 'p-p1', 'vender', false, 2, 'nuevo'),
   lead(9, 'Eva Montero', 'instagram', 'p-p1', 'vender', true, 3, 'nuevo'),
   lead(4, 'Hugo Ferrer', 'tiktok', 'p-p2', 'vender', true, 5, 'seguimiento'),
-  lead(5, 'Lidia Roca', 'linkedin', 'p-p1', 'equipo', true, 6, 'hablando'),
+  { ...lead(5, 'Lidia Roca', 'linkedin', 'p-p1', 'equipo', true, 6, 'hablando'), form: 'taller', formName: 'Taller', answers: ['1 a 5', 'Llamadas', 'Este mes'] },
   lead(6, 'Tomás Vidal', 'youtube', 'p-p2', 'tiempo', true, 9, 'seguimiento'),
   { ...lead(10, 'Raúl Nieto', 'linkedin', 'p-p2', 'vender', true, 11, 'hablando'), stage: 'propuesta' },
   lead(7, 'Sara Pons', 'facebook', 'p-p3', 'vender', false, 13, 'nuevo'),
-  { ...lead(11, 'Carmen Osorio', 'youtube', 'p-p2', 'vender', true, 14, 'hablando'), stage: 'negociacion' },
-  lead(8, 'Bruno Lago', 'linkedin', 'p-p3', 'equipo', true, 16, 'clientes'),
+  { ...lead(11, 'Carmen Osorio', 'youtube', null, 'vender', true, 14, 'hablando'), stage: 'negociacion', form: 'curso', formName: 'Curso', answers: ['1 a 3 años'], paid: true },
+  { ...lead(8, 'Bruno Lago', 'linkedin', 'p-p3', 'equipo', true, 16, 'clientes'), product: 'charla', form: 'charla', formName: 'Charla', answers: ['Hasta 50', 'Ribera Alta'] },
   lead(12, 'Diego Luna', 'linkedin', 'p-p3', 'vender', true, 17, 'clientes'),
 ]
 

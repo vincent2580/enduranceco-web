@@ -1,3 +1,4 @@
+import { ServicioChip } from '@/components/servicio'
 import { Card, CardHeader } from '@/components/ui'
 import { TODAY, toDay } from '@/data/build'
 import type { Piece } from '@/data/trafico'
@@ -15,7 +16,7 @@ function Ficha({ p, open }: { p: Piece; open: (id: string) => void }) {
     <button type="button" onClick={() => open(p.id)} className={cn('block w-full rounded-lg border-l-4 px-2 py-1.5 text-left text-[13px] leading-snug transition-colors', p.status === 'publicada' ? 'border-l-ok bg-ok-soft' : p.status === 'programada' ? 'border-l-primary bg-primary-soft' : 'border-l-warn bg-warn-soft')}>
       <span className="tnum block text-xs text-soft">{p.time} · {STATUS[p.status].label}</span>
       <span className="block font-medium">{p.title}</span>
-      <NetList ids={p.nets} className="mt-1.5" />
+      <span className="mt-1.5 flex flex-wrap items-center gap-1"><ServicioChip id={p.offer ?? 'ebook'} /><NetList ids={p.nets} /></span>
     </button>
   )
 }

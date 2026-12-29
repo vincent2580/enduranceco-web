@@ -28,12 +28,12 @@ export function Agenda({ meetings, weekend }: { meetings: CalendarItem[]; weeken
             const others = m.attendeeIds.filter((id) => id !== me.id)
             return (
               <li key={m.id} className={cn('grid grid-cols-[3.25rem_minmax(0,1fr)] gap-3 rounded-lg px-3 py-2', isNext && 'bg-muted')}>
-                <div className={cn('tnum pt-px text-sm font-medium', past && 'text-muted-foreground')}>
+                <div className={cn('tnum pt-[3px] text-sm leading-5 font-medium', past && 'text-muted-foreground')}>
                   {fmtTime(m.start)}
                   <span className="block text-xs font-normal text-muted-foreground">{fmtTime(m.end)}</span>
                 </div>
                 <div className="min-w-0">
-                  <p className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium', past && 'text-muted-foreground')}>
+                  <p className={cn('flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-5 min-h-[26px] font-medium', past && 'text-muted-foreground')}>
                     {m.kind === 'foco' && <Lock size={13} aria-hidden />}
                     {m.kind === 'foco' ? m.title : <button type="button" onClick={() => abrir(m.id)} className="text-left hover:text-primary">{m.title}</button>}
                     {isNext && !weekend && <Badge tone="primary">{isPast(m.start) ? 'Ahora' : 'Siguiente'}</Badge>}
