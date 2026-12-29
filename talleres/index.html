@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229x">
-<link rel="stylesheet" href="/assets/site.css?v=20261229x">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229za">
+<link rel="stylesheet" href="/assets/site.css?v=20261229za">
 <script>document.documentElement.classList.add('txv-b');</script>
 <script>
 /* (19 dic) Formación: números de marca de agua por servicio (01 talleres, 02 charla, 03 consultoría) */
@@ -76,17 +76,49 @@ document.addEventListener('DOMContentLoaded',function(){
     box.addEventListener('click',function(ev){var b=ev.target.closest('.fx-qb');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);pasa();
       var n=box.querySelectorAll('.fx-qb[aria-pressed="true"]').length;out.innerHTML=n?('<b>'+n+' de '+all+'</b> '+(n>=2?'· Esto es lo que trabajamos en '+N[box.dataset.k]+'. <a target="_blank" rel="noopener" href="'+btn.getAttribute('href')+'">Cuéntanos tu caso →</a>':'· Sigue marcando lo que te pase.')):'';box.classList.toggle('has-sel',n>0)})});
   document.querySelectorAll('.fx-pc2').forEach(function(li){var b=li.querySelector('.fx-pc-b');li.addEventListener('click',function(ev){if(ev.target.closest('a'))return;var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);pasa();li.classList.toggle('is-on',on)})});
-  /* «Así empezamos»: un punto recorre la línea, enciende cada paso y al final sube la gráfica */
+  /* «Así empezamos» (29 dic): un solo recorrido en un solo lienzo. El punto avanza por la línea, enciende cada paso al pasar y, en el 04, se vuelve flecha y dibuja la curva sin pararse.
+     Todo se pinta en un canvas (sin guiones, filtros ni degradados de SVG) para que se vea igual en Safari, Chrome y Firefox */
   var w=document.querySelector('.fx-tlw');if(!w)return;
-  var still=/[?&]still=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lis=w.querySelectorAll('.fx-tl li');
-  function arr(){var pth=w.querySelector('.fx-up-l'),a=w.querySelector('.fx-up-arr');if(!pth||!a||!pth.getScreenCTM())return;var L=pth.getTotalLength(),m=pth.getScreenCTM(),r=w.getBoundingClientRect();
-    function pt(l){var q=pth.getPointAtLength(l);return {x:m.a*q.x+m.c*q.y+m.e-r.left,y:m.b*q.x+m.d*q.y+m.f-r.top}}
-    var p1=pt(L),p0=pt(L-3),ang=Math.atan2(p1.y-p0.y,p1.x-p0.x)*180/Math.PI;a.style.left=p1.x+'px';a.style.top=p1.y+'px';a.style.setProperty('--ang',ang+'deg')}
-  arr();addEventListener('resize',arr);
-  function run(){w.classList.add('is-run');lis.forEach(function(li,i){setTimeout(function(){li.classList.add('is-on')},350+i*1350)});setTimeout(function(){w.classList.add('is-up')},350+(lis.length-1)*1350+375)}
-  if(still||!('IntersectionObserver' in window)){w.classList.add('is-run','is-up');lis.forEach(function(li){li.classList.add('is-on')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();run()}})},{threshold:.45});io.observe(w)});
+  var still=/[?&]still=1/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window);
+  var lis=[].slice.call(w.querySelectorAll('.fx-tl li')),svg=w.querySelector('.fx-up'),trk=w.querySelector('.fx-track'),cv=document.createElement('canvas'),c=cv.getContext('2d'),M=34;
+  cv.className='fx-lz';cv.setAttribute('aria-hidden','true');w.appendChild(cv);w.classList.add('con-lz');
+  var P=[],L=0,F=0,W=0,H=0,y0=0,x0=0,base=0,ancho=false,paso=[],s=0,hecho=false;
+  function mide(){var b=w.getBoundingClientRect(),r=svg.getBoundingClientRect(),t=trk.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,3),k,q;
+    ancho=getComputedStyle(trk).display!=='none';F=ancho?t.width:0;
+    var top=r.top-M,izq=(ancho?t.left:r.left)-M;W=r.right+M-izq;H=(ancho?Math.max(r.bottom,t.bottom):r.bottom)+M-top;
+    cv.style.left=(izq-b.left)+'px';cv.style.top=(top-b.top)+'px';cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*d);cv.height=Math.round(H*d);c.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+    x0=M;y0=ancho?t.top+t.height/2-top:0;var cx=r.left-izq,kx=r.width/200,h=r.height,ky=h/100;base=ancho?y0:M+h;
+    /* la misma curva de antes: M0 100 C48 99 82 92 112 76 S166 34 196 16 (el segundo tramo sigue la dirección del primero) */
+    var T=[[0,100,48,99,82,92,112,76],[112,76,142,60,166,34,196,16]];P=[];L=0;
+    T.forEach(function(z,n){for(k=n?1:0;k<=90;k++){var u=k/90,v=1-u,X=v*v*v*z[0]+3*v*v*u*z[2]+3*v*u*u*z[4]+u*u*u*z[6],Y=v*v*v*z[1]+3*v*v*u*z[3]+3*v*u*u*z[5]+u*u*u*z[7];
+      q={x:cx+X*kx,y:base-(100-Y)*ky,l:0};if(P.length){var a=P[P.length-1];L+=Math.sqrt((q.x-a.x)*(q.x-a.x)+(q.y-a.y)*(q.y-a.y));q.l=L}P.push(q)}});
+    paso=lis.map(function(li){return ancho?li.getBoundingClientRect().left-t.left+9:0})}
+  function en(l){l=Math.max(0,Math.min(L,l));var a=0,b=P.length-1,m;while(b-a>1){m=(a+b)>>1;if(P[m].l<=l)a=m;else b=m}var f=(l-P[a].l)/((P[b].l-P[a].l)||1);return {x:P[a].x+(P[b].x-P[a].x)*f,y:P[a].y+(P[b].y-P[a].y)*f,i:a}}
+  function sua(a,b,v){v=Math.max(0,Math.min(1,(v-a)/(b-a)));return v*v*(3-2*v)}
+  function trazo(hace){[[9,.07],[5.5,.13],[2.6,1]].forEach(function(g){c.beginPath();hace();c.lineWidth=g[0];c.strokeStyle='rgba(63,208,255,'+g[1]+')';c.stroke()})}
+  function punto(x,y,r,a){c.beginPath();c.arc(x,y,r,0,6.2832);c.fillStyle=a;c.fill()}
+  function pinta(d){s=d;var l=d-F,k;c.clearRect(0,0,W,H);c.lineCap='round';c.lineJoin='round';if(d<=0)return;
+    var p=l>0?en(l):null;
+    if(p&&l>2){var g=c.createLinearGradient(0,M,0,base);g.addColorStop(0,'rgba(63,208,255,.26)');g.addColorStop(1,'rgba(63,208,255,0)');
+      c.beginPath();c.moveTo(P[0].x,base);for(k=0;k<=p.i;k++)c.lineTo(P[k].x,P[k].y);c.lineTo(p.x,p.y);c.lineTo(p.x,base);c.closePath();c.fillStyle=g;c.fill()}
+    trazo(function(){if(ancho){c.moveTo(x0,y0);c.lineTo(x0+Math.min(F,d),y0)}
+      if(p){if(!ancho)c.moveTo(P[0].x,P[0].y);for(k=0;k<=p.i;k++)c.lineTo(P[k].x,P[k].y);c.lineTo(p.x,p.y)}});
+    if(ancho){var o=sua(0,14,d)*(1-sua(0,30,l));if(o>.01){var q=p||{x:x0+d,y:y0};c.globalAlpha=o;punto(q.x,q.y,19,'rgba(63,208,255,.10)');punto(q.x,q.y,14,'rgba(63,208,255,.16)');punto(q.x,q.y,11,'rgba(63,208,255,.30)');punto(q.x,q.y,8,'#fff');c.globalAlpha=1}}
+    if(p){var e=en(l-9),ang=l>1?Math.atan2(p.y-e.y,p.x-e.x):0,z=14*(.35+.65*sua(0,55,l));c.save();c.globalAlpha=sua(0,16,l);c.translate(p.x,p.y);c.rotate(ang);
+      trazo(function(){c.moveTo(-z*.81,-z*.59);c.lineTo(0,0);c.lineTo(-z*.81,z*.59)});c.restore()}}
+  function enciende(d){lis.forEach(function(li,i){if(d>=paso[i]-(i?48:0))li.classList.add('is-on')})}
+  /* arranca suave, va a paso constante y frena poco a poco: la velocidad no se corta en ningún punto */
+  function ritmo(u){var a=.14,b=.42,v=1/(1-a/2-b/2);return u<a?v*u*u/(2*a):u<1-b?v*(u-a/2):1-v*(1-u)*(1-u)/(2*b)}
+  function corre(ms,cada){var ant=0,va=0;function f(t){va+=ant?Math.min(90,t-ant):0;ant=t;var u=Math.min(1,va/ms),d=(F+L)*ritmo(u);pinta(d);if(cada)cada(d);if(u<1)requestAnimationFrame(f);else hecho=true}requestAnimationFrame(f)}   // si el equipo se atasca, sigue donde estaba: nunca da saltos
+  function todo(){return F+L}
+  addEventListener('resize',function(){var r=s/(todo()||1);mide();pinta(hecho?todo():r*todo())});
+  mide();
+  if(still){hecho=true;pinta(todo());lis.forEach(function(li){li.classList.add('is-on')});return}
+  function ve(el,n,fn){var io=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){io.disconnect();fn()}},{threshold:n});io.observe(el)}
+  function lista(fn){var n=0,y=function(){if(!n++)setTimeout(fn,150)};if(document.readyState==='complete')y();else addEventListener('load',y);setTimeout(y,3500)}   // con la página ya colocada
+  lista(function(){ve(w,.45,function(){mide();
+    if(ancho)corre(6800,enciende);
+    else{lis.forEach(function(li,i){setTimeout(function(){li.classList.add('is-on')},250+i*750)});setTimeout(function(){ve(svg,.5,function(){mide();corre(3200)})},2750)}})})});
 </script>
 <section class="sec fx-s fx-dolor" id="dolor" data-ola="light" aria-labelledby="fx-do-1">
   <div class="wrap">
@@ -257,7 +289,7 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div class="foot-base"><span><b>Build to last.</b> &nbsp;© 2026 Endurance &amp; Co</span></div>
 </div></footer>
-<script src="/assets/site.js?v=20261229x"></script>
+<script src="/assets/site.js?v=20261229za"></script>
 <script>
   /* Consultorías: la lupa recorre el proceso y amplía lo que tiene debajo */
   (function () {
@@ -270,7 +302,7 @@ document.addEventListener('DOMContentLoaded',function(){
     (function f(t) { if (vis) put(70 + 270 * (.5 - .5 * Math.cos(2 * Math.PI * t / T))); requestAnimationFrame(f); })(0);
   })();
 </script>
-<script src="/assets/fondo-ola.js?v=20261229x"></script>
+<script src="/assets/fondo-ola.js?v=20261229za"></script>
 <script>
   /* «Taller personalizado»: las pestañas del fichero cambian solas (y al pulsarlas); se paran si no se ve la sección */
   (function () {
