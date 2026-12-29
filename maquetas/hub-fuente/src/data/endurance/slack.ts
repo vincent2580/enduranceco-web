@@ -5,18 +5,18 @@ import type { Channel } from '../types'
 const all = ['vincent', 'alejandro', 'marina', 'ruben', 'elisa', 'hugo', 'asistente']
 export const channels: Channel[] = [
   { id: 'ventas', name: 'ventas', topic: 'Clientes nuevos y propuestas', memberIds: all, projectId: 'propuestas' },
-  { id: 'alcor', name: 'reformas-alcor', topic: 'Programa de cierre', memberIds: ['vincent', 'marina', 'elisa', 'asistente'], projectId: 'cierre-alcor' },
-  { id: 'brisa', name: 'clinica-brisa', topic: 'Formación de recepción', memberIds: ['vincent', 'ruben', 'elisa', 'asistente'], projectId: 'recepcion-brisa' },
+  { id: 'alcor', name: 'reformas-alcor', topic: 'Taller de cierre', memberIds: ['vincent', 'marina', 'elisa', 'asistente'], projectId: 'cierre-alcor' },
+  { id: 'brisa', name: 'clinica-brisa', topic: 'Taller para recepción', memberIds: ['vincent', 'ruben', 'elisa', 'asistente'], projectId: 'recepcion-brisa' },
   { id: 'valmira', name: 'seguros-valmira', topic: 'Nueve oficinas, un proceso', memberIds: ['alejandro', 'elisa', 'vincent', 'asistente'], projectId: 'consultoria-valmira' },
-  { id: 'calanueva', name: 'cala-nueva', topic: 'Proceso comercial', memberIds: ['alejandro', 'vincent', 'marina', 'asistente'], projectId: 'proceso-calanueva' },
-  { id: 'contenidos', name: 'contenidos', topic: 'Curso en vídeo, web y publicaciones', memberIds: all, projectId: 'curso-video' },
+  { id: 'calanueva', name: 'cala-nueva', topic: 'Consultoría comercial', memberIds: ['alejandro', 'vincent', 'marina', 'asistente'], projectId: 'proceso-calanueva' },
+  { id: 'contenidos', name: 'contenidos', topic: 'Curso, web y publicaciones', memberIds: all, projectId: 'curso-video' },
   { id: 'socios', name: 'socios', topic: 'Lo que hablan Vincent y Alejandro', memberIds: ['vincent', 'alejandro', 'asistente'], private: true },
 ]
 
 export const messages = [
   ...chat('ventas', [
     [-5, '12:05', 'ruben', 'Reunión con Energía Mirasol. 12 comerciales en la calle y muchas cancelaciones después de firmar.', { reactions: [['Bien', 2]] }],
-    [-5, '12:20', 'alejandro', 'Buen caso para el programa de cierre.'],
+    [-5, '12:20', 'alejandro', 'Buen caso para el taller de cierre.'],
     [-3, '13:00', 'vincent', 'Software Tildea: 5 vendedores por teléfono. Quieren empezar el mes que viene.', { taskId: 'PRO-11' }],
     [-3, '13:10', 'marina', 'Lola Almarza escribió desde la web. Vende vino a 300 restaurantes. La llamo esta semana.'],
     [-1, '13:18', 'vincent', 'Óscar Beltrán pide la propuesta esta semana.', { replies: [[-1, '13:25', 'alejandro', 'Cuatro sesiones y un mes de seguimiento, ¿no?'], [-1, '13:27', 'vincent', 'Eso es.']] }],
@@ -68,20 +68,20 @@ export const messages = [
   ...chat('contenidos', [
     [-6, '12:32', 'hugo', 'He cambiado el formulario de la web. Avisadme si algo va raro.'],
     [-4, '12:22', 'hugo', 'Lección 3 montada: 5 minutos y 40 segundos.', { reactions: [['Bien', 4]] }],
-    [-3, '14:05', 'hugo', 'Página de programas nueva, publicada.'],
+    [-3, '14:05', 'hugo', 'Página de talleres nueva, publicada.'],
     [-2, '10:00', 'elisa', 'Algunos mensajes de la web llegan dos veces.', { replies: [[-2, '10:12', 'hugo', 'Lo miro a la vuelta de vacaciones.']] }],
     [-2, '12:05', 'hugo', 'Guion de la lección 4 terminado. @{vincent} es la tuya.', { taskId: 'CUR-15', reply: 'La leo esta semana y te digo cambios.' }],
     [-1, '18:10', 'alejandro', '@{hugo} veo las lecciones 1 y 2 y te dejo notas.', { taskId: 'CUR-16', reply: 'Gracias. El lunes las repaso.' }],
-    [0, '09:00', 'asistente', 'Dos clientes han preguntado este mes por el curso en vídeo.'],
-    [0, '10:25', 'elisa', '@{alejandro} ¿reservamos la sala grande para la jornada de primavera? Hay que contestar esta semana.', { reply: 'Sí, reserva el primer día.' }],
+    [0, '09:00', 'asistente', 'Dos clientes han preguntado este mes por el curso.'],
+    [0, '10:25', 'elisa', '@{alejandro} ¿reservamos la sala grande para la charla de primavera? Hay que contestar esta semana.', { reply: 'Sí, reserva el primer día.' }],
   ]),
   ...chat('socios', [
     [-8, '19:00', 'alejandro', 'Abro este canal para lo que decidimos entre los dos.'],
-    [-6, '09:20', 'vincent', 'Las decisiones, en la Cabina. La primera respuesta vale y el otro la ve.', { reactions: [['De acuerdo', 1]] }],
+    [-6, '09:20', 'vincent', 'Las decisiones, en Dirección. La primera respuesta vale y el otro la ve.', { reactions: [['De acuerdo', 1]] }],
     [-4, '18:30', 'alejandro', 'Valmira puede ser un contrato de un año. Lo muevo yo.'],
     [-3, '19:05', 'vincent', 'Yo me quedo con Tildea y con el cierre de Norteluz.'],
     [-2, '18:45', 'alejandro', 'Si Cala Nueva cancela otra vez, paramos y facturamos lo hecho.'],
-    [-1, '08:55', 'asistente', 'Hay 2 facturas sin cobrar. La lista está en la Cabina.'],
+    [-1, '08:55', 'asistente', 'Hay 2 facturas sin cobrar. La lista está en Dirección.'],
     [-1, '19:10', 'vincent', '@{alejandro} ¿cerramos el mes juntos esta semana?', { reply: 'Sí. Elisa trae la lista de facturas y lo vemos.' }],
     [0, '08:40', 'asistente', 'Seis decisiones esperan respuesta. Podéis contestar cualquiera de los dos.'],
   ]),

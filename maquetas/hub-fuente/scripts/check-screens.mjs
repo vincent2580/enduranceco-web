@@ -6,7 +6,7 @@ import { chromium } from 'playwright'
 
 const [url = 'http://127.0.0.1:8000/maquetas/hub/', out] = process.argv.slice(2)
 if (out) mkdirSync(out, { recursive: true })
-const ROUTES = ['hoy', 'tareas', 'direccion', 'proyectos', 'equipo', 'calendario', 'calendario?vista=mes', 'slack', 'slack?vista=actividad', 'slack?vista=automatizaciones', 'clientes', 'leads', 'leads/l-10', 'trafico', 'trafico?vista=ideas', 'trafico?vista=contenido', 'trafico?vista=contenido&pieza=p-pensar', 'trafico?vista=calendario', 'trafico?vista=ebook', 'trafico?vista=flujo', 'trafico?vista=contactos', 'asistente', 'como-funciona', 'ajustes']
+const ROUTES = ['hoy', 'tareas', 'direccion', 'dashboard', 'proyectos', 'facturacion', 'facturacion/facturas', 'facturacion/cobros', 'facturacion/gastos', 'facturacion/impuestos', 'equipo', 'equipo/horarios', 'equipo/vacaciones', 'calendario', 'calendario?vista=mes', 'slack', 'slack?vista=actividad', 'slack?vista=automatizaciones', 'leads', 'leads/l-10', 'trafico', 'trafico?vista=ideas', 'trafico?vista=contenido', 'trafico?vista=contenido&pieza=p-pensar', 'trafico?vista=calendario', 'trafico?vista=ebook', 'trafico?vista=flujo', 'trafico?vista=contactos', 'asistente', 'como-funciona', 'ajustes']
 const issues = new Set()
 let seen = 0
 const browser = await chromium.launch()
@@ -48,9 +48,9 @@ try {
         await page.goto(`${url}?skin=${skin}#/${r}`)
         await check(r)
       }
-      for (const [list, name] of [['proyectos', 'ficha-proyecto'], ['clientes', 'ficha-cliente']]) {
+      for (const [list, name] of [['proyectos', 'ficha-proyecto']]) {
         where = `${skin} ${size} ${name}`
-        await page.goto(`${url}?skin=${skin}#/${list}${list === 'clientes' ? '?vista=organizaciones' : ''}`)
+        await page.goto(`${url}?skin=${skin}#/${list}`)
         await page.locator(`#contenido a[href^="#/${list}/"]`).first().click()
         await page.waitForFunction((l) => location.hash.startsWith(`#/${l}/`), list)
         await check(name)

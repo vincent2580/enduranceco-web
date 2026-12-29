@@ -1,7 +1,7 @@
 import { IA } from '@/nombre-asistente'
 import { Ban, Bell, CalendarClock, Check, Sparkles } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, Navigate, useParams } from 'react-router'
 import { KIND_ICON, useAbrir } from '@/components/acciones/Acciones'
 import { EmptyState, PageHeader } from '@/components/shared'
 import { Button } from '@/components/ui'
@@ -31,18 +31,21 @@ function Aviso({ icon, children, action, tone = 'warn' }: { icon: ReactNode; chi
   )
 }
 
+/** Cliente y proyecto son la misma pantalla. Este enlace lleva a su proyecto, o a su ficha de lead si aún no es cliente. */
 export default function Cliente() {
   const { id } = useParams()
   const { ds } = useHub()
   const org = orgOf(ds, id)
-  if (!org)
-    return (
-      <>
-        <PageHeader title="Ficha no encontrada" />
-        <EmptyState title="Esta organización no está aquí" text="Puede ser de otra empresa. Cada empresa ve solo a sus clientes." action={<Button asChild><Link to="/clientes?vista=organizaciones">Ver organizaciones</Link></Button>} />
-      </>
-    )
-  return <Ficha key={org.id} org={org} />
+  const own = ds.projects.filter((p) => p.orgId === id)
+  const p = own.find((x) => x.status !== 'terminado') ?? own[0]
+  if (p) return <Navigate to={`/proyectos/${p.id}?pestana=cliente`} replace />
+  if (org) return <Navigate to={`/leads/${org.id}`} replace />
+  return (
+    <>
+      <PageHeader title="Ficha no encontrada" />
+      <EmptyState title="Este cliente no está aquí" text="Puede ser de otra empresa. Cada empresa ve solo a sus clientes." action={<Button asChild><Link to="/proyectos">Ver clientes y proyectos</Link></Button>} />
+    </>
+  )
 }
 
 type Zone = 'cliente' | 'actividad' | 'chat'
@@ -53,7 +56,7 @@ const ZONES: { id: Zone; label: string }[] = [
 ]
 
 /** Datos a la izquierda, notas y actividad en el centro, chat a la derecha. En el móvil, una zona cada vez. */
-export function Ficha({ org }: { org: Org }) {
+export function Ficha({ org, dentro }: { org: Org; /** Dentro de la pantalla del proyecto, que ya lleva el título. */ dentro?: boolean }) {
   const { ds, modules } = useHub()
   const people = peopleOf(ds, org)
   const { lead } = extra(org)
@@ -83,7 +86,7 @@ export function Ficha({ org }: { org: Org }) {
   return (
     <>
       <div className="grid grid-cols-1 gap-4">
-        <h1 className="text-2xl lg:sr-only">{org.name}</h1>
+        {!dentro && <h1 className="text-2xl lg:sr-only">{org.name}</h1>}
         <Proceso org={org} />
         {due.length > 0 && (
           <section aria-label="Avisos de tareas" className="grid gap-2">

@@ -2,12 +2,14 @@ import { Ban, Check, Pencil, Plus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Proximo } from '@/components/acciones/Lista'
 import { Button, Card } from '@/components/ui'
+import { ConvertirDialog } from '@/components/convertir'
 import { extra } from '@/data/ficha'
+import { servicio } from '@/data/servicios'
 import { leadStageLabel } from '@/data/leads'
 import type { Deal, Org, StageId } from '@/data/types'
 import { STAGES, stageLabel } from '@/lib/constants'
 import { daysFromToday, fmtDate, fmtDay, fmtMoney, plural } from '@/lib/format'
-import { orgDeals } from '@/lib/selectors'
+import { isClient, orgDeals } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
 import { isClosed } from '../clientes/extra-data'
@@ -21,14 +23,15 @@ const flecha = (first: boolean, last: boolean) =>
 export function Proceso({ org }: { org: Org }) {
   const { ds, actions } = useHub()
   const { lead } = extra(org)
-  /** En la ficha de cliente, «Ganado» se llama «Cerrado». En la de un lead, las etapas son las de una venta a una persona. */
-  const label = (id: StageId) => (lead ? leadStageLabel(id) : id === 'ganado' ? 'Cerrado' : stageLabel(id))
+  const client = !lead && isClient(ds, org.id)
+  /** Ganar la oportunidad de un lead lo convierte en cliente. */
+  const label = (id: StageId) => (id === 'ganado' ? (client ? 'Ganado' : 'Convertido') : lead ? leadStageLabel(id) : stageLabel(id))
   const STEPS = STAGES.filter((s) => s.id !== 'perdido').map((s) => ({ ...s, label: label(s.id) }))
   const own = extra(org).fichaDeals ?? []
   const deals = [...orgDeals(ds, org.id), ...own].sort((a, b) => Number(isClosed(a)) - Number(isClosed(b)) || b.updatedAt.localeCompare(a.updatedAt))
   // Se recuerda el negocio aunque cambie el orden al cerrarlo.
   const [dealId, setDealId] = useState(deals[0]?.id)
-  const [dialog, setDialog] = useState<'editar' | 'perdido' | 'nuevo' | null>(null)
+  const [dialog, setDialog] = useState<'editar' | 'perdido' | 'nuevo' | 'ganado' | null>(null)
   const d = deals.find((x) => x.id === dealId) ?? deals[0]
   const at = STEPS.findIndex((s) => s.id === d?.stage)
   const days = d ? -daysFromToday(d.updatedAt) : 0
@@ -39,7 +42,7 @@ export function Proceso({ org }: { org: Org }) {
     else if (p.stage && Object.keys(p).length === 1) actions.moveDeal(x.id, p.stage)
     else actions.updateRecord('deal', x.id, q, msg)
   }
-  const move = (stage: StageId) => d && change(d, { stage }, `«${d.title}» en ${label(stage)}`)
+  const move = (stage: StageId) => d && (stage === 'ganado' && d.stage !== 'ganado' ? setDialog('ganado') : change(d, { stage }, `«${d.title}» en ${label(stage)}`))
   // En el móvil no caben las cinco etapas: la actual se trae a la vista.
   const steps = useRef<HTMLOListElement>(null)
   useEffect(() => {
@@ -50,18 +53,18 @@ export function Proceso({ org }: { org: Org }) {
   return (
     <Card className="p-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <div role="group" aria-label={lead ? 'Infoproducto' : 'Oportunidades'} className="flex min-w-0 flex-1 basis-72 gap-2 overflow-x-auto p-0.5">
+        <div role="group" aria-label="Oportunidades" className="flex min-w-0 flex-1 basis-72 gap-2 overflow-x-auto p-0.5">
           {deals.map((x) => (
             <button key={x.id} type="button" aria-pressed={x.id === d.id} onClick={() => setDealId(x.id)} className={cn('max-w-64 min-w-44 rounded-lg border px-3 py-2 text-left', x.id === d.id ? 'border-primary bg-primary-soft ring-1 ring-primary' : 'border-dashed hover:bg-muted')}>
               <span className="block truncate text-sm font-medium">{x.title}</span>
-              <span className="tnum block text-[13px] text-muted-foreground">{!lead && <>{fmtMoney(x.value)} · </>}<span className={x.stage === 'perdido' ? 'text-bad' : x.stage === 'ganado' ? 'text-primary' : undefined}>{label(x.stage)}</span></span>
+              <span className="tnum block text-[13px] text-muted-foreground">{servicio(x.service)}{x.value > 0 && <>, {fmtMoney(x.value)}</>} · <span className={x.stage === 'perdido' ? 'text-bad' : x.stage === 'ganado' ? 'text-primary' : undefined}>{label(x.stage)}</span></span>
             </button>
           ))}
           {!lead && <button type="button" onClick={() => setDialog('nuevo')} className="flex min-w-36 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-2 text-sm font-medium text-primary hover:bg-primary-soft"><Plus size={15} aria-hidden />Nueva oportunidad</button>}
         </div>
         <div className="flex gap-2 max-sm:w-full max-sm:[&>button]:flex-1 max-sm:[&>button]:px-2">
           {d && <Button variant="outline" size="icon" title={lead ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} aria-label={lead ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} onClick={() => setDialog('editar')} className="max-sm:!flex-none"><Pencil size={15} aria-hidden /></Button>}
-          {d && d.stage !== 'ganado' && <Button onClick={() => move('ganado')}><Check size={16} strokeWidth={2.5} aria-hidden />{label('ganado')}</Button>}
+          {d && d.stage !== 'ganado' && <Button onClick={() => move('ganado')}><Check size={16} strokeWidth={2.5} aria-hidden />{client ? 'Ganado' : 'Convertir en cliente'}</Button>}
           {d && d.stage !== 'perdido' && <Button variant="danger" onClick={() => setDialog('perdido')}><Ban size={16} aria-hidden />Perdido</Button>}
         </div>
       </div>
@@ -92,6 +95,7 @@ export function Proceso({ org }: { org: Org }) {
       )}
       {d && dialog === 'editar' && <ServicioDialog org={org} deal={d} onSave={(p) => change(d, p, lead ? 'Siguiente paso guardado' : 'Oportunidad actualizada')} onClose={() => setDialog(null)} />}
       {dialog === 'nuevo' && <ServicioDialog org={org} onSave={(p) => { const n = { ...p, id: `servicio-${Date.now().toString(36)}`, orgId: org.id, stage: 'nuevo', updatedAt: new Date().toISOString(), source: { kind: 'manual', label: 'añadido en la ficha' } } as Deal; actions.updateRecord('org', org.id, { fichaDeals: [...own, n] }, `Oportunidad «${n.title}» añadida`); setDealId(n.id) }} onClose={() => setDialog(null)} />}
+      {d && dialog === 'ganado' && <ConvertirDialog org={org} deal={d} yaCliente={client} onDone={() => own.some((o) => o.id === d.id) && change(d, { stage: 'ganado' }, 'Oportunidad ganada')} onClose={() => setDialog(null)} />}
       {d && dialog === 'perdido' && <PerdidoServicio deal={d} onSave={(lostReason) => change(d, { stage: 'perdido', lostReason }, 'Oportunidad en «Perdido»')} onClose={() => setDialog(null)} />}
     </Card>
   )

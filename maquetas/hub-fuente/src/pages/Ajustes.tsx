@@ -1,5 +1,8 @@
-import { Check, Compass, Building2, CalendarDays, Hash, Megaphone, RotateCcw, Sparkles, UserPlus } from 'lucide-react'
+import { Check, Compass, CalendarDays, Hash, Megaphone, Receipt, RotateCcw, Route, Sparkles, UserPlus, Users, Workflow } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router'
+import { IA } from '@/nombre-asistente'
+import { useTour } from '@/tour/Tour'
 import { Avatar, PageHeader } from '@/components/shared'
 import { Button, Card, CardHeader, Dialog, Picker, Switch } from '@/components/ui'
 import type { ModuleKey } from '@/data/types'
@@ -10,10 +13,11 @@ import { MODULES, SKIN_ORDER, SKINS } from '@/skins'
 import { useHub } from '@/state/hub'
 import { MiniHub } from './como/MiniHub'
 
-const ICON: Record<ModuleKey, typeof Hash> = { direccion: Compass, calendario: CalendarDays, slack: Hash, clientes: Building2, leads: UserPlus, trafico: Megaphone, asistente: Sparkles }
+const ICON: Record<ModuleKey, typeof Hash> = { direccion: Compass, calendario: CalendarDays, slack: Hash, clientes: Users, leads: UserPlus, trafico: Megaphone, facturacion: Receipt, asistente: Sparkles }
 
 export default function Ajustes() {
   const { ds, me, skin, skinId, modules, actions, actionCount } = useHub()
+  const tour = useTour()
   const [ask, setAsk] = useState(false)
   const on = MODULES.filter((m) => modules[m.key])
   return (
@@ -57,7 +61,7 @@ export default function Ajustes() {
               )
             })}
           </ul>
-          <p className="border-t px-5 py-3 text-[13px] text-muted-foreground">Hoy, Proyectos y Equipo están siempre.</p>
+          <p className="border-t px-5 py-3 text-[13px] text-muted-foreground">Hoy, Dashboard, Tareas, Clientes y proyectos, y Equipo están siempre.</p>
         </Card>
 
         <div className="grid min-w-0 grid-cols-1 gap-5">
@@ -66,10 +70,19 @@ export default function Ajustes() {
             <p className="mt-1.5 text-sm text-sidebar-muted">La misma aplicación, con tu marca y los módulos que necesitas.</p>
             <dl className="mt-4 space-y-3 text-sm">
               <div><dt className="text-sidebar-muted">Marca</dt><dd className="font-medium">{skin.company}</dd></div>
-              <div><dt className="text-sidebar-muted">Siempre incluido</dt><dd className="font-medium">Hoy, Proyectos, Equipo</dd></div>
+              <div><dt className="text-sidebar-muted">Siempre incluido</dt><dd className="font-medium">Hoy, Dashboard, Tareas, Clientes y proyectos, Equipo</dd></div>
               <div><dt className="text-sidebar-muted">Módulos elegidos ({on.length} de {MODULES.length})</dt><dd className="font-medium">{on.length ? on.map((m) => (m.key === 'direccion' ? skin.directorLabel : m.label)).join(', ') : 'Ninguno'}</dd></div>
             </dl>
           </section>
+
+          <Card>
+            <CardHeader title="Conocer la demo" />
+            <div className="flex flex-wrap gap-2 px-5 pb-5">
+              <Button variant="outline" onClick={tour.start}><Route size={15} aria-hidden />Visita guiada</Button>
+              <Button variant="outline" asChild><Link to="/como-funciona"><Workflow size={15} aria-hidden />Cómo funciona</Link></Button>
+              {modules.asistente && <Button variant="outline" asChild><Link to="/asistente"><Sparkles size={15} aria-hidden />{IA.El} propone</Link></Button>}
+            </div>
+          </Card>
 
           <Card>
             <CardHeader title="Ver como" text={`Persona con la que se abre ${skin.company}`} />

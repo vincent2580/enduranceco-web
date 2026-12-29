@@ -1,6 +1,8 @@
 /** Cambios simulados de la demo, guardados aparte y aplicados encima de los datos de partida. Sin React: se puede probar solo. */
-import { mentionsIn } from '@/data/build'
-import type { ActivityKind, CalendarItem, Contact, Dataset, Message, RecordType, AsistenteHistoryItem, Task } from '@/data/types'
+import { mentionsIn, TODAY, toDay } from '@/data/build'
+import { masDias } from '@/data/facturacion'
+import type { Absence, ActivityKind, CalendarItem, Contact, Contract, Dataset, Expense, Invoice, Org, Project, Shift, Message, RecordType, AsistenteHistoryItem, Task } from '@/data/types'
+import { fmtDay } from '@/lib/format'
 import { conPrivados } from './agenda'
 import { type Estado, estado, mezclar } from './tareas'
 
@@ -42,6 +44,19 @@ export interface Overlay {
   blocks: string[]
   /** Tareas y acciones creadas o cambiadas. Falta mientras no se toca nada: valen las de partida. */
   acciones?: Estado
+  /** Leads convertidos en la demo: cliente, proyecto y contrato nuevos. */
+  orgs?: Org[]
+  projects?: Project[]
+  contracts?: Contract[]
+  invoices?: Invoice[]
+  /** Factura → día en que se cobró, o null si vuelve a estar pendiente. */
+  paid?: Record<string, string | null>
+  expenses?: Expense[]
+  /** Modelos de impuestos marcados como presentados: "303-2026-4". */
+  filed?: string[]
+  /** Ausencias tal como quedan tras añadir o quitar alguna, y horarios cambiados. */
+  absences?: Absence[]
+  shifts?: Record<string, Shift[]>
   readAt: Record<string, Record<string, string>>
   log: LogEntry[]
 }
@@ -49,6 +64,10 @@ export const emptyOverlay = (): Overlay => ({
   sent: [], extraTasks: [], extraContacts: [], patches: {}, checks: {}, messageLinks: {}, proposals: {}, decisions: {}, helpers: {},
   asks: [], helpDone: [], joined: {}, drafts: {}, blocks: [], readAt: {}, log: [],
 })
+
+const HOY = toDay(TODAY)
+/** Primer día laborable después de una ausencia. */
+const vuelta = (to: string) => { let d = masDias(to, 1); while ([0, 6].includes(new Date(`${d}T12:00`).getDay())) d = masDias(d, 1); return d }
 
 function withPatch<T extends { id: string }>(type: RecordType, rows: T[], patches: Overlay['patches']): T[] {
   return rows.map((row) => {
@@ -79,15 +98,28 @@ export function applyOverlay(base: Dataset, o: Overlay): Dataset {
     .map((b) => ({ id: `foco-${b.id}`, title: 'Tiempo protegido', start: b.start, end: b.end, weekday: b.weekday, kind: 'foco', attendeeIds: [b.personId], place: 'Slack en silencio' }))
   const resolved = base.proposals.filter((p) => o.proposals[p.id])
   const history: AsistenteHistoryItem[] = resolved.map((p) => ({ id: `h-${p.id}`, at: o.proposals[p.id].at, text: p.title, byId: o.proposals[p.id].byId, source: p.evidence[0].source, result: o.proposals[p.id].result }))
+  const invoices = [...(o.invoices ?? []), ...base.invoices].map((f) => (o.paid && f.id in o.paid ? { ...f, paidOn: o.paid[f.id] } : f))
+  const absences = o.absences ?? base.absences
   return {
     ...base,
     tasks,
+    invoices,
+    expenses: [...(o.expenses ?? []), ...base.expenses],
+    filed: o.filed ?? [],
+    absences,
+    shifts: { ...base.shifts, ...o.shifts },
+    // Quién está fuera sale siempre de las ausencias.
+    people: base.people.map((p) => {
+      const a = absences.find((x) => x.personId === p.id && x.from <= HOY && x.to >= HOY)
+      if (!a) return p.availability === 'disponible' ? p : { ...p, availability: 'disponible' as const, availabilityNote: undefined }
+      return { ...p, availability: a.kind === 'vacaciones' ? ('vacaciones' as const) : ('ausente' as const), availabilityNote: `Vuelve ${fmtDay(vuelta(a.to))}` }
+    }),
     messages,
     channels: base.channels.map((c) => (o.joined[c.id] ? { ...c, memberIds: [...new Set([...c.memberIds, ...o.joined[c.id]])] } : c)),
     deals: withPatch('deal', base.deals, o.patches),
-    contracts: withPatch('contract', base.contracts, o.patches),
-    projects: withPatch('project', base.projects, o.patches),
-    orgs: withPatch('org', base.orgs, o.patches),
+    contracts: withPatch('contract', [...(o.contracts ?? []), ...base.contracts], o.patches).map((k) => { const mine = o.invoices?.filter((f) => f.contractId === k.id); return mine?.length ? { ...k, invoiced: k.invoiced + mine.reduce((n, f) => n + f.base, 0) } : k }),
+    projects: withPatch('project', [...(o.projects ?? []), ...base.projects], o.patches),
+    orgs: withPatch('org', [...base.orgs, ...(o.orgs ?? [])], o.patches),
     contacts: [...base.contacts, ...o.extraContacts],
     ...mezclar(base, tasks, [...base.calendar, ...blockItems], estado(o, base.skin)),
     decisions: base.decisions.filter((d) => !o.decisions[d.id]),

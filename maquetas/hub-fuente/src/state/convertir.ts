@@ -1,0 +1,44 @@
+/** Un lead pasa a cliente: deja de estar en «Leads» y se crean su proyecto y su contrato. */
+import { TODAY, toDay } from '@/data/build'
+import { extra } from '@/data/ficha'
+import { masDias } from '@/data/facturacion'
+import { servicio } from '@/data/servicios'
+import type { Contact, Contract, Deal, Org, Project, Servicio } from '@/data/types'
+import { useHub } from './hub'
+
+let n = 0
+export interface Conversion { name: string; service: Servicio; value: number; ownerIds: string[]; start: string }
+
+export function useConvertir() {
+  const { ds, actions } = useHub()
+  /** Devuelve el proyecto nuevo. `deal`: la oportunidad que se gana. */
+  return (org: Org, deal: Deal | undefined, c: Conversion): string => {
+    const hoy = toDay(TODAY), at = new Date().toISOString(), uid = `${Date.now().toString(36)}${++n}`
+    const { lead } = extra(org)
+    const orgId = lead ? `cliente-${lead.id}` : org.id
+    const base = org.name.toUpperCase().normalize('NFD').replace(/[^A-Z]/g, '').slice(0, 3).padEnd(3, 'X')
+    let key = base
+    for (let i = 2; ds.projects.some((p) => p.key === key); i++) key = `${base}${i}`
+    const project: Project = {
+      id: `pr-${uid}`, key, name: c.name, orgId, service: c.service, ownerId: c.ownerIds[0], ownerIds: c.ownerIds, memberIds: c.ownerIds, status: 'por_empezar', health: 'verde', healthNote: 'Cliente nuevo. Falta la primera reunión.', progress: 0,
+      summary: `${servicio(c.service)} para ${org.name}.`, nextMilestone: { title: 'Primera reunión', date: c.start }, openQuestions: [], channelId: null,
+      startHere: { purpose: org.about || `${org.name} ha contratado: ${c.name}.`, decisions: [], history: [{ date: hoy, text: 'Pasa de lead a cliente.' }], nextSteps: ['Fijar la primera reunión', 'Preparar el trabajo', 'Enviar la primera factura'], documents: [], people: c.ownerIds.map((personId) => ({ personId, does: 'Lleva el proyecto' })) },
+    }
+    const contract: Contract = { id: `k-${uid}`, orgId, projectId: project.id, title: c.name, start: c.start, end: masDias(c.start, 90), ceiling: c.value, invoiced: 0, source: { kind: 'manual', label: 'al convertir el lead' } }
+    // Una persona interesada se convierte en ficha de cliente, con lo que ya había apuntado.
+    const { lead: _, ...ficha } = org as Org & { lead?: unknown }
+    const nuevo: Org | null = lead ? { ...ficha, id: orgId, leadId: lead.id, kind: 'cliente', sector: 'Particular', city: org.city || 'Sin ciudad', ownerId: c.ownerIds[0], ownerIds: c.ownerIds, contactEveryDays: 30 } : null
+    const contacto: Contact | null = lead ? { id: `${lead.id}-p`, orgId, name: lead.name, role: 'Cliente', email: lead.email, main: true, source: { kind: 'crm', label: 'ficha del lead' } } : null
+    actions.apply(
+      (o) => ({
+        projects: [project, ...(o.projects ?? [])],
+        contracts: c.value ? [contract, ...(o.contracts ?? [])] : o.contracts,
+        ...(nuevo && { orgs: [...(o.orgs ?? []), nuevo], extraContacts: [...o.extraContacts, contacto!] }),
+        ...(!nuevo && { patches: { ...o.patches, [`org:${org.id}`]: { ...o.patches[`org:${org.id}`], kind: 'cliente', ownerId: c.ownerIds[0], ownerIds: c.ownerIds }, ...(deal && ds.deals.some((d) => d.id === deal.id) && { [`deal:${deal.id}`]: { ...o.patches[`deal:${deal.id}`], stage: 'ganado', value: c.value, updatedAt: at } }) } }),
+      }),
+      { text: 'Ya es cliente', detail: `${org.name}. Su proyecto está en «Clientes y proyectos».` },
+      { kind: 'cliente', text: `Convirtió a ${org.name} en cliente: ${c.name}`, orgId, projectId: project.id },
+    )
+    return project.id
+  }
+}

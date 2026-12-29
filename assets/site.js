@@ -321,33 +321,23 @@
   function metodo() {
     var sec = $('[data-metodo]'); if (!sec) return;
     var track = $('.m-track', sec), content = $('.m-content', sec), mj = $('[data-mj]', sec), items = $$('li', mj), anchor = $('.m-anchor', sec), cv = $('[data-sea]', sec);
-    var N = items.length, OBJ = 5, pinned = false, s = 0, sScene = 0, pinH = 0, Dist = 0, Extra = 0, lastNow = -1;
+    var N = items.length, OBJ = 5, auto = false, s = 0, sScene = 0, lastNow = -1, play = -1, rafA = 0, SEG = 5.6;   // (Alejandro, 29 dic) ya no se fija la ventana: con las etapas en fila, el recorrido avanza solo (SEG segundos) al llegar a la vista
     function layout() {
-      var vw = W.innerWidth, vh = W.innerHeight, off = bars();
-      pinH = vh - off;
-      var want = !REDUCED && vw > 1060 && vh >= 640;
-      sec.classList.toggle('pinned', want);
-      if (want && content.offsetHeight > pinH) want = false;
-      sec.classList.toggle('pinned', want);
-      pinned = want;
-      if (pinned) { Dist = Math.round((N - 1) * .26 * vh); Extra = Math.round(.9 * vh); track.style.setProperty('--track-h', (pinH + Dist + Extra) + 'px'); }   // Extra: tramo final fijado mientras las ondas del 100 llegan al borde derecho
-      else track.style.removeProperty('--track-h');
+      auto = !REDUCED && Math.abs(items[0].getBoundingClientRect().top - items[N - 1].getBoundingClientRect().top) < 4;
+      sec.classList.toggle('auto', auto);
       sizeCanvas(); update();
     }
     // posición del ancla «Objeciones» (regleta 62) y punto de llegada al pulsarla
     function placeAnchor() {
-      var vh = W.innerHeight, off = bars();
-      if (pinned) anchor.style.top = ((OBJ - .3) / (N - 1) * Dist + .3 * (vh - off)) + 'px';
-      else anchor.style.top = (items[OBJ].getBoundingClientRect().top - track.getBoundingClientRect().top) + 'px';
+      anchor.style.top = (items[OBJ].getBoundingClientRect().top - track.getBoundingClientRect().top) + 'px';
     }
     anchor._goto = function () {
-      var off = bars(), tTop = track.getBoundingClientRect().top + W.scrollY;
-      if (pinned) return tTop - off + (OBJ + .15) / (N - 1) * Dist;
+      if (auto) return sec.getBoundingClientRect().top + W.scrollY - bars();
       return items[OBJ].getBoundingClientRect().top + W.scrollY - W.innerHeight * .55;
     };
     function compute() {
       if (REDUCED) return N - 1;
-      if (pinned) { var r = track.getBoundingClientRect(); W.__metodoOla = clamp((bars() - r.top - Dist) / Math.max(1, Extra), 0, 1); return clamp((bars() - r.top) / Math.max(1, Dist), 0, 1) * (N - 1); }
+      if (auto) { W.__metodoOla = -1; return play < 0 ? 0 : clamp(play / SEG, 0, 1) * (N - 1); }
       W.__metodoOla = -1;
       var lineY = W.innerHeight * .62, tops = items.map(function (li) { return li.getBoundingClientRect().top; });
       if (tops[0] > lineY) return clamp(-(tops[0] - lineY) / 400, -1, 0);
@@ -355,8 +345,18 @@
       if (k >= N - 1) return N - 1;
       return k + clamp((lineY - tops[k]) / Math.max(1, tops[k + 1] - tops[k]), 0, 1);
     }
+    // arranca una sola vez, cuando la línea de etapas entra en pantalla; se puede seguir bajando en cualquier momento
+    function avanza() {
+      if (!auto || rafA || play >= SEG) return;
+      var b = mj.getBoundingClientRect(); if (play < 0 && (b.top > W.innerHeight * .8 || b.bottom < bars())) return;
+      var prev = 0; if (play < 0) play = 0;
+      rafA = requestAnimationFrame(function paso(t) {
+        play += prev ? Math.min((t - prev) / 1000, .1) : 0; prev = t; update();
+        rafA = auto && play < SEG ? requestAnimationFrame(paso) : 0;
+      });
+    }
     function update() {
-      s = compute(); placeAnchor();
+      avanza(); s = compute(); placeAnchor();
       var sc = Math.max(0, s), now = REDUCED ? -1 : Math.min(N - 1, Math.floor(sc + .02));
       mj.style.setProperty('--fill', (sc / (N - 1)).toFixed(4));
       if (now !== lastNow || REDUCED) {
@@ -517,7 +517,7 @@
     if ('IntersectionObserver' in W) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; go(); }).observe(sec); else { vis = true; }
     D.addEventListener('visibilitychange', go);
     layout(); sScene = Math.max(0, s); drawScene(0); go();
-    W.__metodo = function () { return { pinned: pinned, s: s, now: lastNow, fill: mj.style.getPropertyValue('--fill') }; };
+    W.__metodo = function () { return { auto: auto, s: s, now: lastNow, fill: mj.style.getPropertyValue('--fill') }; };
   }
 
   // ------------------------------------------------------------------------------------------------ ¿Quién eres?: fondo de conexiones

@@ -65,7 +65,6 @@ export const contracts = contractRows([
   ['k-bosque', 'bosque', 'plan-bosque', 'Plan de tres años', -48, 72, 19800, 11880, src('documento', -34)],
   ['k-sol', 'sol', 'turnos-sol', 'Turnos y horarios', -81, 12, 12600, 11340, src('documento', -58)],
 ])
-export const invoicedByMonth = [0, 0, 0, 3780, 28840, 34400]
 
 export const touchpoints = [
   ...touches('vega', [[-4, 'reunion', 'andres', 'Última entrevista', 'Jorge Lima explica el turno de noche.'], [-8, 'reunion', 'laura', 'Seguimiento con gerencia', 'Silvia Arce pide incluir urgencias más adelante.']]),

@@ -6,7 +6,7 @@ import { Badge, Button, Card, CardHeader } from '@/components/ui'
 import type { Health } from '@/data/types'
 import { fmtDay } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { projectDecisions } from '@/lib/selectors'
+import { projectDecisions, realProjects } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
 import { HEALTH_ORDER } from '../proyecto/util'
 
@@ -14,7 +14,7 @@ import { HEALTH_ORDER } from '../proyecto/util'
 export function Salud() {
   const { ds } = useHub()
   const [all, setAll] = useState(false)
-  const rows = [...ds.projects].sort((a, b) => HEALTH_ORDER[a.health] - HEALTH_ORDER[b.health])
+  const rows = realProjects(ds).filter((p) => p.status !== 'terminado').sort((a, b) => HEALTH_ORDER[a.health] - HEALTH_ORDER[b.health])
   const n = (h: Health) => rows.filter((p) => p.health === h).length
   return (
     <Card>
