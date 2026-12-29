@@ -138,8 +138,7 @@ h1, h2, h3, .gorda { font-family: Outfit, sans-serif; font-weight: 800; letter-s
     var b = e.target.closest('button'); if (!b) return; var i = [].indexOf.call(resp.children, b), r = R[n][1][i], c = L.getBoundingClientRect(), q = b.getBoundingClientRect();
     dado[n] = R[n][0] + ' → «' + r[0] + '»';
     F.style.setProperty('--x', ((e.clientX || q.left + q.width / 2) - c.left) + 'px'); F.style.setProperty('--y', ((e.clientY || q.top + q.height / 2) - c.top) + 'px');
-    $('suya').textContent = 'Cliente: «' + R[n][0] + '»
-Tu equipo: «' + r[0] + '»'; $('tit').textContent = r[2]; $('por').textContent = r[3];
+    $('suya').textContent = 'Cliente: «' + R[n][0] + '»\nTu equipo: «' + r[0] + '»'; $('tit').textContent = r[2]; $('por').textContent = r[3];
     F.classList.toggle('bien', !!r[1]); L.classList.toggle('bien', !!r[1]); $('sig').textContent = n < R.length - 1 ? 'Probar otra objeción' : 'Empezar otra vez';
     F.offsetWidth; F.classList.add('va'); L.classList.add('abre'); $('tit').focus({ preventScroll: true });
     var t = $('tuya'), k = dado.filter(Boolean).length; t.hidden = false; t.textContent = k === 1 ? 'Nos llegará tu respuesta de la prueba, para empezar por ahí.' : 'Nos llegarán tus ' + k + ' respuestas de la prueba, para empezar por ahí.';
