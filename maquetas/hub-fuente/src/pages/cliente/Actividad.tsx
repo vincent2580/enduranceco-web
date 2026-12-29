@@ -231,7 +231,7 @@ function Historia({ items, onMail, onCall }: { items: Item[]; onMail: () => void
 /** El centro de la ficha: se elige un apartado arriba y cambia lo de abajo. */
 export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: () => void; onCall: () => void; tab: string; onTab: (t: string) => void }) {
   const { ds, modules } = useHub()
-  const client = isClient(ds, org.id)
+  const client = isClient(ds, org.id), facturas = client && modules.facturacion
   const items = useItems(org, people)
   const contracts = orgContracts(ds, org.id).length
   const pending = useAcciones().items.filter((i) => i.orgId === org.id && !i.done).length
@@ -239,21 +239,22 @@ export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Or
     { id: 'actividad', label: 'Actividad', n: 0 },
     { id: 'tareas', label: 'Tareas', n: pending },
     { id: 'documentos', label: 'Documentos', n: docsOf(ds, org).length },
-    ...(client && modules.facturacion ? [{ id: 'facturas', label: 'Facturas', n: ds.invoices.filter((f) => f.orgId === org.id).length }] : []),
-    ...(contracts ? [{ id: 'contratos', label: 'Contratos', n: contracts }] : []),
+    ...(facturas ? [{ id: 'facturas', label: 'Facturas', n: ds.invoices.filter((f) => f.orgId === org.id).length }] : contracts ? [{ id: 'facturas', label: 'Contratos', n: contracts }] : []),
     ...(client && modules.slack ? [{ id: 'slack', label: 'Slack', n: 0 }] : []),
     { id: 'notas', label: 'Notas', n: vivas(notesOf(ds, org, people)).length },
   ]
   return (
     <Card>
       <Tabs value={tab} onValueChange={onTab}>
-        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1">{tabs.map((t) => <Tab key={t.id} value={t.id} className="px-2">{t.label}{!!t.n && <span className="tnum ml-1 rounded-full bg-muted px-1.5 text-xs leading-5 font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
+        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1">{tabs.map((t) => <Tab key={t.id} value={t.id} className="lg:px-1.5 min-[1560px]:px-2.5">{t.label}{!!t.n && <span className="tnum ml-1 rounded-full bg-muted px-1.5 text-xs leading-5 font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
         <div className="px-5 pb-5">
           <TabPanel value="actividad"><Historia items={items} onMail={onMail} onCall={onCall} /></TabPanel>
           <TabPanel value="tareas"><Tareas org={org} /></TabPanel>
           <TabPanel value="documentos"><Documentos org={org} /></TabPanel>
-          {client && <TabPanel value="facturas"><FacturasDe orgId={org.id} /></TabPanel>}
-          <TabPanel value="contratos"><Contratos org={org} /></TabPanel>
+          <TabPanel value="facturas">
+            {contracts > 0 && <section aria-label="Contratos" className={facturas ? 'mb-5 border-b pb-2' : undefined}><h3 className="font-sans text-[13px] font-semibold tracking-normal">{contracts > 1 ? 'Contratos' : 'Contrato'}</h3><Contratos org={org} /></section>}
+            {facturas && <FacturasDe orgId={org.id} />}
+          </TabPanel>
           {client && <TabPanel value="slack"><SlackDe org={org} /></TabPanel>}
           <TabPanel value="notas"><NotasTab org={org} people={people} /></TabPanel>
         </div>
