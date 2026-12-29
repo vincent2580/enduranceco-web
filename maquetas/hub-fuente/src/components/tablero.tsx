@@ -24,7 +24,9 @@ export interface Col<T> {
   min?: number
 }
 type Filtro = { texto?: string; lista?: string[]; de?: string; a?: string }
-interface Estado { vista: 'tablero' | 'lista'; filtros: Record<string, Filtro>; por: string | null; desc: boolean; cols: string[] }
+/** Un filtro ya hecho, a un clic. */
+export interface Rapida<T> { id: string; label: string; test: (r: T) => boolean }
+interface Estado { /** Vista rápida elegida. */ rapida?: string | null; vista: 'tablero' | 'lista'; filtros: Record<string, Filtro>; por: string | null; desc: boolean; cols: string[] }
 
 const memoria = new Map<string, Estado>()
 const norm = (s: unknown) => String(s ?? '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
@@ -74,7 +76,7 @@ function Panel({ nombre, clase, boton, activo, children }: { nombre: string; cla
   )
 }
 
-export function useTablero<T>({ id, filas, cols, guardar, soloLista }: { id: string; filas: T[]; cols: Col<T>[]; /** Recuerda la vista, el orden y las columnas en este navegador. */ guardar?: boolean; soloLista?: boolean }) {
+export function useTablero<T>({ id, filas, cols, guardar, soloLista, rapidas = [] }: { id: string; filas: T[]; cols: Col<T>[]; /** Vistas rápidas: solo salen las que tienen algo. */ rapidas?: Rapida<T>[]; /** Recuerda la vista, el orden y las columnas en este navegador. */ guardar?: boolean; soloLista?: boolean }) {
   const llave = `tablero:${id}`
   const [e, setE] = useState<Estado>(() => {
     const base: Estado = { vista: 'tablero', filtros: {}, por: null, desc: false, cols: [] }
@@ -105,11 +107,14 @@ export function useTablero<T>({ id, filas, cols, guardar, soloLista }: { id: str
     const n = por!.orden ? por!.orden.indexOf(String(x)) - por!.orden.indexOf(String(y)) : typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'es', { numeric: true })
     return e.desc ? -n : n
   }
-  const visibles = filas.filter((r) => pasa(r))
+  const rapida = rapidas.find((x) => x.id === e.rapida)
+  const visibles = filas.filter((r) => pasa(r) && (!rapida || rapida.test(r)))
   if (por) visibles.sort(orden)
   const enOrden = [...e.cols.map((x) => cols.find((c) => c.id === x)).filter((c): c is Col<T> => !!c), ...cols.filter((c) => !e.cols.includes(c.id))]
   return {
     vista: soloLista ? ('lista' as const) : e.vista, soloLista: !!soloLista, total: filas.length, filas: visibles, cols: enOrden, filtros: e.filtros, por: e.por, desc: e.desc,
+    rapida: rapida?.id ?? null, rapidas: rapidas.map((x) => ({ id: x.id, label: x.label, n: filas.filter((r) => pasa(r) && x.test(r)).length })).filter((x) => x.n || x.id === rapida?.id),
+    elige: (x: string) => set({ rapida: e.rapida === x ? null : x }),
     /** Valores que se pueden elegir en una columna, con cuántas filas tiene cada uno según los demás filtros. */
     valores(c: Col<T>) {
       const n = new Map<string, number>()
@@ -118,7 +123,7 @@ export function useTablero<T>({ id, filas, cols, guardar, soloLista }: { id: str
     },
     ver: (vista: Estado['vista'], filtros?: Record<string, Filtro>) => set({ vista, ...(filtros && { filtros }) }),
     filtra: (col: string, f: Filtro) => set({ filtros: { ...e.filtros, [col]: f } }),
-    limpia: () => set({ filtros: {} }),
+    limpia: () => set({ filtros: {}, rapida: null }),
     ordena: (col: string | null, desc = false) => set({ por: col, desc }),
     /** Lleva una columna de la lista delante de otra, o un puesto a un lado. */
     coloca(col: string, a: string | -1 | 1) {
@@ -180,6 +185,7 @@ export function BarraTablero<T>({ tb, children }: { tb: Tb<T>; children?: ReactN
           {tb.cols.filter((c) => !c.acciones).map((c) => <button key={c.id} type="button" aria-pressed={tb.por === c.id} onClick={() => tb.ordena(c.id, tb.por === c.id && !tb.desc)}>{c.label}{tb.por === c.id && <Svg d={tb.desc ? I.baja : I.sube} />}</button>)}
         </div>
       </Panel>
+      {tb.rapidas.length > 0 && <span className="tb-rapidas" role="group" aria-label="Vistas rápidas">{tb.rapidas.map((x) => <button key={x.id} type="button" className="tb-rapida" aria-pressed={tb.rapida === x.id} onClick={() => tb.elige(x.id)}>{x.label}<em>{x.n}</em></button>)}</span>}
       {activos.map((c) => <button key={c.id} type="button" className="tb-chip" aria-label={`Quitar filtro: ${c.label}`} onClick={() => tb.filtra(c.id, {})}><span>{c.label}: {resumen(tb.filtros[c.id])}</span><Svg d={I.x} t={12} /></button>)}
       {activos.length > 1 && <button type="button" className="tb-quita" onClick={tb.limpia}>Quitar todos</button>}
       {children}

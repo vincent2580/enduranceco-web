@@ -3,14 +3,14 @@ import type { Deal, Project, Servicio } from './types'
 
 /** Azules para lo que se da en persona, morado para el CRM y beige para los infoproductos. */
 export type Tono = 'cielo' | 'azul' | 'marino' | 'acero' | 'morado' | 'beige' | 'arena'
-export const TONOS: Record<Tono, { label: string; chip: string }> = {
-  cielo: { label: 'Azul claro', chip: 'bg-[#dcf2fd] text-[#0b5f87]' },
-  azul: { label: 'Azul', chip: 'bg-[#bcd5f8] text-[#173f7f]' },
-  marino: { label: 'Azul oscuro', chip: 'bg-[#2f5f9e] text-white' },
-  acero: { label: 'Azul gris', chip: 'bg-[#cddde6] text-[#264d61]' },
-  morado: { label: 'Morado', chip: 'bg-[#e6ddfb] text-[#5535a8]' },
-  beige: { label: 'Beige', chip: 'bg-[#f0e3c4] text-[#665018]' },
-  arena: { label: 'Beige claro', chip: 'bg-[#f8f1e0] text-[#6d5a2c]' },
+export const TONOS: Record<Tono, { label: string; chip: string; /** Para las gráficas. */ color: string }> = {
+  cielo: { label: 'Azul claro', chip: 'bg-[#dcf2fd] text-[#0b5f87]', color: '#6fbfe6' },
+  azul: { label: 'Azul', chip: 'bg-[#bcd5f8] text-[#173f7f]', color: '#5a8fdc' },
+  marino: { label: 'Azul oscuro', chip: 'bg-[#2f5f9e] text-white', color: '#2f5f9e' },
+  acero: { label: 'Azul gris', chip: 'bg-[#cddde6] text-[#264d61]', color: '#7d9fb1' },
+  morado: { label: 'Morado', chip: 'bg-[#e6ddfb] text-[#5535a8]', color: '#8b6fd6' },
+  beige: { label: 'Beige', chip: 'bg-[#f0e3c4] text-[#665018]', color: '#c9a24a' },
+  arena: { label: 'Beige claro', chip: 'bg-[#f8f1e0] text-[#6d5a2c]', color: '#dfcd9c' },
 }
 interface Ref { id: string; label: string; tono: Tono }
 const BASE: Ref[] = [
@@ -30,6 +30,8 @@ export function ponOfertas(list: Ref[]) {
 }
 export const servicio = (id: Servicio) => todas.find((s) => s.id === id)?.label ?? 'Otro'
 export const chipDe = (id: Servicio) => TONOS[todas.find((s) => s.id === id)?.tono ?? 'acero'].chip
+
+export const colorDe = (id: Servicio) => TONOS[todas.find((s) => s.id === id)?.tono ?? 'acero'].color
 
 const DE: Record<string, string> = {
   charla: 'escuela-pulso charla-lago d-lago d-almarza  encuesta-encina d-encina d-encina-2 d-faro-0',

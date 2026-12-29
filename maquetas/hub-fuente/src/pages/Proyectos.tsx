@@ -9,7 +9,7 @@ import { ActionMenu, Button, Progress } from '@/components/ui'
 import { SERVICIOS, servicio } from '@/data/servicios'
 import type { Project, ProjectStatus } from '@/data/types'
 import { HEALTH, PROJECT_STATUS } from '@/lib/constants'
-import { fmtDate, fmtMoney, plural } from '@/lib/format'
+import { daysFromToday, fmtDate, fmtMoney, plural } from '@/lib/format'
 import { orgOf, ownersOf, personOf, projectDecisions, realProjects } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
@@ -23,7 +23,7 @@ const FASES = (Object.keys(PROJECT_STATUS) as ProjectStatus[]).map((id) => ({ id
 
 /** Clientes ya convertidos y su trabajo, en una sola pantalla: cada tarjeta es un proyecto de un cliente. */
 export default function Proyectos() {
-  const { ds, actions } = useHub()
+  const { ds, me, actions } = useHub()
   const nombres = useNombres()
   const go = useNavigate()
   const [service, setService] = useState<FiltroServicio>(useSearchParams()[0].get('servicio') ?? 'todos')
@@ -48,7 +48,7 @@ export default function Proyectos() {
     { id: 'avance', label: 'Avance', tipo: 'num', unidad: '%', valor: (p) => p.progress, ver: (p) => `${p.progress} %` },
     { id: 'hito', label: 'Próximo hito', tipo: 'fecha', valor: (p) => (p.status === 'terminado' ? null : p.nextMilestone.date), ver: (p) => (p.status === 'terminado' ? '' : fmtDate(p.nextMilestone.date)) },
   ]
-  const tb = useTablero({ id: 'proyectos', filas: all.filter((p) => service === 'todos' || p.service === service).sort((a, b) => HEALTH_ORDER[a.health] - HEALTH_ORDER[b.health] || a.nextMilestone.date.localeCompare(b.nextMilestone.date)), cols })
+  const tb = useTablero({ id: 'proyectos', filas: all.filter((p) => service === 'todos' || p.service === service).sort((a, b) => HEALTH_ORDER[a.health] - HEALTH_ORDER[b.health] || a.nextMilestone.date.localeCompare(b.nextMilestone.date)), cols, rapidas: [{ id: 'mios', label: 'Míos', test: (p) => p.status !== 'terminado' && ownersOf(p).includes(me.id) }, { id: 'riesgo', label: 'Con problemas', test: (p) => p.status !== 'terminado' && p.health !== 'verde' }, { id: 'semana', label: 'Hito esta semana', test: (p) => p.status !== 'terminado' && daysFromToday(p.nextMilestone.date) <= 7 }] })
 
   const card = (p: Project) => {
     const espera = projectDecisions(ds, p.id), nuevas = p.orgId ? openDeals(ds, p.orgId) : []
