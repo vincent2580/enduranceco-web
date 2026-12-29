@@ -1,5 +1,5 @@
 import { IA } from '@/nombre-asistente'
-import { CalendarDays, Clock, Compass, CreditCard, FileText, FolderKanban, HandCoins, Hash, House, Landmark, LayoutDashboard, ListTodo, type LucideIcon, Megaphone, Palmtree, Receipt, Settings, Sparkles, UserPlus, Users, Workflow } from 'lucide-react'
+import { CalendarDays, Clock, Compass, CreditCard, FileText, FolderKanban, HandCoins, Hash, House, Landmark, LayoutDashboard, ListTodo, type LucideIcon, Mail, Megaphone, Palmtree, PenLine, Receipt, Settings, Share2, Sparkles, Target, UserPlus, Users, Workflow } from 'lucide-react'
 import type { ModuleKey } from '@/data/types'
 import type { Skin } from '@/skins'
 
@@ -24,7 +24,15 @@ export const navEntries = (skin: Skin): NavEntry[] => [
   { to: '/slack', label: 'Slack', short: 'Slack', icon: Hash, module: 'slack', group: 'dia' },
   { to: '/proyectos', label: 'Proyectos', short: 'Proyectos', icon: FolderKanban, group: 'dia' },
   { to: '/leads', label: 'Leads', short: 'Leads', icon: UserPlus, module: 'leads', group: 'dia' },
-  { to: '/trafico', label: 'Tráfico', short: 'Tráfico', icon: Megaphone, module: 'trafico', group: 'dia' },
+  {
+    to: '/trafico', label: 'Tráfico', short: 'Tráfico', icon: Megaphone, module: 'trafico', group: 'dia',
+    children: [
+      { to: '/trafico/anuncios', label: 'Anuncios', icon: Target },
+      { to: '/trafico/redes', label: 'Redes sociales', icon: Share2 },
+      { to: '/trafico/email', label: 'Email', icon: Mail },
+      { to: '/trafico/contenido', label: 'Contenido', icon: PenLine },
+    ],
+  },
   {
     to: '/facturacion', label: 'Facturación', short: 'Facturación', icon: Receipt, module: 'facturacion', group: 'dia',
     children: [
@@ -41,8 +49,8 @@ export const navEntries = (skin: Skin): NavEntry[] => [
       { to: '/equipo/vacaciones', label: 'Vacaciones', icon: Palmtree },
     ],
   },
+  { to: '/asistente', label: `${IA.El} propone`, short: IA.nombre, icon: Sparkles, module: 'asistente', group: 'dia' },
   { to: '/ajustes', label: 'Ajustes', short: 'Ajustes', icon: Settings, group: 'fin' },
-  { to: '/asistente', label: `${IA.El} propone`, short: IA.nombre, icon: Sparkles, module: 'asistente', group: 'aparte' },
   { to: '/como-funciona', label: 'Cómo funciona', short: 'Cómo funciona', icon: Workflow, group: 'aparte' },
 ]
 /** Barra del móvil: los 5 primeros que estén encendidos; el resto va en "Más". */

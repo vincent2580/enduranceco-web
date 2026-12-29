@@ -39,7 +39,9 @@ export function DatosLead({ org, lead }: { org: Org; lead: Lead }) {
         <Fila label="Permiso">{lead.consent ? <Badge tone="ok">Acepta ofertas</Badge> : <Badge tone="warn">Sin permiso</Badge>}</Fila>
         <Fila label="Viene de">{originOf(lead)}</Fila>
         {piece && <Fila label="Pieza">{piece.title}</Fila>}
-        {!lead.manual && <Fila label="Quiere">{INTERESTS[lead.interest].label}</Fila>}
+        {!lead.manual && <Fila label="Formulario">{lead.formName ?? 'Ebook'}</Fila>}
+        {!lead.manual && <Fila label={lead.answers?.length ? 'Contestó' : 'Quiere'}>{lead.answers?.length ? lead.answers.join(', ') : INTERESTS[lead.interest].label}</Fila>}
+        {lead.paid && <Fila label="Llegó por">Un anuncio</Fila>}
         <Fila label="Llegó">{fmtDate(lead.at)}</Fila>
         <Fila label="Contacto">{fmtAgo(org.lastContact)}</Fila>
       </dl>

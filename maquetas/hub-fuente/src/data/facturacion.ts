@@ -1,4 +1,5 @@
 /** Facturas y gastos de los últimos 12 meses. Todo inventado; lo facturado de cada contrato en vigor suma siempre su `invoiced`. */
+import { gastoAnuncios } from './captacion'
 import { NOW, TODAY, toDay } from './build'
 import type { Contract, Day, Expense, ExpenseCategory, Invoice, Org, Project, Servicio, SkinId } from './types'
 import { servicio } from './servicios'
@@ -67,11 +68,10 @@ const FIJOS: [day: number, concept: string, provider: string, category: ExpenseC
   [26, 'Seguridad Social', 'Seguridad Social', 'Seguridad Social', 2480, 0, 0],
   [27, 'Nóminas del equipo', 'Equipo', 'Nóminas', 8200, 0, 0.13],
 ]
-const PUBLICIDAD = [320, 410, 380, 520, 460, 300, 280, 540, 480, 610, 450, 390]
 const VIAJES = [240, 310, 420, 280, 510, 190, 160, 370, 440, 390, 520, 260]
 export const gastos = (): Expense[] =>
-  PUBLICIDAD.flatMap((ads, i) => {
-    const m = 11 - i
+  VIAJES.flatMap((_, i) => {
+    const m = 11 - i, ads = gastoAnuncios(enMes(m, 1).slice(0, 7))
     const mes: typeof FIJOS = [...FIJOS, [15, 'Anuncios en redes', 'Redes sociales', 'Publicidad', ads, IVA, 0], [20, 'Desplazamientos a clientes', 'Trenes y gasolina', 'Viajes', VIAJES[i], 0.1, 0], ...(i % 3 === 1 ? [[9, 'Material para talleres', 'Papelería Norte', 'Material', 145, IVA, 0] as (typeof FIJOS)[number]] : [])]
     return mes.map(([d, concept, provider, category, base, iva, irpf], k): Expense => ({ id: `g-${m}-${k}`, date: enMes(m, d), concept, provider, category, base, vat: cent(base * iva), withheld: cent(base * irpf) }))
   }).filter((g) => g.date <= HOY).sort((a, b) => b.date.localeCompare(a.date))

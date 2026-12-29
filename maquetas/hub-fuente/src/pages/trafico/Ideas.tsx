@@ -19,7 +19,7 @@ const AUTO: { key: AutoKey; label: string; text: string }[] = [
   { key: 'temas', label: 'Buscar temas', text: 'Cada mañana, en vuestras seis redes' },
   { key: 'guiones', label: 'Preparar guiones', text: 'De las ideas que elijáis' },
   { key: 'montaje', label: 'Montar un primer borrador', text: 'Con vuestras fotos y vídeos' },
-  { key: 'correos', label: 'Enviar el ebook', text: 'Al momento de pedirlo' },
+  { key: 'correos', label: 'Enviar los correos', text: 'Los de cada formulario' },
 ]
 
 export function Ideas({ t, open }: { t: Trafico; open: (id: string) => void }) {

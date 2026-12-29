@@ -160,6 +160,13 @@ export interface Lead {
   product: Servicio
   /** Etapa en «Leads», cuando dice más que el estado. */
   stage?: LeadStage
+  /** Formulario que rellenó. Si falta, el del ebook. */
+  form?: string
+  formName?: string
+  /** Lo que contestó. */
+  answers?: string[]
+  /** Llegó por un anuncio. */
+  paid?: boolean
   /** Añadido a mano: no ha pasado por el ebook. */
   manual?: true
   /** Lo que se cambia en su ficha, como en la de cliente. */
@@ -235,17 +242,17 @@ const lead = (i: number, name: string, net: NetId, pieceId: string | null, inter
   id: `l-${i}`, name, email: `${name.split(' ')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')}@ejemplo.es`, phone: `600 000 0${10 + i}`, net, pieceId, interest, consent, at: ago(days), status, product: SERVICIO_DE[interest],
 })
 export const LEADS = (): Lead[] => [
-  lead(1, 'Nuria Salas', 'linkedin', 'p-p1', 'equipo', true, 1, 'nuevo'),
-  lead(2, 'Óscar Medina', 'linkedin', 'p-p1', 'tiempo', true, 2, 'nuevo'),
+  { ...lead(1, 'Nuria Salas', 'linkedin', null, 'equipo', true, 1, 'nuevo'), form: 'taller', formName: 'Taller', answers: ['6 a 15', 'Objeciones', 'Este trimestre'], paid: true },
+  { ...lead(2, 'Óscar Medina', 'linkedin', 'p-p1', 'tiempo', true, 2, 'nuevo'), form: 'crm', formName: 'CRM', answers: ['Pasar correos a una hoja', '6 a 20'] },
   lead(3, 'Iris Campos', 'instagram', 'p-p1', 'vender', false, 2, 'nuevo'),
   lead(9, 'Eva Montero', 'instagram', 'p-p1', 'vender', true, 3, 'nuevo'),
   lead(4, 'Hugo Ferrer', 'tiktok', 'p-p2', 'vender', true, 5, 'seguimiento'),
-  lead(5, 'Lidia Roca', 'linkedin', 'p-p1', 'equipo', true, 6, 'hablando'),
+  { ...lead(5, 'Lidia Roca', 'linkedin', 'p-p1', 'equipo', true, 6, 'hablando'), form: 'taller', formName: 'Taller', answers: ['1 a 5', 'Llamadas', 'Este mes'] },
   lead(6, 'Tomás Vidal', 'youtube', 'p-p2', 'tiempo', true, 9, 'seguimiento'),
   { ...lead(10, 'Raúl Nieto', 'linkedin', 'p-p2', 'vender', true, 11, 'hablando'), stage: 'propuesta' },
   lead(7, 'Sara Pons', 'facebook', 'p-p3', 'vender', false, 13, 'nuevo'),
-  { ...lead(11, 'Carmen Osorio', 'youtube', 'p-p2', 'vender', true, 14, 'hablando'), stage: 'negociacion' },
-  lead(8, 'Bruno Lago', 'linkedin', 'p-p3', 'equipo', true, 16, 'clientes'),
+  { ...lead(11, 'Carmen Osorio', 'youtube', null, 'vender', true, 14, 'hablando'), stage: 'negociacion', form: 'curso', formName: 'Curso', answers: ['1 a 3 años'], paid: true },
+  { ...lead(8, 'Bruno Lago', 'linkedin', 'p-p3', 'equipo', true, 16, 'clientes'), product: 'charla', form: 'charla', formName: 'Charla', answers: ['Hasta 50', 'Ribera Alta'] },
   lead(12, 'Diego Luna', 'linkedin', 'p-p3', 'vender', true, 17, 'clientes'),
 ]
 

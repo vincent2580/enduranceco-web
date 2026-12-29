@@ -46,6 +46,7 @@ function useCounts(): Record<string, number> {
     '/direccion': isDirector ? ds.decisions.length : 0,
     '/slack': slack,
     '/facturacion': vencidas(ds).length,
+    '/asistente': ds.proposals.length,
   }
 }
 

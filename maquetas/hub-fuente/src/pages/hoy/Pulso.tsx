@@ -26,7 +26,7 @@ export function Pulso() {
           </div>
         ))}
       </dl>
-      <Link to={waiting ? '/trafico?vista=contactos' : '/trafico'} className="mt-3 flex items-center gap-2 border-t px-5 py-3 text-sm font-medium text-primary -outline-offset-2 hover:underline">
+      <Link to={waiting ? '/trafico/contenido?vista=formularios' : '/trafico'} className="mt-3 flex items-center gap-2 border-t px-5 py-3 text-sm font-medium text-primary -outline-offset-2 hover:underline">
         <span className="flex-1">{waiting ? `Ver ${plural(waiting, 'contacto')} por atender` : 'Abrir Tráfico'}</span>
         <ArrowRight size={15} aria-hidden />
       </Link>

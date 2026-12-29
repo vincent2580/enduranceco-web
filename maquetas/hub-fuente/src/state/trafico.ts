@@ -3,6 +3,8 @@ import { useSyncExternalStore } from 'react'
 import { toast } from '@/components/toast'
 import { captionsFor, type Idea, IDEAS, type Lead, LEADS, type LeadStage, type Media, MEDIA, type Piece, PIECES, script, SERVICIO_DE } from '@/data/trafico'
 import { leadStageLabel, type Product, PRODUCTS, STATUS_OF } from '@/data/leads'
+import { type Campana, CAMPANAS } from '@/data/captacion'
+import { type Formulario, FORMULARIOS } from '@/data/formularios'
 import type { Deal, Servicio, SkinId } from '@/data/types'
 import { useHub } from './hub'
 
@@ -15,12 +17,14 @@ export interface TraficoState {
   added: Lead[]
   media: Media[]
   auto: Record<AutoKey, boolean>
-  /** Correos del flujo en pausa, y asuntos cambiados (clave «interés:paso»). */
+  campaigns: Campana[]
+  forms: Formulario[]
+  /** Correos en pausa, y textos cambiados. La clave la da claveCorreo(); la del cuerpo acaba en «:texto». */
   paused: string[]
   subjects: Record<string, string>
   products: Product[]
 }
-const start = (): TraficoState => ({ pieces: PIECES(), ideas: IDEAS(), leads: LEADS(), added: [], media: MEDIA, auto: { temas: true, guiones: true, montaje: false, correos: true }, paused: [], subjects: {}, products: PRODUCTS })
+const start = (): TraficoState => ({ pieces: PIECES(), ideas: IDEAS(), leads: LEADS(), added: [], media: MEDIA, campaigns: CAMPANAS(), forms: FORMULARIOS(), auto: { temas: true, guiones: true, montaje: false, correos: true }, paused: [], subjects: {}, products: PRODUCTS })
 let all: Record<SkinId, TraficoState> = { endurance: start(), generico: start() }
 const listeners = new Set<() => void>()
 const put = (skin: SkinId, s: TraficoState) => {
@@ -87,9 +91,19 @@ export function useTrafico() {
       set({ paused: on ? cur().paused.filter((x) => x !== id) : [...cur().paused, id] }, { text: on ? 'Correo activado' : 'Correo en pausa', detail: title })
     },
     setSubject: (key: string, value: string) => set({ subjects: { ...cur().subjects, [key]: value } }),
-    addLead(l: Pick<Lead, 'name' | 'email' | 'phone' | 'interest' | 'consent' | 'net'>) {
-      const row: Lead = { ...l, id: uid('lead'), pieceId: null, at: new Date().toISOString(), status: 'nuevo', product: SERVICIO_DE[l.interest] }
-      set({ leads: [row, ...cur().leads], added: [row, ...cur().added] }, { text: 'Contacto nuevo', detail: `${l.name}. ${l.consent ? 'Con permiso para recibir ofertas.' : 'Solo recibe el ebook.'}` })
+    setCampaign: (id: string, patch: Partial<Campana>, msg?: { text: string; detail?: string }) => set({ campaigns: cur().campaigns.map((c) => (c.id === id ? { ...c, ...patch } : c)) }, msg),
+    addCampaign(c: Pick<Campana, 'name' | 'platform' | 'form' | 'budget'>) {
+      set({ campaigns: [{ ...c, id: uid('campana'), status: 'activa', desde: 0, base: { spend: 0, imp: 0, clicks: 0, leads: 0, clients: 0 } }, ...cur().campaigns] }, { text: 'Campaña creada (simulada)', detail: c.name })
+    },
+    setForm: (id: string, patch: Partial<Formulario>, msg?: { text: string; detail?: string }) => set({ forms: cur().forms.map((f) => (f.id === id ? { ...f, ...patch } : f)) }, msg),
+    addForm(f: Omit<Formulario, 'id'>): string {
+      const id = uid('formulario')
+      set({ forms: [...cur().forms, { ...f, id }] }, { text: 'Formulario creado', detail: f.name })
+      return id
+    },
+    addLead(l: Pick<Lead, 'name' | 'email' | 'phone' | 'interest' | 'consent' | 'net'>, form?: Formulario, answers?: string[]) {
+      const row: Lead = { ...l, id: uid('lead'), pieceId: null, at: new Date().toISOString(), status: 'nuevo', product: form?.service ?? SERVICIO_DE[l.interest], ...(form && { form: form.id === 'ebook' ? undefined : form.id, formName: form.name, answers }) }
+      set({ leads: [row, ...cur().leads], added: [row, ...cur().added] }, { text: 'Contacto nuevo', detail: `${l.name}. ${l.consent ? 'Con permiso para recibir ofertas.' : form && form.flow !== 'ebook' ? 'Solo se le contesta a lo que ha pedido.' : 'Solo recibe el ebook.'}` })
     },
     setLead: (id: string, status: Lead['status'], msg: { text: string; detail?: string }) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, status, stage: undefined } : l)) }, msg),
     addManual(l: Pick<Lead, 'name' | 'email' | 'phone' | 'consent'> & { product: Servicio; deal?: Partial<Deal>; ownerId: string }) {

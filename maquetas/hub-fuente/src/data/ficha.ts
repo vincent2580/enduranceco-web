@@ -135,7 +135,7 @@ export function callsOf(ds: Dataset, org: Org, people: Contact[]): Call[] {
 }
 export function docsOf(ds: Dataset, org: Org): OrgDoc[] {
   const lead = extra(org).lead
-  if (lead) return [...(lead.manual ? [] : [{ id: `${org.id}-ebook`, at: lead.at, byId: null, title: `Ebook: ${EBOOK}`, kind: 'PDF que se descargó' }]), ...(extra(org).fichaDocs ?? [])].sort((a, b) => b.at.localeCompare(a.at))
+  if (lead) return [...(lead.manual ? [] : [{ id: `${org.id}-ebook`, at: lead.at, byId: null, title: lead.form && lead.form !== 'ebook' ? `Formulario: ${lead.formName}` : `Ebook: ${EBOOK}`, kind: lead.form && lead.form !== 'ebook' ? (lead.answers ?? []).join(', ') || 'Sin respuestas' : 'PDF que se descargó' }]), ...(extra(org).fichaDocs ?? [])].sort((a, b) => b.at.localeCompare(a.at))
   return [
     ...ds.projects.filter((p) => p.orgId === org.id).flatMap((p) => p.startHere.documents.map((d, i) => ({ id: `${p.id}-doc${i}`, at: `${d.updated}T09:00:00`, byId: d.byId, title: d.title, kind: `${d.kind}, ${projectOf(ds, p.id)!.name}` }))),
     ...ds.contracts.filter((k) => k.orgId === org.id).map((k) => ({ id: `${k.id}-doc`, at: `${k.start}T10:00:00`, byId: org.ownerId, title: `Contrato: ${k.title}`, kind: 'PDF' })),
