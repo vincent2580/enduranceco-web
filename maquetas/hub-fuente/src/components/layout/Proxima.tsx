@@ -41,9 +41,9 @@ export function Proxima({ dark }: { dark?: boolean }) {
   const [first, ...rest] = items
   return (
     <div ref={box} className="relative shrink-0">
-      <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={`Próxima tarea. Quedan ${items.length}`} onClick={() => setOpen(!open)} className={cn('relative inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium', dark ? 'size-10 hover:bg-white/10' : 'h-9 bg-primary px-3 text-primary-foreground hover:bg-primary-hover')}>
+      <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={`Próxima tarea. Quedan ${items.length}`} onClick={() => setOpen(!open)} className={cn('relative inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium', dark ? 'size-10 hover:bg-white/10' : 'h-10 bg-signal px-4 font-semibold text-sidebar hover:brightness-95')}>
         <ListTodo size={dark ? 19 : 16} aria-hidden />
-        {!dark && <><span>Próxima tarea</span>{items.length > 0 && <span className="tnum rounded-full bg-white/20 px-1.5 text-xs leading-5">{items.length}</span>}</>}
+        {!dark && <><span>Próxima tarea</span>{items.length > 0 && <span className="tnum rounded-md bg-sidebar/15 px-1.5 text-xs leading-5">{items.length}</span>}</>}
         {dark && items.length > 0 && <span className="tnum absolute top-1 right-0.5 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] leading-4 font-semibold text-primary-foreground">{items.length}</span>}
       </button>
       {open && (
