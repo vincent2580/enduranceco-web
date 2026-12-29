@@ -1904,8 +1904,8 @@ body.p-index .crm-ia-in { align-items: start; } body.p-index .crm-ia-copy { padd
 
 #quienes.qs-v2 .thought { color: var(--ink); border-color: rgba(255, 255, 255, .9); }
 
-@font-face { font-family: 'Playfair Display'; src: url('/shared/fonts/playfair-display-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: 'Playfair Display'; src: url('/shared/fonts/playfair-display-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../shared/fonts/playfair-display-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Playfair Display'; src: url('../shared/fonts/playfair-display-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
 @media (min-width: 901px) {
   .qs-v2 .qs-team { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 44px; row-gap: 0; }
   .qs-v2 .qs-card { display: contents; }
