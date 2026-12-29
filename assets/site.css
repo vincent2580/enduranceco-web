@@ -1438,12 +1438,10 @@ html.still .cf-txt, html.still .cf-vis, html.still .cf-vis *, html.still .cf-sum
 @supports (height: 100svh) { .m-bg { height: calc(100svh - var(--bar) - var(--rul)); margin-bottom: calc(-1 * (100svh - var(--bar) - var(--rul))); } }
 .m-sea { display: block; width: 100%; height: 100%; opacity: .62; }
 .m-content { position: relative; z-index: 1; padding-top: 40px; padding-bottom: 42px; }
-/* modo fijado (escritorio con altura suficiente; lo decide r3.js) */
-.metodo.pinned .m-track { height: var(--track-h, 300vh); }
-.metodo.pinned .m-pin { position: sticky; top: calc(var(--bar) + var(--rul)); height: calc(100vh - var(--bar) - var(--rul)); overflow: hidden; display: flex; align-items: center; }
-@supports (height: 100svh) { .metodo.pinned .m-pin { height: calc(100svh - var(--bar) - var(--rul)); } }
-.metodo.pinned .m-bg { position: absolute; inset: 0; height: auto; margin: 0; }
-.metodo.pinned .m-content { padding-top: 24px; padding-bottom: 24px; }
+/* etapas en fila (29 dic): la franja mide como mucho una pantalla y se pasa bajando con normalidad; el recorrido avanza solo (lo decide site.js) */
+.metodo.auto .m-pin { min-height: min(760px, calc(100vh - var(--bar) - var(--rul))); display: flex; align-items: center; }
+.metodo.auto .m-bg { position: absolute; inset: 0; height: auto; margin: 0; }
+.metodo.auto .m-content { padding-top: 48px; padding-bottom: 48px; }
 .metodo .sec-head { margin-bottom: 30px; }
 /* la línea: base blanca, relleno azul que avanza; títulos alcanzados en azul; texto blanco que se resalta */
 .mj { --fill: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); position: relative; margin: 6px 0 30px; }
