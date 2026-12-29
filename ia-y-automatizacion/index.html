@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="/shared/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229v">
-<link rel="stylesheet" href="/assets/site.css?v=20261229v">
+<link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229x">
+<link rel="stylesheet" href="/assets/site.css?v=20261229x">
 </head>
 <body class="p-ia hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -790,7 +790,7 @@
         </ol>
       </div>
       <div class="contact-r">
-        <form class="lead-form ct-form" data-lead-form novalidate aria-labelledby="lf-h">
+        <form class="lead-form ct-form" data-lead-form data-interes="crm" novalidate aria-labelledby="lf-h">
           <p class="lf-h" id="lf-h">¿Te llamamos?</p>
           <p class="lf-sub">Déjanos tus datos y nos ponemos en contacto contigo.</p>
           <div class="lf-grid">
@@ -799,7 +799,9 @@
             <label class="lf-f"><input type="email" name="correo" autocomplete="email" inputmode="email" placeholder=" " required><span>Correo electrónico</span></label>
           </div>
           <label class="lf-ok"><input type="checkbox" name="acepto" required><span>He leído la <a class="link" href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a> y acepto que me contactéis.</span></label>
+          <input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="lf-actions"><button class="btn btn-primary shine" type="submit">Quiero que me contactéis</button><a class="btn btn-write" href="/contacto/?servicio=crm#formulario" target="_blank" rel="noopener">Escríbenos</a><p class="lf-msg" aria-live="polite"></p></div>
+          <p class="lf-capa"><b>Tus datos:</b> los tratamos Vincent Guacaran y Alejandro Mendoza (Endurance &amp; Co) solo para contactarte y preparar lo que nos pidas. Puedes acceder a ellos, corregirlos o borrarlos escribiendo a info@enduranceco.es. Más información en <a class="link" href="/privacidad/" target="_blank" rel="noopener" style="display:inline">Privacidad</a>.</p>
         </form>
       </div>
     </div>
@@ -1005,7 +1007,7 @@
     panels[0].classList.add('in');
   })();
 </script>
-<script src="/assets/site.js?v=20261229v"></script>
+<script src="/assets/site.js?v=20261229x"></script>
 <script>
   /* Cabecera de IA: la forma de la IA (círculo → plastilina → estrella) en grande, con frases que se escriben debajo */
   (function () {
