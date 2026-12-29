@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>De cada 100 · Endurance &amp; Co</title>
+<meta name="description" content="Calcula cuánto vale un cliente más de cada cien y encuentra dónde se pierden los demás.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="/shared/brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/shared/fonts/instrument-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/shared/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/versiones/comun.css?v=1">
+<style>
+@font-face{font-family:"Instrument Sans";font-weight:700;font-style:normal;font-display:swap;src:url("/shared/fonts/instrument-sans-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-style:normal;font-display:swap;src:url("/shared/fonts/instrument-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-style:normal;font-display:swap;src:url("/shared/fonts/instrument-sans-latin-600-normal.woff2") format("woff2")}
+
+:root { --papel: #FFFFFF; --tinta: #10192B; --gris: #5A677A; --linea: #D5DDE7; --apagado: #D3DBE6; --azul: #1457C9; --cielo: #E4EEFC; --foco: #1457C9; --f-fondo: #fff; --f-tinta: #10192B; --f-borde: #8593A6; --f-tenue: #5A677A; --f-mal: #B3261E; --f-marca: #1457C9; --f-radio: 6px; }
+body { background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.55 "Instrument Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+h2 { font-size: clamp(2.2rem, 4.6vw, 4.1rem); }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 13px 28px; border-radius: 6px; background: var(--azul); color: #fff; font-weight: 600; text-decoration: none; }
+.boton:hover { background: #0E429C; }
+.cab { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px var(--lado); }
+.cab .logo img { height: 44px; width: auto; } .cab .boton { min-height: 46px; padding: 8px 20px; }
+.cuenta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 32px clamp(36px, 5vw, 90px); padding: clamp(14px, 3vh, 44px) var(--lado) 56px; min-height: calc(100svh - 84px); align-items: center; }
+.cuenta h1 { font-size: clamp(2.9rem, 5.6vw, 5.7rem); letter-spacing: -.05em; line-height: .95; }
+.cuenta h1 output { color: var(--azul); }
+.cuenta .como { margin-top: 22px; max-width: 44ch; font-size: 1.1875rem; }
+.datos { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 460px; }
+.datos label { font-weight: 600; font-size: 1rem; display: block; }
+.datos input { width: 100%; margin-top: 6px; min-height: 52px; font-size: 1.375rem; font-weight: 600; border: 0; border-bottom: 2px solid var(--tinta); background: none; padding: 4px 0; border-radius: 0; }
+.uno { margin-top: 32px; padding-left: 20px; border-left: 6px solid var(--azul); max-width: 34ch; font-size: 1.1875rem; line-height: 1.4; }
+.uno b { display: block; font-size: clamp(2.1rem, 3.6vw, 3.4rem); letter-spacing: -.04em; line-height: 1.05; }
+.uno small { display: block; margin-top: 8px; font-size: .9375rem; color: var(--gris); }
+.puntos { position: relative; display: grid; grid-template-columns: repeat(10, 1fr); aspect-ratio: 1; width: 100%; max-width: min(100%, 78svh); justify-self: end; touch-action: pan-y; cursor: pointer; }
+.puntos i { position: relative; display: block; }
+.puntos i::before { content: ""; position: absolute; inset: 13%; border-radius: 50%; background: var(--apagado); transition: background .18s, inset .28s cubic-bezier(.3, 1.6, .5, 1); }
+.puntos i.on::before { background: var(--azul); inset: 5%; }
+.puntos i.mas::before { background: #fff; box-shadow: inset 0 0 0 4px var(--azul); inset: 5%; }
+.puntos input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.puntos:focus-within { outline: 3px solid var(--foco); outline-offset: 8px; }
+/* fugas */
+.fugas { background: var(--cielo); padding-block: clamp(70px, 9vw, 140px); }
+.fugas .sub { margin-top: 20px; max-width: 58ch; font-size: 1.1875rem; }
+.fugas .rej { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(36px, 5vw, 80px); margin-top: 48px; align-items: start; }
+.fugas button { display: grid; grid-template-columns: 34px 1fr; gap: 4px 18px; width: 100%; text-align: left; padding: 20px 0; border-top: 1px solid #B4C7E4; align-items: start; }
+.fugas li:last-child button { border-bottom: 1px solid #B4C7E4; }
+.fugas button::before { content: ""; width: 30px; height: 30px; margin-top: 1px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #8CA5CB; transition: .18s; }
+.fugas button[aria-pressed="true"]::before { background: var(--azul); box-shadow: inset 0 0 0 2px var(--azul), inset 0 0 0 7px #fff; }
+.fugas b { font-size: clamp(1.25rem, 1.9vw, 1.6rem); letter-spacing: -.02em; line-height: 1.2; font-weight: 700; }
+.fugas button span { grid-column: 2; color: #3D4B61; }
+.receta { position: sticky; top: 28px; background: #fff; border-radius: 6px; padding: 30px; }
+.receta h3 { font-size: 1.625rem; line-height: 1.12; } .receta p { margin-top: 12px; } .receta .boton { margin-top: 22px; width: 100%; }
+.receta ul { margin-top: 14px; display: grid; gap: 14px; } .receta li b { font-size: 1.125rem; display: block; }
+/* tiempo */
+.tiempo { padding-block: clamp(70px, 9vw, 140px); }
+.barras { margin-top: 48px; }
+.barras li a { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); gap: 10px 40px; padding: 24px 0; border-top: 1px solid var(--linea); text-decoration: none; }
+.barras h3 { font-size: 1.75rem; } .barras .d { color: var(--gris); margin-top: 6px; }
+.barra { height: 40px; background: var(--azul); border-radius: 3px; width: var(--w); min-width: 12px; transition: background .18s; } .barra.libre { background: repeating-linear-gradient(90deg, var(--azul) 0 14px, transparent 14px 22px); }
+.barras a:hover .barra:not(.libre) { background: var(--tinta); } .barras a:hover h3 { text-decoration: underline; text-underline-offset: 6px; }
+.barras .t { margin-top: 12px; max-width: 62ch; }
+/* quiénes */
+.gente { background: var(--tinta); color: #fff; padding-top: clamp(70px, 9vw, 130px); --foco: #8FB8FF; }
+.gente .rej { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
+.gente .fichas { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px; padding-bottom: 70px; } .gente h3 { font-size: 1.5rem; } .gente .rol { color: #B9C8DE; margin-top: 8px; } .gente li { padding: 8px 0; border-top: 1px solid #33415A; margin-top: 8px; } .gente ul { margin-top: 14px; }
+.fotos { display: flex; height: 560px; overflow: hidden; } .fotos img { height: 1180px; width: auto; max-width: none; } .fotos img + img { margin-left: -56px; }
+/* cierre */
+.cierre { padding-block: clamp(70px, 9vw, 140px) 60px; }
+.cierre .rej { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px clamp(40px, 7vw, 110px); }
+.resumen { margin-top: 28px; font-size: 1.1875rem; max-width: 44ch; } .resumen li { padding: 14px 0; border-top: 1px solid var(--linea); }
+@media (max-width: 900px) {
+  .cab .logo img { height: 34px; } .cab .boton { padding: 8px 14px; font-size: .9375rem; }
+  .cuenta { grid-template-columns: minmax(0, 1fr); padding-top: 6px; gap: 22px; min-height: 0; } .cuenta h1 { font-size: clamp(2.7rem, 13vw, 4.4rem); } .cuenta .txt { display: contents; }
+  .cuenta .como { margin-top: 0; } .puntos { order: 0; justify-self: start; max-width: 420px; } .datos, .uno { margin-top: 4px; order: 1; }
+  .fugas .rej, .gente .rej, .gente .fichas, .cierre .rej { grid-template-columns: minmax(0, 1fr); } .receta { position: static; } .gente .fichas { padding-bottom: 0; }
+  .barras li a { grid-template-columns: minmax(0, 1fr); } .barra { height: 28px; } .fotos { height: 420px; justify-content: center; } .fotos img { height: 860px; }
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#main">Saltar al contenido</a>
+<header class="cab"><a class="logo" href="/" aria-label="Endurance &amp; Co, inicio"><img src="/shared/brand/proa-lockup-horizontal-light.svg?v=20261229" width="617" height="124" alt="Endurance &amp; Co"></a><a class="boton" href="#hablamos">Hablar 15 minutos</a></header>
+<main id="main">
+<section class="cuenta">
+<div class="txt"><h1>De cada 100 contactos, compran <output data-n>5</output>.</h1>
+<p class="como">Es un ejemplo. ¿Cuántos compran en tu empresa? Toca el punto que toque y pon tus números. Nosotros entrenamos a tu equipo para que sean más.</p>
+<div class="datos"><div><label for="c-c">Contactos al mes</label><input id="c-c" inputmode="numeric" value="100" maxlength="7" data-c></div><div><label for="c-v">Venta media, en euros</label><input id="c-v" inputmode="numeric" value="1.500" maxlength="9" data-v></div></div>
+<p class="uno" aria-live="polite">Si comprara uno más de cada 100:<b data-mas>+1.500 € al mes</b><small data-ahora>Ahora: 7.500 € al mes. Es una cuenta con tus datos, no una promesa.</small></p></div>
+<div class="puntos" data-puntos><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><input type="range" min="1" max="99" value="5" aria-label="De cada 100 contactos, cuántos compran" data-r></div>
+</section>
+<section class="fugas"><div class="ancho"><h2>¿Dónde se van los otros <span data-resto>95</span>?</h2>
+<p class="sub">No todos iban a comprar. Pero casi todas las empresas que nos llaman pierden ventas por alguno de estos sitios. Marca los tuyos.</p>
+<div class="rej"><ul data-fugas><li><button type="button" aria-pressed="false"><b>Clientes que se enfrían</b><span>Entran contactos, pero nadie los sigue a tiempo.</span></button></li><li><button type="button" aria-pressed="false"><b>Objeciones y precio</b><span>El cliente pone pegas y el equipo baja el precio.</span></button></li><li><button type="button" aria-pressed="false"><b>Hablan del producto, no del cliente</b><span>Presentan bien, pero no entienden qué necesita.</span></button></li><li><button type="button" aria-pressed="false"><b>Muchas visitas, pocas firmas</b><span>Se habla mucho y se cierra poco.</span></button></li><li><button type="button" aria-pressed="false"><b>Una cartera que nadie cuida</b><span>Todos persiguen clientes nuevos y olvidan los que ya tienes.</span></button></li><li><button type="button" aria-pressed="false"><b>Facturas menos y no sabes por qué</b><span>Los números bajan y nadie sabe dónde se pierde la venta.</span></button></li></ul>
+<aside class="receta" aria-live="polite" data-receta></aside></div></div></section>
+<section class="tiempo"><div class="ancho"><h2>Lo que tardamos, a escala</h2><ul class="barras"><li><a href="/talleres/#f-charla"><div><h3>Charla 1 to 100</h3><p class="d">2 horas</p></div><div><div class="barra" style="--w:3.2%"></div><p class="t">Una hora con nuestra forma de presentarse, rebatir y llegar a la venta, y otra para las preguntas de tu equipo.</p></div></a></li><li><a href="/talleres/#f-taller"><div><h3>Taller</h3><p class="d">1 o 2 días</p></div><div><div class="barra" style="--w:40%"></div><p class="t">Dinámicas en tu oficina con vuestros casos: uno de nosotros vende y el otro hace de cliente.</p></div></a></li><li><a href="/talleres/#f-consultoria"><div><h3>Consultoría</h3><p class="d">3 a 5 días</p></div><div><div class="barra" style="--w:100%"></div><p class="t">Analizamos tu proceso con tus vendedores y te dejamos una hoja de ruta y un speech a tu medida.</p></div></a></li><li><a href="/crm-a-medida/"><div><h3>CRM a medida</h3><p class="d">Cada día, si lo quieres</p></div><div><div class="barra libre" style="--w:100%"></div><p class="t">Tus fases de venta, tus perfiles y lo repetitivo, automatizado. Es opcional.</p></div></a></li></ul></div></section>
+<section class="gente"><div class="ancho rej"><div><h2>Vamos los dos a tu oficina, en Madrid.</h2><div class="fichas"><div><h3>Vincent Guacaran</h3><p class="rol">Asesor financiero, experto en ventas</p><ul><li>7 años vendiendo por teléfono y en persona</li><li>2 equipos comerciales dirigidos, unas 25 personas</li><li>Economista y asesor financiero MiFID II</li></ul></div><div><h3>Alejandro Mendoza</h3><p class="rol">Experto en ventas, marketing digital y diseño</p><ul><li>5 años vendiendo por teléfono y en persona</li><li>3 sectores: inversión, hipotecas y coches</li><li>Coautor del método «Vendedor de 0 a 100»</li></ul></div></div></div>
+<div class="fotos"><img src="/shared/img/ponente-izq-1052.webp" width="331" height="1052" loading="lazy" alt="Vincent Guacaran, de traje"><img src="/shared/img/ponente-der-1052.webp" width="286" height="1052" loading="lazy" alt="Alejandro Mendoza, de traje"></div></div></section>
+<section class="cierre" id="hablamos"><div class="ancho rej"><div><h2>Repasamos tu cuenta en 15 minutos.</h2><ul class="resumen"><li data-res></li><li data-res2>Aún no has marcado dónde se pierden. Puedes contárnoslo al hablar.</li><li>Te decimos qué formato encaja y te mandamos el dossier con precios.</li></ul></div>
+<form class="ficha" data-ficha novalidate>
+<div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre y apellidos" required maxlength="100"><p class="mal" hidden>Escribe tu nombre.</p></div>
+<div class="campo"><label for="f-telefono">Teléfono</label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="600 000 000" required pattern="\+?[0-9][0-9 ().\-]{{5,23}}" maxlength="25"><p class="mal" hidden>Escribe un teléfono válido.</p></div>
+<div class="campo"><label for="f-correo">Correo</label><input id="f-correo" name="correo" type="email" autocomplete="email" placeholder="tu@empresa.es" required maxlength="120"><p class="mal" hidden>Escribe un correo válido.</p></div>
+<input class="trampa" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="acepto"><input type="checkbox" name="acepto" required><span>He leído la <a href="/privacidad/" target="_blank" rel="noopener">política de privacidad</a> y acepto que me contactéis.</span></label>
+<button class="boton" type="submit">Quiero que me llaméis</button>
+<p class="aviso" role="status" aria-live="polite"></p>
+<p class="capa">Tus datos los tratamos Vincent Guacaran y Alejandro Mendoza (Endurance &amp; Co) solo para contactarte y preparar lo que nos pidas. Nos llegan también los números y lo que hayas marcado en esta página. Puedes consultarlos, corregirlos o borrarlos escribiendo a info@enduranceco.es.</p>
+</form></div></section>
+</main>
+<footer class="pie ancho"><p>© 2026 Endurance &amp; Co, Madrid</p><nav aria-label="Pie"><a href="/talleres/">Servicios</a><a href="/crm-a-medida/">CRM</a><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="mailto:info@enduranceco.es">info@enduranceco.es</a></nav></footer>
+<script src="/versiones/comun.js?v=1"></script>
+<script>
+(function () {
+  var G = [["Clientes que se enfrían", "taller", "consultoria"], ["Objeciones y precio", "charla", "taller"], ["Hablan del producto, no del cliente", "charla", "taller"], ["Muchas visitas, pocas firmas", "taller", ""], ["Una cartera que nadie cuida", "taller", "consultoria"], ["Facturas menos y no sabes por qué", "consultoria", ""]], N = { charla: ['Charla 1 to 100', '2 horas, para todo el equipo.'], taller: ['Taller', '1 o 2 días en tu oficina, con vuestros casos.'], consultoria: ['Consultoría', '3 a 5 días con tus vendedores.'] };
+  var $ = function (s) { return document.querySelector('[data-' + s + ']'); }, P = $('puntos').querySelectorAll('i'), r = $('r'), toc = false, sel = [];
+  var num = function (i) { return Math.min(1e7, parseInt(i.value.replace(/\D/g, ''), 10) || 0); }, f = function (x) { return Math.round(x).toString().replace(/\B(?=(\d{3})+$)/g, '.'); };
+  function pinta() {
+    var n = +r.value, c = num($('c')), v = num($('v'));
+    [].forEach.call(P, function (p, i) { p.className = i < n ? 'on' : i === n ? 'mas' : ''; });
+    $('n').textContent = n; $('resto').textContent = 100 - n; r.setAttribute('aria-valuetext', n + ' de cada 100');
+    $('mas').textContent = '+' + f(c * v / 100) + ' € al mes'; $('ahora').textContent = 'Ahora: ' + f(c * n / 100 * v) + ' € al mes. Es una cuenta con tus datos, no una promesa.';
+    $('res').textContent = toc ? 'Tus números: ' + f(c) + ' contactos al mes, compran ' + n + ' de cada 100 y la venta media es de ' + f(v) + ' €.' : 'Los números de arriba son un ejemplo. Pon los tuyos y hablamos con ellos delante.';
+  }
+  function punto(e) { var b = $('puntos').getBoundingClientRect(), x = Math.floor((e.clientX - b.left) / b.width * 10), y = Math.floor((e.clientY - b.top) / b.height * 10); r.value = Math.max(0, Math.min(9, y)) * 10 + Math.max(0, Math.min(9, x)) + 1; toc = true; pinta(); }
+  var baja = false;
+  r.addEventListener('pointerdown', function (e) { e.preventDefault(); r.focus({ preventScroll: true }); baja = e.pointerType === 'mouse'; if (baja) punto(e); });
+  addEventListener('pointermove', function (e) { if (baja) punto(e); }); addEventListener('pointerup', function () { baja = false; });
+  r.addEventListener('click', function (e) { if (e.detail) punto(e); });
+  r.addEventListener('input', function () { toc = true; pinta(); });
+  ['c', 'v'].forEach(function (k) { var i = $(k); i.addEventListener('input', function () { toc = true; pinta(); }); i.addEventListener('blur', function () { i.value = f(num(i)); pinta(); }); });
+  function receta() {
+    var R = $('receta'), q = {}; sel.forEach(function (i) { [G[i][1], G[i][2]].forEach(function (s, k) { if (s) q[s] = (q[s] || 0) + (k ? 1 : 2); }); });
+    var o = Object.keys(q).sort(function (a, b) { return q[b] - q[a]; }).slice(0, 2); R.textContent = '';
+    var el = function (t, x, p) { var e = document.createElement(t); if (x) e.textContent = x; (p || R).appendChild(e); return e; };
+    if (!o.length) { el('h3', 'Marca lo que te suene'); el('p', 'Aquí verás por dónde empezaríamos en tu caso.'); return; }
+    el('h3', 'Empezaríamos por aquí'); var u = el('ul'); o.forEach(function (s) { var l = el('li', '', u); el('b', N[s][0], l); el('span', N[s][1], l); });
+    var a = el('a', 'Contaros mi caso'); a.className = 'boton'; a.href = '#hablamos';
+    $('res2').textContent = 'Lo que has marcado: ' + sel.map(function (i) { return G[i][0].toLowerCase(); }).join('; ') + '.';
+  }
+  $('fugas').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var i = [].indexOf.call(this.querySelectorAll('button'), b), k = sel.indexOf(i); if (k < 0) sel.push(i); else sel.splice(k, 1); b.setAttribute('aria-pressed', k < 0); receta(); if (!sel.length) $('res2').textContent = 'Aún no has marcado dónde se pierden. Puedes contárnoslo al hablar.'; });
+  window.marcas = function () { return (toc ? ['Cuenta: ' + f(num($('c'))) + ' contactos al mes, compran ' + r.value + ' de cada 100, venta media ' + f(num($('v'))) + ' €'] : []).concat(sel.map(function (i) { return 'General: ' + G[i][0]; })); };
+  pinta(); receta();
+})();
+</script>
+</body>
+</html>
