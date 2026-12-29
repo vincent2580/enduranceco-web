@@ -19,7 +19,7 @@ import { Chat } from './cliente/Chat'
 import { LlamadaDialog, PersonaDialog } from './cliente/Dialogos'
 import { Datos } from './cliente/Datos'
 import { DatosLead } from './cliente/DatosLead'
-import { Notas } from './cliente/Notas'
+import { NotasArriba } from './cliente/Notas'
 import { Proceso } from './cliente/Proceso'
 
 function Aviso({ icon, children, action, tone = 'warn' }: { icon: ReactNode; children: ReactNode; action?: ReactNode; tone?: 'warn' | 'primary' }) {
@@ -65,7 +65,7 @@ export function Ficha({ org }: { org: Org }) {
   const [mail, setMail] = useState<{ contract?: Contract } | null>(null)
   const [call, setCall] = useState(false)
   const [add, setAdd] = useState(false)
-  const [tab, setTab] = useState('todo')
+  const [tab, setTab] = useState('actividad')
   const [callTo, setCallTo] = useState<string | null>(null)
   const person = people.find((p) => p.id === personId) ?? people[0]
   const waiting = new Set(people.filter((p) => { const c = chatOf(ds, org, people, p); return c.reply && !c.msgs.at(-1)?.byId }).map((p) => p.id))
@@ -109,7 +109,7 @@ export function Ficha({ org }: { org: Org }) {
           {ZONES.map((z) => <button key={z.id} type="button" aria-pressed={zone === z.id} onClick={() => setZone(z.id)} className={cn('h-10 rounded-lg text-sm font-medium', zone === z.id ? 'bg-primary text-primary-foreground' : 'text-soft')}>{lead && z.id === 'cliente' ? 'Datos' : z.label}{z.id === 'chat' && waiting.size > 0 && <span className="tnum"> · {waiting.size}</span>}</button>)}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[15rem_minmax(0,1fr)_22rem] 2xl:grid-cols-[17rem_minmax(0,1fr)_26rem]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[14rem_minmax(0,1fr)_19rem] 2xl:grid-cols-[16rem_minmax(0,1fr)_20.5rem]">
           <div className={cn('min-w-0', show('cliente'))}>{lead ? <DatosLead org={org} lead={lead} /> : <Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} />}</div>
           <div className={cn('grid min-w-0 grid-cols-1 gap-4 max-xl:lg:col-start-1', show('actividad'))}>
             {lead && !lead.consent && <Aviso icon={<Ban size={16} aria-hidden />}><strong className="font-semibold">No ha dado permiso para recibir ofertas.</strong> Contéstale si escribe, pero no le mandes publicidad.</Aviso>}
@@ -128,7 +128,7 @@ export function Ficha({ org }: { org: Org }) {
                 <strong className="font-semibold">{IA.El} propone {plural(proposals.length, 'cambio')}.</strong> {proposals[0].title}
               </Aviso>
             )}
-            <Notas org={org} people={people} />
+            <NotasArriba org={org} people={people} />
             <Actividad org={org} people={people} onMail={() => setMail({})} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
           </div>
           <div className={cn('min-w-0 lg:sticky lg:top-20 max-xl:lg:col-start-2 max-xl:lg:row-span-2 max-xl:lg:row-start-1', show('chat'))}>

@@ -4,7 +4,7 @@ import { useAbrir } from '@/components/acciones/Acciones'
 import { Lista, Rapida } from '@/components/acciones/Lista'
 import { EmptyState, PersonChip, ProjectLink, SourceChip } from '@/components/shared'
 import { Button, Card, Progress, Tab, TabPanel, Tabs, TabsList } from '@/components/ui'
-import { callsOf, chatOf, docsOf, extra, notesOf } from '@/data/ficha'
+import { callsOf, chatOf, docsOf, extra, notesOf, vivas } from '@/data/ficha'
 import type { Contact, Org, Source } from '@/data/types'
 import { toDay } from '@/data/build'
 import { capital, daysFromToday, fmtDate, fmtLong, fmtMoney, fmtTime, plural } from '@/lib/format'
@@ -14,6 +14,7 @@ import { useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
 import { story } from '../clientes/extra-data'
 import { FacturasDe } from '../facturacion/FacturasDe'
+import { NotasTab } from './Notas'
 import { SlackTab } from '../proyecto/SlackTab'
 
 type Kind = 'correo' | 'llamada' | 'mensaje' | 'reunion' | 'nota' | 'cambio' | 'documento'
@@ -21,7 +22,7 @@ const KIND: Record<Kind, { label: string; icon: typeof Mail }> = {
   correo: { label: 'Correo', icon: Mail }, llamada: { label: 'Llamada', icon: Phone }, mensaje: { label: 'Mensaje', icon: MessageCircle }, reunion: { label: 'Reunión', icon: Mic },
   nota: { label: 'Nota', icon: NotebookPen }, cambio: { label: 'Cambio', icon: FilePenLine }, documento: { label: 'Documento', icon: FileText },
 }
-interface Item { id: string; at: string; kind: Kind; title: string; text?: string; byId?: string; client?: string; source?: Source; slack?: boolean; /** Contrató o se perdió: sale como franja verde o roja. */ hito?: 'ganado' | 'perdido'; importe?: number }
+interface Item { id: string; at: string; kind: Kind; title: string; text?: string; byId?: string; client?: string; source?: Source; slack?: boolean; antes?: string; /** Contrató o se perdió: sale como franja verde o roja. */ hito?: 'ganado' | 'perdido'; importe?: number }
 
 /** Todo lo que ha pasado con el cliente, venga de donde venga. */
 function useItems(org: Org, people: Contact[]): Item[] {
@@ -35,7 +36,7 @@ function useItems(org: Org, people: Contact[]): Item[] {
     ...story(ds, org).filter((s) => s.kind !== 'cambio' || !repetido(s.at)).map((s): Item => ({ id: s.id, at: s.at, kind: s.kind === 'slack' ? 'mensaje' : s.kind, title: s.title, text: s.text, byId: s.personId, source: s.source, slack: s.kind === 'slack' })),
     ...people.flatMap((p) => chatOf(ds, org, people, p).msgs.map((m): Item => ({ id: m.id, at: m.at, kind: 'mensaje', title: m.byId ? `Enviado a ${p.name}` : `Recibido de ${p.name}`, text: m.file ?? m.text, byId: m.byId ?? undefined, client: m.byId ? undefined : p.name }))),
     ...callsOf(ds, org, people).map((c): Item => ({ ...c, kind: 'llamada' })),
-    ...notesOf(ds, org, people).map((n): Item => ({ id: n.id, at: n.at, kind: 'nota', title: n.text, byId: n.byId })),
+    ...notesOf(ds, org, people).map((n): Item => ({ id: n.id, at: n.at, kind: 'nota', title: n.text, byId: n.byId, antes: n.antes })),
     ...docsOf(ds, org).map((d): Item => ({ id: d.id, at: d.at > ahora ? ahora : d.at, kind: 'documento', title: d.title, text: d.kind, byId: d.byId ?? undefined })),
   ].map((x) => ({ ...x, at: new Date(x.at).toISOString() })).sort((a, b) => b.at.localeCompare(a.at))
 }
@@ -51,10 +52,45 @@ function Franja({ r }: { r: Item }) {
   )
 }
 
+function NotaFila({ r }: { r: Item }) {
+  return (
+    <li data-fila-nota className="relative flex gap-3 pb-4">
+      <span aria-hidden className="absolute top-8 bottom-0 left-4 w-px bg-border" />
+      <span className="grid size-8 shrink-0 place-items-center rounded-full border border-nota-linea bg-nota text-nota-suave"><NotebookPen size={15} aria-hidden /></span>
+      <div className="min-w-0 flex-1 rounded-lg border border-nota-linea bg-nota px-3 py-2 text-nota-tinta">
+        <p className="flex flex-wrap items-center gap-x-2.5 text-[13px] text-nota-suave"><time dateTime={r.at} className="tnum">{fmtTime(r.at)}</time><span className="font-medium">{r.antes ? 'Nota cambiada' : 'Nota'}</span><PersonChip id={r.byId!} size={16} /></p>
+        <p className="text-sm break-words whitespace-pre-wrap">{r.title}</p>
+        {r.antes && <p className="mt-1.5 border-t border-dashed border-nota-linea pt-1.5 text-[13px] break-words text-nota-suave">Antes decía: «{r.antes}»</p>}
+      </div>
+    </li>
+  )
+}
+
+/** Lo mismo en una tabla, para leerlo de corrido. */
+function EnLista({ items, empty }: { items: Item[]; empty: string }) {
+  const [all, setAll] = useState(false)
+  if (!items.length) return <EmptyState title={empty} />
+  return (
+    <>
+      <table className="w-full text-sm" data-lista>
+        <thead className="text-left text-[13px] text-muted-foreground"><tr className="border-b [&_th]:py-2 [&_th]:font-medium"><th scope="col">Fecha</th><th scope="col">Tipo</th><th scope="col">Qué</th></tr></thead>
+        <tbody className="divide-y">
+          {(all ? items : items.slice(0, 20)).map((r) => (
+            <tr key={r.id} className={cn('align-top [&_td]:py-2 [&_td]:pr-3 [&_td:first-child]:pl-1', r.kind === 'nota' && 'bg-nota text-nota-tinta', r.hito === 'ganado' && 'bg-ok-soft font-medium text-ok', r.hito === 'perdido' && 'bg-bad-soft font-medium text-bad')}>
+              <td className="tnum whitespace-nowrap">{fmtDate(r.at)}</td><td className="whitespace-nowrap">{r.slack ? 'Slack' : KIND[r.kind].label}</td><td className="break-words">{r.kind === 'mensaje' && r.text ? `«${r.text}»` : r.title}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {items.length > 20 && <Button variant="outline" size="sm" className="mt-3" onClick={() => setAll(!all)}>{all ? 'Ver menos' : `Ver todo (${items.length})`}</Button>}
+    </>
+  )
+}
+
 function Linea({ items, empty }: { items: Item[]; empty: string }) {
   const [all, setAll] = useState(false)
-  // Las franjas se ven siempre, aunque sean antiguas.
-  const rows = items.filter((r, i) => all || i < 12 || r.hito)
+  // Las franjas y las notas se ven siempre, aunque sean antiguas.
+  const rows = items.filter((r, i) => all || i < 12 || r.hito || r.kind === 'nota')
   const days = [...new Set(rows.map((r) => toDay(new Date(r.at))))]
   if (!items.length) return <EmptyState title={empty} />
   return (
@@ -65,6 +101,7 @@ function Linea({ items, empty }: { items: Item[]; empty: string }) {
           <ol>
             {rows.filter((r) => toDay(new Date(r.at)) === d).map((r) => {
               if (r.hito) return <Franja key={r.id} r={r} />
+              if (r.kind === 'nota') return <NotaFila key={r.id} r={r} />
               const Icon = r.slack ? Hash : KIND[r.kind].icon
               return (
                 <li key={r.id} className="relative flex gap-3 pb-4">
@@ -155,34 +192,70 @@ function SlackDe({ org }: { org: Org }) {
   return <div className="grid grid-cols-1 gap-6">{(con.length ? con : own.slice(0, 1)).map((p) => <SlackTab key={p.id} p={p} />)}</div>
 }
 
+type Filtro = 'todo' | Kind
+const FILTROS: { id: Filtro; label: string; test: (i: Item) => boolean }[] = [
+  { id: 'todo', label: 'Todo', test: () => true },
+  { id: 'correo', label: 'Correos', test: (i) => i.kind === 'correo' },
+  { id: 'llamada', label: 'Llamadas', test: (i) => i.kind === 'llamada' },
+  { id: 'mensaje', label: 'Mensajes', test: (i) => i.kind === 'mensaje' },
+  { id: 'reunion', label: 'Reuniones', test: (i) => i.kind === 'reunion' },
+  { id: 'nota', label: 'Notas', test: (i) => i.kind === 'nota' },
+  { id: 'cambio', label: 'Cambios', test: (i) => i.kind === 'cambio' },
+]
+
+/** Lo que ha pasado, con filtros y en dos vistas. */
+function Historia({ items, onMail, onCall }: { items: Item[]; onMail: () => void; onCall: () => void }) {
+  const [filtro, setFiltro] = useState<Filtro>('todo')
+  const [vista, setVista] = useState<'dias' | 'lista'>('dias')
+  const rows = items.filter(FILTROS.find((f) => f.id === filtro)!.test)
+  const nota = () => { const el = document.getElementById('nota-nueva'); el?.scrollIntoView({ block: 'center' }); el?.focus() }
+  const vacio = filtro === 'todo' ? 'Sin actividad todavía' : 'Nada de esto todavía'
+  return (
+    <>
+      <div role="group" aria-label="Filtrar la actividad" className="flex flex-wrap gap-1.5">
+        {FILTROS.map((f) => { const n = items.filter(f.test).length; return <button key={f.id} type="button" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)} className={cn('h-8 rounded-full border px-3 text-[13px] max-lg:h-10', filtro === f.id ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-muted')}>{f.label}{!!n && <span className="tnum ml-1.5 opacity-80">{n}</span>}</button> })}
+      </div>
+      <div className="mt-3 mb-5 flex flex-wrap items-center gap-2">
+        <Button variant="outline" size="sm" onClick={nota}><NotebookPen size={14} aria-hidden />Nota</Button>
+        <Button variant="outline" size="sm" onClick={onMail}><Mail size={14} aria-hidden />Correo</Button>
+        <Button variant="outline" size="sm" onClick={onCall}><Phone size={14} aria-hidden />Llamada</Button>
+        <div role="group" aria-label="Vista" className="ml-auto inline-flex rounded-lg border bg-muted p-0.5">
+          {(['dias', 'lista'] as const).map((v) => <button key={v} type="button" aria-pressed={vista === v} onClick={() => setVista(v)} className={cn('h-7 rounded-md px-2.5 text-[13px] font-medium max-lg:h-9', vista === v ? 'bg-card text-primary shadow-sm' : 'text-soft')}>{v === 'dias' ? 'Por días' : 'Lista'}</button>)}
+        </div>
+      </div>
+      {vista === 'dias' ? <Linea key={filtro} items={rows} empty={vacio} /> : <EnLista key={filtro} items={rows} empty={vacio} />}
+    </>
+  )
+}
+
+/** El centro de la ficha: se elige un apartado arriba y cambia lo de abajo. */
 export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: () => void; onCall: () => void; tab: string; onTab: (t: string) => void }) {
   const { ds, modules } = useHub()
   const client = isClient(ds, org.id)
   const items = useItems(org, people)
-  const of = (k: Kind) => items.filter((i) => i.kind === k)
   const contracts = orgContracts(ds, org.id).length
   const pending = useAcciones().items.filter((i) => i.orgId === org.id && !i.done).length
   const tabs = [
-    { id: 'todo', label: 'Timeline', n: items.length }, { id: 'correo', label: 'Correos', n: of('correo').length }, { id: 'llamada', label: 'Llamadas', n: of('llamada').length },
-    { id: 'mensaje', label: 'Mensajes', n: of('mensaje').length }, ...(client && modules.slack ? [{ id: 'slack', label: 'Slack', n: 0 }] : []), { id: 'reunion', label: 'Reuniones', n: of('reunion').length }, { id: 'documentos', label: 'Documentos', n: of('documento').length }, { id: 'tareas', label: 'Tareas', n: pending },
+    { id: 'actividad', label: 'Actividad', n: 0 },
+    { id: 'tareas', label: 'Tareas', n: pending },
+    { id: 'documentos', label: 'Documentos', n: docsOf(ds, org).length },
     ...(client && modules.facturacion ? [{ id: 'facturas', label: 'Facturas', n: ds.invoices.filter((f) => f.orgId === org.id).length }] : []),
     ...(contracts ? [{ id: 'contratos', label: 'Contratos', n: contracts }] : []),
+    ...(client && modules.slack ? [{ id: 'slack', label: 'Slack', n: 0 }] : []),
+    { id: 'notas', label: 'Notas', n: vivas(notesOf(ds, org, people)).length },
   ]
   return (
     <Card>
       <Tabs value={tab} onValueChange={onTab}>
-        <TabsList className="flex-wrap gap-1.5 px-4 py-3">{tabs.map((t) => <Tab key={t.id} value={t.id} className="mb-0 rounded-full border border-input px-3 py-1 text-[13px] outline-offset-2 data-[state=active]:bg-primary-soft data-[state=active]:text-primary">{t.label}{!!t.n && <span className="tnum ml-1.5 font-normal opacity-80">{t.n}</span>}</Tab>)}</TabsList>
+        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1">{tabs.map((t) => <Tab key={t.id} value={t.id} className="px-2">{t.label}{!!t.n && <span className="tnum ml-1 rounded-full bg-muted px-1.5 text-xs leading-5 font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
         <div className="px-5 pb-5">
-          <TabPanel value="todo"><Linea items={items} empty="Sin actividad todavía" /></TabPanel>
-          <TabPanel value="correo"><Button variant="outline" size="sm" className="mb-4" onClick={onMail}><Mail size={15} aria-hidden />Escribir correo</Button><Linea items={of('correo')} empty="Sin correos todavía" /></TabPanel>
-          <TabPanel value="llamada"><Button variant="outline" size="sm" className="mb-4" onClick={onCall}><Phone size={15} aria-hidden />Apuntar una llamada</Button><Linea items={of('llamada')} empty="Sin llamadas todavía" /></TabPanel>
-          <TabPanel value="mensaje"><Linea items={of('mensaje')} empty="Sin mensajes todavía" /></TabPanel>
-          <TabPanel value="reunion"><Linea items={of('reunion')} empty="Sin reuniones todavía" /></TabPanel>
-          <TabPanel value="documentos"><Documentos org={org} /></TabPanel>
+          <TabPanel value="actividad"><Historia items={items} onMail={onMail} onCall={onCall} /></TabPanel>
           <TabPanel value="tareas"><Tareas org={org} /></TabPanel>
-          {client && <TabPanel value="slack"><SlackDe org={org} /></TabPanel>}
+          <TabPanel value="documentos"><Documentos org={org} /></TabPanel>
           {client && <TabPanel value="facturas"><FacturasDe orgId={org.id} /></TabPanel>}
           <TabPanel value="contratos"><Contratos org={org} /></TabPanel>
+          {client && <TabPanel value="slack"><SlackDe org={org} /></TabPanel>}
+          <TabPanel value="notas"><NotasTab org={org} people={people} /></TabPanel>
         </div>
       </Tabs>
     </Card>

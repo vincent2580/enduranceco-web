@@ -14,7 +14,14 @@ export interface ChatMsg {
   text: string
   file?: string
 }
-export interface Note { id: string; at: ISO; byId: string; text: string; pinned?: boolean }
+export interface Note { id: string; at: ISO; byId: string; text: string; pinned?: boolean; /** Al editar: la nota que cambia y lo que decía. */ de?: string; antes?: string }
+/** Las notas como están ahora, sin las que ya se han cambiado. */
+export const vivas = (all: Note[]) => { const viejas = new Set(all.map((n) => n.de)); return all.filter((n) => !viejas.has(n.id)) }
+/** Una por persona: la que tiene fijada o, si no, la última. Las fijadas, primero. */
+export function arribaDe(all: Note[]): Note[] {
+  const list = [...vivas(all)].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || b.at.localeCompare(a.at))
+  return list.filter((n, i) => list.findIndex((x) => x.byId === n.byId) === i)
+}
 export interface Call { id: string; at: ISO; byId: string; title: string; text: string }
 export interface OrgDoc { id: string; at: ISO; byId: string | null; title: string; kind: string }
 /** Lo que se cambia en la demo se guarda dentro de la organización, con updateRecord(). */
@@ -116,6 +123,8 @@ export function notesOf(ds: Dataset, org: Org, people: Contact[]): Note[] {
   if (lead) return ['propuesta', 'negociacion'].includes(stageOf(lead)) ? [{ id: `${org.id}-n1`, at: before(baseContact(ds, org), 2), byId: org.ownerId, text: 'Se atasca con «es caro». Empezar por ahí cuando hablemos.' }] : []
   const main = people[0] ? firstName(people[0].name) : org.name
   const at = baseContact(ds, org)
+  // En unas fichas las dos notas son de la misma persona y en otras de dos.
+  const otra = ds.people.filter((p) => !p.isAgent && p.id !== org.ownerId)[indexOf(ds, org) % 4]?.id ?? org.ownerId
   const second = ds.skin === 'endurance' && org.id === 'calanueva' ? 'Han cancelado más de una vez. Escuchar antes de proponer otra fecha.' : {
     nuevo: 'Prefiere hablar por teléfono antes de recibir nada por escrito.',
     cualificado: 'Le importa que el equipo lo use de verdad, más que el precio.',
@@ -125,7 +134,7 @@ export function notesOf(ds: Dataset, org: Org, people: Contact[]): Note[] {
     perdido: 'No insistir ahora. Volver a hablar en primavera.',
   }[leadDeal(ds, org)?.stage ?? 'nuevo']
   return [
-    { id: `${org.id}-n1`, at: before(at, 191), byId: org.ownerId, text: `Mejor por la mañana. Por la tarde cuesta localizar a ${main}.`, pinned: true },
+    { id: `${org.id}-n1`, at: before(at, 191), byId: indexOf(ds, org) % 3 === 1 ? org.ownerId : otra, text: `Mejor por la mañana. Por la tarde cuesta localizar a ${main}.` },
     { id: `${org.id}-n2`, at: before(at, 23), byId: org.ownerId, text: second },
   ]
 }
