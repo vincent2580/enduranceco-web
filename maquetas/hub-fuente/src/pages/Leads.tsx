@@ -14,7 +14,7 @@ import { SERVICIOS, servicio } from '@/data/servicios'
 import type { LeadStage } from '@/data/trafico'
 import type { Servicio } from '@/data/types'
 import { OPEN_STAGES } from '@/lib/constants'
-import { fmtDate, fmtMoney, plural } from '@/lib/format'
+import { daysFromToday, fmtDate, fmtMoney, plural } from '@/lib/format'
 import type { Hueco } from '@/lib/huecos'
 import { personOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
@@ -61,7 +61,7 @@ const importe = (l: FilaLead) => (l.value ? fmtMoney(l.value) : '')
 
 /** Quien aún no es cliente, por etapa. Al convertirlo pasa a «Proyectos». */
 export default function Leads() {
-  const { ds } = useHub()
+  const { ds, me } = useHub()
   const { rows, move, assign, add } = useLeads()
   const nombres = useNombres()
   const go = useNavigate()
@@ -84,7 +84,7 @@ export default function Leads() {
     { id: 'fecha', label: 'Último cambio', tipo: 'fecha', valor: (l) => l.at, ver: (l) => fmtDate(l.at) },
     { id: 'paso', label: 'Siguiente paso', tipo: 'texto', valor: (l) => (l.stage === 'perdido' ? l.lostReason : l.next), ver: (l) => <span className="text-soft">{(l.stage === 'perdido' ? l.lostReason : l.next) || '—'}</span> },
   ]
-  const tb = useTablero({ id: 'leads', filas: rows.filter((l) => service === 'todos' || l.service === service), cols })
+  const tb = useTablero({ id: 'leads', filas: rows.filter((l) => service === 'todos' || l.service === service), cols, rapidas: [{ id: 'mios', label: 'Míos', test: (l) => l.stage !== 'perdido' && l.ownerIds.includes(me.id) }, { id: 'quietos', label: 'Más de 7 días sin moverse', test: (l) => l.stage !== 'perdido' && daysFromToday(l.at) < -7 }, { id: 'permiso', label: 'Falta el permiso', test: (l) => l.noConsent && l.stage !== 'perdido' }] })
   const open = rows.filter((l) => l.stage !== 'perdido')
   const suma = (l: FilaLead[]) => l.reduce((n, x) => n + x.value, 0)
 
