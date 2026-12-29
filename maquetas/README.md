@@ -52,6 +52,7 @@ agenda del equipo salen en la misma lista.
 
 - **Siempre están:** Hoy, Tareas, Proyectos, Equipo (con Horarios y Vacaciones) y Ajustes.
 - **Se encienden y apagan en Ajustes:** Dirección, Calendario, Slack, Leads, Tráfico, Facturación y El asistente propone. «Cómo funciona» no sale en el menú: se abre desde Ajustes o el buscador.
+- **Ofertas:** servicios e infoproductos en `src/data/ofertas.ts` (duración, quién lo da, página y correo); las fechas libres se calculan en `src/lib/huecos.ts`.
 - **Tráfico:** cifras y campañas en `src/data/captacion.ts`; formularios en `src/data/formularios.ts`; los correos de cada formulario en `src/data/flujo.ts`.
   Para que uno empiece apagado: `modules` en `src/state/hub.tsx`.
 - **Enlaces directos:** `/maquetas/hub/?skin=generico` abre la marca genérica; `/maquetas/hub/?ver=alejandro` abre como Alejandro.

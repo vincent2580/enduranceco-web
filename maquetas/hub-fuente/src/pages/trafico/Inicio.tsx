@@ -9,6 +9,7 @@ import { Editor } from './Editor'
 import { Flujo } from './Flujo'
 import { Formularios } from './Formularios'
 import { Ideas } from './Ideas'
+import { Ofertas } from '../ofertas/Panel'
 import { Cabecera } from './piezas'
 import type { View } from './util'
 
@@ -18,6 +19,7 @@ const VIEWS: { id: View; label: string }[] = [
   { id: 'calendario', label: 'Calendario' },
   { id: 'formularios', label: 'Formularios' },
   { id: 'flujo', label: 'Flujo' },
+  { id: 'ofertas', label: 'Ofertas' },
 ]
 
 /** De una idea a un lead: qué se publica, a qué formulario lleva y qué correos recibe quien lo rellena. */
@@ -39,6 +41,7 @@ export function ContenidoTrafico() {
         <TabPanel value="piezas">{piece ? <Editor key={piece.id} piece={piece} t={t} /> : <Contenido t={t} go={go} open={open} />}</TabPanel>
         <TabPanel value="calendario"><Calendario t={t} open={open} /></TabPanel>
         <TabPanel value="formularios"><Formularios t={t} form={form} go={go} /></TabPanel>
+        <TabPanel value="ofertas"><Ofertas /></TabPanel>
         <TabPanel value="flujo"><Flujo key={`${form.id} ${params.get('paso') ?? ''} ${interest}`} t={t} form={form} go={go} interes={interest} paso={params.get('paso') ?? undefined} /></TabPanel>
       </Tabs>
     </>

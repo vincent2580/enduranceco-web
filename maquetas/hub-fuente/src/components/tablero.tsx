@@ -238,8 +238,8 @@ export function ListaTablero<T>({ tb, clave, abrir, nada = 'Nada que enseñar' }
 }
 
 /** Cambiar de fase desde la lista (y desde la tarjeta, sin arrastrar). */
-export const FaseTablero = ({ valor, fases, nombre, mover }: { valor: string; fases: { id: string; label: string }[]; nombre: string; mover: (fase: string) => void }) => (
-  <select className="tb-fase" aria-label={`Fase de ${nombre}`} value={valor} onChange={(e) => mover(e.target.value)}>{fases.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
+export const FaseTablero = ({ valor, fases, nombre, mover, nuevo }: { valor: string; fases: { id: string; label: string }[]; nombre: string; mover: (fase: string) => void; /** En verde. Solo en el Hub. */ nuevo?: boolean }) => (
+  <select className="tb-fase" data-nuevo={nuevo || undefined} aria-label={`Fase de ${nombre}`} value={valor} onChange={(e) => mover(e.target.value)}>{fases.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select>
 )
 
 /** Arrastrar tarjetas entre columnas: la tarjeta se aclara, la columna de destino se resalta y, al soltar, la tarjeta se marca un momento. */

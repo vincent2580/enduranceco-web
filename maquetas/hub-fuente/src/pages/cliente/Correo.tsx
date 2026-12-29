@@ -1,5 +1,5 @@
 import { IA } from '@/nombre-asistente'
-import { ChevronRight, FileText, Forward, Mail, Paperclip, Plus, Reply, ReplyAll, Send, Sparkles, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, FileText, Forward, Mail, Maximize2, Paperclip, Plus, Reply, ReplyAll, Send, Sparkles, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useDocumento } from '@/components/documento'
 import { EmptyState } from '@/components/shared'
@@ -12,10 +12,13 @@ import { fmtWhen, plural } from '@/lib/format'
 import { team } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
+import { useTrafico } from '@/state/trafico'
 import { mailDraft } from '../clientes/extra-data'
 import { Inicial } from './Inicial'
 
-type Modo = 'responder' | 'todos' | 'reenviar'
+export type Modo = 'responder' | 'todos' | 'reenviar'
+/** Abre la ventana del correo; con `modo`, ya contestando a ese mensaje (o al último). */
+export type AbreCorreo = (hilo?: string, modo?: Modo, msg?: string) => void
 const MODO: Record<Modo, { label: string; icon: typeof Reply }> = { responder: { label: 'Responder', icon: Reply }, todos: { label: 'Responder a todos', icon: ReplyAll }, reenviar: { label: 'Reenviar', icon: Forward } }
 const PLANTILLAS: { label: string; text: string }[] = [
   { label: 'Proponer una llamada', text: '¿Te va bien una llamada de 15 minutos esta semana? Dime día y hora y te llamo yo.' },
@@ -44,7 +47,7 @@ function Redactar({ org, inicio, titulo, borrador, onSent, onCancel }: { org: Or
   const ver = useDocumento()
   const [to, setTo] = useState(inicio.to), [cc, setCc] = useState(inicio.cc), [subject, setSubject] = useState(inicio.subject), [body, setBody] = useState(inicio.body), [files, setFiles] = useState(inicio.files ?? []), [cita, setCita] = useState(false), [adjuntar, setAdjuntar] = useState(false)
   const caja = useRef<HTMLDivElement>(null), texto = useRef<HTMLTextAreaElement>(null)
-  useEffect(() => { caja.current?.scrollIntoView({ block: 'end' }); const t = texto.current; if (t && inicio.to.length) { t.focus({ preventScroll: true }); const i = t.value.indexOf('\n\n') + 2; t.setSelectionRange(i, i) } }, [])
+  useEffect(() => { caja.current?.scrollIntoView({ block: 'nearest' }); const t = texto.current; if (t && inicio.to.length) { t.focus({ preventScroll: true }); const i = t.value.indexOf('\n\n') + 2; t.setSelectionRange(i, i) } }, [])
   const gente = [...peopleOf(ds, org).map((p) => p.name), ...team(ds).filter((p) => p.id !== me.id).map((p) => p.name)], docs = docsOf(ds, org)
   const falta = !to.length ? 'Falta para quién es' : !subject.trim() ? 'Falta el asunto' : !body.trim() ? 'Falta el texto' : ''
   const send = () => {
@@ -54,6 +57,7 @@ function Redactar({ org, inicio, titulo, borrador, onSent, onCancel }: { org: Or
     actions.updateRecord('org', org.id, { ...(fuera ? { lastContact: at } : {}), sentMails: [...mailsOf(org), { id, at, byId: me.id, to: to.join(', '), cc: cc.join(', '), subject: subject.trim(), body, thread: inicio.thread, files }] }, 'Correo enviado (simulado)')
     onSent(inicio.thread ?? id)
   }
+  const ofertas = useTrafico().offers.filter((o) => o.on)
   const plantilla = (t: string) => setBody(`Hola${to[0] ? `, ${firstName(to[0])}` : ''}:\n\n${t}\n\nUn saludo,\n${me.name}`)
   return (
     <div ref={caja} data-redactar className={cn('grid grid-cols-1 gap-2.5', titulo && 'rounded-xl border border-primary/40 bg-card p-4')}>
@@ -64,7 +68,7 @@ function Redactar({ org, inicio, titulo, borrador, onSent, onCancel }: { org: Or
       <Textarea ref={texto} aria-label="Texto del correo" rows={titulo ? 8 : 11} value={body} onChange={(e) => setBody(e.target.value)} className="leading-relaxed max-lg:text-base" />
       <div className="flex flex-wrap items-center gap-1.5">
         {borrador && <Button variant="outline" size="sm" onClick={() => setBody(borrador)}><Sparkles size={14} aria-hidden />Borrador {IA.del}</Button>}
-        <select aria-label="Plantilla" value="" onChange={(e) => e.target.value && plantilla(e.target.value)} className="h-8 rounded-lg border border-input bg-card px-2 text-[13px] font-medium max-lg:h-10"><option value="">Plantillas</option>{PLANTILLAS.map((p) => <option key={p.label} value={p.text}>{p.label}</option>)}</select>
+        <select aria-label="Plantilla" value="" onChange={(e) => e.target.value && plantilla(e.target.value)} className="h-8 rounded-lg border border-input bg-card px-2 text-[13px] font-medium max-lg:h-10"><option value="">Plantillas</option>{PLANTILLAS.map((p) => <option key={p.label} value={p.text}>{p.label}</option>)}<optgroup label="Presentar una oferta">{ofertas.map((o) => <option key={o.id} value={`${o.email.text}${o.includes.some((x) => x.trim()) ? `\n\nIncluye:\n${o.includes.filter((x) => x.trim()).map((x) => `· ${x}`).join('\n')}` : ''}`}>{o.label}</option>)}</optgroup></select>
         {docs.length > 0 && <Button variant="outline" size="sm" aria-expanded={adjuntar} onClick={() => setAdjuntar(!adjuntar)}><Paperclip size={14} aria-hidden />Adjuntar{files.length > 0 && ` (${files.length})`}</Button>}
         {inicio.cita && <Button variant="ghost" size="sm" aria-expanded={cita} onClick={() => setCita(!cita)}><ChevronRight size={14} className={cn('transition-transform', cita && 'rotate-90')} aria-hidden />Texto citado</Button>}
       </div>
@@ -103,12 +107,12 @@ function Mensaje({ m, org, open, onToggle, onModo }: { m: Correo; org: Org; open
 }
 
 /** La conversación entera: se despliega cada mensaje y se contesta debajo. Sin `hilo`, un correo nuevo. */
-export function CorreoVentana({ org, hilo, contract, asistente, onClose }: { org: Org; hilo?: string; contract?: Contract; /** Empieza con el borrador del asistente. */ asistente?: boolean; onClose: () => void }) {
+export function CorreoVentana({ org, hilo, modo, msg, contract, asistente, onClose }: { org: Org; hilo?: string; modo?: Modo; msg?: string; contract?: Contract; /** Empieza con el borrador del asistente. */ asistente?: boolean; onClose: () => void }) {
   const { ds, me } = useHub()
   const [id, setId] = useState(hilo)
   const h = hilosDe(ds, org).find((x) => x.id === id), ultimo = h?.msgs.at(-1)
   const [abiertos, setAbiertos] = useState<Record<string, boolean>>({})
-  const [r, setR] = useState<{ m: Correo; modo: Modo } | null>(null)
+  const [r, setR] = useState<{ m: Correo; modo: Modo } | null>(() => { const m = h?.msgs.find((x) => x.id === msg) ?? ultimo; return modo && m ? { m, modo } : null })
   const [draft] = useState(() => mailDraft(ds, org, me.name, contract))
   if (!h) {
     const saludo = `Hola, ${firstName(draft.to)}:\n\n\n\nUn saludo,\n${me.name}`
@@ -127,29 +131,51 @@ export function CorreoVentana({ org, hilo, contract, asistente, onClose }: { org
   return (
     <Ventana icon={<Mail size={17} aria-hidden />} title={h.subject} sub={<span className="flex flex-wrap items-center gap-x-2 gap-y-1"><span>{plural(h.msgs.length, 'mensaje')} · {gente.join(', ')}</span><Badge tone="warn">Simulado: no se envía nada</Badge></span>} onClose={onClose}>
       <div className="min-h-0 flex-1 overflow-y-auto bg-background p-4">
-        <ol className="grid grid-cols-1 gap-2.5">{h.msgs.map((m) => <Mensaje key={m.id} m={m} org={org} open={abiertos[m.id] ?? m.id === ultimo?.id} onToggle={() => setAbiertos((a) => ({ ...a, [m.id]: !(a[m.id] ?? m.id === ultimo?.id) }))} onModo={(modo) => setR({ m, modo })} />)}</ol>
-        {r && <div className="mt-3"><Redactar key={r.m.id + r.modo} org={org} inicio={inicio(r)} titulo={{ icon: MODO[r.modo].icon, text: `${MODO[r.modo].label}, al mensaje de ${r.m.from} (${fmtWhen(r.m.at)})` }} onSent={(t) => { setR(null); setId(t) }} onCancel={() => setR(null)} /></div>}
+        {r && <div className="mb-3"><Redactar key={r.m.id + r.modo} org={org} inicio={inicio(r)} titulo={{ icon: MODO[r.modo].icon, text: `${MODO[r.modo].label}, al mensaje de ${r.m.from} (${fmtWhen(r.m.at)})` }} onSent={(t) => { setR(null); setId(t) }} onCancel={() => setR(null)} /></div>}
+        <ol className="grid grid-cols-1 gap-2.5">{[...h.msgs].reverse().map((m) => <Mensaje key={m.id} m={m} org={org} open={abiertos[m.id] ?? m.id === ultimo?.id} onToggle={() => setAbiertos((a) => ({ ...a, [m.id]: !(a[m.id] ?? m.id === ultimo?.id) }))} onModo={(modo) => setR({ m, modo })} />)}</ol>
       </div>
     </Ventana>
   )
 }
 
-/** Los correos agrupados por conversación. */
-export function Conversaciones({ org, onOpen, onNew }: { org: Org; onOpen: (hilo: string) => void; onNew: () => void }) {
+const Respuestas = ({ onModo, className }: { onModo: (k: Modo) => void; className?: string }) => <div className={cn('flex flex-wrap gap-1.5', className)}>{(Object.keys(MODO) as Modo[]).map((k) => { const I = MODO[k].icon; return <Button key={k} variant="outline" size="sm" onClick={() => onModo(k)}><I size={14} aria-hidden />{MODO[k].label}</Button> })}</div>
+
+/** Los correos por conversación. Plegada, una tarjeta con las respuestas al último a mano; abierta, sin recuadro y con el más reciente arriba. */
+export function Conversaciones({ org, onOpen, onNew }: { org: Org; onOpen: AbreCorreo; onNew: () => void }) {
   const { ds, me } = useHub()
   const hilos: Hilo[] = hilosDe(ds, org)
+  const [abiertas, setAbiertas] = useState<string[]>([])
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-soft">{plural(hilos.length, 'conversación', 'conversaciones')}, {plural(hilos.reduce((n, h) => n + h.msgs.length, 0), 'correo')}</p><Button variant="outline" size="sm" onClick={onNew}><Plus size={14} aria-hidden />Correo nuevo</Button></div>
       {!hilos.length && <EmptyState title="Sin correos todavía" />}
       <ul className="grid grid-cols-1 gap-2">
-        {hilos.map((h) => { const m = h.msgs.at(-1)!; return (
-          <li key={h.id}><button type="button" data-hilo={h.id} onClick={() => onOpen(h.id)} className="w-full rounded-xl border px-4 py-3 text-left hover:border-ring">
-            <span className="flex items-baseline gap-2 text-sm"><span className="min-w-0 truncate font-medium">{h.subject}</span>{h.msgs.length > 1 && <span className="tnum shrink-0 rounded-full bg-muted px-1.5 text-xs text-soft">{h.msgs.length}</span>}<time dateTime={h.at} className="tnum ml-auto shrink-0 text-[13px] text-muted-foreground">{fmtWhen(h.at)}</time></span>
-            <span className="mt-0.5 block truncate text-[13px] text-soft"><span className="font-medium">{m.from === me.name ? 'Yo' : firstName(m.from)}:</span> {m.body.split('\n\n').slice(1, 2).join(' ')}</span>
-          </button></li>
+        {hilos.map((h) => { const m = h.msgs.at(-1)!, on = abiertas.includes(h.id); return (
+          <li key={h.id} data-abierta={on} className={cn('min-w-0', on ? 'py-2' : 'rounded-xl border hover:border-ring')}>
+            <button type="button" data-hilo={h.id} aria-expanded={on} onClick={() => setAbiertas(on ? abiertas.filter((x) => x !== h.id) : [...abiertas, h.id])} className={cn('flex w-full items-start gap-3 text-left', on ? 'border-b pb-2.5' : 'px-4 pt-3 pb-2')}>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline gap-2 text-sm"><span className={cn('min-w-0 font-medium', !on && 'truncate')}>{h.subject}</span>{h.msgs.length > 1 && <span className="tnum shrink-0 rounded-full bg-muted px-1.5 text-xs text-soft">{h.msgs.length}</span>}{!on && <time dateTime={h.at} className="tnum ml-auto shrink-0 text-[13px] text-muted-foreground">{fmtWhen(h.at)}</time>}</span>
+                {!on && <span className="mt-0.5 block truncate text-[13px] text-soft"><span className="font-medium">{m.from === me.name ? 'Yo' : firstName(m.from)}:</span> {m.body.split('\n\n').slice(1, 2).join(' ')}</span>}
+              </span>
+              <ChevronDown size={16} aria-hidden className={cn('mt-0.5 shrink-0 text-muted-foreground transition-transform', on && 'rotate-180')} />
+            </button>
+            {!on ? <Respuestas onModo={(modo) => onOpen(h.id, modo)} className="px-4 pb-3" /> : <ol aria-label="Mensajes, del más reciente al más antiguo" className="mt-3.5 grid grid-cols-1 gap-4">{[...h.msgs].reverse().map((x) => <EnFicha key={x.id} m={x} org={org} ultimo={x === m} onModo={(modo) => onOpen(h.id, modo, x.id)} onVentana={() => onOpen(h.id)} />)}</ol>}
+          </li>
         ) })}
       </ul>
     </>
+  )
+}
+/** Un correo dentro de la ficha: una línea a la izquierda dice de quién es. El último sale entero; los demás, al pulsarlos. */
+function EnFicha({ m, org, ultimo, onModo, onVentana }: { m: Correo; org: Org; ultimo: boolean; onModo: (k: Modo) => void; onVentana: () => void }) {
+  const { me } = useHub()
+  const [todo, setTodo] = useState(ultimo)
+  return (
+    <li data-msg className={cn('min-w-0 border-l-3 pl-3.5', m.byId ? 'border-l-primary' : 'border-l-signal')}>
+      <p className="flex flex-wrap items-center gap-x-2 text-sm"><span className="font-medium">{m.from === me.name ? 'Yo' : m.from}</span><Badge tone={m.byId ? 'primary' : 'info'}>{m.byId ? 'Enviado' : 'Recibido'}</Badge><time dateTime={m.at} className="tnum text-[13px] text-muted-foreground">{fmtWhen(m.at)}</time></p>
+      {todo ? <p className="mt-1.5 text-sm leading-relaxed break-words whitespace-pre-wrap">{m.body}</p> : <button type="button" onClick={() => setTodo(true)} title="Ver entero" className="mt-1 line-clamp-2 text-left text-sm text-soft hover:text-foreground">{m.body.split('\n\n').slice(1).join(' ')}</button>}
+      {m.files.length > 0 && <div className="mt-2"><Adjuntos org={org} files={m.files} /></div>}
+      <div className="mt-2 flex items-start gap-1.5"><Respuestas onModo={onModo} className="flex-1" /><Button variant="ghost" size="icon" className="size-8" aria-label="Ver en ventana" title="Ver en ventana" onClick={onVentana}><Maximize2 size={14} aria-hidden /></Button></div>
+    </li>
   )
 }

@@ -3,10 +3,11 @@ import { Lightbulb, Lock, PenLine, Plus } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { EmptyState } from '@/components/shared'
 import { Badge, Button, Card, CardHeader, Input, Switch } from '@/components/ui'
-import { FORMATS, type Idea, INTERESTS } from '@/data/trafico'
+import { FORMATS, type Idea } from '@/data/trafico'
 import type { Tone } from '@/lib/constants'
 import { useHub } from '@/state/hub'
 import type { AutoKey, Trafico } from '@/state/trafico'
+import { LlevaA } from './LlevaA'
 import { NetList, useOwners } from './util'
 
 const SIGNAL: Record<Idea['signal'], { label: string; tone: Tone }> = {
@@ -49,9 +50,10 @@ export function Ideas({ t, open }: { t: Trafico; open: (id: string) => void }) {
             </div>
             <h2 className="mt-3 text-lg">{i.title}</h2>
             {i.hook !== i.title && <p className="mt-1 text-soft">Gancho: {i.hook}</p>}
-            <p className="mt-2 text-sm text-muted-foreground">{i.why} Lleva a: {INTERESTS[i.interest].offer}.</p>
+            <p className="mt-2 text-sm text-muted-foreground">{i.why}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Button onClick={() => open(t.ideaToPiece(i, owners[1].id === me.id ? 1 : 0))}><PenLine size={15} aria-hidden />Preparar guion</Button>
+              <LlevaA t={t} value={i.offer} onChange={(id) => t.setIdeaOffer(i.id, id)} de={i.title} />
               <Button variant="ghost" onClick={() => t.dropIdea(i)}>Descartar</Button>
             </div>
           </Card>

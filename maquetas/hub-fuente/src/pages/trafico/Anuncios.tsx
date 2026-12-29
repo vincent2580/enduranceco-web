@@ -1,5 +1,6 @@
 import { Pause, Play, Plus } from 'lucide-react'
 import { useState } from 'react'
+import { ServicioChip } from '@/components/servicio'
 import { BarraTablero, type Col, ListaTablero, useTablero } from '@/components/tablero'
 import { Badge, Button, Dialog, Input } from '@/components/ui'
 import { activasHace, type Campana, deCampana, type EstadoCampana, pagado, PLATAFORMAS, plataforma, type PlataformaId, type Suma } from '@/data/captacion'
@@ -24,7 +25,7 @@ export function Anuncios() {
   const cols: Col<Fila>[] = [
     { id: 'nombre', label: 'Campaña', tipo: 'texto', valor: (c) => c.name, ver: (c) => <button type="button" onClick={() => setOpen(c.id)} className="text-left font-medium hover:text-primary hover:underline">{c.name}</button> },
     { id: 'donde', label: 'Dónde', tipo: 'lista', valor: (c) => plataforma(c.platform) },
-    { id: 'formulario', label: 'Formulario', tipo: 'lista', valor: (c) => c.formName },
+    { id: 'formulario', label: 'Formulario', tipo: 'lista', valor: (c) => c.formName, ver: (c) => (t.offer(c.form) ? <ServicioChip id={c.form} /> : c.formName) },
     { id: 'estado', label: 'Estado', tipo: 'lista', valor: (c) => ESTADO[c.status].label, orden: Object.values(ESTADO).map((e) => e.label), ver: (c) => <Badge tone={ESTADO[c.status].tone}>{ESTADO[c.status].label}</Badge> },
     { id: 'inversion', label: 'Inversión', tipo: 'num', unidad: '€', valor: (c) => c.s.spend, ver: (c) => fmtMoney(c.s.spend), suma: fmtMoney },
     { id: 'clics', label: 'Clics', tipo: 'num', valor: (c) => c.s.visits, ver: (c) => fmtNum(c.s.visits), suma: fmtNum },

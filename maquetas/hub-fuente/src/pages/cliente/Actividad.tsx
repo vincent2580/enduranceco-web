@@ -16,7 +16,7 @@ import { useHub } from '@/state/hub'
 import { story } from '../clientes/extra-data'
 import { FacturasDe } from '../facturacion/FacturasDe'
 import { useDocumento } from '@/components/documento'
-import { Conversaciones } from './Correo'
+import { type AbreCorreo, Conversaciones } from './Correo'
 import { NotasTab } from './Notas'
 import { SlackTab } from '../proyecto/SlackTab'
 
@@ -210,7 +210,7 @@ const FILTROS: { id: Filtro; label: string; test: (i: Item) => boolean }[] = [
 ]
 
 /** Lo que ha pasado, con filtros y en dos vistas. */
-function Historia({ org, items, onMail, onCall }: { org: Org; items: Item[]; onMail: (hilo?: string) => void; onCall: () => void }) {
+function Historia({ org, items, onMail, onCall }: { org: Org; items: Item[]; onMail: AbreCorreo; onCall: () => void }) {
   const [filtro, setFiltro] = useState<Filtro>('todo')
   const [vista, setVista] = useState<'dias' | 'lista'>('dias')
   const rows = items.filter(FILTROS.find((f) => f.id === filtro)!.test)
@@ -237,7 +237,7 @@ function Historia({ org, items, onMail, onCall }: { org: Org; items: Item[]; onM
 }
 
 /** El centro de la ficha: se elige un apartado arriba y cambia lo de abajo. */
-export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: (hilo?: string) => void; onCall: () => void; tab: string; onTab: (t: string) => void }) {
+export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: AbreCorreo; onCall: () => void; tab: string; onTab: (t: string) => void }) {
   const { ds, modules } = useHub()
   const client = isClient(ds, org.id), facturas = client && modules.facturacion
   const items = useItems(org, people)

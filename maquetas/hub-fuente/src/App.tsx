@@ -29,6 +29,7 @@ import Slack from '@/pages/Slack'
 import Asistente from '@/pages/Asistente'
 import Tareas from '@/pages/Tareas'
 import { Documentos } from '@/components/documento'
+import Ofertas from '@/pages/Ofertas'
 import Trafico from '@/pages/Trafico'
 import { Anuncios } from '@/pages/trafico/Anuncios'
 import { Email } from '@/pages/trafico/Email'
@@ -67,6 +68,7 @@ export default function App() {
               <Route element={<Fresh />}>
                 <Route path="/hoy" element={<Hoy />} />
                 <Route path="/direccion" element={<Module is="direccion"><Direccion /></Module>} />
+                <Route path="/ofertas" element={<Ofertas />} />
                 <Route path="/tareas" element={<Tareas />} />
                 <Route path="/calendario" element={<Module is="calendario"><Calendario /></Module>} />
                 <Route path="/proyectos" element={<Proyectos />} />

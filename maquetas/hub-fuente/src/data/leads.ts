@@ -2,12 +2,10 @@
 import { day, toDay } from './build'
 import type { FichaExtra } from './ficha'
 import { flujoDe } from './flujo'
-import { SERVICIOS } from './servicios'
 import { EBOOK, INTERESTS, type Lead, type LeadStage, NETS } from './trafico'
 import type { ActivityEvent, Contact, Dataset, Deal, ISO, Org, Servicio, TouchPoint } from './types'
 
 export interface Product { id: Servicio; name: string }
-export const PRODUCTS: Product[] = SERVICIOS.map((s) => ({ id: s.id, name: s.label }))
 
 /** Las etapas de todos los leads, empresas y personas. Al convertirlo sale de Leads y pasa a Proyectos. */
 export const LEAD_STAGES: { id: LeadStage; label: string; next: string }[] = [

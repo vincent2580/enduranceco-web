@@ -9,6 +9,8 @@ import { type Format, FORMATS, type Media, MEDIA_IA, type NetId, netOf, NETS, ty
 import { fmtDay } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { Trafico } from '@/state/trafico'
+import { ServicioChip } from '@/components/servicio'
+import { LlevaA } from './LlevaA'
 import { Lienzo } from './Lienzo'
 import { fmtNum, Net, STATUS, useOwners } from './util'
 
@@ -50,6 +52,7 @@ export function Editor({ piece: p, t }: { piece: Piece; t: Trafico }) {
           <div className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground"><Badge tone={STATUS[p.status].tone}>{STATUS[p.status].label}</Badge>{FORMATS[p.format].label}<PersonChip id={owner.id} size={18} /></div>
           <h1 className="text-2xl">{p.title}</h1>
         </div>
+        {done ? <ServicioChip id={p.offer ?? 'ebook'} /> : <LlevaA t={t} value={p.offer} onChange={(id) => t.setPieceOffer(p, id)} de={p.title} />}
         {p.status === 'guion' && <Button onClick={() => next('montaje', 'montaje', 'Guion aprobado')}>Dar por bueno el guion</Button>}
         {p.status === 'montaje' && <Button onClick={() => next('revision', 'publicar', 'Enviada a revisión')}>Pasar a revisión</Button>}
         {p.status === 'revision' && step !== 'publicar' && <Button onClick={() => setStep('publicar')}>Revisar textos y fecha</Button>}

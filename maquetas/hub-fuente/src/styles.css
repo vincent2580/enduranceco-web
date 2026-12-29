@@ -284,6 +284,7 @@
 .tb-nada { color: var(--tb-suave); }
 .tb-vacio { margin: 0; padding: 28px 16px; text-align: center; color: var(--tb-suave); }
 .tb-fase { height: 30px; max-width: 240px; padding: 0 6px; border: 1px solid var(--tb-linea); border-radius: 8px; background: var(--tb-carta); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.tb-fase[data-nuevo] { border-color: transparent; background: var(--ok-soft); color: var(--ok); font-weight: 600; }
 .tb-fase:hover { border-color: var(--tb-acento); }
 
 [data-tb-tarjeta] { cursor: grab; transition: opacity 0.15s, box-shadow 0.2s; }

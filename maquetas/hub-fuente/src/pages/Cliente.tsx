@@ -12,7 +12,7 @@ import { orgContracts, orgOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { isDueNow, useAcciones, whenText } from '@/state/acciones'
 import { useHub } from '@/state/hub'
-import { CorreoVentana } from './cliente/Correo'
+import { CorreoVentana, type Modo } from './cliente/Correo'
 import { daysSince, followUp, isDue, proposalOrg } from './clientes/extra-data'
 import { Actividad } from './cliente/Actividad'
 import { Chat } from './cliente/Chat'
@@ -62,7 +62,7 @@ export function Ficha({ org }: { org: Org }) {
   const { lead } = extra(org)
   const [personId, setPersonId] = useState(people[0].id)
   const [zone, setZone] = useState<Zone>('actividad')
-  const [mail, setMail] = useState<{ contract?: Contract; hilo?: string; asistente?: boolean } | null>(null)
+  const [mail, setMail] = useState<{ contract?: Contract; hilo?: string; modo?: Modo; msg?: string; asistente?: boolean } | null>(null)
   const [call, setCall] = useState(false)
   const [add, setAdd] = useState(false)
   const [tab, setTab] = useState('actividad')
@@ -129,7 +129,7 @@ export function Ficha({ org }: { org: Org }) {
               </Aviso>
             )}
             <NotasArriba org={org} people={people} />
-            <Actividad org={org} people={people} onMail={(hilo) => setMail({ hilo })} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
+            <Actividad org={org} people={people} onMail={(hilo, modo, msg) => setMail({ hilo, modo, msg })} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
           </div>
           <div className={cn('min-w-0 lg:sticky lg:top-20 max-xl:lg:col-start-2 max-xl:lg:row-span-2 max-xl:lg:row-start-1', show('chat'))}>
             <Chat org={org} people={people} person={person} onMail={() => setMail({})} onCall={() => setCall(true)} />

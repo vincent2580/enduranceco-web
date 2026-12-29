@@ -45,8 +45,8 @@ export interface Person {
 }
 
 export type ProjectStatus = 'por_empezar' | 'activo' | 'en_pausa' | 'cerrando' | 'terminado'
-/** Lo que se vende. No hay nada más: todo proyecto, oportunidad y factura es de uno de estos. */
-export type Servicio = 'charla' | 'taller' | 'consultoria' | 'crm' | 'curso'
+/** Id de una oferta: charla, taller, consultoria, crm, curso o una creada en la demo. Todo proyecto, oportunidad y factura es de una. */
+export type Servicio = string
 export type Health = 'verde' | 'ambar' | 'rojo'
 
 export interface ProjectDecision {

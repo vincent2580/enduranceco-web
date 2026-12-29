@@ -1,6 +1,6 @@
 import { ArrowRight, Ellipsis, Flag, Plus } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Responsables, useNombres } from '@/components/responsables'
 import { type FiltroServicio, ServicioChip, Servicios } from '@/components/servicio'
 import { HealthBadge, OrgLink, PageHeader } from '@/components/shared'
@@ -13,8 +13,10 @@ import { fmtDate, fmtMoney, plural } from '@/lib/format'
 import { orgOf, ownersOf, personOf, projectDecisions, realProjects } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
+import { useTrafico } from '@/state/trafico'
 import { openDeals } from './clientes/extra-data'
 import { Resumen } from './clientes/Resumen'
+import { OfertaNueva } from './ofertas/Nueva'
 import { HEALTH_ORDER } from './proyecto/util'
 
 const FASES = (Object.keys(PROJECT_STATUS) as ProjectStatus[]).map((id) => ({ id, label: PROJECT_STATUS[id].label }))
@@ -24,7 +26,9 @@ export default function Proyectos() {
   const { ds, actions } = useHub()
   const nombres = useNombres()
   const go = useNavigate()
-  const [service, setService] = useState<FiltroServicio>('todos')
+  const [service, setService] = useState<FiltroServicio>(useSearchParams()[0].get('servicio') ?? 'todos')
+  const [oferta, setOferta] = useState(false)
+  useTrafico()
   const [phone, setPhone] = useState<ProjectStatus>('activo')
   const all = realProjects(ds)
   const clients = new Set(all.map((p) => p.orgId).filter(Boolean)).size
@@ -68,7 +72,8 @@ export default function Proyectos() {
   }
   return (
     <>
-      <PageHeader title="Proyectos" text={`${plural(clients, 'cliente')} y ${plural(all.length, 'proyecto')}. Cada tarjeta es un cliente con su trabajo en marcha.`} actions={<Button asChild variant="outline"><Link to="/leads">Convertir un lead<ArrowRight size={15} aria-hidden /></Link></Button>} />
+      <PageHeader title="Proyectos" text={`${plural(clients, 'cliente')} y ${plural(all.length, 'proyecto')}. Cada tarjeta es un cliente con su trabajo en marcha.`} actions={<><Button asChild variant="outline"><Link to="/leads">Convertir un lead<ArrowRight size={15} aria-hidden /></Link></Button><Button onClick={() => setOferta(true)}><Plus size={16} aria-hidden />Servicio nuevo</Button></>} />
+      {oferta && <OfertaNueva onClose={() => setOferta(false)} />}
       <Resumen />
       <Servicios value={service} onChange={setService} count={(s) => all.filter((p) => s === 'todos' || p.service === s).length} />
       <BarraTablero tb={tb} />
