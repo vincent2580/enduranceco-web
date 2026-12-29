@@ -4,7 +4,8 @@ import { useAbrir } from '@/components/acciones/Acciones'
 import { Lista, Rapida } from '@/components/acciones/Lista'
 import { EmptyState, PersonChip, ProjectLink, SourceChip } from '@/components/shared'
 import { Button, Card, Progress, Tab, TabPanel, Tabs, TabsList } from '@/components/ui'
-import { callsOf, chatOf, docsOf, extra, notesOf, vivas } from '@/data/ficha'
+import { hilosDe } from '@/data/correos'
+import { callsOf, chatOf, docsOf, extra, notesOf, type OrgDoc, vivas } from '@/data/ficha'
 import type { Contact, Org, Source } from '@/data/types'
 import { toDay } from '@/data/build'
 import { capital, daysFromToday, fmtDate, fmtLong, fmtMoney, fmtTime, plural } from '@/lib/format'
@@ -14,6 +15,8 @@ import { useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
 import { story } from '../clientes/extra-data'
 import { FacturasDe } from '../facturacion/FacturasDe'
+import { useDocumento } from '@/components/documento'
+import { Conversaciones } from './Correo'
 import { NotasTab } from './Notas'
 import { SlackTab } from '../proyecto/SlackTab'
 
@@ -22,7 +25,7 @@ const KIND: Record<Kind, { label: string; icon: typeof Mail }> = {
   correo: { label: 'Correo', icon: Mail }, llamada: { label: 'Llamada', icon: Phone }, mensaje: { label: 'Mensaje', icon: MessageCircle }, reunion: { label: 'Reunión', icon: Mic },
   nota: { label: 'Nota', icon: NotebookPen }, cambio: { label: 'Cambio', icon: FilePenLine }, documento: { label: 'Documento', icon: FileText },
 }
-interface Item { id: string; at: string; kind: Kind; title: string; text?: string; byId?: string; client?: string; source?: Source; slack?: boolean; antes?: string; /** Contrató o se perdió: sale como franja verde o roja. */ hito?: 'ganado' | 'perdido'; importe?: number }
+interface Item { id: string; at: string; kind: Kind; title: string; text?: string; byId?: string; client?: string; source?: Source; slack?: boolean; antes?: string; /** Conversación de correo o documento que se abre al pulsar. */ hilo?: string; doc?: OrgDoc; /** Contrató o se perdió: sale como franja verde o roja. */ hito?: 'ganado' | 'perdido'; importe?: number }
 
 /** Todo lo que ha pasado con el cliente, venga de donde venga. */
 function useItems(org: Org, people: Contact[]): Item[] {
@@ -33,13 +36,16 @@ function useItems(org: Org, people: Contact[]): Item[] {
   const repetido = (at: string) => hitos.some((h) => Math.abs(new Date(h.at).getTime() - new Date(at).getTime()) < 2000)
   return [
     ...hitos,
-    ...story(ds, org).filter((s) => s.kind !== 'cambio' || !repetido(s.at)).map((s): Item => ({ id: s.id, at: s.at, kind: s.kind === 'slack' ? 'mensaje' : s.kind, title: s.title, text: s.text, byId: s.personId, source: s.source, slack: s.kind === 'slack' })),
+    ...story(ds, org).filter((s) => s.kind !== 'cambio' || !repetido(s.at)).map((s): Item => ({ id: s.id, at: s.at, kind: s.kind === 'slack' ? 'mensaje' : s.kind, title: s.title, text: s.text, byId: s.personId, source: s.source, hilo: s.hilo, slack: s.kind === 'slack' })),
     ...people.flatMap((p) => chatOf(ds, org, people, p).msgs.map((m): Item => ({ id: m.id, at: m.at, kind: 'mensaje', title: m.byId ? `Enviado a ${p.name}` : `Recibido de ${p.name}`, text: m.file ?? m.text, byId: m.byId ?? undefined, client: m.byId ? undefined : p.name }))),
     ...callsOf(ds, org, people).map((c): Item => ({ ...c, kind: 'llamada' })),
     ...notesOf(ds, org, people).map((n): Item => ({ id: n.id, at: n.at, kind: 'nota', title: n.text, byId: n.byId, antes: n.antes })),
-    ...docsOf(ds, org).map((d): Item => ({ id: d.id, at: d.at > ahora ? ahora : d.at, kind: 'documento', title: d.title, text: d.kind, byId: d.byId ?? undefined })),
+    ...docsOf(ds, org).map((d): Item => ({ id: d.id, at: d.at > ahora ? ahora : d.at, kind: 'documento', title: d.title, text: d.kind, byId: d.byId ?? undefined, doc: d })),
   ].map((x) => ({ ...x, at: new Date(x.at).toISOString() })).sort((a, b) => b.at.localeCompare(a.at))
 }
+
+/** Los correos y los documentos se abren en su ventana. */
+const Titulo = ({ r, abrir }: { r: Item; abrir: (r: Item) => void }) => (r.hilo || r.doc ? <button type="button" data-abre={r.kind} onClick={() => abrir(r)} className="text-left hover:text-primary hover:underline">{r.title}</button> : <>{r.title}</>)
 
 function Franja({ r }: { r: Item }) {
   const ok = r.hito === 'ganado', Icon = ok ? Check : Ban
@@ -67,7 +73,7 @@ function NotaFila({ r }: { r: Item }) {
 }
 
 /** Lo mismo en una tabla, para leerlo de corrido. */
-function EnLista({ items, empty }: { items: Item[]; empty: string }) {
+function EnLista({ items, empty, abrir }: { items: Item[]; empty: string; abrir: (r: Item) => void }) {
   const [all, setAll] = useState(false)
   if (!items.length) return <EmptyState title={empty} />
   return (
@@ -77,7 +83,7 @@ function EnLista({ items, empty }: { items: Item[]; empty: string }) {
         <tbody className="divide-y">
           {(all ? items : items.slice(0, 20)).map((r) => (
             <tr key={r.id} className={cn('align-top [&_td]:py-2 [&_td]:pr-3 [&_td:first-child]:pl-1', r.kind === 'nota' && 'bg-nota text-nota-tinta', r.hito === 'ganado' && 'bg-ok-soft font-medium text-ok', r.hito === 'perdido' && 'bg-bad-soft font-medium text-bad')}>
-              <td className="tnum whitespace-nowrap">{fmtDate(r.at)}</td><td className="whitespace-nowrap">{r.slack ? 'Slack' : KIND[r.kind].label}</td><td className="break-words">{r.kind === 'mensaje' && r.text ? `«${r.text}»` : r.title}</td>
+              <td className="tnum whitespace-nowrap">{fmtDate(r.at)}</td><td className="whitespace-nowrap">{r.slack ? 'Slack' : KIND[r.kind].label}</td><td className="break-words">{r.kind === 'mensaje' && r.text ? `«${r.text}»` : <Titulo r={r} abrir={abrir} />}</td>
             </tr>
           ))}
         </tbody>
@@ -87,7 +93,7 @@ function EnLista({ items, empty }: { items: Item[]; empty: string }) {
   )
 }
 
-function Linea({ items, empty }: { items: Item[]; empty: string }) {
+function Linea({ items, empty, abrir }: { items: Item[]; empty: string; abrir: (r: Item) => void }) {
   const [all, setAll] = useState(false)
   // Las franjas y las notas se ven siempre, aunque sean antiguas.
   const rows = items.filter((r, i) => all || i < 12 || r.hito || r.kind === 'nota')
@@ -109,7 +115,7 @@ function Linea({ items, empty }: { items: Item[]; empty: string }) {
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-primary"><Icon size={15} aria-hidden /></span>
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] text-muted-foreground"><time dateTime={r.at} className="tnum">{fmtTime(r.at)}</time><span className="font-medium text-primary">{r.slack ? 'Slack' : KIND[r.kind].label}</span>{r.byId && <PersonChip id={r.byId} size={16} />}</p>
-                    <p className={r.kind === 'mensaje' && !r.slack ? 'text-[13px] text-soft' : 'text-sm font-medium break-words'}>{r.title}</p>
+                    <p className={r.kind === 'mensaje' && !r.slack ? 'text-[13px] text-soft' : 'text-sm font-medium break-words'}><Titulo r={r} abrir={abrir} /></p>
                     {r.text && <p className={r.kind === 'mensaje' && !r.slack ? 'text-sm break-words' : 'line-clamp-3 text-sm break-words text-soft'}>{r.kind === 'mensaje' && !r.slack ? `«${r.text}»` : r.text}</p>}
                     {r.source && <SourceChip source={r.source} className="mt-1.5" />}
                   </div>
@@ -141,13 +147,13 @@ function Tareas({ org }: { org: Org }) {
 function Documentos({ org }: { org: Org }) {
   const { ds, me, actions } = useHub()
   const file = useRef<HTMLInputElement>(null)
-  const docs = docsOf(ds, org)
+  const docs = docsOf(ds, org), ver = useDocumento()
   const upload = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0]
     e.target.value = ''
     if (!f) return
     const at = new Date().toISOString()
-    actions.updateRecord('org', org.id, { fichaDocs: [...(extra(org).fichaDocs ?? []), { id: `doc-${at}`, at, byId: me.id, title: f.name, kind: `${Math.max(1, Math.round(f.size / 1024))} KB` }] }, 'Documento añadido (simulado)')
+    actions.updateRecord('org', org.id, { fichaDocs: [...(extra(org).fichaDocs ?? []), { id: `doc-${at}`, at, byId: me.id, title: f.name, kind: `${Math.max(1, Math.round(f.size / 1024))} KB`, url: URL.createObjectURL(f), mime: f.type }] }, 'Documento añadido (simulado)')
   }
   return (
     <>
@@ -156,11 +162,11 @@ function Documentos({ org }: { org: Org }) {
       {!docs.length && <EmptyState title="Sin documentos todavía" />}
       <ul className="divide-y">
         {docs.map((d) => (
-          <li key={d.id} className="flex items-center gap-3 py-3 text-sm">
+          <li key={d.id}><button type="button" data-doc onClick={() => ver({ ...d, orgId: org.id })} title="Ver el documento" className="flex w-full items-center gap-3 py-3 text-left text-sm hover:text-primary">
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><FileText size={17} aria-hidden /></span>
             <span className="min-w-0 flex-1"><span className="block truncate font-medium">{d.title}</span><span className="block truncate text-[13px] text-muted-foreground">{capital(d.kind)}</span></span>
             <span className="tnum shrink-0 text-[13px] text-muted-foreground">{fmtDate(d.at)}</span>
-          </li>
+          </button></li>
         ))}
       </ul>
     </>
@@ -204,32 +210,34 @@ const FILTROS: { id: Filtro; label: string; test: (i: Item) => boolean }[] = [
 ]
 
 /** Lo que ha pasado, con filtros y en dos vistas. */
-function Historia({ items, onMail, onCall }: { items: Item[]; onMail: () => void; onCall: () => void }) {
+function Historia({ org, items, onMail, onCall }: { org: Org; items: Item[]; onMail: (hilo?: string) => void; onCall: () => void }) {
   const [filtro, setFiltro] = useState<Filtro>('todo')
   const [vista, setVista] = useState<'dias' | 'lista'>('dias')
   const rows = items.filter(FILTROS.find((f) => f.id === filtro)!.test)
   const nota = () => { const el = document.getElementById('nota-nueva'); el?.scrollIntoView({ block: 'center' }); el?.focus() }
+  const ver = useDocumento(), correos = hilosDe(useHub().ds, org).reduce((n, h) => n + h.msgs.length, 0)
+  const abrir = (r: Item) => (r.doc ? ver({ ...r.doc, orgId: org.id }) : onMail(r.hilo))
   const vacio = filtro === 'todo' ? 'Sin actividad todavía' : 'Nada de esto todavía'
   return (
     <>
       <div role="group" aria-label="Filtrar la actividad" className="flex flex-wrap gap-1.5">
-        {FILTROS.map((f) => { const n = items.filter(f.test).length; return <button key={f.id} type="button" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)} className={cn('h-8 rounded-full border px-3 text-[13px] max-lg:h-10', filtro === f.id ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-muted')}>{f.label}{!!n && <span className="tnum ml-1.5 opacity-80">{n}</span>}</button> })}
+        {FILTROS.map((f) => { const n = f.id === 'correo' ? correos : items.filter(f.test).length; return <button key={f.id} type="button" aria-pressed={filtro === f.id} onClick={() => setFiltro(f.id)} className={cn('h-8 rounded-full border px-3 text-[13px] max-lg:h-10', filtro === f.id ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-muted')}>{f.label}{!!n && <span className="tnum ml-1.5 opacity-80">{n}</span>}</button> })}
       </div>
       <div className="mt-3 mb-5 flex flex-wrap items-center gap-2">
         <Button variant="outline" size="sm" onClick={nota}><NotebookPen size={14} aria-hidden />Nota</Button>
-        <Button variant="outline" size="sm" onClick={onMail}><Mail size={14} aria-hidden />Correo</Button>
+        <Button variant="outline" size="sm" onClick={() => onMail()}><Mail size={14} aria-hidden />Correo</Button>
         <Button variant="outline" size="sm" onClick={onCall}><Phone size={14} aria-hidden />Llamada</Button>
-        <div role="group" aria-label="Vista" className="ml-auto inline-flex rounded-lg border bg-muted p-0.5">
+        <div role="group" aria-label="Vista" className={cn('ml-auto inline-flex rounded-lg border bg-muted p-0.5', filtro === 'correo' && 'hidden')}>
           {(['dias', 'lista'] as const).map((v) => <button key={v} type="button" aria-pressed={vista === v} onClick={() => setVista(v)} className={cn('h-7 rounded-md px-2.5 text-[13px] font-medium max-lg:h-9', vista === v ? 'bg-card text-primary shadow-sm' : 'text-soft')}>{v === 'dias' ? 'Por días' : 'Lista'}</button>)}
         </div>
       </div>
-      {vista === 'dias' ? <Linea key={filtro} items={rows} empty={vacio} /> : <EnLista key={filtro} items={rows} empty={vacio} />}
+      {filtro === 'correo' ? <Conversaciones org={org} onOpen={onMail} onNew={() => onMail()} /> : vista === 'dias' ? <Linea key={filtro} items={rows} empty={vacio} abrir={abrir} /> : <EnLista key={filtro} items={rows} empty={vacio} abrir={abrir} />}
     </>
   )
 }
 
 /** El centro de la ficha: se elige un apartado arriba y cambia lo de abajo. */
-export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: () => void; onCall: () => void; tab: string; onTab: (t: string) => void }) {
+export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: (hilo?: string) => void; onCall: () => void; tab: string; onTab: (t: string) => void }) {
   const { ds, modules } = useHub()
   const client = isClient(ds, org.id), facturas = client && modules.facturacion
   const items = useItems(org, people)
@@ -246,9 +254,9 @@ export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Or
   return (
     <Card>
       <Tabs value={tab} onValueChange={onTab}>
-        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1">{tabs.map((t) => <Tab key={t.id} value={t.id} className="lg:px-1.5 min-[1560px]:px-2.5">{t.label}{!!t.n && <span className="tnum ml-1 rounded-full bg-muted px-1.5 text-xs leading-5 font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
+        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1">{tabs.map((t) => <Tab key={t.id} value={t.id} className="lg:px-1.5 min-[1560px]:px-2.5">{t.label}{!!t.n && <span className="tnum ml-1 rounded-full bg-muted lg:max-[1559px]:hidden px-1.5 text-xs leading-5 font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
         <div className="px-5 pb-5">
-          <TabPanel value="actividad"><Historia items={items} onMail={onMail} onCall={onCall} /></TabPanel>
+          <TabPanel value="actividad"><Historia org={org} items={items} onMail={onMail} onCall={onCall} /></TabPanel>
           <TabPanel value="tareas"><Tareas org={org} /></TabPanel>
           <TabPanel value="documentos"><Documentos org={org} /></TabPanel>
           <TabPanel value="facturas">

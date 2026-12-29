@@ -23,7 +23,7 @@ export function arribaDe(all: Note[]): Note[] {
   return list.filter((n, i) => list.findIndex((x) => x.byId === n.byId) === i)
 }
 export interface Call { id: string; at: ISO; byId: string; title: string; text: string }
-export interface OrgDoc { id: string; at: ISO; byId: string | null; title: string; kind: string }
+export interface OrgDoc { id: string; at: ISO; byId: string | null; title: string; kind: string; /** Subido en la demo: se ve el archivo de verdad. */ url?: string; mime?: string }
 /** Lo que se cambia en la demo se guarda dentro de la organización, con updateRecord(). */
 export interface FichaExtra {
   fichaPeople?: Contact[]

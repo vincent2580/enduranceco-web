@@ -8,7 +8,7 @@ import { daysFromToday, fmtAgo, fmtDate, fmtMoney, plural } from '@/lib/format'
 import { contractsEndingSoon, isClient, money, orgOf, orgsWithoutContact, realProjects } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
-import { CorreoDialog } from './Dialogos'
+import { CorreoVentana } from '../cliente/Correo'
 import { followUp } from './extra-data'
 
 /** Aviso que se abre y enseña sus filas. */
@@ -94,7 +94,7 @@ export function Resumen() {
           ))}
         </ul>
       </div>
-      {mail && <CorreoDialog {...mail} onClose={() => setMail(null)} />}
+      {mail && <CorreoVentana asistente {...mail} onClose={() => setMail(null)} />}
     </Card>
   )
 }

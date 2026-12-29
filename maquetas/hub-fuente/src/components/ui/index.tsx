@@ -94,7 +94,7 @@ export function Dialog({ open, onOpenChange, title, text, children, className }:
   return (
     <DialogP.Root open={open} onOpenChange={onOpenChange}>
       <DialogP.Portal>
-        <DialogP.Overlay className="fixed inset-0 z-[60] bg-black/45" />
+        <DialogP.Overlay className="fixed inset-0 z-[60] bg-[rgb(14_26_51/0.52)] backdrop-blur-[3px]" />
         <DialogP.Content
           {...(text ? {} : { 'aria-describedby': undefined })}
           className={cn('animate-rise fixed inset-x-3 bottom-3 z-[61] max-h-[88dvh] overflow-y-auto rounded-2xl bg-card p-5 shadow-xl sm:inset-x-auto sm:top-[12vh] sm:bottom-auto sm:left-1/2 sm:w-[min(32rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:p-6', className)}
