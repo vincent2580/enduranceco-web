@@ -1,12 +1,12 @@
 import { UserRound } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Avatar } from '@/components/shared'
+import { Responsables } from '@/components/responsables'
 import { Badge, Card, Picker } from '@/components/ui'
-import { originOf, stageOf } from '@/data/leads'
+import { originOf } from '@/data/leads'
 import { INTERESTS, type Lead } from '@/data/trafico'
 import type { Org } from '@/data/types'
 import { fmtAgo, fmtDate } from '@/lib/format'
-import { personOf, team } from '@/lib/selectors'
+import { ownersOf } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
 import { useTrafico } from '@/state/trafico'
 
@@ -19,9 +19,8 @@ const Fila = ({ label, children }: { label: string; children: ReactNode }) => (
 
 /** Columna izquierda de un lead: quién es, qué quiere y de dónde viene. */
 export function DatosLead({ org, lead }: { org: Org; lead: Lead }) {
-  const { ds, actions } = useHub()
+  const { actions } = useHub()
   const t = useTrafico()
-  const owner = personOf(ds, org.ownerId)!
   const piece = t.pieces.find((p) => p.id === lead.pieceId)
   return (
     <Card className="p-4">
@@ -29,20 +28,20 @@ export function DatosLead({ org, lead }: { org: Org; lead: Lead }) {
         <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><UserRound size={19} aria-hidden /></span>
         <div className="min-w-0">
           <h2 className="text-lg leading-tight">{org.name}</h2>
-          <Badge tone="info" className="mt-1.5">{stageOf(lead) === 'ganado' ? 'Alumno' : 'Lead'}</Badge>
+          <Badge tone="info" className="mt-1.5">{'Lead'}</Badge>
         </div>
       </div>
       <dl>
-        <Fila label="Asesor">
-          <Picker label="Asesor" value={org.ownerId} align="end" className="-mr-1 h-8 gap-1.5 border-0 px-1" onChange={(ownerId) => actions.updateRecord('org', org.id, { ownerId }, 'Asesor cambiado')} options={team(ds).map((p) => ({ value: p.id, label: p.name, hint: p.role, icon: <Avatar person={p} size={24} /> }))} trigger={<><Avatar person={owner} size={20} />{owner.name}</>} />
-        </Fila>
-        <Fila label="Interés"><Picker label="Infoproducto" value={lead.product ?? t.products[0].id} align="end" className="-mr-1 h-8 gap-1.5 border-0 px-1" onChange={(id) => t.setProduct(lead.id, id)} options={t.products.map((p) => ({ value: p.id, label: p.name }))} /></Fila>
+        <Fila label="Responsable"><Responsables ids={ownersOf(org)} de={org.name} className="-mr-1.5" onChange={(ids) => actions.updateRecord('org', org.id, { ownerId: ids[0], ownerIds: ids }, ids.length > 1 ? 'Responsables cambiados' : 'Responsable cambiado')} /></Fila>
+        <Fila label="Servicio"><Picker label="Servicio" value={lead.product} align="end" className="-mr-1 h-8 gap-1.5 border-0 px-1" onChange={(id) => t.setProduct(lead.id, id)} options={t.products.map((p) => ({ value: p.id, label: p.name }))} /></Fila>
         <Fila label="Teléfono"><span className="tnum">{lead.phone || 'Sin teléfono'}</span></Fila>
         <Fila label="Correo">{lead.email}</Fila>
         <Fila label="Permiso">{lead.consent ? <Badge tone="ok">Acepta ofertas</Badge> : <Badge tone="warn">Sin permiso</Badge>}</Fila>
         <Fila label="Viene de">{originOf(lead)}</Fila>
         {piece && <Fila label="Pieza">{piece.title}</Fila>}
-        {!lead.manual && <Fila label="Quiere">{INTERESTS[lead.interest].label}</Fila>}
+        {!lead.manual && <Fila label="Formulario">{lead.formName ?? 'Ebook'}</Fila>}
+        {!lead.manual && <Fila label={lead.answers?.length ? 'Contestó' : 'Quiere'}>{lead.answers?.length ? lead.answers.join(', ') : INTERESTS[lead.interest].label}</Fila>}
+        {lead.paid && <Fila label="Llegó por">Un anuncio</Fila>}
         <Fila label="Llegó">{fmtDate(lead.at)}</Fila>
         <Fila label="Contacto">{fmtAgo(org.lastContact)}</Fila>
       </dl>

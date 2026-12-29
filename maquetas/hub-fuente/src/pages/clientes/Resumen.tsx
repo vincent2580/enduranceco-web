@@ -4,12 +4,11 @@ import { type ReactNode, useState } from 'react'
 import { OrgLink, PersonChip } from '@/components/shared'
 import { Button, Card, Progress } from '@/components/ui'
 import type { Contract, Org } from '@/data/types'
-import { OPEN_STAGES } from '@/lib/constants'
 import { daysFromToday, fmtAgo, fmtDate, fmtMoney, plural } from '@/lib/format'
-import { contractsEndingSoon, money, orgOf, orgsWithoutContact } from '@/lib/selectors'
+import { contractsEndingSoon, isClient, money, orgOf, orgsWithoutContact, realProjects } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
-import { CorreoDialog } from './Dialogos'
+import { CorreoVentana } from '../cliente/Correo'
 import { followUp } from './extra-data'
 
 /** Aviso que se abre y enseña sus filas. */
@@ -38,9 +37,10 @@ export function Resumen() {
   const [open, setOpen] = useState<'contratos' | 'contacto' | null>(null)
   const [mail, setMail] = useState<{ org: Org; contract?: Contract } | null>(null)
   const m = money(ds)
-  const deals = ds.deals.filter((d) => OPEN_STAGES.includes(d.stage)).length
+  const active = realProjects(ds).filter((p) => p.status !== 'terminado' && p.status !== 'en_pausa')
+  const risk = active.filter((p) => p.health === 'rojo').length
   const ending = contractsEndingSoon(ds)
-  const silent = orgsWithoutContact(ds)
+  const silent = orgsWithoutContact(ds).filter((o) => isClient(ds, o.id))
   const share = Math.round((m.invoiced / m.contracted) * 100)
   const toggle = (k: 'contratos' | 'contacto') => setOpen(open === k ? null : k)
   const showing = open === 'contratos' ? ending.length > 0 : open === 'contacto' && silent.length > 0
@@ -52,9 +52,9 @@ export function Resumen() {
     <Card className="mb-5 overflow-hidden">
       <div className="grid grid-cols-2 [&>button]:max-xl:border-t [&>button]:max-sm:col-span-2 xl:grid-cols-[1fr_1.1fr_1.35fr_1.35fr] xl:divide-x">
         <div className="px-5 py-4">
-          <p className="text-[13px] text-muted-foreground">En negociación</p>
-          <p className="tnum font-heading text-xl font-semibold tracking-tight">{fmtMoney(m.pipeline)}</p>
-          <p className="text-[13px] text-muted-foreground">{plural(deals, 'oportunidad abierta', 'oportunidades abiertas')}</p>
+          <p className="text-[13px] text-muted-foreground">En marcha</p>
+          <p className="tnum font-heading text-xl font-semibold tracking-tight">{plural(active.length, 'proyecto')}</p>
+          <p className="text-[13px] text-muted-foreground">{risk ? `${risk} en riesgo` : 'Ninguno en riesgo'}</p>
         </div>
         <div className="px-5 py-4">
           <p className="text-[13px] text-muted-foreground">Contratado</p>
@@ -94,7 +94,7 @@ export function Resumen() {
           ))}
         </ul>
       </div>
-      {mail && <CorreoDialog {...mail} onClose={() => setMail(null)} />}
+      {mail && <CorreoVentana asistente {...mail} onClose={() => setMail(null)} />}
     </Card>
   )
 }

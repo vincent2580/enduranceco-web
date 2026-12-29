@@ -67,7 +67,7 @@ export default function Hoy() {
                 <span className="block font-medium">{plural(ds.decisions.length, 'decisión espera', 'decisiones esperan')} tu GO o NO</span>
                 <span className="block truncate text-sm text-sidebar-muted">{ds.decisions[0].code}: {ds.decisions[0].question}</span>
               </span>
-              <span className="hidden items-center gap-1.5 text-sm font-medium sm:flex">Abrir la Cabina</span>
+              <span className="hidden items-center gap-1.5 text-sm font-medium sm:flex">Abrir Dirección</span>
               <ArrowRight size={17} className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
           )}

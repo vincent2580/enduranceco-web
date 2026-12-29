@@ -62,7 +62,7 @@ export function useEvents(): Ev[] {
     at: i.time ? atTime(i.day!, i.time) : null, min: i.min, who: i.who, mine: i.who.includes(me.id) || i.ownerId === me.id || (isDirector && !i.private), acc: i, done: i.kind === 'tarea' && i.done,
   }))
   for (const p of ds.projects) out.push({ id: `hito-${p.id}`, cal: 'hito', title: p.nextMilestone.title, day: p.nextMilestone.date, last: p.nextMilestone.date, at: null, min: 0, who: p.memberIds ?? [], mine: false, go: `/proyectos/${p.id}`, from: p.name })
-  if (modules.trafico) for (const p of pieces) if (p.date && (p.status === 'programada' || p.status === 'publicada' || p.status === 'revision')) out.push({ id: p.id, cal: 'publicacion', title: p.title, day: p.date, last: p.date, at: atTime(p.date, p.time), min: 30, who: [ds.directorIds[p.owner] ?? ds.directorIds[0]], mine: false, piece: p, go: `/trafico?vista=contenido&pieza=${p.id}`, from: 'Tráfico' })
+  if (modules.trafico) for (const p of pieces) if (p.date && (p.status === 'programada' || p.status === 'publicada' || p.status === 'revision')) out.push({ id: p.id, cal: 'publicacion', title: p.title, day: p.date, last: p.date, at: atTime(p.date, p.time), min: 30, who: [ds.directorIds[p.owner] ?? ds.directorIds[0]], mine: false, piece: p, go: `/trafico/contenido?vista=piezas&pieza=${p.id}`, from: 'Tráfico' })
   return out.sort((a, b) => (a.at ?? 0) - (b.at ?? 0) || a.title.localeCompare(b.title))
 }
 /** Eventos de un día: primero los de todo el día. */

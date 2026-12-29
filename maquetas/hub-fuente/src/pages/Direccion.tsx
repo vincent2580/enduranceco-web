@@ -86,7 +86,7 @@ export default function Direccion() {
           </span>
         </div>
       )}
-      <nav aria-label="Partes de la Cabina" className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden">
+      <nav aria-label="Partes de Dirección" className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden">
         {jumps.map((j) => <Button key={j.id} variant="outline" size="sm" className="h-10" onClick={() => jump(j.id)}>{j.label}</Button>)}
       </nav>
       <div className={TWO}>

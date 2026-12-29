@@ -30,13 +30,13 @@ for (const [i, now] of NOWS.entries()) {
     const pastOk = (iso, w) => { if (new Date(iso).getTime() > nowMs) bad(`${at} ${w}: fecha futura ${iso}`) }
     const range = (n, a, b, w) => { if (n < a || n > b) bad(`${at} ${w}: ${n}, se esperaba ${a}-${b}`) }
 
-    range(d.people.filter((p) => !p.isAgent).length, 5, 7, 'personas'); range(d.projects.length, 8, 10, 'proyectos'); range(d.orgs.length, 12, 15, 'organizaciones')
-    range(d.deals.length, 15, 20, 'negocios'); range(new Set(d.deals.map((x) => x.stage)).size, 6, 6, 'etapas'); range(d.contracts.length, 6, 8, 'contratos')
+    range(d.people.filter((p) => !p.isAgent).length, 5, 7, 'personas'); range(d.projects.length, 8, 14, 'proyectos'); range(d.orgs.length, 12, 17, 'organizaciones')
+    range(d.deals.length, 15, 24, 'negocios'); range(new Set(d.deals.map((x) => x.stage)).size, 6, 6, 'etapas'); range(d.contracts.length, 6, 11, 'contratos')
     range(d.channels.length, 7, 7, 'canales'); range(d.channels.filter((c) => c.private).length, 1, 1, 'canales privados'); range(d.tasks.length, 25, 40, 'tareas'); range(d.proposals.length, 8, 8, 'propuestas')
     range(d.help.length, 6, 15, 'ayudas'); range(d.decisions.length, 6, 6, 'decisiones'); range(d.activity.length, 30, 40, 'actividad')
     range(d.contracts.filter((c) => { const n = (new Date(c.end) - nowMs) / 864e5; return n > 0 && n <= 60 }).length, 2, 2, 'contratos que acaban en 60 días')
     range(d.orgs.filter((o) => nowMs - new Date(o.lastContact) > 30 * 864e5).length, 2, 4, 'sin contacto 30 días')
-    if (new Set(d.projects.map((p) => p.status)).size !== 3) bad(`${at} faltan estados de proyecto`)
+    if (new Set(d.projects.map((p) => p.status)).size < 3) bad(`${at} faltan estados de proyecto`)
     for (const c of d.channels) {
       range(d.messages.filter((m) => m.channelId === c.id).reduce((n, m) => n + 1 + m.replies.length, 0), 8, 20, `mensajes en ${c.id}`)
       c.memberIds.forEach((p) => need(P, p, `canal ${c.id}`)); need(J, c.projectId, `canal ${c.id}`)
@@ -82,7 +82,6 @@ for (const [i, now] of NOWS.entries()) {
     // --- Dinero: lo ganado son los contratos, y no se factura antes del primer contrato ---
     const won = d.deals.filter((x) => x.stage === 'ganado').map((x) => `${x.orgId} ${x.value}`).sort().join(), signed = d.contracts.map((c) => `${c.orgId} ${c.ceiling}`).sort().join()
     if (won !== signed) bad(`${at} ganado y contratos no coinciden: ${won} / ${signed}`)
-    d.invoicedByMonth.forEach((v, k) => { const end = local(new Date(new Date(now).getFullYear(), new Date(now).getMonth() - 4 + k, 0).toISOString()); if (v && !d.contracts.some((c) => c.start <= end)) bad(`${at} factura en ${end.slice(0, 7)} sin contratos`) })
 
     // --- Decisiones: GO y NO cambian algo que existe ---
     for (const x of d.decisions) {
@@ -118,7 +117,12 @@ for (const [i, now] of NOWS.entries()) {
       const rec = { deal: d.deals, org: d.orgs, contract: d.contracts, project: d.projects, task: d.tasks }[p.target.type].find((r) => r.id === p.target.id)
       for (const c of p.changes) { const cur = c.field.split('.').reduce((o, k) => o?.[k], rec); if (cur === undefined) bad(`${at} ${p.id}: campo ${c.field}`); if (cur === c.value) bad(`${at} ${p.id}: no cambia nada`); if (c.field === 'value' && !c.from.startsWith(cur.toLocaleString('de-DE'))) bad(`${at} ${p.id}: "antes" no coincide (${c.from} / ${cur})`) } }
     const sum = (a) => a.reduce((x, y) => x + y, 0)
-    if (d.invoicedByMonth.length !== 6 || sum(d.invoicedByMonth) !== sum(d.contracts.map((c) => c.invoiced))) bad(`${at} facturado por mes ${sum(d.invoicedByMonth)} ≠ contratos ${sum(d.contracts.map((c) => c.invoiced))}`)
+    for (const c of d.contracts) if (Math.round(sum(d.invoices.filter((f) => f.contractId === c.id).map((f) => f.base))) !== c.invoiced) bad(`${at} ${c.id}: sus facturas no suman ${c.invoiced}`)
+    ids(d.invoices, 'invoices'); ids(d.expenses, 'expenses')
+    for (const f of [...d.invoices, ...d.expenses]) if (f.date > today) bad(`${at} ${f.id}: fecha futura ${f.date}`)
+    range(d.invoices.filter((f) => !f.paidOn && f.due < today).length, 2, 2, 'facturas vencidas')
+    d.absences.forEach((a) => { need(P, a.personId, a.id); if (a.to < a.from) bad(`${at} ausencia ${a.id}`) })
+    for (const p of goalIds) { if (d.shifts[p.id]?.length !== 5) bad(`${at} horario de ${p.id}`); if ((p.availability !== 'disponible') !== d.absences.some((a) => a.personId === p.id && a.from <= today && a.to >= today)) bad(`${at} ausencia de ${p.id}`) }
     for (const c of d.contracts) if (c.invoiced > c.ceiling) bad(`${at} ${c.id} factura de más`)
     // Agenda: sin solapes por persona, y los bloques de foco no pisan reuniones de dirección.
     for (const p of goalIds) { const L = d.calendar.filter((c) => c.attendeeIds.includes(p.id)).sort((a, b) => a.start.localeCompare(b.start)); L.forEach((c, k) => { if (k && c.start < L[k - 1].end) bad(`${at} solape ${p.id}: ${L[k - 1].title} / ${c.title}`) }); if (p.availability === 'vacaciones') { if (L.length) bad(`${at} ${p.id} está de vacaciones y tiene reuniones`) } else for (let w = 0; w < 5; w++) if (d.calendar.some((c) => c.weekday === w) && !L.some((c) => c.weekday === w)) bad(`${at} ${p.id} sin agenda día ${w}`) }

@@ -17,6 +17,7 @@ const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), 
 /** Festivos nacionales de fecha fija (MM-DD). Ese día no hay reuniones, hitos ni contactos. */
 const HOLIDAYS = ['01-01', '01-06', '05-01', '08-15', '10-12', '11-01', '12-06', '12-08', '12-25']
 const isHoliday = (d: Date) => HOLIDAYS.includes(toDay(d).slice(5))
+export const esFestivo = (d: Day) => HOLIDAYS.includes(d.slice(5))
 const isOff = (d: Date) => d.getDay() === 0 || d.getDay() === 6 || isHoliday(d)
 
 /** Hoy real a las 00:00. */
@@ -199,7 +200,7 @@ type DealRow = [
   close: number, updatedAgo: number, source: Source, lostReason?: string,
 ]
 /** `close` en días naturales desde hoy; `updatedAgo` en días naturales hacia atrás. */
-export const deals = (rows: DealRow[]): Deal[] =>
+export const deals = (rows: DealRow[]): Omit<Deal, 'service'>[] =>
   rows.map(([id, title, orgId, stage, value, ownerId, nextStep, close, upd, source, lostReason]) => ({
     id, title, orgId, stage, value, ownerId, nextStep, closeDate: day(close), updatedAt: ago(upd), source, ...(lostReason ? { lostReason } : {}),
   }))

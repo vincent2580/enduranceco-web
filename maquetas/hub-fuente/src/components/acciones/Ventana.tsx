@@ -45,4 +45,4 @@ export function Ventana({ label, at, dirty, onClose, className, children }: { la
 export function Linea({ icon, children, className }: { icon: ReactNode; children: ReactNode; className?: string }) {
   return <div className={cn('grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3', className)}><span className="mt-2.5 text-muted-foreground" aria-hidden>{icon}</span><div className="min-w-0">{children}</div></div>
 }
-export const chip = (on: boolean) => cn('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] transition-colors', on ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-muted')
+export const chip = (on: boolean) => cn('inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] transition-colors', on ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')

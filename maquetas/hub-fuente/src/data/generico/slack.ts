@@ -21,7 +21,7 @@ export const messages = [
     [-2, '10:00', 'julia', 'La sala 1 está ocupada el jueves por la tarde.'],
     [-1, '09:20', 'andres', 'Las seis entrevistas de Vega Clara están resumidas.'],
     [-1, '17:30', 'laura', 'Desde ahora, dos personas revisan cada oferta. Gracias a todos.'],
-    [0, '08:00', 'asistente', 'Buenos días. El resumen de hoy está en la Cabina.'],
+    [0, '08:00', 'asistente', 'Buenos días. El resumen de hoy está en Dirección.'],
     [0, '09:25', 'julia', 'Hoy por la tarde no estoy. Lo urgente de facturas, a @{iker}.', { reply: 'De acuerdo, yo me encargo.' }],
     [0, '10:35', 'mateo', '@{laura} estoy en tres proyectos esta semana. ¿Lo hablamos?', { reply: 'Sí. Mañana después del repaso diario.' }],
   ]),
@@ -78,7 +78,7 @@ export const messages = [
   ...chat('direccion', [
     [-9, '09:00', 'laura', 'Este canal es solo para nosotras dos: personas y cuentas.'],
     [-6, '16:20', 'julia', 'El mes va bien. Todas las facturas están enviadas o preparadas.'],
-    [-5, '11:00', 'laura', 'Mateo pide ayuda con los datos. Lo dejo como decisión en la Cabina.'],
+    [-5, '11:00', 'laura', 'Mateo pide ayuda con los datos. Lo dejo como decisión en Dirección.'],
     [-4, '09:40', 'julia', 'Si buscamos a alguien, sería media jornada.', { reactions: [['De acuerdo', 1]] }],
     [-2, '17:30', 'asistente', 'Quedan 4 facturas sin cobrar. La lista tiene fecha y contacto.'],
     [-1, '12:20', 'julia', '@{laura} te dejo los gastos del equipo para aprobar.', { reply: 'Los miro hoy y te digo.' }],

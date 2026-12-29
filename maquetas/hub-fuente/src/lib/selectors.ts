@@ -1,5 +1,5 @@
 /** Cálculos sobre los datos. Las cifras de todas las pantallas salen de aquí, para que siempre coincidan. */
-import { NOW, WEEKDAY } from '@/data/build'
+import { NOW, toDay, WEEKDAY } from '@/data/build'
 import type {
   ActivityEvent, Ask, CalendarItem, Channel, Contract, Dataset, Deal, Decision, Draft, Message, Org, Person, Project, StageId, Task, TimeKind,
 } from '@/data/types'
@@ -12,6 +12,13 @@ export const projectOf = (ds: Dataset, id: string | null | undefined): Project |
 export const orgOf = (ds: Dataset, id: string | null | undefined): Org | undefined => by(ds.orgs, id)
 export const taskOf = (ds: Dataset, id: string | null | undefined): Task | undefined => by(ds.tasks, id)
 export const channelOf = (ds: Dataset, id: string | null | undefined): Channel | undefined => by(ds.channels, id)
+/** Quién lleva algo: una o varias personas. La primera es la principal. */
+export const ownersOf = (x: { ownerId: string; ownerIds?: string[] }): string[] => (x.ownerIds?.length ? x.ownerIds : [x.ownerId])
+export const ownerNames = (ds: Dataset, x: { ownerId: string; ownerIds?: string[] }): string[] => ownersOf(x).map((id) => personOf(ds, id)?.name ?? '')
+/** Proyectos de clientes y propios, sin las bolsas de tareas internas. */
+export const realProjects = (ds: Dataset): Project[] => ds.projects.filter((p) => !p.interno)
+/** Es cliente quien ya tiene un proyecto. El resto son leads. */
+export const isClient = (ds: Dataset, orgId: string | null | undefined): boolean => ds.projects.some((p) => p.orgId === orgId)
 /** Personas sin el asistente. */
 export const team = (ds: Dataset): Person[] => ds.people.filter((p) => !p.isAgent)
 /** De quién es la Cabina: una persona, o los dos socios en Endurance. */
@@ -65,9 +72,9 @@ export const money = (ds: Dataset) => ({
   contracted: ds.contracts.reduce((n, c) => n + c.ceiling, 0),
   invoiced: ds.contracts.reduce((n, c) => n + c.invoiced, 0),
   pipeline: ds.deals.filter((d) => OPEN_STAGES.includes(d.stage)).reduce((n, d) => n + d.value, 0),
-  byMonth: ds.invoicedByMonth.map((value, i) => {
-    const d = new Date(NOW.getFullYear(), NOW.getMonth() - 5 + i, 1)
-    return { month: new Intl.DateTimeFormat('es-ES', { month: 'short' }).format(d), value }
+  byMonth: Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(NOW.getFullYear(), NOW.getMonth() - 5 + i, 1), key = toDay(d).slice(0, 7)
+    return { month: new Intl.DateTimeFormat('es-ES', { month: 'short' }).format(d), value: ds.invoices.filter((f) => f.date.startsWith(key)).reduce((n, f) => n + f.base, 0) }
   }),
 })
 

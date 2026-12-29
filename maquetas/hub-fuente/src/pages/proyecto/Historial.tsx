@@ -32,7 +32,7 @@ export function Historial({ p }: { p: Project }) {
     <>
       <div role="group" aria-label="Filtrar el historial" className="mb-5 flex flex-wrap gap-1.5">
         {FILTERS.map((f) => (
-          <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)} className={cn('h-9 rounded-lg border px-3 text-sm font-medium', filter === f.id ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-soft hover:bg-muted')}>
+          <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)} className={cn('h-9 rounded-lg border px-3 text-sm font-medium', filter === f.id ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>
             {f.label} <span className="tnum font-normal">{f.id === 'todo' ? all.length : all.filter((r) => r.kind === f.id).length}</span>
           </button>
         ))}

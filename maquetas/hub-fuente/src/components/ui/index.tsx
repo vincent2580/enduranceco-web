@@ -83,7 +83,7 @@ export function TabsList({ className, ...p }: ComponentProps<typeof TabsP.List>)
 }
 export const Tab = ({ className, ...p }: ComponentProps<typeof TabsP.Trigger>) => (
   <TabsP.Trigger
-    className={cn('-mb-px shrink-0 border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-muted-foreground -outline-offset-2 transition-colors hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground', className)}
+    className={cn('-mb-px inline-flex h-11 shrink-0 items-center border-b-2 border-transparent px-3 text-sm font-medium text-muted-foreground -outline-offset-2 transition-colors hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-foreground', className)}
     {...p}
   />
 )
@@ -94,7 +94,7 @@ export function Dialog({ open, onOpenChange, title, text, children, className }:
   return (
     <DialogP.Root open={open} onOpenChange={onOpenChange}>
       <DialogP.Portal>
-        <DialogP.Overlay className="fixed inset-0 z-[60] bg-black/45" />
+        <DialogP.Overlay className="fixed inset-0 z-[60] bg-[rgb(14_26_51/0.52)] backdrop-blur-[3px]" />
         <DialogP.Content
           {...(text ? {} : { 'aria-describedby': undefined })}
           className={cn('animate-rise fixed inset-x-3 bottom-3 z-[61] max-h-[88dvh] overflow-y-auto rounded-2xl bg-card p-5 shadow-xl sm:inset-x-auto sm:top-[12vh] sm:bottom-auto sm:left-1/2 sm:w-[min(32rem,calc(100vw-2rem))] sm:-translate-x-1/2 sm:p-6', className)}
@@ -136,7 +136,7 @@ export function Picker<T extends string>({ value, onChange, options, label, trig
   const cur = options.find((o) => o.value === value)
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger aria-label={`${label}: ${cur?.label ?? 'elegir'}`} className={cn('inline-flex h-9 items-center gap-2 rounded-lg border border-input bg-card px-3 text-sm font-medium whitespace-nowrap hover:bg-muted', className)}>
+      <Menu.Trigger aria-label={`${label}: ${cur?.label ?? 'elegir'}`} className={cn('inline-flex h-9 items-center gap-2 rounded-lg bg-boton px-3 text-sm font-medium whitespace-nowrap hover:bg-boton-hover', className)}>
         {trigger ?? (
           <>
             {cur?.icon}

@@ -1,34 +1,11 @@
-import { IA } from '@/nombre-asistente'
 import { useState } from 'react'
-import { Badge, Button, Dialog, Input, Textarea } from '@/components/ui'
-import type { Contract, Deal, Org } from '@/data/types'
+import { Button, Dialog, Input } from '@/components/ui'
+import type { Deal } from '@/data/types'
 import { fmtMoney } from '@/lib/format'
 import { orgOf } from '@/lib/selectors'
 import { Campo, Select } from '@/pages/slack/campos'
 import { useHub } from '@/state/hub'
-import { LOST_REASONS, mailDraft, mailsOf } from './extra-data'
-
-/** Correo preparado por el asistente. Al aprobarlo cuenta como contacto: el aviso desaparece y queda en la historia. */
-export function CorreoDialog({ org, contract, onClose }: { org: Org; contract?: Contract; onClose: () => void }) {
-  const { ds, me, actions } = useHub()
-  const [draft] = useState(() => mailDraft(ds, org, me.name, contract))
-  const [body, setBody] = useState(draft.body)
-  const send = () => {
-    const at = new Date().toISOString()
-    actions.updateRecord('org', org.id, { lastContact: at, sentMails: [...mailsOf(org), { id: `correo-${at}`, at, byId: me.id, to: draft.to, body }] }, 'Correo enviado (simulado)')
-    onClose()
-  }
-  return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title={`Correo para ${org.name}`} text={`Para: ${draft.to}. Lo ha preparado ${IA.el} con su ficha.`} className="sm:w-[min(38rem,calc(100vw-2rem))]">
-      <Textarea aria-label="Texto del correo" rows={11} value={body} onChange={(e) => setBody(e.target.value)} className="leading-relaxed max-lg:text-base" />
-      <div className="mt-4 flex flex-wrap items-center gap-2">
-        <Badge tone="warn" className="mr-auto">Envío simulado</Badge>
-        <Button variant="ghost" onClick={onClose}>Cancelar</Button>
-        <Button disabled={!body.trim()} onClick={send}>Aprobar y enviar</Button>
-      </div>
-    </Dialog>
-  )
-}
+import { LOST_REASONS } from './extra-data'
 
 /** Pasar a "Perdido" pide el motivo. */
 export function PerdidoDialog({ deal, onClose }: { deal: Deal; onClose: () => void }) {

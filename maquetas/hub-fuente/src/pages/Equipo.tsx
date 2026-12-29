@@ -6,7 +6,9 @@ import { ACTIVITY_LABEL } from '@/lib/constants'
 import { team } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
+import { SubNav } from '@/components/layout/SubNav'
 import { Actividad } from './equipo/Actividad'
+import { Fichas } from './equipo/Fichas'
 import { Persona, AsistenteCard } from './equipo/Persona'
 import { Semana } from './equipo/Semana'
 
@@ -21,7 +23,9 @@ export default function Equipo() {
   const count = (k: ActivityKind) => ds.activity.filter((a) => a.kind === k).length
   return (
     <>
-      <PageHeader title="Equipo" text="En qué está cada uno y sus 3 objetivos de la semana. Aquí nadie apunta horas: solo se marca quién está fuera." />
+      <SubNav de="/equipo" inicio="Resumen" />
+      <PageHeader title="Equipo" text="Quién está, en qué trabaja y qué falta por cubrir." />
+      <Fichas />
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-start">
         <ul className="grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2">
           {team(ds).map((p) => <li key={p.id} className="min-w-0"><Persona p={p} /></li>)}

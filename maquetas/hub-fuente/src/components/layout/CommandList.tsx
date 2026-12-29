@@ -53,7 +53,7 @@ export function CommandList({ open, onOpenChange }: { open: boolean; onOpenChang
   return (
     <DialogP.Root open={open} onOpenChange={onOpenChange}>
       <DialogP.Portal>
-        <DialogP.Overlay className="fixed inset-0 z-[60] bg-black/45" />
+        <DialogP.Overlay className="fixed inset-0 z-[60] bg-[rgb(14_26_51/0.52)] backdrop-blur-[3px]" />
         <DialogP.Content aria-describedby={undefined} className="animate-rise fixed inset-x-3 top-[10vh] z-[61] overflow-hidden rounded-2xl bg-card shadow-xl sm:inset-x-auto sm:left-1/2 sm:w-[34rem] sm:-translate-x-1/2">
           <DialogP.Title className="sr-only">Buscar</DialogP.Title>
           <div className="flex items-center gap-3 border-b px-4">

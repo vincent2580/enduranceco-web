@@ -61,7 +61,7 @@ const INICIO: Record<SkinId, Estado> = {
     item('ac-orilla', 'llamada', 'Llamar a Amparo Ruiz', 1, '10:00', 20, 'alejandro', { orgId: 'orilla', dealId: 'd-orilla' }),
     item('ac-valmira', 'visita', 'Ver una venta en la oficina', 3, '10:00', 120, 'alejandro elisa', { orgId: 'valmira', dealId: 'd-valmira-2', place: 'Oficina del centro' }),
     item('ac-valmira-1', 'tarea', 'Llevar los resultados por oficina', 2, undefined, 30, 'elisa', { orgId: 'valmira', dealId: 'd-valmira-2', parentId: 'ac-valmira' }),
-    ...LEADS().filter((l) => l.product && l.consent).slice(0, 1).map((l) => item('ac-lead', 'video', 'Enseñarle el curso', 1, '17:00', 30, 'alejandro', { orgId: l.id })),
+    ...LEADS().filter((l) => l.product === 'curso' && l.consent && l.status !== 'clientes').slice(0, 1).map((l) => item('ac-lead', 'video', 'Enseñarle el curso', 1, '17:00', 30, 'alejandro', { orgId: l.id })),
   ] },
   generico: { ...nada, own: [
     item('ac-bahia', 'reunion', 'Presentar la oferta', 2, '11:00', 60, 'laura', { orgId: 'bahia', dealId: 'd-bahia' }),

@@ -1,19 +1,19 @@
-/** Leads de los infoproductos. Salen de quien descarga el ebook y quiere vender mejor, o se añaden a mano. Aquí se les da la forma de la ficha de cliente. TODO es inventado. */
+/** Personas interesadas en un servicio. Salen de quien descarga el ebook o se añaden a mano. Aquí se les da la forma de la ficha de cliente. TODO es inventado. */
 import { day, toDay } from './build'
 import type { FichaExtra } from './ficha'
+import { flujoDe } from './flujo'
 import { EBOOK, INTERESTS, type Lead, type LeadStage, NETS } from './trafico'
-import type { ActivityEvent, Contact, Dataset, Deal, ISO, Org, TouchPoint } from './types'
+import type { ActivityEvent, Contact, Dataset, Deal, ISO, Org, Servicio, TouchPoint } from './types'
 
-export interface Product { id: string; name: string }
-export const PRODUCTS: Product[] = [{ id: 'curso', name: 'Curso en vídeo' }]
+export interface Product { id: Servicio; name: string }
 
-/** Las mismas etapas que un negocio, con nombres de venta a una persona. */
+/** Las etapas de todos los leads, empresas y personas. Al convertirlo sale de Leads y pasa a Proyectos. */
 export const LEAD_STAGES: { id: LeadStage; label: string; next: string }[] = [
   { id: 'nuevo', label: 'Nuevo', next: 'Preguntarle qué quiere mejorar' },
-  { id: 'cualificado', label: 'Seguimiento', next: 'Ver si contesta a los correos' },
-  { id: 'propuesta', label: 'Interesado', next: 'Contarle qué incluye' },
-  { id: 'negociacion', label: 'Oferta enviada', next: 'Preguntarle si tiene dudas' },
-  { id: 'ganado', label: 'Comprado', next: 'Preguntarle qué tal le va' },
+  { id: 'cualificado', label: 'Cualificado', next: 'Ver si contesta a los correos' },
+  { id: 'propuesta', label: 'Propuesta', next: 'Contarle qué incluye' },
+  { id: 'negociacion', label: 'Negociación', next: 'Preguntarle si tiene dudas' },
+  { id: 'ganado', label: 'Convertido', next: 'Preguntarle qué tal le va' },
   { id: 'perdido', label: 'Perdido', next: 'No insistir' },
 ]
 export const leadStageLabel = (id: LeadStage) => LEAD_STAGES.find((s) => s.id === id)!.label
@@ -32,7 +32,8 @@ export function withLead(ds: Dataset, l: Lead, product: Product, ownerId: string
   const owner = saved.ownerId ?? ownerId
   const mail = (id: string, at: ISO, title: string, summary: string): TouchPoint => ({ id: `${l.id}-${id}`, orgId: l.id, at, kind: 'correo', title, summary, personId: owner, source: { kind: 'correo', label: 'correo automático' } })
   const now = new Date().toISOString()
-  const touchpoints = l.manual ? [] : [
+  const suyo = l.form && l.form !== 'ebook' ? flujoDe(l.form, l.interest).find((p) => p.kind === 'correo' && p.when === 'Al momento') : undefined
+  const touchpoints = l.manual ? [] : l.form && l.form !== 'ebook' ? (suyo ? [mail('t1', l.at, suyo.title, suyo.text)] : []) : [
     mail('t1', l.at, 'Ebook enviado', EBOOK),
     ...(l.consent && stage !== 'nuevo' ? INTERESTS[l.interest].steps.map((s, i) => mail(`t${i + 2}`, plus(l.at, i ? 7 : 3), s.title, s.text)) : []),
   ].filter((t) => t.at <= now)
@@ -43,10 +44,10 @@ export function withLead(ds: Dataset, l: Lead, product: Product, ownerId: string
     lastContact: touchpoints.at(-1)?.at ?? l.at, ...saved, ownerId: owner, lead: l,
   } as Org & FichaExtra
   const deal: Deal = {
-    id: `d-${l.id}`, title: product.name, orgId: l.id, value: 0, ownerId: owner, nextStep: LEAD_STAGES.find((s) => s.id === stage)!.next, closeDate: day(14),
+    id: `d-${l.id}`, title: product.name, service: product.id, orgId: l.id, value: 0, ownerId: owner, nextStep: LEAD_STAGES.find((s) => s.id === stage)!.next, closeDate: day(14),
     updatedAt: stage === 'nuevo' ? l.at : touchpoints.at(-1)?.at ?? l.at, source: { kind: 'manual', label: originOf(l) }, ...l.deal, stage,
   }
-  const contact: Contact = { id: `${l.id}-p`, orgId: l.id, name: l.name, role: product.name, email: l.email, source: { kind: 'crm', label: 'formulario del ebook' } }
+  const contact: Contact = { id: `${l.id}-p`, orgId: l.id, name: l.name, role: product.name, email: l.email, source: { kind: 'crm', label: `formulario: ${l.formName ?? 'Ebook'}` } }
   return {
     org,
     ds: { ...ds, orgs: [...ds.orgs, org], contacts: [...ds.contacts, contact], deals: [...ds.deals, deal], touchpoints: [...ds.touchpoints, ...touchpoints], activity: [...(l.log ?? []) as ActivityEvent[], ...ds.activity] },

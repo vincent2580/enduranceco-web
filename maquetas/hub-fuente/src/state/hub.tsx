@@ -20,7 +20,7 @@ interface Saved {
 }
 const defaults = (): Saved => ({
   skin: 'endurance',
-  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, asistente: true, calendario: true },
+  modules: { direccion: true, slack: true, clientes: true, leads: true, trafico: true, facturacion: true, asistente: true, calendario: true },
   viewAs: { endurance: DATASETS.endurance.defaultPersonId, generico: DATASETS.generico.defaultPersonId },
   overlays: { endurance: emptyOverlay(), generico: emptyOverlay() },
   tourSeen: false,
@@ -70,6 +70,10 @@ export interface HubActions {
   resolveDraft(id: string, result: 'aprobado' | 'descartado'): void
   /** Protege (o libera) un hueco de foco en la agenda de dirección. */
   toggleBlock(id: string): void
+  /** Cambio general: facturas, gastos, horarios, conversiones… Con `msg`, avisa y deja deshacer. */
+  apply(change: (o: Overlay) => Partial<Overlay>, msg?: { text: string; detail?: string }, log?: LogInput): void
+  /** Cambia quién lleva algo. Una o varias personas; la primera es la principal. */
+  assign(records: [type: 'project' | 'org' | 'deal', id: string][], ids: string[]): void
   /** Calendario: guarda, mueve o borra. Con `msg`, avisa y deja deshacer. */
   saveCalendar(change: (o: Overlay) => Partial<Overlay>, msg?: { text: string; detail?: string }): void
 }
@@ -280,6 +284,18 @@ export function HubProvider({ children }: { children: ReactNode }) {
         })
       },
       saveCalendar: (change, msg) => commit(change, null, msg),
+      apply: (change, msg, log) => commit(change, log ?? null, msg),
+      assign: (records, ids) => {
+        const { ds } = now()
+        commit(
+          (o) => records.reduce((next, [type, id]) => {
+            const p = type === 'project' && ds.projects.find((x) => x.id === id)
+            return { ...next, patches: patch(next, type, id, { ownerId: ids[0], ownerIds: ids, ...(p ? { memberIds: [...new Set([...p.memberIds, ...ids])] } : {}) }) }
+          }, o),
+          null,
+          { text: ids.length > 1 ? 'Responsables cambiados' : 'Responsable cambiado', detail: ids.map((id) => personOf(ds, id)!.name).join(', ') },
+        )
+      },
     }
   }, [update])
 

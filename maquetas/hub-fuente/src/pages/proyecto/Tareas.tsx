@@ -1,12 +1,13 @@
 import { ArrowLeft, ArrowRight, ListChecks } from 'lucide-react'
-import { useState } from 'react'
+import { type HTMLAttributes, useState } from 'react'
 import { Lista } from '@/components/acciones/Lista'
 import { DueText, PersonChip, SourceChip, TaskStatusBadge } from '@/components/shared'
+import { BarraTablero, type Col, FaseTablero, ListaTablero, useArrastre, useTablero } from '@/components/tablero'
 import { Badge, Button, Dialog } from '@/components/ui'
 import type { Project, Task, TaskStatus } from '@/data/types'
 import { TASK_STATUS } from '@/lib/constants'
-import { fmtMinutes } from '@/lib/format'
-import { projectTasks, taskOf } from '@/lib/selectors'
+import { fmtDate, fmtMinutes } from '@/lib/format'
+import { personOf, projectTasks, taskOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
@@ -23,8 +24,18 @@ export function Tareas({ p }: { p: Project }) {
   const { ds, actions } = useHub()
   const { items } = useAcciones()
   const [openId, setOpenId] = useState<string | null>(null)
-  const [over, setOver] = useState<TaskStatus | null>(null)
+  const move = (id: string, s: string) => { if (taskOf(ds, id)?.status !== s) actions.setTaskStatus(id, s as TaskStatus) }
+  const arrastre = useArrastre(move)
+  const cols: Col<Task>[] = [
+    { id: 'tarea', label: 'Tarea', tipo: 'texto', valor: (t) => t.title, ver: (t) => <button type="button" onClick={() => setOpenId(t.id)} className="text-left font-medium hover:text-primary hover:underline">{t.title}</button> },
+    { id: 'estado', label: 'Estado', tipo: 'lista', valor: (t) => COLUMNS.find((c) => c.id === t.status)!.title, orden: COLUMNS.map((c) => c.title), ver: (t) => <FaseTablero valor={t.status} fases={COLUMNS.map((c) => ({ id: c.id, label: c.title }))} nombre={t.title} mover={(s) => move(t.id, s)} /> },
+    { id: 'responsable', label: 'Responsable', tipo: 'lista', valor: (t) => personOf(ds, t.assigneeId)?.name, ver: (t) => <PersonChip id={t.assigneeId} /> },
+    { id: 'vence', label: 'Para', tipo: 'fecha', valor: (t) => t.due, ver: (t) => (t.due ? t.status === 'done' ? fmtDate(t.due) : <DueText task={t} /> : '') },
+    { id: 'prioridad', label: 'Prioridad', tipo: 'lista', valor: (t) => ({ alta: 'Alta', media: 'Media', baja: 'Baja' })[t.priority], orden: ['Alta', 'Media', 'Baja'] },
+    { id: 'tiempo', label: 'Tiempo', tipo: 'num', unidad: 'min', valor: (t) => t.estimateMin, ver: (t) => fmtMinutes(t.estimateMin), suma: fmtMinutes },
+  ]
   const tasks = projectTasks(ds, p.id).sort((a, b) => (a.due ?? '9').localeCompare(b.due ?? '9'))
+  const tb = useTablero({ id: 'tareas', filas: tasks, cols })
   const open = taskOf(ds, openId)
   return (
     <>
@@ -32,26 +43,25 @@ export function Tareas({ p }: { p: Project }) {
         <Badge tone="info"><ListChecks size={12} aria-hidden />Sincronizado con Jira (simulado)</Badge>
         Si mueves una tarea aquí, se mueve también en Jira.
       </p>
+      <BarraTablero tb={tb} />
+      {tb.vista === 'lista' ? <ListaTablero tb={tb} clave={(t) => t.id} abrir={(t) => setOpenId(t.id)} nada="Ninguna tarea" /> :
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:items-start">
         {COLUMNS.map((c, i) => {
-          const rows = tasks.filter((t) => t.status === c.id)
+          const rows = tb.filas.filter((t) => t.status === c.id)
           return (
             <section
-              key={c.id} aria-label={c.title}
-              onDragOver={(e) => { e.preventDefault(); setOver(c.id) }}
-              onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setOver(null)}
-              onDrop={(e) => { e.preventDefault(); setOver(null); actions.setTaskStatus(e.dataTransfer.getData('text/plain'), c.id) }}
-              className={cn('min-w-0 rounded-xl border bg-muted p-3 transition-colors md:min-h-64', over === c.id && 'border-primary bg-primary-soft')}
+              key={c.id} aria-label={c.title} {...arrastre.columna(c.id)}
+              className="min-w-0 rounded-xl border bg-muted p-3 md:min-h-64"
             >
               <h2 className="flex items-center gap-2 px-1 pb-3 text-sm">{c.title}<span className="tnum font-sans text-[13px] font-normal tracking-normal text-muted-foreground">{rows.length}</span></h2>
               {rows.length === 0 && <p className="px-1 pb-2 text-[13px] text-muted-foreground">Ninguna tarea</p>}
               <ul className="space-y-2.5">
-                {rows.map((t) => <Tarjeta key={t.id} t={t} prev={COLUMNS[i - 1]?.id} next={COLUMNS[i + 1]?.id} onOpen={() => setOpenId(t.id)} />)}
+                {rows.map((t) => <Tarjeta key={t.id} t={t} arrastre={arrastre.tarjeta(t.id)} prev={COLUMNS[i - 1]?.id} next={COLUMNS[i + 1]?.id} onOpen={() => setOpenId(t.id)} />)}
               </ul>
             </section>
           )
         })}
-      </div>
+      </div>}
       {p.orgId && (
         <section className="mt-6">
           <h2 className="text-base">Con el cliente</h2>
@@ -65,11 +75,11 @@ export function Tareas({ p }: { p: Project }) {
   )
 }
 
-function Tarjeta({ t, prev, next, onOpen }: { t: Task; prev?: TaskStatus; next?: TaskStatus; onOpen: () => void }) {
+function Tarjeta({ t, prev, next, onOpen, arrastre }: { t: Task; arrastre: HTMLAttributes<HTMLElement>; prev?: TaskStatus; next?: TaskStatus; onOpen: () => void }) {
   const { actions } = useHub()
   const steps = t.checklist.filter((c) => c.done).length
   return (
-    <li draggable onDragStart={(e) => e.dataTransfer.setData('text/plain', t.id)} className="rounded-lg border bg-card p-3.5 shadow-card md:cursor-grab">
+    <li {...arrastre} className="rounded-lg border bg-card p-3.5 shadow-card">
       <p className="flex items-center justify-between gap-2 text-xs text-muted-foreground"><span className="font-mono">{t.id}</span>{t.priority === 'alta' && t.status !== 'done' && <Badge tone="warn">Alta</Badge>}</p>
       <button type="button" onClick={onOpen} className="mt-1 text-left text-sm font-medium hover:text-primary hover:underline">{t.title}</button>
       <p className="mt-1.5 flex flex-wrap gap-x-3 text-[13px] text-muted-foreground">

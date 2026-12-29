@@ -1,10 +1,11 @@
-import { Ellipsis, Info, PanelLeftClose, PanelLeftOpen, Plus, Route, Search } from 'lucide-react'
-import { type ReactNode, useEffect, useState } from 'react'
+import { Ellipsis, PanelLeftClose, PanelLeftOpen, Plus, Route, Search } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router'
 import { useAbrir } from '@/components/acciones/Acciones'
 import { Avatar } from '@/components/shared'
 import { Button, Dialog, Picker } from '@/components/ui'
 import { team } from '@/lib/selectors'
+import { vencidas } from '@/lib/dinero'
 import { cn } from '@/lib/utils'
 import { SKIN_ORDER, SKINS, type Skin } from '@/skins'
 import { useHub } from '@/state/hub'
@@ -35,12 +36,7 @@ export function Wordmark({ skin, className, textClass }: { skin: Skin; className
   )
 }
 
-const DemoPill = ({ className }: { className?: string }) => (
-  <span className={cn('inline-flex shrink-0 items-center gap-1.5 rounded-full bg-warn-soft px-2.5 py-1 text-xs font-medium whitespace-nowrap text-warn', className)}>
-    <Info size={12} aria-hidden />
-    <span><span className="@max-[56rem]/barra:hidden">Datos de demostración</span><span className="hidden @max-[56rem]/barra:inline">Demo</span></span>
-  </span>
-)
+const DemoNota = ({ className }: { className?: string }) => <span className={cn('shrink-0 text-[13px] whitespace-nowrap text-muted-foreground', className)}>Datos de demostración</span>
 
 /** Avisos pendientes por pantalla, para los números del menú. */
 function useCounts(): Record<string, number> {
@@ -49,6 +45,7 @@ function useCounts(): Record<string, number> {
   return {
     '/direccion': isDirector ? ds.decisions.length : 0,
     '/slack': slack,
+    '/facturacion': vencidas(ds).length,
     '/asistente': ds.proposals.length,
   }
 }
@@ -56,13 +53,19 @@ function useCounts(): Record<string, number> {
 /** Textos del menú: solo se ven con el menú abierto. */
 const ABIERTO = 'opacity-0 transition-opacity duration-150 group-data-[abierto=true]/menu:opacity-100'
 
-function SideLink({ entry, count, open }: { entry: NavEntry; count?: number; open: boolean }) {
+/** Botón del pie del menú, igual que un enlace. */
+const PIE = 'flex h-10 w-full items-center gap-3 rounded-lg px-[11px] text-sm font-medium text-sidebar-muted transition-colors hover:bg-white/5 hover:text-sidebar-foreground'
+
+function SideLink({ entry, count, open, end, expanded, onClick }: { entry: Pick<NavEntry, 'to' | 'label' | 'icon'>; count?: number; open: boolean; end?: boolean; expanded?: boolean; onClick?: () => void }) {
   return (
     <NavLink
       to={entry.to}
+      end={end}
+      aria-expanded={expanded}
+      onClick={onClick}
       title={open ? undefined : entry.label}
       className={({ isActive }) =>
-        cn('relative flex h-10 items-center gap-3 rounded-lg px-[11px] text-sm font-medium transition-colors', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
+        cn('relative flex h-10 items-center gap-3 rounded-lg px-[11px] text-sm font-medium -outline-offset-2 transition-colors duration-200', isActive ? 'bg-sidebar-raised text-sidebar-foreground [&_svg]:text-signal' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-foreground')
       }
     >
       <entry.icon size={18} className="shrink-0" aria-hidden />
@@ -70,6 +73,22 @@ function SideLink({ entry, count, open }: { entry: NavEntry; count?: number; ope
       <span className={cn('flex-1 truncate', ABIERTO)}>{entry.label}</span>
       {!!count && <span className={cn('tnum rounded-full bg-white/12 px-1.5 text-xs text-sidebar-foreground', ABIERTO)}>{count}</span>}
     </NavLink>
+  )
+}
+
+/** Apartado con subapartados: al entrar se despliegan con una transición, dentro de un recuadro. Pulsar otra vez el de arriba lo pliega (y vuelve a su resumen). */
+function SideGroup({ entry, count, open }: { entry: NavEntry; count?: number; open: boolean }) {
+  const inside = useLocation().pathname.startsWith(entry.to)
+  const [plegado, setPlegado] = useState(false)
+  useEffect(() => { if (!inside) setPlegado(false) }, [inside])
+  const abierto = inside && !plegado
+  return (
+    <div role="group" aria-label={entry.label} data-desplegado={abierto} className={cn('rounded-xl ring-1 transition-[background-color,box-shadow,margin] duration-300 ease-out', abierto ? 'my-1 bg-white/[0.05] ring-white/15' : 'bg-transparent ring-transparent')}>
+      <SideLink entry={entry} count={count} open={open} end={abierto} expanded={abierto} onClick={() => inside && setPlegado(!plegado)} />
+      <div className={cn('grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)]', abierto ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0')}>
+        <div className="min-h-0 overflow-hidden">{entry.children!.map((c) => <div key={c.to} className="pt-0.5"><SideLink entry={c} open={open} /></div>)}</div>
+      </div>
+    </div>
   )
 }
 
@@ -106,19 +125,19 @@ export function AppLayout() {
     value: id, label: SKINS[id].company, hint: SKINS[id].tagline,
     icon: <span aria-hidden className="size-5 shrink-0 rounded-md border-4" style={{ background: SKINS[id].colors.primary, borderColor: SKINS[id].colors.sidebar }} />,
   }))
-  const personPicker = (className?: string, withPrefix = true) => (
+  const personPicker = (
     <Picker
-      label="Ver como" value={me.id} onChange={actions.setPerson} options={people} align="end" className={className}
+      label="Ver como" value={me.id} onChange={actions.setPerson} options={people} align="end" className="h-12 shrink-0 gap-2.5 border-0 bg-transparent px-2 max-lg:h-10"
       trigger={
         <>
-          <Avatar person={me} size={22} />
-          {withPrefix && <span className="font-normal text-muted-foreground @max-[75rem]/barra:hidden">Ver como</span>}
-          <span className="max-w-32 truncate">{me.name}</span>
+          <Avatar person={me} size={32} />
+          <span className="grid max-w-36 text-left leading-tight max-lg:hidden"><span className="truncate font-semibold">{me.name}</span><span className="truncate text-xs font-normal text-muted-foreground">{me.role}</span></span>
+          <span className="max-w-32 truncate lg:hidden">{me.name}</span>
         </>
       }
     />
   )
-  const skinPicker = (className?: string, trigger?: ReactNode) => <Picker trigger={trigger} label="Aspecto y empresa" value={skinId} onChange={actions.setSkin} options={skins} align="end" className={className} />
+  const skinPicker = (className?: string) => <Picker label="Aspecto y empresa" value={skinId} onChange={actions.setSkin} options={skins} align="end" className={className} />
 
   return (
     <div className="min-h-dvh">
@@ -131,17 +150,15 @@ export function AppLayout() {
         data-abierto={menu}
         className="group/menu on-dark fixed inset-y-0 left-0 z-40 hidden w-16 flex-col overflow-hidden bg-sidebar text-sidebar-foreground transition-[width] duration-200 data-[abierto=true]:w-68 lg:flex"
       >
-        <NavLink to="/hoy" aria-label={`${skin.company} Hub, ir a Hoy`} className="px-4 pt-3 pb-5">
+        <NavLink to="/hoy" aria-label={`${skin.company} Hub, ir a Hoy`} className="px-4 pt-4 pb-5">
           <Wordmark skin={skin} className="w-60" textClass={ABIERTO} />
         </NavLink>
         <nav aria-label="Principal" className="flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto px-3 pt-1 [scrollbar-width:none]">
-          {entries.filter((e) => e.group === 'dia').map((e) => <SideLink key={e.to} entry={e} count={counts[e.to]} open={menu} />)}
+          {entries.filter((e) => e.group === 'dia').map((e) => (e.children ? <SideGroup key={e.to} entry={e} count={counts[e.to]} open={menu} /> : <SideLink key={e.to} entry={e} count={counts[e.to]} open={menu} />))}
         </nav>
-        <nav aria-label="Sobre la demo" className="space-y-0.5 border-t border-white/10 px-3 py-3">
-          {entries.filter((e) => e.group === 'demo').map((e) => <SideLink key={e.to} entry={e} open={menu} />)}
-        </nav>
-        <div className="border-t border-white/10 px-3 py-3">
-          <button type="button" aria-expanded={menu} aria-label={menu ? 'Ocultar menú' : 'Mostrar menú'} title={menu ? 'Ocultar menú' : 'Mostrar menú'} onClick={() => setMenu(!menu)} className="flex h-10 w-full items-center gap-3 rounded-lg px-[11px] text-sm font-medium text-sidebar-muted transition-colors hover:bg-white/5 hover:text-sidebar-foreground">
+        <div className="space-y-0.5 border-t border-white/10 px-3 py-3">
+          {entries.filter((e) => e.group === 'fin').map((e) => <SideLink key={e.to} entry={e} open={menu} />)}
+          <button type="button" aria-expanded={menu} aria-label={menu ? 'Ocultar menú' : 'Mostrar menú'} title={menu ? 'Ocultar menú' : 'Mostrar menú'} onClick={() => setMenu(!menu)} className={PIE}>
             {menu ? <PanelLeftClose size={18} className="shrink-0" aria-hidden /> : <PanelLeftOpen size={18} className="shrink-0" aria-hidden />}
             <span className={cn('truncate', ABIERTO)}>Ocultar menú</span>
           </button>
@@ -153,33 +170,31 @@ export function AppLayout() {
         <AvisosCalendario />
         <header className="barra sticky top-0 z-30 border-b bg-card">
           {/* Escritorio */}
-          <div className="@container/barra hidden lg:block"><div className="flex h-14 items-center gap-2 px-6">
-            <button type="button" onClick={() => setCmd(true)} className="flex h-9 w-full max-w-[25rem] min-w-10 overflow-hidden items-center gap-2 rounded-lg border border-input bg-background px-3 text-sm text-muted-foreground hover:border-ring">
-              <Search size={15} className="shrink-0" aria-hidden />
+          <div className="hidden h-16 items-center gap-3 px-6 lg:flex">
+            <button type="button" onClick={() => setCmd(true)} className="flex h-10 w-full max-w-[25rem] min-w-10 items-center gap-2.5 overflow-hidden rounded-lg border bg-background px-3 text-sm text-muted-foreground hover:border-ring">
+              <Search size={16} className="shrink-0" aria-hidden />
               <span className="flex-1 truncate text-left">Buscar</span>
               <kbd className="font-mono text-xs">⌘K</kbd>
             </button>
-            <DemoPill className="mr-auto" />
-            <Button variant="outline" size="sm" className="shrink-0" title="Crear una tarea o una acción" onClick={() => crear()}><Plus size={16} aria-hidden />Crear</Button>
+            <DemoNota className="mr-auto" />
             <Proxima />
-            <Button variant="ghost" size="sm" aria-label="Visita guiada" title="Visita guiada" className="@max-[75rem]/barra:px-2" onClick={tour.start}><Route size={15} aria-hidden /><span className="@max-[75rem]/barra:hidden">Visita guiada</span></Button>
-            {skinPicker('shrink-0 @max-[75rem]/barra:px-2', <>{skins.find((s) => s.value === skinId)!.icon}<span className="@max-[75rem]/barra:hidden">{skin.company}</span></>)}
-            {personPicker()}
+            <button type="button" aria-label="Crear una tarea o una reunión" title="Crear una tarea o una reunión" onClick={() => crear()} className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted hover:brightness-125"><Plus size={20} aria-hidden /></button>
+            {personPicker}
             <Bell />
-          </div></div>
+          </div>
           {/* Móvil y tableta */}
           <div className="on-dark bg-sidebar text-sidebar-foreground lg:hidden">
             <div className="flex h-14 items-center gap-1 px-4">
               <Wordmark skin={skin} className="mr-auto" />
               <Button variant="dark" size="icon" className="border-0" aria-label="Buscar" onClick={() => setCmd(true)}><Search size={19} /></Button>
-              <Button variant="dark" size="icon" className="border-0" aria-label="Crear una tarea o una acción" onClick={() => crear()}><Plus size={21} /></Button>
+              <Button variant="dark" size="icon" className="border-0" aria-label="Crear una tarea o una reunión" onClick={() => crear()}><Plus size={21} /></Button>
               <Proxima dark />
               <Bell dark />
             </div>
           </div>
           <div className="flex h-11 items-center gap-2 px-4 lg:hidden">
-            <DemoPill className="mr-auto" />
-            {personPicker('h-8 px-2 text-[13px]', false)}
+            <DemoNota className="mr-auto" />
+            {personPicker}
           </div>
         </header>
 

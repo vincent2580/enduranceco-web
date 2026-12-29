@@ -34,14 +34,16 @@
   }
   // (18 dic, b) cada lienzo es fijo y del tamaño de la pantalla; la franja lo recorta (clip-path). Así la ola no depende del scroll:
   // se queda quieta como un vídeo de fondo y lo demás pasa por encima, sin arrastre.
-  function tick() {
-    var dpr = Math.min(W.devicePixelRatio || 1, 1.5), vh = W.innerHeight, vw = D.documentElement.clientWidth;
+  // (29 dic) velocidad: 30 imágenes por segundo, nitidez 1 en táctil (son puntos difusos) y en pausa con la pestaña oculta
+  var TOQUE = W.matchMedia && W.matchMedia('(pointer: coarse)').matches, ult = -99;
+  function tick(ts) {
+    if (!STILL) { requestAnimationFrame(tick); if (ts && ts - ult < (TOQUE ? 48 : 31)) return; ult = ts || 0; }
+    var dpr = Math.min(W.devicePixelRatio || 1, TOQUE ? 1 : 1.5), vh = W.innerHeight, vw = D.documentElement.clientWidth;
     B.forEach(function (b) {
       var r = b.s.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
       if (b.c.width !== Math.round(vw * dpr) || b.c.height !== Math.round(vh * dpr)) { b.c.width = Math.round(vw * dpr); b.c.height = Math.round(vh * dpr); }
       b.x.setTransform(dpr, 0, 0, dpr, 0, 0); b.x.clearRect(0, 0, vw, vh); ola(b.x, vw, vh, 0, b.rgb, b.k);
     });
-    if (!STILL) requestAnimationFrame(tick);
   }
   if (STILL) W.addEventListener('scroll', function () { requestAnimationFrame(tick); }, { passive: true });
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', init); else init();

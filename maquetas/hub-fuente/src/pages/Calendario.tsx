@@ -121,7 +121,7 @@ export default function Calendario() {
   return (
     <>
       <PageHeader title="Calendario" />
-      <Card className="flex flex-col overflow-hidden lg:h-[calc(100dvh-10.5rem)] lg:min-h-[34rem] lg:flex-row" data-calendario>
+      <Card className="flex flex-col overflow-hidden lg:h-[calc(100dvh-11rem)] lg:min-h-[34rem] lg:flex-row" data-calendario>
         {ui.panel && <Panel day={day} week={view === 'semana'} evs={evs} people={ui.people} setPeople={(people) => setUi({ ...ui, people })} off={ui.off} setOff={(off) => setUi({ ...ui, off })} go={(d) => nav({ dia: d })} create={createNow} />}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2.5">
@@ -129,7 +129,7 @@ export default function Calendario() {
             <Button variant="outline" onClick={() => nav({ dia: today })}>Hoy</Button>
             <span className="flex"><Button variant="ghost" size="icon" aria-label="Anterior" onClick={() => step(-1)}><ChevronLeft size={18} /></Button><Button variant="ghost" size="icon" aria-label="Siguiente" onClick={() => step(1)}><ChevronRight size={18} /></Button></span>
             <h2 aria-live="polite" className="mr-auto text-lg max-md:order-1 max-md:text-base">{capital(title)}{phone && view === 'semana' && holiday(day) ? ` · ${holiday(day)}` : ''}</h2>
-            <span role="group" aria-label="Vista" className="flex max-md:order-1 rounded-lg border bg-muted p-0.5">{(['semana', 'mes'] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => nav({ vista: v })} className={cn('h-9 rounded-md px-3 text-sm font-medium max-sm:px-2.5', view === v ? 'bg-card shadow-card' : 'text-soft')}>{capital(v)}</button>)}</span>
+            <span role="group" aria-label="Vista" className="flex max-md:order-1 rounded-lg bg-boton p-[3px]">{(['semana', 'mes'] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => nav({ vista: v })} className={cn('h-9 rounded-md px-3 text-sm font-medium max-sm:px-2.5', view === v ? 'bg-card shadow-card' : 'text-soft')}>{capital(v)}</button>)}</span>
             <Button className={cn('max-md:ml-auto max-sm:size-10 max-sm:px-0', ui.panel && 'lg:hidden')} aria-label="Crear" onClick={(e) => createNow(e.currentTarget.getBoundingClientRect())}><Plus size={17} aria-hidden /><span className="max-sm:hidden">Crear</span></Button>
           </div>
           <div ref={box} onPointerDown={down} onClick={click} onDragStart={(e) => e.preventDefault()} className="flex h-[70dvh] min-h-0 flex-col select-none lg:h-auto lg:flex-1">
