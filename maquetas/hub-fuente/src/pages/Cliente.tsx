@@ -12,7 +12,7 @@ import { orgContracts, orgOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { isDueNow, useAcciones, whenText } from '@/state/acciones'
 import { useHub } from '@/state/hub'
-import { CorreoDialog } from './clientes/Dialogos'
+import { CorreoVentana } from './cliente/Correo'
 import { daysSince, followUp, isDue, proposalOrg } from './clientes/extra-data'
 import { Actividad } from './cliente/Actividad'
 import { Chat } from './cliente/Chat'
@@ -62,7 +62,7 @@ export function Ficha({ org }: { org: Org }) {
   const { lead } = extra(org)
   const [personId, setPersonId] = useState(people[0].id)
   const [zone, setZone] = useState<Zone>('actividad')
-  const [mail, setMail] = useState<{ contract?: Contract } | null>(null)
+  const [mail, setMail] = useState<{ contract?: Contract; hilo?: string; asistente?: boolean } | null>(null)
   const [call, setCall] = useState(false)
   const [add, setAdd] = useState(false)
   const [tab, setTab] = useState('actividad')
@@ -109,17 +109,17 @@ export function Ficha({ org }: { org: Org }) {
           {ZONES.map((z) => <button key={z.id} type="button" aria-pressed={zone === z.id} onClick={() => setZone(z.id)} className={cn('h-10 rounded-lg text-sm font-medium', zone === z.id ? 'bg-primary text-primary-foreground' : 'text-soft')}>{lead && z.id === 'cliente' ? 'Datos' : z.label}{z.id === 'chat' && waiting.size > 0 && <span className="tnum"> · {waiting.size}</span>}</button>)}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[14rem_minmax(0,1fr)_19rem] 2xl:grid-cols-[16rem_minmax(0,1fr)_20.5rem]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[14rem_minmax(0,1fr)_clamp(340px,35vw-108px,460px)] 2xl:grid-cols-[15rem_minmax(0,1fr)_clamp(340px,35vw-108px,460px)]">
           <div className={cn('min-w-0', show('cliente'))}>{lead ? <DatosLead org={org} lead={lead} /> : <Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} />}</div>
           <div className={cn('grid min-w-0 grid-cols-1 gap-4 max-xl:lg:col-start-1', show('actividad'))}>
             {lead && !lead.consent && <Aviso icon={<Ban size={16} aria-hidden />}><strong className="font-semibold">No ha dado permiso para recibir ofertas.</strong> Contéstale si escribe, pero no le mandes publicidad.</Aviso>}
             {isDue(org) && (
-              <Aviso icon={<Bell size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({})}>Ver correo {IA.del}</Button>}>
+              <Aviso icon={<Bell size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({ asistente: true })}>Ver correo {IA.del}</Button>}>
                 <strong className="font-semibold">Toca hablar con {firstName(people[0].name)}.</strong> El último contacto fue hace {plural(daysSince(org), 'día')} y lo acordado es cada {org.contactEveryDays}.
               </Aviso>
             )}
             {ending && (
-              <Aviso icon={<CalendarClock size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({ contract: ending })}>Ver correo {IA.del}</Button>}>
+              <Aviso icon={<CalendarClock size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({ contract: ending, asistente: true })}>Ver correo {IA.del}</Button>}>
                 <strong className="font-semibold">El contrato acaba en {plural(daysFromToday(ending.end), 'día')}.</strong> {followUp(ds, ending).text}
               </Aviso>
             )}
@@ -129,14 +129,14 @@ export function Ficha({ org }: { org: Org }) {
               </Aviso>
             )}
             <NotasArriba org={org} people={people} />
-            <Actividad org={org} people={people} onMail={() => setMail({})} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
+            <Actividad org={org} people={people} onMail={(hilo) => setMail({ hilo })} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
           </div>
           <div className={cn('min-w-0 lg:sticky lg:top-20 max-xl:lg:col-start-2 max-xl:lg:row-span-2 max-xl:lg:row-start-1', show('chat'))}>
             <Chat org={org} people={people} person={person} onMail={() => setMail({})} onCall={() => setCall(true)} />
           </div>
         </div>
       </div>
-      {mail && <CorreoDialog org={org} contract={mail.contract} onClose={() => setMail(null)} />}
+      {mail && <CorreoVentana key={mail.hilo ?? 'nuevo'} org={org} {...mail} onClose={() => setMail(null)} />}
       {call && <LlamadaDialog org={org} person={person} onClose={() => setCall(false)} />}
       {callPerson && <LlamadaDialog org={org} person={callPerson} onSaved={() => a.toggle(callItem!)} onClose={() => setCallTo(null)} />}
       {add && <PersonaDialog org={org} onAdded={pick} onClose={() => setAdd(false)} />}

@@ -1,22 +1,11 @@
 /** Cálculos y textos propios de Clientes. Lo que se guarda va dentro de la organización, con updateRecord(). */
-import { IA } from '@/nombre-asistente'
 import { toDay } from '@/data/build'
+import { mailsOf } from '@/data/correos'
 import type { FichaExtra } from '@/data/ficha'
 import type { Contract, Dataset, Deal, Org, Proposal, TouchPoint } from '@/data/types'
 import { OPEN_STAGES, stageLabel } from '@/lib/constants'
 import { daysFromToday, fmtDate } from '@/lib/format'
 import { orgDeals, projectOf, taskOf } from '@/lib/selectors'
-
-/** Correo aprobado en la demo. */
-export interface SentMail {
-  id: string
-  at: string
-  byId: string
-  to: string
-  body: string
-}
-/** Campo que añade esta pantalla a la organización. */
-export const mailsOf = (o: Org): SentMail[] => (o as Org & { sentMails?: SentMail[] }).sentMails ?? []
 
 export const ORG_KIND: Record<Org['kind'], { label: string; tone: 'primary' | 'info' | 'neutral' }> = {
   cliente: { label: 'Cliente', tone: 'primary' },
@@ -58,12 +47,14 @@ export interface StoryItem {
   text: string
   personId: string
   source: TouchPoint['source']
+  /** Conversación de correo a la que pertenece. */
+  hilo?: string
 }
 /** Historia de la organización: contactos de los datos, correos aprobados en la demo y cambios hechos en la demo. */
 export function story(ds: Dataset, org: Org): StoryItem[] {
   return [
-    ...ds.touchpoints.filter((t) => t.orgId === org.id).map((t) => ({ id: t.id, at: t.at, kind: t.kind, title: t.title, text: t.summary, personId: t.personId, source: t.source })),
-    ...mailsOf(org).map((m) => ({ id: m.id, at: m.at, kind: 'correo' as const, title: `Correo a ${m.to}`, text: m.body, personId: m.byId, source: { kind: 'correo' as const, label: `enviado vía ${IA.el}` } })),
+    ...ds.touchpoints.filter((t) => t.orgId === org.id).map((t) => ({ id: t.id, at: t.at, kind: t.kind, title: t.title, text: t.summary, personId: t.personId, source: t.source, hilo: t.kind === 'correo' ? t.id : undefined })),
+    ...mailsOf(org).map((m) => ({ id: m.id, at: m.at, kind: 'correo' as const, title: m.subject ?? `Correo a ${m.to}`, text: m.body.split('\n\n').slice(1, 2).join(' '), hilo: m.thread ?? m.id, personId: m.byId, source: { kind: 'correo' as const, label: `enviado a ${m.to}` } })),
     ...ds.activity.filter((a) => a.orgId === org.id && a.id.startsWith('log-')).map((a) => ({ id: a.id, at: a.at, kind: 'cambio' as const, title: a.text, text: '', personId: a.actorId, source: { kind: 'crm' as const, label: 'cambio en el Hub' } })),
   ].sort((a, b) => b.at.localeCompare(a.at))
 }
