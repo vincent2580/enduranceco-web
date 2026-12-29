@@ -26,6 +26,11 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-muted: var(--sidebar-muted);
   --color-signal: var(--signal);
+  /* Notas: beige, como una hoja de libreta. */
+  --color-nota: #faf1d8;
+  --color-nota-linea: #e5d5a5;
+  --color-nota-tinta: #3b3218;
+  --color-nota-suave: #6d6038;
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-warn: var(--warn);
