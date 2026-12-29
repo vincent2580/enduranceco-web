@@ -3247,14 +3247,9 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 }
 @media (min-width: 1600px) { .hero-red .hero-copy { max-width: min(600px, max(460px, calc(100vw - 2 * var(--mb) - 66.5svh - 24px))); } }   /* que el texto no toque el barco */
 
-/* (29 dic) Servicios · «Así empezamos»: línea, punto, flecha y curva las mueve un solo recorrido (script de talleres/) */
-.fx-tlw .fx-track::before { width: var(--fx-w, 0px) !important; animation: none !important; }
-.fx-tlw .fx-track .fx-dot { left: var(--fx-w, 0px) !important; opacity: var(--fx-o, 0) !important; animation: none !important; transition: none !important; }
-.fx-tlw .fx-up-l { transition: none !important; stroke-dashoffset: 0 !important; }
-.fx-tlw .fx-up-a { opacity: 1; transition: none !important; fill: url(#fxArea); }
-.fx-tlw .fx-up-arr { display: block; position: absolute; left: 0 !important; top: 0 !important; right: auto; margin: 0; width: 0; height: 0; border: 0; opacity: 0; transition: none !important; transform-origin: 0 0; filter: drop-shadow(0 0 7px rgba(63, 208, 255, .7)); z-index: 2; pointer-events: none; }
-.fx-tlw .fx-up-arr::before, .fx-tlw .fx-up-arr::after { content: ""; position: absolute; left: -14px; top: -1.5px; width: 15.5px; height: 3px; border-radius: 3px; background: var(--cyan); transform-origin: calc(100% - 1.5px) 50%; }
-.fx-tlw .fx-up-arr::before { transform: rotate(36deg); } .fx-tlw .fx-up-arr::after { transform: rotate(-36deg); }
+/* (29 dic) Servicios · «Así empezamos»: línea, punto, flecha y curva se pintan en un solo lienzo (script de talleres/); el svg y la pista solo dan las medidas */
+.fx-lz { position: absolute; display: block; pointer-events: none; max-width: none; }
+.fx-tlw.con-lz .fx-up, .fx-tlw.con-lz .fx-track, .fx-tlw.con-lz .fx-track::before, .fx-tlw.con-lz .fx-dot, .fx-tlw.con-lz .fx-up-arr { visibility: hidden; animation: none !important; }
 .fx-tl li { transition: opacity 1s cubic-bezier(.3, 0, .2, 1); } .fx-tl li .fx-ic, .fx-tl li::before { transition-duration: .9s; transition-timing-function: cubic-bezier(.3, 0, .2, 1); }
 @keyframes fxJump { from { transform: translateY(7px); } to { transform: none; } }
 .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: 1s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
