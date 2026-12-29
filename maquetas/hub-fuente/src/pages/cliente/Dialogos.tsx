@@ -17,17 +17,17 @@ export function ServicioDialog({ org, deal, onSave, onClose }: { org: Org; deal?
   const [value, setValue] = useState(deal ? String(deal.value) : '')
   const [nextStep, setNextStep] = useState(deal?.nextStep ?? '')
   const [closeDate, setCloseDate] = useState(deal?.closeDate ?? toDay(new Date(Date.now() + 30 * 86400000)))
-  /** De un lead solo se cambia el siguiente paso. */
-  const { lead } = extra(org)
-  const ok = nextStep.trim() && (lead || (title.trim() && Number(value) > 0 && closeDate))
+  /** Lo que pide un lead al llegar se cambia en sus datos: de eso, aquí solo el siguiente paso. */
+  const { lead } = extra(org), soloPaso = !!lead && deal?.id === `d-${lead.id}`
+  const ok = nextStep.trim() && (soloPaso || (title.trim() && Number(value) > 0 && closeDate))
   const save = () => {
-    onSave(lead ? { nextStep: nextStep.trim() } : { title: title.trim(), service, value: Number(value), nextStep: nextStep.trim(), closeDate, ...(deal ? {} : { ownerId: me.id }) })
+    onSave(soloPaso ? { nextStep: nextStep.trim() } : { title: title.trim(), service, value: Number(value), nextStep: nextStep.trim(), closeDate, ...(deal ? {} : { ownerId: me.id }) })
     onClose()
   }
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()} title={lead ? 'Siguiente paso' : deal ? 'Editar la oportunidad' : `Oportunidad nueva para ${org.name}`} text={deal ? org.name : 'Empieza en «Nuevo» y pasa por sus propias fases, aparte de las demás.'}>
+    <Dialog open onOpenChange={(o) => !o && onClose()} title={soloPaso ? 'Siguiente paso' : deal ? 'Editar la oportunidad' : `Oportunidad nueva para ${org.name}`} text={deal ? org.name : 'Empieza en «Nuevo» y pasa por sus propias fases, aparte de las demás.'}>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {!lead && <><Campo label="Oportunidad" className="sm:col-span-2"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Taller para el equipo de ventas" /></Campo>
+        {!soloPaso && <><Campo label="Oportunidad" className="sm:col-span-2"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Taller para el equipo de ventas" /></Campo>
         <Campo label="Servicio" className="sm:col-span-2"><Select value={service} onChange={setService} options={SERVICIOS.map((s) => ({ value: s.id, label: s.label }))} /></Campo>
         <Campo label="Importe (euros)"><Input type="number" min={0} step={100} value={value} onChange={(e) => setValue(e.target.value)} className="tnum" /></Campo>
         <Campo label="Fecha de cierre"><Input type="date" value={closeDate} onChange={(e) => setCloseDate(e.target.value)} /></Campo></>}

@@ -15,7 +15,7 @@ export function FacturasDe({ orgId }: { orgId: string }) {
   const [open, setOpen] = useState<string | null>(null)
   const [nueva, setNueva] = useState(false)
   const filas = ds.invoices.filter((f) => f.orgId === orgId), debe = suma(filas.filter((f) => !f.paidOn), totalOf)
-  const tb = useTablero({ id: `facturas-${orgId}`, filas, cols: colsFactura.filter((c) => !['cliente', 'servicio'].includes(c.id)), soloLista: true })
+  const tb = useTablero({ id: `facturas-${orgId}`, filas, cols: colsFactura.filter((c) => !['cliente', 'servicio', 'vence', 'base', 'iva'].includes(c.id)), soloLista: true })
   const f = ds.invoices.find((x) => x.id === open)
   return (
     <>

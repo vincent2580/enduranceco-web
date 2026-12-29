@@ -61,7 +61,7 @@ export default function Ajustes() {
               )
             })}
           </ul>
-          <p className="border-t px-5 py-3 text-[13px] text-muted-foreground">Hoy, Dashboard, Tareas, Clientes y proyectos, y Equipo están siempre.</p>
+          <p className="border-t px-5 py-3 text-[13px] text-muted-foreground">Hoy, Dashboard, Tareas, Proyectos y Equipo están siempre.</p>
         </Card>
 
         <div className="grid min-w-0 grid-cols-1 gap-5">
@@ -70,7 +70,7 @@ export default function Ajustes() {
             <p className="mt-1.5 text-sm text-sidebar-muted">La misma aplicación, con tu marca y los módulos que necesitas.</p>
             <dl className="mt-4 space-y-3 text-sm">
               <div><dt className="text-sidebar-muted">Marca</dt><dd className="font-medium">{skin.company}</dd></div>
-              <div><dt className="text-sidebar-muted">Siempre incluido</dt><dd className="font-medium">Hoy, Dashboard, Tareas, Clientes y proyectos, Equipo</dd></div>
+              <div><dt className="text-sidebar-muted">Siempre incluido</dt><dd className="font-medium">Hoy, Dashboard, Tareas, Proyectos, Equipo</dd></div>
               <div><dt className="text-sidebar-muted">Módulos elegidos ({on.length} de {MODULES.length})</dt><dd className="font-medium">{on.length ? on.map((m) => (m.key === 'direccion' ? skin.directorLabel : m.label)).join(', ') : 'Ninguno'}</dd></div>
             </dl>
           </section>

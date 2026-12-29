@@ -9,7 +9,7 @@ import { leadStageLabel } from '@/data/leads'
 import type { Deal, Org, StageId } from '@/data/types'
 import { STAGES, stageLabel } from '@/lib/constants'
 import { daysFromToday, fmtDate, fmtDay, fmtMoney, plural } from '@/lib/format'
-import { isClient, orgDeals } from '@/lib/selectors'
+import { isClient, orgDeals, ownersOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
 import { isClosed } from '../clientes/extra-data'
@@ -33,11 +33,14 @@ export function Proceso({ org }: { org: Org }) {
   const [dealId, setDealId] = useState(deals[0]?.id)
   const [dialog, setDialog] = useState<'editar' | 'perdido' | 'nuevo' | 'ganado' | null>(null)
   const d = deals.find((x) => x.id === dealId) ?? deals[0]
+  /** Lo primero que pidió un lead: sus datos están en la columna izquierda. */
+  const base = !!lead && d?.id === `d-${lead.id}`
   const at = STEPS.findIndex((s) => s.id === d?.stage)
   const days = d ? -daysFromToday(d.updatedAt) : 0
   /** Los servicios añadidos en la ficha se guardan en la organización; los demás, en el negocio. */
   const change = (x: Deal, p: Partial<Deal>, msg: string) => {
-    const q = { ...p, updatedAt: new Date().toISOString() }
+    // Editar una ya cerrada no cambia el día en que se cerró.
+    const q = { ...p, ...(!isClosed(x) || p.stage ? { updatedAt: new Date().toISOString() } : {}) }
     if (own.some((o) => o.id === x.id)) actions.updateRecord('org', org.id, { fichaDeals: own.map((o) => (o.id === x.id ? { ...o, ...q } : o)) }, msg)
     else if (p.stage && Object.keys(p).length === 1) actions.moveDeal(x.id, p.stage)
     else actions.updateRecord('deal', x.id, q, msg)
@@ -60,10 +63,10 @@ export function Proceso({ org }: { org: Org }) {
               <span className="tnum block text-[13px] text-muted-foreground">{servicio(x.service)}{x.value > 0 && <>, {fmtMoney(x.value)}</>} · <span className={x.stage === 'perdido' ? 'text-bad' : x.stage === 'ganado' ? 'text-primary' : undefined}>{label(x.stage)}</span></span>
             </button>
           ))}
-          {!lead && <button type="button" onClick={() => setDialog('nuevo')} className="flex min-w-36 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-2 text-sm font-medium text-primary hover:bg-primary-soft"><Plus size={15} aria-hidden />Nueva oportunidad</button>}
+          <button type="button" onClick={() => setDialog('nuevo')} className="flex min-w-36 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-dashed px-3 py-2 text-sm font-medium text-primary hover:bg-primary-soft"><Plus size={15} aria-hidden />Nueva oportunidad</button>
         </div>
         <div className="flex gap-2 max-sm:w-full max-sm:[&>button]:flex-1 max-sm:[&>button]:px-2">
-          {d && <Button variant="outline" size="icon" title={lead ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} aria-label={lead ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} onClick={() => setDialog('editar')} className="max-sm:!flex-none"><Pencil size={15} aria-hidden /></Button>}
+          {d && <Button variant="outline" size="icon" title={base ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} aria-label={base ? 'Cambiar el siguiente paso' : 'Editar la oportunidad'} onClick={() => setDialog('editar')} className="max-sm:!flex-none"><Pencil size={15} aria-hidden /></Button>}
           {d && d.stage !== 'ganado' && <Button onClick={() => move('ganado')}><Check size={16} strokeWidth={2.5} aria-hidden />{client ? 'Ganado' : 'Convertir en cliente'}</Button>}
           {d && d.stage !== 'perdido' && <Button variant="danger" onClick={() => setDialog('perdido')}><Ban size={16} aria-hidden />Perdido</Button>}
         </div>
@@ -87,15 +90,15 @@ export function Proceso({ org }: { org: Org }) {
           </ol>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
           <p className="text-[13px] text-soft">
-            {d.stage === 'perdido' ? <>Perdido el {fmtDate(d.updatedAt)}. {d.lostReason}. Para reabrirlo, elige una etapa.</> : d.stage === 'ganado' ? <>{label('ganado')} el {fmtDate(d.updatedAt)}.</> : <><span className="font-medium text-foreground">Siguiente paso:</span> {d.nextStep}.{!lead && <> Cierre previsto: {fmtDay(d.closeDate)}.</>}</>}
+            {d.stage === 'perdido' ? <>Perdido el {fmtDate(d.updatedAt)}. {d.lostReason}. Para reabrirlo, elige una etapa.</> : d.stage === 'ganado' ? <>{label('ganado')} el {fmtDate(d.updatedAt)}.</> : <><span className="font-medium text-foreground">Siguiente paso:</span> {d.nextStep}.{!base && <> Cierre previsto: {fmtDay(d.closeDate)}.</>}</>}
           </p>
           {!isClosed(d) && <Proximo orgId={org.id} dealId={lead ? undefined : d.id} />}
           </div>
         </>
       )}
-      {d && dialog === 'editar' && <ServicioDialog org={org} deal={d} onSave={(p) => change(d, p, lead ? 'Siguiente paso guardado' : 'Oportunidad actualizada')} onClose={() => setDialog(null)} />}
-      {dialog === 'nuevo' && <ServicioDialog org={org} onSave={(p) => { const n = { ...p, id: `servicio-${Date.now().toString(36)}`, orgId: org.id, stage: 'nuevo', updatedAt: new Date().toISOString(), source: { kind: 'manual', label: 'añadido en la ficha' } } as Deal; actions.updateRecord('org', org.id, { fichaDeals: [...own, n] }, `Oportunidad «${n.title}» añadida`); setDealId(n.id) }} onClose={() => setDialog(null)} />}
-      {d && dialog === 'ganado' && <ConvertirDialog org={org} deal={d} yaCliente={client} onDone={() => own.some((o) => o.id === d.id) && change(d, { stage: 'ganado' }, 'Oportunidad ganada')} onClose={() => setDialog(null)} />}
+      {d && dialog === 'editar' && <ServicioDialog org={org} deal={d} onSave={(p) => change(d, p, base ? 'Siguiente paso guardado' : 'Oportunidad actualizada')} onClose={() => setDialog(null)} />}
+      {dialog === 'nuevo' && <ServicioDialog org={org} onSave={(p) => { const n = { ...p, id: `servicio-${Date.now().toString(36)}`, orgId: org.id, stage: 'nuevo', ownerId: ownersOf(org)[0], ownerIds: ownersOf(org), updatedAt: new Date().toISOString(), source: { kind: 'manual', label: 'añadido en la ficha' } } as Deal; actions.updateRecord('org', org.id, { fichaDeals: [...own, n] }, `Oportunidad «${n.title}» añadida`); setDealId(n.id) }} onClose={() => setDialog(null)} />}
+      {d && dialog === 'ganado' && <ConvertirDialog org={org} deal={d} yaCliente={client} onClose={() => setDialog(null)} />}
       {d && dialog === 'perdido' && <PerdidoServicio deal={d} onSave={(lostReason) => change(d, { stage: 'perdido', lostReason }, 'Oportunidad en «Perdido»')} onClose={() => setDialog(null)} />}
     </Card>
   )

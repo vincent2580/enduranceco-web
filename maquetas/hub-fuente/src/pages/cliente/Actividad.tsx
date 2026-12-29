@@ -1,4 +1,4 @@
-import { CalendarDays, FilePenLine, FileText, Hash, Mail, MessageCircle, Mic, NotebookPen, Phone, Upload } from 'lucide-react'
+import { Ban, CalendarDays, Check, FilePenLine, FileText, Hash, Mail, MessageCircle, Mic, NotebookPen, Phone, Upload } from 'lucide-react'
 import { type ChangeEvent, useRef, useState } from 'react'
 import { useAbrir } from '@/components/acciones/Acciones'
 import { Lista, Rapida } from '@/components/acciones/Lista'
@@ -8,33 +8,53 @@ import { callsOf, chatOf, docsOf, extra, notesOf } from '@/data/ficha'
 import type { Contact, Org, Source } from '@/data/types'
 import { toDay } from '@/data/build'
 import { capital, daysFromToday, fmtDate, fmtLong, fmtMoney, fmtTime, plural } from '@/lib/format'
-import { orgContracts } from '@/lib/selectors'
+import { isClient, orgContracts, orgDeals } from '@/lib/selectors'
+import { cn } from '@/lib/utils'
 import { useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
 import { story } from '../clientes/extra-data'
+import { FacturasDe } from '../facturacion/FacturasDe'
+import { SlackTab } from '../proyecto/SlackTab'
 
 type Kind = 'correo' | 'llamada' | 'mensaje' | 'reunion' | 'nota' | 'cambio' | 'documento'
 const KIND: Record<Kind, { label: string; icon: typeof Mail }> = {
   correo: { label: 'Correo', icon: Mail }, llamada: { label: 'Llamada', icon: Phone }, mensaje: { label: 'Mensaje', icon: MessageCircle }, reunion: { label: 'Reunión', icon: Mic },
   nota: { label: 'Nota', icon: NotebookPen }, cambio: { label: 'Cambio', icon: FilePenLine }, documento: { label: 'Documento', icon: FileText },
 }
-interface Item { id: string; at: string; kind: Kind; title: string; text?: string; byId?: string; client?: string; source?: Source; slack?: boolean }
+interface Item { id: string; at: string; kind: Kind; title: string; text?: string; byId?: string; client?: string; source?: Source; slack?: boolean; /** Contrató o se perdió: sale como franja verde o roja. */ hito?: 'ganado' | 'perdido'; importe?: number }
 
 /** Todo lo que ha pasado con el cliente, venga de donde venga. */
 function useItems(org: Org, people: Contact[]): Item[] {
   const { ds } = useHub()
+  const ahora = new Date().toISOString()
+  const hitos = [...orgDeals(ds, org.id), ...(extra(org).fichaDeals ?? [])].flatMap((d): Item[] => (d.stage === 'ganado' || d.stage === 'perdido' ? [{ id: `hito-${d.id}`, at: d.updatedAt, kind: 'cambio', hito: d.stage, title: `${d.stage === 'ganado' ? 'Contrató' : 'Se perdió'} «${d.title}»`, text: d.stage === 'perdido' ? d.lostReason : undefined, importe: d.value }] : []))
+  /** El cambio de etapa ya lo cuenta la franja. */
+  const repetido = (at: string) => hitos.some((h) => Math.abs(new Date(h.at).getTime() - new Date(at).getTime()) < 2000)
   return [
-    ...story(ds, org).map((s): Item => ({ id: s.id, at: s.at, kind: s.kind === 'slack' ? 'mensaje' : s.kind, title: s.title, text: s.text, byId: s.personId, source: s.source, slack: s.kind === 'slack' })),
+    ...hitos,
+    ...story(ds, org).filter((s) => s.kind !== 'cambio' || !repetido(s.at)).map((s): Item => ({ id: s.id, at: s.at, kind: s.kind === 'slack' ? 'mensaje' : s.kind, title: s.title, text: s.text, byId: s.personId, source: s.source, slack: s.kind === 'slack' })),
     ...people.flatMap((p) => chatOf(ds, org, people, p).msgs.map((m): Item => ({ id: m.id, at: m.at, kind: 'mensaje', title: m.byId ? `Enviado a ${p.name}` : `Recibido de ${p.name}`, text: m.file ?? m.text, byId: m.byId ?? undefined, client: m.byId ? undefined : p.name }))),
     ...callsOf(ds, org, people).map((c): Item => ({ ...c, kind: 'llamada' })),
     ...notesOf(ds, org, people).map((n): Item => ({ id: n.id, at: n.at, kind: 'nota', title: n.text, byId: n.byId })),
-    ...docsOf(ds, org).map((d): Item => ({ id: d.id, at: d.at, kind: 'documento', title: d.title, text: d.kind, byId: d.byId ?? undefined })),
+    ...docsOf(ds, org).map((d): Item => ({ id: d.id, at: d.at > ahora ? ahora : d.at, kind: 'documento', title: d.title, text: d.kind, byId: d.byId ?? undefined })),
   ].map((x) => ({ ...x, at: new Date(x.at).toISOString() })).sort((a, b) => b.at.localeCompare(a.at))
+}
+
+function Franja({ r }: { r: Item }) {
+  const ok = r.hito === 'ganado', Icon = ok ? Check : Ban
+  return (
+    <li data-hito={r.hito} className={cn('relative -mx-5 mb-4 flex items-center gap-3 border-l-4 py-2.5 pr-5 pl-4', ok ? 'border-ok bg-ok-soft text-ok' : 'border-bad bg-bad-soft text-bad')}>
+      <span className={cn('grid size-8 shrink-0 place-items-center rounded-full text-white', ok ? 'bg-ok' : 'bg-bad')}><Icon size={16} strokeWidth={2.5} aria-hidden /></span>
+      <span className="min-w-0 flex-1"><span className="block text-sm font-semibold break-words">{r.title}</span>{r.text && <span className="block text-[13px]">{r.text}</span>}</span>
+      {!!r.importe && <span className="tnum shrink-0 text-sm font-semibold">{fmtMoney(r.importe)}</span>}
+    </li>
+  )
 }
 
 function Linea({ items, empty }: { items: Item[]; empty: string }) {
   const [all, setAll] = useState(false)
-  const rows = all ? items : items.slice(0, 12)
+  // Las franjas se ven siempre, aunque sean antiguas.
+  const rows = items.filter((r, i) => all || i < 12 || r.hito)
   const days = [...new Set(rows.map((r) => toDay(new Date(r.at))))]
   if (!items.length) return <EmptyState title={empty} />
   return (
@@ -44,6 +64,7 @@ function Linea({ items, empty }: { items: Item[]; empty: string }) {
           <h3 className="mb-3 font-sans text-[13px] font-semibold tracking-normal">{capital(fmtLong(d))}</h3>
           <ol>
             {rows.filter((r) => toDay(new Date(r.at)) === d).map((r) => {
+              if (r.hito) return <Franja key={r.id} r={r} />
               const Icon = r.slack ? Hash : KIND[r.kind].icon
               return (
                 <li key={r.id} className="relative flex gap-3 pb-4">
@@ -128,15 +149,23 @@ function Contratos({ org }: { org: Org }) {
   )
 }
 
+/** Los canales de los proyectos del cliente. */
+function SlackDe({ org }: { org: Org }) {
+  const own = useHub().ds.projects.filter((p) => p.orgId === org.id), con = own.filter((p) => p.channelId)
+  return <div className="grid grid-cols-1 gap-6">{(con.length ? con : own.slice(0, 1)).map((p) => <SlackTab key={p.id} p={p} />)}</div>
+}
+
 export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Org; people: Contact[]; onMail: () => void; onCall: () => void; tab: string; onTab: (t: string) => void }) {
-  const { ds } = useHub()
+  const { ds, modules } = useHub()
+  const client = isClient(ds, org.id)
   const items = useItems(org, people)
   const of = (k: Kind) => items.filter((i) => i.kind === k)
   const contracts = orgContracts(ds, org.id).length
   const pending = useAcciones().items.filter((i) => i.orgId === org.id && !i.done).length
   const tabs = [
     { id: 'todo', label: 'Timeline', n: items.length }, { id: 'correo', label: 'Correos', n: of('correo').length }, { id: 'llamada', label: 'Llamadas', n: of('llamada').length },
-    { id: 'mensaje', label: 'Mensajes', n: of('mensaje').length }, { id: 'reunion', label: 'Reuniones', n: of('reunion').length }, { id: 'documentos', label: 'Documentos', n: of('documento').length }, { id: 'tareas', label: 'Tareas', n: pending },
+    { id: 'mensaje', label: 'Mensajes', n: of('mensaje').length }, ...(client && modules.slack ? [{ id: 'slack', label: 'Slack', n: 0 }] : []), { id: 'reunion', label: 'Reuniones', n: of('reunion').length }, { id: 'documentos', label: 'Documentos', n: of('documento').length }, { id: 'tareas', label: 'Tareas', n: pending },
+    ...(client && modules.facturacion ? [{ id: 'facturas', label: 'Facturas', n: ds.invoices.filter((f) => f.orgId === org.id).length }] : []),
     ...(contracts ? [{ id: 'contratos', label: 'Contratos', n: contracts }] : []),
   ]
   return (
@@ -151,6 +180,8 @@ export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Or
           <TabPanel value="reunion"><Linea items={of('reunion')} empty="Sin reuniones todavía" /></TabPanel>
           <TabPanel value="documentos"><Documentos org={org} /></TabPanel>
           <TabPanel value="tareas"><Tareas org={org} /></TabPanel>
+          {client && <TabPanel value="slack"><SlackDe org={org} /></TabPanel>}
+          {client && <TabPanel value="facturas"><FacturasDe orgId={org.id} /></TabPanel>}
           <TabPanel value="contratos"><Contratos org={org} /></TabPanel>
         </div>
       </Tabs>

@@ -17,9 +17,9 @@ import { fmtDate, fmtMoney, plural } from '@/lib/format'
 import { personOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
-import { type FilaLead, useLeads } from '@/state/leads'
+import { cuantos, type FilaLead, useLeads } from '@/state/leads'
 import { useTrafico } from '@/state/trafico'
-import { PerdidoServicio } from './cliente/Dialogos'
+import { PerdidoServicio, ServicioDialog } from './cliente/Dialogos'
 import { Campo, Select } from './slack/campos'
 
 function NuevoLead({ service, onClose }: { service: Servicio; onClose: () => void }) {
@@ -53,21 +53,23 @@ function NuevoLead({ service, onClose }: { service: Servicio; onClose: () => voi
 const ABIERTAS = LEAD_STAGES.filter((s) => OPEN_STAGES.includes(s.id))
 const importe = (l: FilaLead) => (l.value ? fmtMoney(l.value) : '')
 
-/** Quien aún no es cliente, por etapa. Al convertirlo pasa a «Clientes y proyectos». */
+/** Quien aún no es cliente, por etapa. Al convertirlo pasa a «Proyectos». */
 export default function Leads() {
   const { ds } = useHub()
-  const { rows, move, assign } = useLeads()
+  const { rows, move, assign, add } = useLeads()
   const nombres = useNombres()
   const go = useNavigate()
   const [service, setService] = useState<FiltroServicio>('todos')
   const [phone, setPhone] = useState<LeadStage>('nuevo')
   const [nuevo, setNuevo] = useState(false)
   const [win, setWin] = useState<FilaLead | null>(null)
+  const [mas, setMas] = useState<FilaLead | null>(null)
   const [lost, setLost] = useState<FilaLead | null>(null)
   const to = (l: FilaLead, s: LeadStage) => { if (s === l.stage) return; if (s === 'ganado') setWin(l); else if (s === 'perdido') setLost(l); else move(l, s) }
   const arrastre = useArrastre((id, s) => { const l = rows.find((x) => x.id === id); if (l) to(l, s as LeadStage) })
   const cols: Col<FilaLead>[] = [
     { id: 'nombre', label: 'Lead', tipo: 'texto', valor: (l) => l.name, ver: (l) => <Link to={`/leads/${l.orgId}`} className="font-medium hover:text-primary hover:underline">{l.name}</Link> },
+    { id: 'oportunidad', label: 'Oportunidad', tipo: 'texto', valor: (l) => l.deal.title },
     { id: 'servicio', label: 'Servicio', tipo: 'lista', valor: (l) => servicio(l.service), orden: SERVICIOS.map((s) => s.label), ver: (l) => <ServicioChip id={l.service} /> },
     { id: 'etapa', label: 'Etapa', tipo: 'lista', valor: (l) => leadStageLabel(l.stage), orden: LEAD_STAGES.map((s) => s.label), ver: (l) => <FaseTablero valor={l.stage} fases={LEAD_STAGES} nombre={l.name} mover={(s) => to(l, s as LeadStage)} /> },
     { id: 'importe', label: 'Importe', tipo: 'num', unidad: '€', valor: (l) => l.value || null, ver: (l) => <b className="font-semibold">{importe(l)}</b>, suma: fmtMoney },
@@ -80,6 +82,8 @@ export default function Leads() {
   const open = rows.filter((l) => l.stage !== 'perdido')
   const suma = (l: FilaLead[]) => l.reduce((n, x) => n + x.value, 0)
 
+  /** Con varias oportunidades hay que decir cuál es cada tarjeta. */
+  const varias = (l: FilaLead) => rows.some((x) => x.orgId === l.orgId && x.id !== l.id)
   const card = (l: FilaLead) => (
     <article key={l.id} {...arrastre.tarjeta(l.id)} aria-label={l.name} className="rounded-lg border bg-card p-3 shadow-card">
       <div className="flex items-start gap-1">
@@ -88,10 +92,12 @@ export default function Leads() {
           label={`Mover: ${l.name}`} trigger={<Button variant="ghost" size="icon-sm" className="-mt-1.5 -mr-1.5 -mb-2 text-muted-foreground"><Ellipsis size={16} /></Button>}
           items={[
             { label: 'Convertir en cliente', icon: <UserRoundCheck size={15} className="text-primary" />, onSelect: () => setWin(l) },
+            { label: 'Añadir oportunidad', icon: <Plus size={15} className="text-primary" />, onSelect: () => setMas(l) },
             ...LEAD_STAGES.filter((s) => s.id !== l.stage && s.id !== 'ganado').map((s) => ({ label: `Pasar a ${s.label}`, icon: s.id === 'perdido' ? <X size={15} className="text-bad" /> : <ArrowRight size={15} className="text-muted-foreground" />, onSelect: () => to(l, s.id) })),
           ]}
         />
       </div>
+      {varias(l) && <p className="text-[13px] text-soft">{l.deal.title}</p>}
       <p className="mt-1.5 flex flex-wrap items-center gap-1.5"><ServicioChip id={l.service} />{l.noConsent && <Badge tone="warn">Sin permiso</Badge>}</p>
       {l.stage === 'perdido' ? l.lostReason && <p className="mt-1.5 text-[13px] leading-snug text-soft">{l.lostReason}</p> : <p className="mt-1.5 text-[13px] leading-snug text-soft">{l.next}</p>}
       {l.stage !== 'perdido' && <Proximo soloSiHay orgId={l.orgId} className="mt-1.5" />}
@@ -116,7 +122,7 @@ export default function Leads() {
   const perdido = LEAD_STAGES.find((s) => s.id === 'perdido')!
   return (
     <>
-      <PageHeader title="Leads" text={`Quien aún no es cliente: ${plural(open.length, 'lead abierto', 'leads abiertos')}, ${fmtMoney(suma(open))} en juego. Al convertirlo pasa a «Clientes y proyectos».`} actions={<Button onClick={() => setNuevo(true)}><Plus size={16} aria-hidden />Lead nuevo</Button>} />
+      <PageHeader title="Leads" text={`Quien aún no es cliente: ${plural(cuantos(open), 'lead abierto', 'leads abiertos')}, ${fmtMoney(suma(open))} en juego. Al convertirlo pasa a «Proyectos».`} actions={<Button onClick={() => setNuevo(true)}><Plus size={16} aria-hidden />Lead nuevo</Button>} />
       <Servicios value={service} onChange={setService} count={(s) => rows.filter((l) => s === 'todos' || l.service === s).length} />
       <BarraTablero tb={tb} />
       {tb.vista === 'lista' ? <ListaTablero tb={tb} clave={(l) => l.id} abrir={(l) => go(`/leads/${l.orgId}`)} nada="Ningún lead" /> : <>
@@ -137,6 +143,7 @@ export default function Leads() {
       </>}
       {nuevo && <NuevoLead service={service === 'todos' ? 'taller' : service} onClose={() => setNuevo(false)} />}
       {win && <ConvertirDialog org={win.org} deal={win.deal} onClose={() => setWin(null)} />}
+      {mas && <ServicioDialog org={mas.org} onSave={(p) => add(mas, p)} onClose={() => setMas(null)} />}
       {lost && <PerdidoServicio deal={lost.deal} onSave={(r) => move(lost, 'perdido', r)} onClose={() => setLost(null)} />}
     </>
   )
