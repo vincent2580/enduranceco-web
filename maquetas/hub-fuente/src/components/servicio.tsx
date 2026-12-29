@@ -10,8 +10,8 @@ export function Servicios({ value, onChange, count }: { value: FiltroServicio; o
   return (
     <div role="group" aria-label="Servicio" className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:px-0">
       {[{ id: 'todos' as const, label: 'Todos' }, ...SERVICIOS].map((s) => (
-        <button key={s.id} type="button" aria-pressed={value === s.id} onClick={() => onChange(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm', value === s.id ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-card')}>
-          {s.id !== 'todos' && <span aria-hidden className={cn('mr-2 inline-block size-2.5 rounded-full border border-black/15 align-[-1px]', chipDe(s.id))} />}{s.label} <span className="tnum font-normal opacity-80">{count(s.id)}</span>
+        <button key={s.id} type="button" aria-pressed={value === s.id} onClick={() => onChange(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm', value === s.id ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>
+          {s.id !== 'todos' && <span aria-hidden className={cn('mr-2 inline-block size-2.5 rounded-full border align-[-1px]', value === s.id ? 'border-white/80' : 'border-black/15', chipDe(s.id))} />}{s.label} <span className="tnum font-normal opacity-80">{count(s.id)}</span>
         </button>
       ))}
     </div>

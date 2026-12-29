@@ -61,7 +61,7 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
           <ul className="grid gap-2">
             {projects.map((p) => (
               <li key={p.id}>
-                <button type="button" onClick={() => setVer(p.id)} title="Ver el proyecto" className="w-full rounded-lg border px-3 py-2.5 text-left hover:border-primary hover:bg-muted/60">
+                <button type="button" onClick={() => setVer(p.id)} title="Ver el proyecto" className="w-full rounded-lg bg-muted/70 px-3 py-2.5 text-left transition-colors hover:bg-boton">
                   <span className="block text-sm font-medium">{p.name}</span>
                   <span className="mt-1.5 flex flex-wrap gap-1.5"><ProjectStatusBadge status={p.status} />{p.health !== 'verde' && <HealthBadge health={p.health} />}</span>
                   <span className="mt-2 flex items-center gap-2 text-xs text-muted-foreground"><Progress value={p.progress} label={`Avance de ${p.name}`} className="flex-1" /><span className="tnum">{p.progress} %</span></span>

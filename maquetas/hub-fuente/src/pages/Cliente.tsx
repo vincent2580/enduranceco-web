@@ -114,17 +114,17 @@ export function Ficha({ org }: { org: Org }) {
           <div className={cn('grid min-w-0 grid-cols-1 gap-4 max-xl:lg:col-start-1', show('actividad'))}>
             {lead && !lead.consent && <Aviso icon={<Ban size={16} aria-hidden />}><strong className="font-semibold">No ha dado permiso para recibir ofertas.</strong> Contéstale si escribe, pero no le mandes publicidad.</Aviso>}
             {isDue(org) && (
-              <Aviso icon={<Bell size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({ asistente: true })}>Ver correo {IA.del}</Button>}>
+              <Aviso icon={<Bell size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" onClick={() => setMail({ asistente: true })}>Ver correo {IA.del}</Button>}>
                 <strong className="font-semibold">Toca hablar con {firstName(people[0].name)}.</strong> El último contacto fue hace {plural(daysSince(org), 'día')} y lo acordado es cada {org.contactEveryDays}.
               </Aviso>
             )}
             {ending && (
-              <Aviso icon={<CalendarClock size={16} aria-hidden />} action={<Button size="sm" variant="outline" onClick={() => setMail({ contract: ending, asistente: true })}>Ver correo {IA.del}</Button>}>
+              <Aviso icon={<CalendarClock size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" onClick={() => setMail({ contract: ending, asistente: true })}>Ver correo {IA.del}</Button>}>
                 <strong className="font-semibold">El contrato acaba en {plural(daysFromToday(ending.end), 'día')}.</strong> {followUp(ds, ending).text}
               </Aviso>
             )}
             {proposals.length > 0 && (
-              <Aviso tone="primary" icon={<Sparkles size={16} aria-hidden />} action={<Button size="sm" variant="outline" asChild><Link to={`/asistente?propuesta=${proposals[0].id}`}>Revisar</Link></Button>}>
+              <Aviso tone="primary" icon={<Sparkles size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" asChild><Link to={`/asistente?propuesta=${proposals[0].id}`}>Revisar</Link></Button>}>
                 <strong className="font-semibold">{IA.El} propone {plural(proposals.length, 'cambio')}.</strong> {proposals[0].title}
               </Aviso>
             )}

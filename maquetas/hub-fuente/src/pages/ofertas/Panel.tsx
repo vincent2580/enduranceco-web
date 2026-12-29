@@ -1,4 +1,5 @@
-import { ArrowRight, CalendarPlus, ClipboardList, FolderKanban, PenLine, Plus, Target, UserPlus, Workflow } from 'lucide-react'
+import { Nuevo } from '@/components/nuevo'
+import { ArrowRight, CalendarPlus, ClipboardList, FolderKanban, PenLine, Target, UserPlus, Workflow } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useAbrir } from '@/components/acciones/Acciones'
@@ -46,7 +47,7 @@ export function Ofertas({ nueva, onNueva }: { nueva?: boolean; onNueva?: (v: boo
                   <span className="block text-[13px] text-muted-foreground">{x.kind === 'infoproducto' ? 'Siempre disponible' : !x.dias ? 'Se acuerda en la demo' : h ? `Libre desde el ${fmtDate(h.from)}` : 'Sin huecos en cuatro meses'}</span>
                 </button>
               ) })}
-              {g.kind === 'servicio' && <button type="button" onClick={() => crear(true)} className="flex min-h-20 items-center justify-center gap-1.5 rounded-xl border border-dashed border-input text-sm font-medium text-primary hover:bg-primary-soft"><Plus size={15} aria-hidden />Oferta nueva</button>}
+              {g.kind === 'servicio' && <Nuevo onClick={() => crear(true)} className="min-h-20">Oferta nueva</Nuevo>}
             </div>
           </section>
         ))}
@@ -86,7 +87,7 @@ function Detalle({ o, pick }: { o: Oferta; pick: (id: string) => void }) {
       <Card className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4 pb-3">
           <h2 className="text-base">Cómo se ve</h2>
-          <div role="group" aria-label="Vista" className="inline-flex rounded-lg border bg-muted p-0.5">{([['landing', 'Página'], ['correo', 'Correo']] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={vista === id} onClick={() => setVista(id)} className={cn('h-8 rounded-md px-3 text-sm font-medium', vista === id ? 'bg-card text-primary shadow-sm' : 'text-soft')}>{label}</button>)}</div>
+          <div role="group" aria-label="Vista" className="inline-flex rounded-lg bg-boton p-[3px]">{([['landing', 'Página'], ['correo', 'Correo']] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={vista === id} onClick={() => setVista(id)} className={cn('h-8 rounded-md px-3 text-sm font-medium', vista === id ? 'bg-card text-primary shadow-sm' : 'text-soft')}>{label}</button>)}</div>
         </div>
         <div className="grid grid-cols-1 gap-3 border-t px-5 py-4 sm:grid-cols-2">
           {vista === 'landing' ? <>

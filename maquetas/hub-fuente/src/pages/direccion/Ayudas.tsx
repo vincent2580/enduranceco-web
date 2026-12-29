@@ -41,7 +41,7 @@ export function Ayudas() {
         {(['todas', ...HELP_CATEGORIES] as const).map((c) => {
           const n = c === 'todas' ? ds.help.length : ds.help.filter((h) => h.category === c).length
           return n > 0 && (
-            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={cn('h-8 rounded-full border px-3 text-[13px] font-medium', cat === c ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-soft hover:bg-muted')}>
+            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={cn('h-8 rounded-full border px-3 text-[13px] font-medium', cat === c ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>
               {capital(c)} <span className="tnum font-normal">{n}</span>
             </button>
           )

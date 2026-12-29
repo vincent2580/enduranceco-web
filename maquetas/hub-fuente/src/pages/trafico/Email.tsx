@@ -50,7 +50,7 @@ export function Email() {
       </div>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div role="group" aria-label="Campaña" className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-0.5 [scrollbar-width:none]">
-          {[{ id: 'todos', name: 'Todas' }, ...t.forms].map((f) => <button key={f.id} type="button" aria-pressed={form === f.id} onClick={() => setForm(f.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm', form === f.id ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-card')}>{f.name}</button>)}
+          {[{ id: 'todos', name: 'Todas' }, ...t.forms].map((f) => <button key={f.id} type="button" aria-pressed={form === f.id} onClick={() => setForm(f.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm', form === f.id ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>{f.name}</button>)}
         </div>
         <label className="flex items-center gap-2.5 text-sm font-medium"><Switch checked={t.auto.correos} onCheckedChange={(v: boolean) => t.setAuto('correos', v)} aria-label="Correos automáticos" />Correos automáticos</label>
       </div>

@@ -68,7 +68,7 @@ function Redactar({ org, inicio, titulo, borrador, onSent, onCancel }: { org: Or
       <Textarea ref={texto} aria-label="Texto del correo" rows={titulo ? 8 : 11} value={body} onChange={(e) => setBody(e.target.value)} className="leading-relaxed max-lg:text-base" />
       <div className="flex flex-wrap items-center gap-1.5">
         {borrador && <Button variant="outline" size="sm" onClick={() => setBody(borrador)}><Sparkles size={14} aria-hidden />Borrador {IA.del}</Button>}
-        <select aria-label="Plantilla" value="" onChange={(e) => e.target.value && plantilla(e.target.value)} className="h-8 rounded-lg border border-input bg-card px-2 text-[13px] font-medium max-lg:h-10"><option value="">Plantillas</option>{PLANTILLAS.map((p) => <option key={p.label} value={p.text}>{p.label}</option>)}<optgroup label="Presentar una oferta">{ofertas.map((o) => <option key={o.id} value={`${o.email.text}${o.includes.some((x) => x.trim()) ? `\n\nIncluye:\n${o.includes.filter((x) => x.trim()).map((x) => `· ${x}`).join('\n')}` : ''}`}>{o.label}</option>)}</optgroup></select>
+        <select aria-label="Plantilla" value="" onChange={(e) => e.target.value && plantilla(e.target.value)} className="h-8 rounded-lg bg-boton px-2 text-[13px] font-medium hover:bg-boton-hover max-lg:h-10"><option value="">Plantillas</option>{PLANTILLAS.map((p) => <option key={p.label} value={p.text}>{p.label}</option>)}<optgroup label="Presentar una oferta">{ofertas.map((o) => <option key={o.id} value={`${o.email.text}${o.includes.some((x) => x.trim()) ? `\n\nIncluye:\n${o.includes.filter((x) => x.trim()).map((x) => `· ${x}`).join('\n')}` : ''}`}>{o.label}</option>)}</optgroup></select>
         {docs.length > 0 && <Button variant="outline" size="sm" aria-expanded={adjuntar} onClick={() => setAdjuntar(!adjuntar)}><Paperclip size={14} aria-hidden />Adjuntar{files.length > 0 && ` (${files.length})`}</Button>}
         {inicio.cita && <Button variant="ghost" size="sm" aria-expanded={cita} onClick={() => setCita(!cita)}><ChevronRight size={14} className={cn('transition-transform', cita && 'rotate-90')} aria-hidden />Texto citado</Button>}
       </div>
@@ -84,7 +84,7 @@ function Adjuntos({ org, files }: { org: Org; files: string[] }) {
   const { ds } = useHub()
   const ver = useDocumento()
   if (!files.length) return null
-  return <div className="flex flex-wrap gap-1.5">{files.map((f) => { const d = docsOf(ds, org).find((x) => x.title === f); return <button key={f} type="button" disabled={!d} onClick={() => d && ver({ ...d, orgId: org.id })} className="inline-flex h-8 max-w-full items-center gap-1.5 rounded-lg border bg-card px-2.5 text-[13px] hover:border-ring"><FileText size={14} className="shrink-0 text-primary" aria-hidden /><span className="truncate">{f}</span></button> })}</div>
+  return <div className="flex flex-wrap gap-1.5">{files.map((f) => { const d = docsOf(ds, org).find((x) => x.title === f); return <button key={f} type="button" disabled={!d} onClick={() => d && ver({ ...d, orgId: org.id })} className="inline-flex h-8 max-w-full items-center gap-1.5 rounded-lg bg-boton px-2.5 text-[13px] hover:bg-boton-hover"><FileText size={14} className="shrink-0 text-primary" aria-hidden /><span className="truncate">{f}</span></button> })}</div>
 }
 
 function Mensaje({ m, org, open, onToggle, onModo }: { m: Correo; org: Org; open: boolean; onToggle: () => void; onModo: (k: Modo) => void }) {

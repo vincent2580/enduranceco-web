@@ -118,10 +118,10 @@ export default function Leads() {
     return (
       <section key={s.id} data-etapa={s.id} aria-label={`${s.label}: ${plural(list.length, 'lead')}`} {...arrastre.columna(s.id)} className={cn('min-w-0 rounded-xl p-2', s.id === 'nuevo' ? 'bg-ok-soft/75' : 'bg-foreground/[0.045]', phone !== s.id && 'max-lg:hidden')}>
         <header className="flex flex-wrap items-baseline justify-between gap-x-2 px-1.5 pt-1 pb-2.5">
-          <h2 className={cn('font-sans text-sm tracking-normal', s.id === 'nuevo' && 'rounded-md bg-ok-soft px-2 py-0.5 text-ok')}>{s.label} <span className={cn('tnum font-normal', s.id !== 'nuevo' && 'text-muted-foreground')}>{list.length}</span></h2>
+          <h2 className={cn('font-sans text-sm tracking-normal', s.id === 'nuevo' && 'rounded-md bg-ok px-2 py-0.5 text-white')}>{s.label} <span className={cn('tnum font-normal', s.id !== 'nuevo' && 'text-muted-foreground')}>{list.length}</span></h2>
           {suma(list) > 0 && <span className="tnum text-[13px] font-semibold text-soft">{fmtMoney(suma(list))}</span>}
         </header>
-        <div className="space-y-2">{list.map(card)}{!list.length && <p className="rounded-lg border border-dashed border-input px-3 py-5 text-center text-[13px] text-muted-foreground">Ningún lead</p>}</div>
+        <div className="space-y-2">{list.map(card)}{!list.length && <p className="px-3 py-5 text-center text-[13px] text-muted-foreground">Ningún lead</p>}</div>
       </section>
     )
   }
@@ -133,13 +133,13 @@ export default function Leads() {
       <BarraTablero tb={tb} />
       {tb.vista === 'lista' ? <ListaTablero tb={tb} clave={(l) => l.id} abrir={(l) => go(`/leads/${l.orgId}`)} nada="Ningún lead" /> : <>
       <div role="group" aria-label="Etapa" className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden">
-        {[...ABIERTAS, perdido].map((s) => <button key={s.id} type="button" aria-pressed={phone === s.id} onClick={() => setPhone(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm font-medium', phone === s.id ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-soft')}>{s.label} <span className="tnum font-normal">{tb.filas.filter((l) => l.stage === s.id).length}</span></button>)}
+        {[...ABIERTAS, perdido].map((s) => <button key={s.id} type="button" aria-pressed={phone === s.id} onClick={() => setPhone(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm font-medium', phone === s.id ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>{s.label} <span className="tnum font-normal">{tb.filas.filter((l) => l.stage === s.id).length}</span></button>)}
       </div>
       <div className="lg:-m-1 lg:overflow-x-auto lg:p-1">
         <div className="grid grid-cols-1 gap-3 lg:min-w-[58rem] lg:grid-cols-5 lg:items-start">
           {ABIERTAS.map(column)}
           <div className="grid grid-cols-1 gap-3">
-            <section {...arrastre.columna('ganado')} aria-label="Convertir en cliente" className="grid min-h-32 place-items-center rounded-xl border-2 border-dashed border-primary/40 bg-primary-soft/40 px-4 py-5 text-center text-primary max-lg:hidden">
+            <section {...arrastre.columna('ganado')} aria-label="Convertir en cliente" className="grid min-h-32 place-items-center punteado rounded-xl px-4 py-5 text-center text-primary max-lg:hidden">
               <p className="text-sm"><UserRoundCheck size={20} className="mx-auto mb-1.5" aria-hidden /><strong className="block font-semibold">Convertir en cliente</strong>Suelta aquí un lead</p>
             </section>
             {column(perdido)}

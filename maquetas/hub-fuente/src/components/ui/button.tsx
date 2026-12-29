@@ -9,13 +9,13 @@ const button = cva(
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
-        outline: 'border border-input bg-card text-foreground hover:bg-muted',
-        soft: 'bg-primary-soft text-primary hover:bg-primary/15',
+        outline: 'bg-boton text-foreground hover:bg-boton-hover',
+        soft: 'bg-primary-soft text-primary hover:bg-primary hover:text-primary-foreground',
         ghost: 'text-soft hover:bg-muted hover:text-foreground',
-        danger: 'border border-input bg-card text-bad hover:bg-bad-soft',
+        danger: 'bg-bad-soft text-bad hover:bg-bad hover:text-white',
         /** Sobre fondo oscuro. */
         signal: 'bg-signal text-sidebar hover:bg-signal/85',
-        dark: 'border border-white/20 text-sidebar-foreground hover:bg-white/10',
+        dark: 'bg-white/12 text-sidebar-foreground hover:bg-white/22',
       },
       size: {
         default: 'h-10 px-4 text-sm',

@@ -132,7 +132,7 @@ function Conversacion({ org, people, person }: { org: Org; people: Contact[]; pe
         <div className="shrink-0 border-t border-primary/30 bg-primary-soft px-3 py-2.5">
           <p className="flex items-center gap-2 text-[13px] font-medium text-primary"><Sparkles size={14} aria-hidden /><span className="flex-1">{IA.El} propone</span><button type="button" aria-label="Quitar la propuesta" onClick={() => setHidden(true)} className="rounded p-1 hover:bg-card"><X size={14} /></button></p>
           <p className="my-1.5 text-sm">{suggestion}</p>
-          <div className="flex gap-2"><Button size="sm" onClick={() => send(suggestion)}><Send size={13} aria-hidden />Enviar</Button><Button size="sm" variant="outline" onClick={() => { setText(suggestion); setHidden(true); input.current!.focus() }}><Pencil size={13} aria-hidden />Editar</Button></div>
+          <div className="flex gap-2"><Button size="sm" onClick={() => send(suggestion)}><Send size={13} aria-hidden />Enviar</Button><Button size="sm" variant="outline" className="bg-card hover:bg-card/70" onClick={() => { setText(suggestion); setHidden(true); input.current!.focus() }}><Pencil size={13} aria-hidden />Editar</Button></div>
         </div>
       )}
       <div className="shrink-0 border-t p-2">

@@ -79,7 +79,7 @@ export default function Proyectos() {
       <BarraTablero tb={tb} />
       {tb.vista === 'lista' ? <ListaTablero tb={tb} clave={(p) => p.id} abrir={(p) => go(`/proyectos/${p.id}`)} nada="Ningún proyecto" /> : <>
       <div role="group" aria-label="Estado" className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:hidden">
-        {FASES.map((s) => <button key={s.id} type="button" aria-pressed={phone === s.id} onClick={() => setPhone(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm font-medium', phone === s.id ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-soft')}>{s.label} <span className="tnum font-normal">{tb.filas.filter((p) => p.status === s.id).length}</span></button>)}
+        {FASES.map((s) => <button key={s.id} type="button" aria-pressed={phone === s.id} onClick={() => setPhone(s.id)} className={cn('h-9 shrink-0 rounded-full border px-3.5 text-sm font-medium', phone === s.id ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>{s.label} <span className="tnum font-normal">{tb.filas.filter((p) => p.status === s.id).length}</span></button>)}
       </div>
       <div className="lg:-m-1 lg:overflow-x-auto lg:p-1">
         <div className="grid grid-cols-1 gap-3 lg:min-w-[62rem] lg:grid-cols-[1fr_1.9fr_1fr_1fr_1fr] lg:items-start">
@@ -88,7 +88,7 @@ export default function Proyectos() {
             return (
               <section key={s.id} data-etapa={s.id} aria-label={`${s.label}: ${plural(list.length, 'proyecto')}`} {...arrastre.columna(s.id)} className={cn('min-w-0 rounded-xl bg-foreground/[0.045] p-2', phone !== s.id && 'max-lg:hidden')}>
                 <h2 className={cn('px-1.5 pt-1 pb-2.5 font-sans text-sm tracking-normal', s.id === 'terminado' && 'text-primary')}>{s.label} <span className="tnum font-normal text-muted-foreground">{list.length}</span></h2>
-                <div className={cn('grid grid-cols-1 gap-2', s.id === 'activo' && 'xl:grid-cols-2')}>{list.map(card)}{!list.length && <p className="rounded-lg border border-dashed border-input px-3 py-5 text-center text-[13px] text-muted-foreground">Ninguno</p>}</div>
+                <div className={cn('grid grid-cols-1 gap-2', s.id === 'activo' && 'xl:grid-cols-2')}>{list.map(card)}{!list.length && <p className="px-3 py-5 text-center text-[13px] text-muted-foreground">Ninguno</p>}</div>
               </section>
             )
           })}

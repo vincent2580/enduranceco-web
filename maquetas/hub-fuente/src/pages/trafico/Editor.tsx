@@ -1,5 +1,6 @@
+import { Nuevo } from '@/components/nuevo'
 import { IA } from '@/nombre-asistente'
-import { ChevronLeft, ChevronRight, Copy, Pause, Play, Plus, Sparkles, Trash2, Upload } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Copy, Pause, Play, Sparkles, Trash2, Upload } from 'lucide-react'
 import { type ChangeEvent, useEffect, useRef, useState } from 'react'
 import { PersonChip } from '@/components/shared'
 import { toast } from '@/components/toast'
@@ -29,7 +30,7 @@ function Opciones<T extends string>({ label, value, onChange, options }: { label
     <div role="group" aria-label={label}>
       <p className="mb-1.5 text-[13px] font-medium">{label}</p>
       <div className="flex flex-wrap gap-1.5">
-        {options.map((o) => <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)} className={cn('h-9 rounded-lg border px-3 text-[13px]', value === o.value ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input hover:bg-muted')}>{o.label}</button>)}
+        {options.map((o) => <button key={o.value} type="button" aria-pressed={value === o.value} onClick={() => onChange(o.value)} className={cn('h-9 rounded-lg border px-3 text-[13px]', value === o.value ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton hover:bg-boton-hover')}>{o.label}</button>)}
       </div>
     </div>
   )
@@ -105,7 +106,7 @@ function Guion({ p, change, scenes }: EditProps) {
             )}
           </li>
         ))}
-        <li><Button variant="outline" className="border-dashed" onClick={() => scenes([...p.scenes.slice(0, -1), { ...newScene(p.scenes[p.scenes.length - 1]), mediaId: 'taller' }, p.scenes[p.scenes.length - 1]])}><Plus size={15} aria-hidden />Añadir escena antes del cierre</Button></li>
+        <li><Nuevo className="h-11 w-full" onClick={() => scenes([...p.scenes.slice(0, -1), { ...newScene(p.scenes[p.scenes.length - 1]), mediaId: 'taller' }, p.scenes[p.scenes.length - 1]])}>Añadir escena antes del cierre</Nuevo></li>
       </ol>
       <Card className="lg:sticky lg:top-20">
         <CardHeader title={`${total} segundos`} text={`${spoken} palabras habladas`} />
@@ -185,7 +186,7 @@ function Montaje({ p, t, change, scenes }: EditProps & { t: Trafico }) {
             <div className="mt-3 grid grid-cols-4 gap-2">
               {bank === 'propio' && (
                 <>
-                  <button type="button" onClick={() => file.current!.click()} className="flex aspect-square flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-input text-[13px] text-primary hover:bg-primary-soft"><Upload size={17} aria-hidden />Subir</button>
+                  <Nuevo icon={Upload} onClick={() => file.current!.click()} className="aspect-square flex-col gap-1 px-1 text-[13px]">Subir</Nuevo>
                   <input ref={file} type="file" accept="image/*,video/*" onChange={upload} className="hidden" aria-label="Subir foto o vídeo" />
                 </>
               )}

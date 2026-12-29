@@ -1,6 +1,7 @@
 import { ArrowRight, Mail, Phone, Plus, X } from 'lucide-react'
 import { type FormEvent, useState } from 'react'
 import { Link } from 'react-router'
+import { Nuevo as Anadir } from '@/components/nuevo'
 import { useReservar } from '@/components/fechas'
 import { ServicioChip } from '@/components/servicio'
 import { Badge, Button, Card, CardHeader, Dialog, Input, Picker, Switch, Textarea } from '@/components/ui'
@@ -41,7 +42,7 @@ export function Eleccion({ t, form, onPick, onNew }: { t: Trafico; form: Formula
           </button>
         )
       })}
-      {onNew && <button type="button" onClick={onNew} className="flex min-h-15 items-center justify-center gap-1.5 rounded-xl border border-dashed border-input text-sm font-medium text-primary hover:bg-primary-soft"><Plus size={15} aria-hidden />Nuevo</button>}
+      {onNew && <Anadir onClick={onNew} className="min-h-15">Nuevo</Anadir>}
     </div>
   )
 }

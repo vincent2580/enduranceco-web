@@ -63,7 +63,7 @@ export function Actividad() {
   ].filter((r) => f === 'todo' || r.k === f).sort((a, b) => b.at.localeCompare(a.at))
   return (
     <Marco title="Actividad" text="Lo que necesita tu atención">
-      <div role="group" aria-label="Filtrar" className="flex gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none]">{([['todo', 'Todo'], ['menciones', 'Menciones'], ['reacciones', 'Reacciones'], ['recordatorios', 'Recordatorios']] as const).map(([id, l]) => <button key={id} type="button" aria-pressed={f === id} onClick={() => setF(id)} className={cn('h-8 shrink-0 rounded-full border px-3 text-[13px]', f === id ? 'border-primary bg-primary-soft font-medium text-primary' : 'border-input text-soft hover:bg-muted')}>{l}</button>)}</div>
+      <div role="group" aria-label="Filtrar" className="flex gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none]">{([['todo', 'Todo'], ['menciones', 'Menciones'], ['reacciones', 'Reacciones'], ['recordatorios', 'Recordatorios']] as const).map(([id, l]) => <button key={id} type="button" aria-pressed={f === id} onClick={() => setF(id)} className={cn('h-8 shrink-0 rounded-full border px-3 text-[13px]', f === id ? 'border-transparent bg-primary font-medium text-primary-foreground' : 'border-transparent bg-boton text-soft hover:bg-boton-hover')}>{l}</button>)}</div>
       {rows.length ? <ul className="divide-y border-t">{rows.map((r) => r.el)}</ul> : <Vacio title="Todo al día" text="Aquí salen menciones, reacciones y recordatorios." />}
     </Marco>
   )
@@ -121,7 +121,7 @@ export function Buscar({ q }: { q: string }) {
   const plain = !by && !inn && !has && words.length > 0
   const chans = plain ? (ds.channels as Conv[]).filter((c) => !c.dm && hit(`${c.name} ${c.topic}`)) : []
   const people = plain ? ds.people.filter((p) => p.id !== me.id && hit(`${p.name} ${p.role}`)) : []
-  const chip = 'inline-flex items-center gap-2 rounded-full border bg-card py-1 pr-3 pl-1.5 text-sm font-medium hover:border-ring'
+  const chip = 'inline-flex items-center gap-2 rounded-full bg-boton py-1 pr-3 pl-1.5 text-sm font-medium hover:bg-boton-hover'
   return (
     <Marco title={`«${q}»`} text={`${plural(msgs.length, 'mensaje')} · Afina con de:nombre, en:canal o tiene:archivo`}>
       {(chans.length > 0 || people.length > 0) && <div className="flex flex-wrap gap-2 border-b px-5 py-3">{chans.map((c) => <Link key={c.id} to={`/slack?canal=${c.id}`} className={cn(chip, 'pl-3')}><Hash size={14} aria-hidden />{c.name}</Link>)}{people.map((p) => <Link key={p.id} to={`/slack?canal=${dmId(me.id, p.id)}`} className={chip}><Avatar person={p} size={22} />{p.name}</Link>)}</div>}
