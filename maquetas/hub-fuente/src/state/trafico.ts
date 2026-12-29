@@ -1,9 +1,9 @@
 /** Estado de «Tráfico», uno por marca. En memoria, como el resto de la demo: al recargar empieza de cero. */
 import { useSyncExternalStore } from 'react'
 import { toast } from '@/components/toast'
-import { captionsFor, type Idea, IDEAS, type Lead, LEADS, type LeadStage, type Media, MEDIA, type Piece, PIECES, script } from '@/data/trafico'
+import { captionsFor, type Idea, IDEAS, type Lead, LEADS, type LeadStage, type Media, MEDIA, type Piece, PIECES, script, SERVICIO_DE } from '@/data/trafico'
 import { leadStageLabel, type Product, PRODUCTS, STATUS_OF } from '@/data/leads'
-import type { Deal, SkinId } from '@/data/types'
+import type { Deal, Servicio, SkinId } from '@/data/types'
 import { useHub } from './hub'
 
 export type AutoKey = 'temas' | 'guiones' | 'montaje' | 'correos'
@@ -40,7 +40,7 @@ const uid = (p: string) => `${p}-${Date.now().toString(36)}-${++n}`
 const CONTENT: (keyof Piece)[] = ['scenes', 'captions', 'nets', 'format']
 
 export function useTrafico() {
-  const { skinId } = useHub()
+  const { skinId, ds } = useHub()
   const state = useSyncExternalStore(subscribe, () => all[skinId])
   const set = (patch: Partial<TraficoState>, msg?: { text: string; detail?: string }) => {
     const before = all[skinId]
@@ -49,8 +49,11 @@ export function useTrafico() {
     if (msg) toast(msg.text, { detail: msg.detail, undo: () => (all[skinId] === after ? put(skinId, before) : toast('No se puede deshacer', { detail: 'Ya hay cambios posteriores.' })) })
   }
   const cur = () => all[skinId]
+  // Quien ya es cliente no vuelve a «Leads», aunque el cambio se haya hecho desde otra pantalla.
+  const convertidos = new Set(ds.orgs.map((o) => o.leadId).filter(Boolean))
   return {
     ...state,
+    leads: convertidos.size ? state.leads.map((l) => (convertidos.has(l.id) ? { ...l, status: 'clientes' as const, stage: 'ganado' as const } : l)) : state.leads,
     /** Cambia una pieza. Si ya estaba programada y cambia el contenido, vuelve a revisión. */
     updatePiece(id: string, patch: Partial<Piece>, msg?: { text: string; detail?: string }) {
       const p = cur().pieces.find((x) => x.id === id)!
@@ -85,19 +88,15 @@ export function useTrafico() {
     },
     setSubject: (key: string, value: string) => set({ subjects: { ...cur().subjects, [key]: value } }),
     addLead(l: Pick<Lead, 'name' | 'email' | 'phone' | 'interest' | 'consent' | 'net'>) {
-      const row: Lead = { ...l, id: uid('lead'), pieceId: null, at: new Date().toISOString(), status: 'nuevo', ...(l.interest === 'vender' ? { product: PRODUCTS[0].id } : {}) }
+      const row: Lead = { ...l, id: uid('lead'), pieceId: null, at: new Date().toISOString(), status: 'nuevo', product: SERVICIO_DE[l.interest] }
       set({ leads: [row, ...cur().leads], added: [row, ...cur().added] }, { text: 'Contacto nuevo', detail: `${l.name}. ${l.consent ? 'Con permiso para recibir ofertas.' : 'Solo recibe el ebook.'}` })
     },
     setLead: (id: string, status: Lead['status'], msg: { text: string; detail?: string }) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, status, stage: undefined } : l)) }, msg),
-    addManual(l: Pick<Lead, 'name' | 'email' | 'phone' | 'consent'> & { product: string }) {
-      set({ leads: [{ ...l, id: uid('lead'), net: 'linkedin', pieceId: null, interest: 'vender', manual: true, at: new Date().toISOString(), status: 'nuevo' }, ...cur().leads] }, { text: 'Lead añadido', detail: l.name })
+    addManual(l: Pick<Lead, 'name' | 'email' | 'phone' | 'consent'> & { product: Servicio; deal?: Partial<Deal>; ownerId: string }) {
+      const { ownerId, ...rest } = l
+      set({ leads: [{ ...rest, ficha: { ownerId, ownerIds: [ownerId] }, id: uid('lead'), net: 'linkedin', pieceId: null, interest: 'vender', manual: true, at: new Date().toISOString(), status: 'nuevo' }, ...cur().leads] }, { text: 'Lead añadido', detail: l.name })
     },
-    addProduct(name: string): string {
-      const id = uid('info')
-      set({ products: [...cur().products, { id, name }] }, { text: 'Infoproducto añadido', detail: name })
-      return id
-    },
-    setProduct: (id: string, product: string) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, product } : l)) }, { text: 'Interés cambiado', detail: cur().products.find((p) => p.id === product)?.name }),
+    setProduct: (id: string, product: Servicio) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, product } : l)) }, { text: 'Interés cambiado', detail: cur().products.find((p) => p.id === product)?.name }),
     /** Guarda en el lead lo que se hace en su ficha: notas, chat, tareas, llamadas… */
     saveLead: (id: string, patch: Record<string, unknown>, text: string) => set({ leads: cur().leads.map((l) => (l.id === id ? { ...l, ficha: { ...l.ficha, ...patch } } : l)) }, { text }),
     /** Cambia la etapa (queda en la actividad) o los datos de la venta. */

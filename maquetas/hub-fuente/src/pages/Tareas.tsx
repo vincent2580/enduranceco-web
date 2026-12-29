@@ -20,7 +20,7 @@ export default function Tareas() {
   const done = mine.filter((i) => i.done && i.from === 'propia')
   return (
     <>
-      <PageHeader title="Tareas y acciones" actions={
+      <PageHeader title="Tareas" actions={
           <Picker label="De quién" value={who} onChange={setWho} options={[{ value: me.id, label: 'Mías' }, ...team(ds).filter((p) => p.id !== me.id).map((p) => ({ value: p.id, label: p.name })), { value: 'todos', label: 'De todos' }]} />
       } />
       <div className="grid grid-cols-1 gap-4">

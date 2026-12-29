@@ -65,7 +65,7 @@ export function Flujo() {
     { title: `Llega un ${p.evidence[0].source.label}`, text: `«${p.evidence[0].quote}»` },
     { title: `${IA.El} lo lee y propone un cambio`, text: `${change.label}: ${change.from} → ${change.to}. La frase del correo queda como prueba.` },
     { title: `${who.name} decide`, text: 'Acepta, corrige o rechaza. Si rechaza, el dato no cambia.' },
-    { title: 'El Hub se actualiza', text: `Cambian a la vez la ficha de ${org?.name}, el total de Clientes y las cifras de la Cabina.` },
+    { title: 'El Hub se actualiza', text: `Cambian a la vez la ficha de ${org?.name}, sus proyectos y las cifras de Dirección.` },
   ][at]
 
   const hub = [

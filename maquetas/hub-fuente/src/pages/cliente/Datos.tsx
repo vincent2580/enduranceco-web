@@ -1,11 +1,12 @@
 import { Building2, ChevronDown, Eye, EyeOff, Plus } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
-import { Avatar, HealthBadge, ProjectLink, SourceChip } from '@/components/shared'
-import { Badge, Button, Card, Picker } from '@/components/ui'
+import { Responsables } from '@/components/responsables'
+import { HealthBadge, ProjectLink, SourceChip } from '@/components/shared'
+import { Badge, Button, Card } from '@/components/ui'
 import { cifOf, extra } from '@/data/ficha'
 import type { Contact, Org } from '@/data/types'
 import { fmtAgo, fmtMoney, plural } from '@/lib/format'
-import { personOf, team } from '@/lib/selectors'
+import { ownersOf } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
 import { isClosed, ORG_KIND, openDeals, total } from '../clientes/extra-data'
@@ -24,7 +25,6 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
   const [cif, setCif] = useState(false)
   const [all, setAll] = useState(false)
   const code = cifOf(ds, org)
-  const owner = personOf(ds, org.ownerId)!
   const open = [...openDeals(ds, org.id), ...(extra(org).fichaDeals ?? []).filter((d) => !isClosed(d))]
   const projects = ds.projects.filter((p) => p.orgId === org.id)
   return (
@@ -37,9 +37,7 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
         </div>
       </div>
       <dl>
-        <Fila label="Asesor">
-          <Picker label="Asesor" value={org.ownerId} align="end" className="-mr-1 h-8 gap-1.5 border-0 px-1" onChange={(ownerId) => actions.updateRecord('org', org.id, { ownerId }, 'Asesor cambiado')} options={team(ds).map((p) => ({ value: p.id, label: p.name, hint: p.role, icon: <Avatar person={p} size={24} /> }))} trigger={<><Avatar person={owner} size={20} />{owner.name}</>} />
-        </Fila>
+        <Fila label="Responsable"><Responsables ids={ownersOf(projects.find((p) => p.status !== 'terminado') ?? projects[0] ?? org)} de={org.name} className="-mr-1.5" onChange={(ids) => actions.assign([['org', org.id], ...ds.projects.filter((p) => p.orgId === org.id).map((p): ['project', string] => ['project', p.id]), ...ds.deals.filter((d) => d.orgId === org.id && !isClosed(d)).map((d): ['deal', string] => ['deal', d.id])], ids)} /></Fila>
         <Fila label="CIF"><span className="tnum inline-flex items-center gap-1">{cif ? code : `•••••${code.slice(-3)}`}<Button variant="ghost" size="icon-sm" className="-mr-2" aria-label={cif ? 'Ocultar el CIF' : 'Ver el CIF'} onClick={() => setCif(!cif)}>{cif ? <EyeOff size={15} /> : <Eye size={15} />}</Button></span></Fila>
         <Fila label="Sector">{org.sector}</Fila>
         <Fila label="Ciudad">{org.city}</Fila>

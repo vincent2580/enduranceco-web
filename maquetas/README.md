@@ -50,8 +50,8 @@ agenda del equipo salen en la misma lista.
 
 ## Pantallas y módulos
 
-- **Siempre están:** Hoy, Tareas y acciones, Proyectos, Equipo, Cómo funciona y Ajustes.
-- **Se encienden y apagan en Ajustes:** Cabina de dirección, Calendario, Slack, Clientes (CRM), Leads, Tráfico y El asistente propone.
+- **Siempre están:** Hoy, Tareas, Clientes y proyectos, Equipo (con Horarios y Vacaciones) y Ajustes.
+- **Se encienden y apagan en Ajustes:** Dirección, Calendario, Slack, Leads, Tráfico, Facturación y El asistente propone. «El asistente propone» y «Cómo funciona» no salen en el menú: se abren desde el Dashboard, Ajustes o el buscador.
   Para que uno empiece apagado: `modules` en `src/state/hub.tsx`.
 - **Enlaces directos:** `/maquetas/hub/?skin=generico` abre la marca genérica; `/maquetas/hub/?ver=alejandro` abre como Alejandro.
 

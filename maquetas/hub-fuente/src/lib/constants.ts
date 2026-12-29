@@ -22,9 +22,11 @@ export const HEALTH: Record<Health, { label: string; tone: Tone }> = {
   rojo: { label: 'En riesgo', tone: 'bad' },
 }
 export const PROJECT_STATUS: Record<ProjectStatus, { label: string; tone: Tone }> = {
-  activo: { label: 'Activo', tone: 'primary' },
+  por_empezar: { label: 'Por empezar', tone: 'neutral' },
+  activo: { label: 'En marcha', tone: 'primary' },
   en_pausa: { label: 'En pausa', tone: 'neutral' },
   cerrando: { label: 'Cerrando', tone: 'info' },
+  terminado: { label: 'Terminado', tone: 'ok' },
 }
 export const TASK_STATUS: Record<TaskStatus, { label: string; tone: Tone }> = {
   todo: { label: 'Por hacer', tone: 'neutral' },

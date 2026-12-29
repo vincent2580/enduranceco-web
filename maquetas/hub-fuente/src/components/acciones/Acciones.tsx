@@ -137,7 +137,7 @@ function Editor({ edit, onClose }: { edit: Edit; onClose: () => void }) {
                 <select aria-label="Cliente o lead" value={f.orgId ?? ''} onChange={(e) => setOrg(e.target.value)} className={cn(control, 'flex-1 basis-36')}>
                   <option value="">Sin cliente</option>
                   <optgroup label="Clientes">{ds.orgs.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</optgroup>
-                  <optgroup label="Leads">{leads.filter((l) => l.product).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
+                  <optgroup label="Leads">{leads.filter((l) => l.status !== 'clientes').map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>
                 </select>
                 {deals.length > 0 && <select aria-label="Oportunidad" value={f.dealId ?? ''} onChange={(e) => set({ dealId: e.target.value || undefined })} className={cn(control, 'flex-1 basis-36')}><option value="">Sin oportunidad</option>{deals.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}</select>}
               </div>

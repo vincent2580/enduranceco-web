@@ -20,7 +20,7 @@ export const mailsOf = (o: Org): SentMail[] => (o as Org & { sentMails?: SentMai
 
 export const ORG_KIND: Record<Org['kind'], { label: string; tone: 'primary' | 'info' | 'neutral' }> = {
   cliente: { label: 'Cliente', tone: 'primary' },
-  prospecto: { label: 'Prospecto', tone: 'info' },
+  prospecto: { label: 'Lead', tone: 'info' },
   'antiguo cliente': { label: 'Antiguo cliente', tone: 'neutral' },
 }
 export const LOST_REASONS = ['Sin presupuesto', 'Eligieron a otra empresa', 'No es el momento', 'Dejaron de contestar', 'Otro motivo']

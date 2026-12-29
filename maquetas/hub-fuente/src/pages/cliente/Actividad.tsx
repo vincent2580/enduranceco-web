@@ -136,7 +136,7 @@ export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Or
   const pending = useAcciones().items.filter((i) => i.orgId === org.id && !i.done).length
   const tabs = [
     { id: 'todo', label: 'Timeline', n: items.length }, { id: 'correo', label: 'Correos', n: of('correo').length }, { id: 'llamada', label: 'Llamadas', n: of('llamada').length },
-    { id: 'mensaje', label: 'Mensajes', n: of('mensaje').length }, { id: 'reunion', label: 'Reuniones', n: of('reunion').length }, { id: 'documentos', label: 'Documentos', n: of('documento').length }, { id: 'tareas', label: 'Tareas y acciones', n: pending },
+    { id: 'mensaje', label: 'Mensajes', n: of('mensaje').length }, { id: 'reunion', label: 'Reuniones', n: of('reunion').length }, { id: 'documentos', label: 'Documentos', n: of('documento').length }, { id: 'tareas', label: 'Tareas', n: pending },
     ...(contracts ? [{ id: 'contratos', label: 'Contratos', n: contracts }] : []),
   ]
   return (

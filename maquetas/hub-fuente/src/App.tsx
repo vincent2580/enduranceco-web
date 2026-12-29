@@ -9,7 +9,13 @@ import type { ModuleKey } from '@/data/types'
 import Ajustes from '@/pages/Ajustes'
 import Calendario from '@/pages/Calendario'
 import Cliente from '@/pages/Cliente'
-import Clientes from '@/pages/Clientes'
+import Dashboard from '@/pages/Dashboard'
+import { Cobros } from '@/pages/facturacion/Cobros'
+import { Facturas } from '@/pages/facturacion/Facturas'
+import { Gastos } from '@/pages/facturacion/Gastos'
+import { Impuestos } from '@/pages/facturacion/Impuestos'
+import Facturacion from '@/pages/Facturacion'
+import Horarios from '@/pages/Horarios'
 import ComoFunciona from '@/pages/ComoFunciona'
 import Direccion from '@/pages/Direccion'
 import Equipo from '@/pages/Equipo'
@@ -60,10 +66,18 @@ export default function App() {
                 <Route path="/calendario" element={<Module is="calendario"><Calendario /></Module>} />
                 <Route path="/proyectos" element={<Proyectos />} />
                 <Route path="/proyectos/:id" element={<Proyecto />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/facturacion" element={<Module is="facturacion"><Facturacion /></Module>} />
+                <Route path="/facturacion/facturas" element={<Module is="facturacion"><Facturas /></Module>} />
+                <Route path="/facturacion/cobros" element={<Module is="facturacion"><Cobros /></Module>} />
+                <Route path="/facturacion/gastos" element={<Module is="facturacion"><Gastos /></Module>} />
+                <Route path="/facturacion/impuestos" element={<Module is="facturacion"><Impuestos /></Module>} />
                 <Route path="/equipo" element={<Equipo />} />
+                <Route path="/equipo/horarios" element={<Horarios vista="horarios" />} />
+                <Route path="/equipo/vacaciones" element={<Horarios vista="vacaciones" />} />
                 <Route path="/slack" element={<Module is="slack"><Slack /></Module>} />
-                <Route path="/clientes" element={<Module is="clientes"><Clientes /></Module>} />
-                <Route path="/clientes/:id" element={<Module is="clientes"><Cliente /></Module>} />
+                <Route path="/clientes" element={<Navigate to="/proyectos" replace />} />
+                <Route path="/clientes/:id" element={<Cliente />} />
                 <Route path="/leads" element={<Module is="leads"><Leads /></Module>} />
                 <Route path="/leads/:id" element={<Module is="leads"><Lead /></Module>} />
                 <Route path="/trafico" element={<Module is="trafico"><Trafico /></Module>} />

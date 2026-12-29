@@ -20,7 +20,7 @@ export const people: Person[] = [
     goals: [{ text: 'Acta de cada reunión el mismo día', done: true }, { text: 'Fichas de clientes al día', done: false }, { text: 'Resumen de la mañana a las 08:00', done: true }] },
 ]
 
-export const projects: Project[] = [
+export const projects: Omit<Project, 'service'>[] = [
   { id: 'procesos-vega', key: 'VEG', name: 'Mapa de procesos', orgId: 'vega', ownerId: 'andres', memberIds: ['andres', 'laura', 'iker'], status: 'activo', health: 'verde', healthNote: 'Entrevistas hechas. Falta el taller.', progress: 55,
     summary: 'Ordenar la admisión de pacientes y reducir esperas.', nextMilestone: nextOf(['Taller con admisión', meetingDay(3)], ['Lista de mejoras', wd(8)]), channelId: 'vega', openQuestions: ['¿Entra urgencias en esta fase?'],
     startHere: { purpose: 'Hospital Vega Clara quiere que un paciente nuevo espere menos de 15 minutos en admisión.',
@@ -85,7 +85,7 @@ export const projects: Project[] = [
       nextSteps: ['Elegir proveedor', 'Plan de puesta en marcha'],
       documents: [{ title: 'Comparación de proveedores', kind: 'hoja', updated: day(-15), byId: 'mateo' }],
       people: [{ personId: 'carla', does: 'Lleva el proyecto' }, { personId: 'mateo', does: 'Comparación técnica' }] } },
-  { id: 'gestion-interna', key: 'NOR', name: 'Gestión interna', orgId: null, ownerId: 'laura', memberIds: ['laura', 'julia', 'iker'], status: 'activo', health: 'verde', healthNote: 'Facturas al día.', progress: 50,
+  { id: 'gestion-interna', key: 'NOR', name: 'Gestión interna', interno: true, orgId: null, ownerId: 'laura', memberIds: ['laura', 'julia', 'iker'], status: 'activo', health: 'verde', healthNote: 'Facturas al día.', progress: 50,
     summary: 'Ofertas, contratos y facturas de Norte Consultores.', nextMilestone: { title: 'Cierre del mes', date: wd(6) }, channelId: 'ofertas', openQuestions: [],
     startHere: { purpose: 'Un sitio para el trabajo que no es de un cliente.',
       decisions: [{ date: wd(-1), text: 'Dos personas revisan cada oferta.', byId: 'laura' }],
