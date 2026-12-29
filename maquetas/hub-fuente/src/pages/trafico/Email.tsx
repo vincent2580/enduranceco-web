@@ -1,8 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
+import { Embudo } from '@/components/graficas'
 import { BarraTablero, type Col, ListaTablero, useTablero } from '@/components/tablero'
-import { Switch } from '@/components/ui'
+import { Card, CardHeader, Switch } from '@/components/ui'
 import { organico, pagado } from '@/data/captacion'
 import { type CifrasCorreo, claveCorreo, correosDe, type Paso } from '@/data/flujo'
 import { type Interest, INTERESTS } from '@/data/trafico'
@@ -54,6 +55,7 @@ export function Email() {
         </div>
         <label className="flex items-center gap-2.5 text-sm font-medium"><Switch checked={t.auto.correos} onCheckedChange={(v: boolean) => t.setAuto('correos', v)} aria-label="Correos automáticos" />Correos automáticos</label>
       </div>
+      {a.sent > 0 && <Card className="mb-4"><CardHeader title="De enviado a contestado" text={form === 'todos' ? 'Todas las campañas juntas. Porcentajes sobre lo enviado' : `Campaña: ${t.forms.find((f) => f.id === form)?.name}. Porcentajes sobre lo enviado`} /><div className="max-w-3xl px-5 pb-5"><Embudo delTotal titulo="De enviado a contestado" rows={[{ label: 'Enviados', value: a.sent }, { label: 'Los abren', value: a.opened }, { label: 'Hacen clic', value: a.clicks }, { label: 'Contestan', value: a.answered }]} /></div></Card>}
       <BarraTablero tb={tb} />
       <ListaTablero tb={tb} clave={(r) => r.key} nada="Ningún correo" />
       {form !== 'todos' && <p className="mt-3"><Link to={`/trafico/contenido?vista=flujo&formulario=${form}`} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">Ver el flujo de {t.forms.find((f) => f.id === form)?.name}<ArrowRight size={14} aria-hidden /></Link></p>}

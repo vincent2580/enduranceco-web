@@ -8,6 +8,7 @@ import { plazos, porCategoria, porMes, resumen, suma, totalOf, vencida } from '@
 import { fmtDate, fmtMoney, plural } from '@/lib/format'
 import { useHub } from '@/state/hub'
 import { FacturaDialog, NuevaFactura, useCobrar } from './facturacion/Dialogos'
+import { Barras } from '@/components/graficas'
 import { Cabecera, Caja, Cifra, EstadoFactura, euros, GraficoMeses, Leyenda, Reparto } from './facturacion/piezas'
 
 const Ver = ({ to, children }: { to: string; children: string }) => <Link to={to} className="flex items-center gap-1 pt-0.5 text-[13px] font-medium text-primary hover:underline">{children}<ArrowRight size={14} aria-hidden /></Link>
@@ -39,7 +40,8 @@ export default function Facturacion() {
         <div className="px-4 pb-4"><GraficoMeses data={porMes(ds)} /></div>
       </Card>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <Caja title="Por cobrar" action={<Ver to="/facturacion/cobros">Cobros</Ver>}>
+        <Caja title="Cobros" action={<Ver to="/facturacion/cobros">Ver todos</Ver>}>
+          <div className="mb-3 border-b pb-4"><Barras ver={fmtMoney} rows={[{ label: 'Cobrado', value: r.cobrado, color: 'var(--ok)' }, { label: 'En plazo', value: r.pendiente - r.vencido, color: '#d99a2b' }, { label: 'Vencido', value: r.vencido, color: 'var(--bad)' }]} /></div>
           <p className="mb-1 text-[13px] text-muted-foreground">{debe.length ? <><strong className="tnum font-semibold text-foreground">{euros(suma(debe, totalOf))}</strong> con IVA, en {n(debe)}</> : 'Todo cobrado.'}</p>
           <ul className="divide-y">
             {debe.slice(0, 4).map((f) => (

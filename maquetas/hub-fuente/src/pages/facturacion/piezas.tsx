@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import { SubNav } from '@/components/layout/SubNav'
+import { LeyendaSeries, Lineas } from '@/components/graficas'
 import { PageHeader } from '@/components/shared'
 import { Badge, Card, CardHeader } from '@/components/ui'
 import type { Invoice } from '@/data/types'
 import { estadoDe, type MesDinero, retraso, TONO } from '@/lib/dinero'
-import { fmtMoney, plural } from '@/lib/format'
+import { capital, fmtMoney, plural } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useHub } from '@/state/hub'
 
 export function Cabecera({ title, text, actions }: { title: string; text?: ReactNode; actions?: ReactNode }) {
@@ -30,39 +30,13 @@ export function Cifra({ label, value, note, tone, onClick, active }: { label: st
 export const EstadoFactura = ({ f }: { f: Invoice }) => <Badge tone={TONO[estadoDe(f)]}>{estadoDe(f)}{retraso(f) > 0 && ` hace ${plural(retraso(f), 'día')}`}</Badge>
 
 const mil = (v: number) => (v ? `${Math.round(v / 1000)} mil` : '0')
+const GASTO = '#93a1b5'
 /** Ingresos y gastos por mes, sin IVA. */
-export function GraficoMeses({ data, className }: { data: MesDinero[]; className?: string }) {
+export function GraficoMeses({ data, alto }: { data: MesDinero[]; alto?: number }) {
   const { skin } = useHub()
-  const GASTO = '#93a1b5'
-  // Escala con números redondos.
-  const max = Math.max(1, ...data.flatMap((m) => [m.ingresos, m.gastos])), paso = max > 60000 ? 20000 : max > 20000 ? 10000 : max > 8000 ? 5000 : 2000, tope = Math.ceil(max / paso) * paso
-  return (
-    <div data-chart="ingresos-gastos" className={cn('h-64', className)} role="img" aria-label={`Ingresos y gastos por mes: ${data.map((m) => `${m.label} ${fmtMoney(m.ingresos)} y ${fmtMoney(m.gastos)}`).join(', ')}.`}>
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 4, left: 0, bottom: 0 }} barGap={2} barCategoryGap="28%" accessibilityLayer={false}>
-          <CartesianGrid vertical={false} stroke="var(--border)" strokeOpacity={0.6} />
-          <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: 'var(--input)' }} tick={{ fontSize: 12, fill: 'var(--soft)' }} interval={0} />
-          <YAxis width={46} domain={[0, tope]} ticks={Array.from({ length: tope / paso + 1 }, (_, i) => i * paso)} tickLine={false} axisLine={false} tickFormatter={mil} tick={{ fontSize: 12, fill: 'var(--muted-foreground)' }} />
-          <Tooltip
-            isAnimationActive={false} cursor={{ fill: 'var(--muted)' }}
-            content={({ active, payload }) => {
-              const m = payload?.[0]?.payload as MesDinero | undefined
-              return active && m ? <dl className="tnum grid grid-cols-[auto_auto] gap-x-4 gap-y-0.5 rounded-lg border bg-card px-3 py-2 text-[13px] shadow-lg"><dt>Ingresos</dt><dd className="text-right font-semibold">{fmtMoney(m.ingresos)}</dd><dt>Gastos</dt><dd className="text-right font-semibold">{fmtMoney(m.gastos)}</dd><dt>Margen</dt><dd className="text-right font-semibold">{fmtMoney(m.ingresos - m.gastos)}</dd></dl> : null
-            }}
-          />
-          <Bar dataKey="ingresos" name="Ingresos" fill={skin.colors.primary} maxBarSize={22} radius={[4, 4, 0, 0]} isAnimationActive={false} />
-          <Bar dataKey="gastos" name="Gastos" fill={GASTO} maxBarSize={22} radius={[4, 4, 0, 0]} isAnimationActive={false} />
-        </BarChart>
-      </ResponsiveContainer>
-    </div>
-  )
+  return <Lineas aria="Ingresos y gastos por mes." labels={data.map((m) => m.label)} titulos={data.map((m) => capital(m.label))} eje={mil} alto={alto} series={[{ name: 'Ingresos', color: skin.colors.primary, data: data.map((m) => m.ingresos), ver: (i) => fmtMoney(data[i].ingresos) }, { name: 'Gastos', color: GASTO, data: data.map((m) => m.gastos), ver: (i) => fmtMoney(data[i].gastos) }]} extra={(i) => <><dt>Margen</dt><dd className="text-right font-semibold">{fmtMoney(data[i].ingresos - data[i].gastos)}</dd></>} />
 }
-export const Leyenda = () => (
-  <ul className="flex gap-4 text-[13px] text-soft">
-    <li className="flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-sm bg-primary" />Ingresos</li>
-    <li className="flex items-center gap-1.5"><span aria-hidden className="size-2.5 rounded-sm" style={{ background: '#93a1b5' }} />Gastos</li>
-  </ul>
-)
+export const Leyenda = () => <LeyendaSeries series={[{ name: 'Ingresos', color: 'var(--primary)' }, { name: 'Gastos', color: GASTO }]} />
 /** Barras horizontales con nombre e importe. */
 export function Reparto({ rows }: { rows: { label: string; value: number }[] }) {
   const max = Math.max(1, ...rows.map((r) => r.value))
