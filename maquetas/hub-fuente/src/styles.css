@@ -236,6 +236,17 @@
 /* Al pasar el cursor, lo mismo que «Convertir en cliente» al llevarle un lead: relleno suave y línea continua. */
 .nuevo { transition: background-color 0.15s, box-shadow 0.15s; }
 .nuevo:is(:hover, :focus-visible) { background-color: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+/* ---------- «Realizar tarea»: components/layout/Proxima.tsx. Mismos movimientos que en Broker ---------- */
+.px-entra { animation: px-entra 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.px-sigue { position: relative; overflow: hidden; isolation: isolate; animation: px-salta 0.6s ease-out; }
+.px-sigue::after { content: ''; position: absolute; inset: -30% auto -30% 0; width: 38%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.62) 50%, transparent); transform: translate(-170%) skew(-20deg); pointer-events: none; animation: px-brilla 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) 0.5s infinite; }
+.px-candado { opacity: 0; animation: px-abre 0.6s ease-out; }
+.px-flecha { animation: px-flecha 0.6s ease-out; }
+@keyframes px-entra { from { opacity: 0.4; transform: translateX(8px) scale(0.96); } }
+@keyframes px-salta { 0% { box-shadow: 0 0 0 0 rgb(63 208 255 / 0.75); } 35% { transform: scale(1.05); } 70% { box-shadow: 0 0 0 12px rgb(63 208 255 / 0); transform: none; } }
+@keyframes px-brilla { 50%, to { transform: translate(360%) skew(-20deg); } }
+@keyframes px-abre { 0%, 45% { opacity: 1; } to { opacity: 0; transform: scale(0.4) rotate(-25deg); } }
+@keyframes px-flecha { 0%, 40% { opacity: 0; transform: translateX(-8px) scale(0.6); } }
 /* ---------- tableros: components/tablero.tsx. Copia en la Bitácora (tools/crm_tableros/tablero.css) ---------- */
 .tb-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; color: var(--tb-tinta); }
 .tb-barra button, .tb-panel button, .tb-tabla th button, .tb-vacio button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }

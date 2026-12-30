@@ -92,6 +92,12 @@ export function useAcciones() {
       const f = follow(i, next)
       put((o) => cambiar(o, estado(o, skinId), items, { ...f.out, [i.id]: { day: next.day, time: next.time, min: next.min, last: next.last } }), i.day === next.day && i.time === next.time ? 'Duración cambiada' : 'Cambio de fecha', `${i.title}. ${whenText(next)}.${also(f.moved)}`)
     },
+    /** Otro día (y hora, si se elige), y al final de la lista de hoy. */
+    posponer(i: Item, day: Day, time = i.time) {
+      const next = { ...i, day, time, last: i.last && i.day ? addDay(day, gap(i.day, i.last)) : undefined }
+      const f = follow(i, next)
+      put((o) => ({ ...cambiar(o, estado(o, skinId), items, { ...f.out, [i.id]: { day, time, last: next.last } }), luego: { ...o.luego, [i.id]: { at: `${day}T${time ?? '09:00'}`, seq: ++n } } }), 'Tarea pospuesta', `${i.title}. ${whenText(next)}. Pasa al final de tu lista.${also(f.moved)}`)
+    },
     toggle(i: Item) {
       if (i.from === 'proyecto') return actions.setTaskStatus(i.id, i.done ? 'todo' : 'done')
       put((o) => cambiar(o, estado(o, skinId), items, { [i.id]: { done: !i.done } }), i.done ? 'Vuelve a estar pendiente' : 'Hecha', i.title)
