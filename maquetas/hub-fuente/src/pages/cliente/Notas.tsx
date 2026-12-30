@@ -71,7 +71,7 @@ function Nueva({ u, id }: { u: ReturnType<typeof useNotas>; id?: string }) {
     limpia()
   }
   return (
-    <form onSubmit={add} onClick={(e) => { if (!(e.target as Element).closest('button')) box.current?.focus() }} className="cursor-text bg-[var(--campo)]">
+    <form onSubmit={add} onClick={(e) => { if (!(e.target as Element).closest('button')) box.current?.focus() }} className="cursor-text bg-nota-pie">
       <div className="flex items-start gap-2 px-4 py-3">
         <textarea ref={box} id={id} aria-label="Nota nueva" rows={1} value={text} onChange={(e) => setText(e.target.value)} placeholder="Apunta una nota" className="field-sizing-content block max-h-60 min-h-5 min-w-0 flex-1 resize-none bg-transparent text-sm outline-none placeholder:text-nota-suave max-lg:text-base" />
         {!text.trim() && <Plus size={18} className="shrink-0 text-nota-suave" aria-hidden />}
