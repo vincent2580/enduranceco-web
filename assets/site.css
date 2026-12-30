@@ -3253,3 +3253,20 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .fx-tl li { transition: opacity 1s cubic-bezier(.3, 0, .2, 1); } .fx-tl li .fx-ic, .fx-tl li::before { transition-duration: .9s; transition-timing-function: cubic-bezier(.3, 0, .2, 1); }
 @keyframes fxJump { from { transform: translateY(7px); } to { transform: none; } }
 .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: 1s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+
+/* (30 dic) Portada · «De 0 a 100» en móvil y tableta: el marcador. El número se queda a la izquierda y rueda de 0 a 100 % según se baja (assets/metodo-movil.js). Sin lienzo detrás: nada se arrastra al bajar */
+.metodo.con-cm .m-bg, .metodo.con-cm .mj-wrap { display: none; }
+.metodo:not(.con-cm) .cm { display: none; }
+.cm { --a: 54px; --w: 33px; display: grid; grid-template-columns: calc(var(--w) * 3 + 27px) minmax(0, 1fr); column-gap: 18px; margin-top: 8px; color: #fff; }
+.cm .marca { position: sticky; top: calc(50vh - 62px); top: calc(50svh - 62px); height: 116px; align-self: start; }
+.cm .num { display: flex; height: 58px; overflow: hidden; font: 800 var(--a)/58px var(--display); color: var(--cyan); }
+.cm .num span { display: block; flex: none; width: var(--w); text-align: center; will-change: transform; } .cm .num u { display: block; height: 58px; text-decoration: none; }
+.cm .num em { font-size: .5em; font-style: normal; line-height: 1; align-self: flex-end; padding: 0 0 9px 3px; }
+.cm .barra { height: 5px; border-radius: 5px; background: rgba(255, 255, 255, .2); margin-top: 8px; overflow: hidden; } .cm .barra span { display: block; height: 100%; border-radius: 5px; background: var(--cyan); transform-origin: 0 50%; transform: scaleX(0); }
+.cm .fase { margin: 9px 0 0; font: 600 14px/1.2 var(--body); text-align: right; min-height: 17px; }
+.cm ol { list-style: none; margin: 0; padding: 6px 0 30px; } .cm li { padding: 22px 0; opacity: .42; transition: opacity .45s; } .cm li.now { opacity: 1; }
+.cm li b { display: block; font: 700 24px/1.15 var(--display); letter-spacing: -.01em; margin-bottom: 7px; } .cm li p { margin: 0; font-size: 17px; line-height: 1.45; color: rgba(255, 255, 255, .86); max-width: 34ch; }
+.cm .oc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 350px) { .cm { --a: 42px; --w: 26px; column-gap: 14px; } .cm li b { font-size: 21px; } .cm li p { font-size: 16px; } }
+@media (min-width: 700px) { .cm { --a: 84px; --w: 52px; grid-template-columns: calc(var(--w) * 3 + 42px) minmax(0, 1fr); column-gap: 48px; } .cm .num, .cm .num u { height: 88px; line-height: 88px; } .cm .num em { padding-bottom: 15px; } .cm .marca { height: 146px; } .cm li { padding: 28px 0; } .cm li b { font-size: 30px; } .cm li p { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { .cm li { transition: none; } }
