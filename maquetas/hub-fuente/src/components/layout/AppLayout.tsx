@@ -14,7 +14,7 @@ import { RelojSlack, useSlackUnread } from '@/state/slack'
 import { useTour } from '@/tour/Tour'
 import { Bell } from './Bell'
 import { CommandList } from './CommandList'
-import { Proxima } from './Proxima'
+import { EnCurso, Proxima } from './Proxima'
 import { navEntries, type NavEntry, PHONE_ORDER } from './nav'
 
 export function Wordmark({ skin, className, textClass }: { skin: Skin; className?: string; textClass?: string }) {
@@ -199,6 +199,7 @@ export function AppLayout() {
         </header>
 
         <main id="contenido" tabIndex={-1} className="px-4 pt-6 pb-28 outline-none lg:px-6 lg:pb-16">
+          <EnCurso />
           <Outlet />
         </main>
       </div>

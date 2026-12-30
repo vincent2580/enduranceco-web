@@ -8,6 +8,7 @@ import { stageLabel, TASK_STATUS } from '@/lib/constants'
 import { personOf } from '@/lib/selectors'
 import { type Skin, SKIN_ORDER, SKINS } from '@/skins'
 import { resetSlack } from './slack'
+import { resetProxima } from './proxima'
 import { resetTrafico } from './trafico'
 import { type Answer, applyOverlay, emptyOverlay, forPerson, newMessage, nextTaskId, type Overlay } from './overlay'
 
@@ -159,6 +160,7 @@ export function HubProvider({ children }: { children: ReactNode }) {
       reset: () => {
         resetTrafico()
         resetSlack()
+        resetProxima()
         update((s) => ({ ...defaults(), skin: s.skin, tourSeen: true }))
         toast('Demo restablecida', { detail: 'Los datos vuelven a su estado de partida.' })
       },

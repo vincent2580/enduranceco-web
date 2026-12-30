@@ -3229,3 +3229,27 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .lf-msg.is-ok { font-weight: 600; } .px-msg.is-err { color: #C2410C !important; }
 .lf-capa { font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* (29 dic) Portada: el barco emerge de la franja de abajo, de proa, cabecea y se queda flotando (el agua la pinta site.js · barcoEmerge) */
+.barco-espera .hero-ship { visibility: hidden; }
+.hero-ship.emerge { transform-origin: 46% 100%; will-change: transform; }   /* el movimiento lo calcula site.js · barcoEmerge */
+.hero-agua { position: absolute; left: 0; bottom: -1px; width: 100%; height: 170px; z-index: -1; pointer-events: none; }
+@media (max-width: 960px) { .hero-agua { height: 110px; } }
+
+/* (29 dic) Portada: el texto deja a la izquierda el mismo margen que el último píxel del barco deja a la derecha (la imagen no tiene transparencia a la derecha) */
+.hero-red { --mb: max(2vw, calc((100vw - 1320px) / 2 - 40px)); }
+.hero-red .hero-ship { right: var(--mb); }
+.hero-red .hero-in { max-width: none; padding-left: var(--mb); }
+.hero-red .hero-title { margin-left: -.045em; }   /* la «R» empieza justo en el margen */
+@media (max-width: 960px) {
+  .hero-red { --mb: clamp(18px, 4vw, 40px); }
+  .hero-red .hero-ship { right: auto; margin-right: var(--mb); }
+}
+@media (min-width: 1600px) { .hero-red .hero-copy { max-width: min(600px, max(460px, calc(100vw - 2 * var(--mb) - 66.5svh - 24px))); } }   /* que el texto no toque el barco */
+
+/* (29 dic) Servicios · «Así empezamos»: línea, punto, flecha y curva se pintan en un solo lienzo (script de talleres/); el svg y la pista solo dan las medidas */
+.fx-lz { position: absolute; display: block; pointer-events: none; max-width: none; }
+.fx-tlw.con-lz .fx-up, .fx-tlw.con-lz .fx-track, .fx-tlw.con-lz .fx-track::before, .fx-tlw.con-lz .fx-dot, .fx-tlw.con-lz .fx-up-arr { visibility: hidden; animation: none !important; }
+.fx-tl li { transition: opacity 1s cubic-bezier(.3, 0, .2, 1); } .fx-tl li .fx-ic, .fx-tl li::before { transition-duration: .9s; transition-timing-function: cubic-bezier(.3, 0, .2, 1); }
+@keyframes fxJump { from { transform: translateY(7px); } to { transform: none; } }
+.fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: 1s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
