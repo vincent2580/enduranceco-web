@@ -3254,30 +3254,33 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 @keyframes fxJump { from { transform: translateY(7px); } to { transform: none; } }
 .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: 1s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
 
-/* (30 dic) Portada · «De 0 a 100» en móvil y tableta: el marcador. Cada etapa lleva su icono a la izquierda; el porcentaje se queda en el centro de la pantalla, pasa por encima de los iconos y coincide con el centro de cada texto (assets/metodo-movil.js). Sin lienzo detrás: nada se arrastra al bajar */
+/* (30 dic) Portada · «De 0 a 100» en móvil y tableta: nueve recuadros, con el icono y su porcentaje a la izquierda y el texto a la derecha (assets/metodo-movil.js). Sin lienzo detrás: nada se arrastra al bajar */
 .metodo.con-cm .m-bg, .metodo.con-cm .mj-wrap { display: none; }
 .metodo:not(.con-cm) .cm { display: none; }
-.cm { --lado: 124px; --hueco: 20px; --a: 54px; --w: 33px; --fila: 62px; position: relative; margin-top: 4px; color: #fff; }
-.cm .pista { position: absolute; left: 0; width: var(--lado); z-index: 2; pointer-events: none; }                             /* va del centro del primer texto al centro del último */
-.cm .marca { position: sticky; top: calc(50vh - var(--fila) / 2 + 20px); top: calc(50svh - var(--fila) / 2 + 20px); height: var(--fila); display: flex; justify-content: center; }
-.cm .num { position: relative; display: flex; height: var(--fila); font: 800 var(--a)/var(--fila) var(--display); color: var(--cyan); will-change: transform; }
-.cm .num > div { display: flex; overflow: hidden; } .cm .num span { display: block; flex: none; width: var(--w); text-align: center; will-change: transform; } .cm .num u { display: block; height: var(--fila); text-decoration: none; }
-.cm .num em { font-size: .5em; font-style: normal; line-height: 1; align-self: flex-end; padding: 0 0 10px 2px; }
-.cm ol { list-style: none; margin: 0; padding: 0 0 18px; }
-.cm li { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: var(--lado); padding-left: calc(var(--lado) + var(--hueco)); margin-bottom: 46px; } .cm li:last-child { margin-bottom: 0; }
-.cm li .tx { opacity: .45; transition: opacity .4s; } .cm li.now .tx { opacity: 1; }
-.cm li b { display: block; font: 700 24px/1.15 var(--display); letter-spacing: -.01em; margin-bottom: 7px; } .cm li p { margin: 0; font-size: 17px; line-height: 1.42; color: rgba(255, 255, 255, .88); max-width: 34ch; }
-.cm .ic { position: absolute; left: 0; top: 50%; width: var(--lado); height: var(--lado); margin-top: calc(var(--lado) / -2); fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.cm .oc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* cómo pasa el número por encima (--c: 0 lejos, 1 justo encima) */
-.cm-a .ic { opacity: calc(.72 - .52 * var(--c, 0)); }                                                                          /* A · transparencia */
-.cm-b .ic { opacity: calc(.72 * (1 - var(--c, 0))); } .cm-b .ic.bo { opacity: calc(.6 * var(--c, 0)); filter: blur(5px); }      /* B · difuminado */
-.cm-c .ic { opacity: .8; } .cm-c .num::before { content: ""; position: absolute; left: 50%; top: 50%; width: 176px; height: 108px; margin: -54px 0 0 -88px; background: radial-gradient(closest-side, #0B1220 46%, rgba(11, 18, 32, .82) 64%, rgba(11, 18, 32, 0)); }  /* C · halo */
-.cm-c .num > * { position: relative; }
-.cm-d li .ic { display: none; } .cm-d .fijos { position: absolute; left: 50%; top: 50%; width: var(--lado); height: var(--lado); margin: calc(var(--lado) / -2) 0 0 calc(var(--lado) / -2); } .cm-d .fijos .ic { opacity: 0; transform: scale(.86); transition: opacity .5s, transform .6s cubic-bezier(.3, 0, .15, 1); } .cm-d .fijos .ic.now { opacity: .26; transform: none; }   /* D · relevo */
-@media (max-width: 350px) { .cm { --lado: 100px; --hueco: 16px; --a: 42px; --w: 26px; } .cm li b { font-size: 21px; } .cm li p { font-size: 16px; } }
-@media (min-width: 700px) { .cm { --lado: 170px; --hueco: 48px; --a: 80px; --w: 49px; --fila: 88px; } .cm .num em { padding-bottom: 14px; } .cm li b { font-size: 30px; } .cm li p { font-size: 19px; } }
-@media (prefers-reduced-motion: reduce) { .cm li .tx, .cm-d .fijos .ic { transition: none; } }
+.cm { --iz: 108px; margin-top: 6px; }
+.cm ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cm li { position: relative; display: grid; grid-template-columns: var(--iz) minmax(0, 1fr); min-height: 148px; color: #fff; }
+.cm .iz { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 14px 0; }
+.cm .ic { width: 62px; height: 62px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cm .pc { font: 800 27px/1 var(--display); letter-spacing: -.02em; }
+.cm .tx { align-self: center; padding: 16px 18px; }
+.cm li b { display: block; font: 700 21px/1.16 var(--display); letter-spacing: -.01em; margin-bottom: 6px; } .cm li p { margin: 0; font-size: 16.5px; line-height: 1.42; }
+/* A · fichas claras: panel celeste y papel blanco */
+.cm-a li { background: #fff; color: var(--mid); border-radius: 16px; overflow: hidden; } .cm-a .iz { background: var(--cyan); } .cm-a li p { color: #3A465A; }
+/* B · el nivel: el panel se llena hasta su porcentaje */
+.cm-b li { background: #16223A; border-radius: 16px; overflow: hidden; } .cm-b .iz { background: #0E182B; overflow: hidden; } .cm-b .iz > * { position: relative; }
+.cm-b .iz::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: #1467A8; transform: translateY(101%); transition: transform 1.3s cubic-bezier(.25, .1, .15, 1) .1s; } .cm-b li.visto .iz::before { transform: translateY(calc(101% - var(--n) * 1.01%)); }
+.cm-b li p { color: rgba(255, 255, 255, .84); }
+/* C · la ruta: recuadros de línea unidos entre sí; se enciende el que se está leyendo */
+.cm-c ol { gap: 26px; } .cm-c li { border: 2px solid rgba(255, 255, 255, .34); border-radius: 6px; background: #0B1220; transition: border-color .4s; } .cm-c li + li::before { content: ""; position: absolute; left: calc(var(--iz) / 2 - 1px); top: -28px; width: 2px; height: 26px; background: rgba(255, 255, 255, .34); transition: background-color .4s; }
+.cm-c .iz { transition: color .4s; } .cm-c .tx { position: relative; } .cm-c .tx::before { content: ""; position: absolute; left: 0; top: 50%; height: 84px; margin-top: -42px; width: 2px; background: rgba(255, 255, 255, .2); }
+.cm-c li p { color: rgba(255, 255, 255, .8); } .cm-c li.hecho { border-color: var(--cyan); } .cm-c li.hecho .iz { color: var(--cyan); } .cm-c li.hecho + li.hecho::before { background: var(--cyan); } .cm-c li.now .iz { background: var(--cyan); color: var(--mid); } .cm-c li.now .tx::before { opacity: 0; }
+/* D · el cuaderno: un solo recuadro con nueve filas; el color sube del azul marino al celeste */
+.cm-d ol { gap: 0; border-radius: 20px; overflow: hidden; background: #fff; } .cm-d li { color: var(--mid); min-height: 136px; } .cm-d li + li .tx::before { content: ""; position: absolute; left: var(--iz); right: 0; top: 0; height: 1px; background: #CBD5E1; }
+.cm-d .iz { background: var(--f); color: var(--c); } .cm-d li p { color: #3A465A; }
+@media (max-width: 350px) { .cm { --iz: 88px; } .cm .ic { width: 52px; height: 52px; } .cm .pc { font-size: 23px; } .cm .tx { padding: 14px; } .cm li b { font-size: 19px; } .cm li p { font-size: 16px; } }
+@media (min-width: 700px) { .cm { --iz: 150px; } .cm .ic { width: 78px; height: 78px; } .cm .pc { font-size: 34px; } .cm .tx { padding: 20px 28px; } .cm li b { font-size: 27px; } .cm li p { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { .cm *, .cm *::before { transition: none !important; } }
 /* selector, solo para comparar en la vista previa */
 .cm-sel { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 999; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: #fff; box-shadow: 0 6px 24px rgba(4, 9, 20, .45); }
 .cm-sel a { width: 52px; height: 44px; display: grid; place-items: center; border-radius: 10px; font: 700 16px/1 var(--body); color: #0B1220; text-decoration: none; } .cm-sel a[aria-current] { background: #0B1220; color: #fff; }
