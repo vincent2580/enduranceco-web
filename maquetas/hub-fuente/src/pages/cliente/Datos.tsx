@@ -14,7 +14,7 @@ import { Empieza } from '../proyecto/Empieza'
 import { Inicial } from './Inicial'
 
 const Fila = ({ label, children }: { label: string; children: ReactNode }) => (
-  <div className="flex min-h-10 items-center justify-between gap-3 border-t py-2 text-sm">
+  <div className="flex min-h-10 flex-1 items-center justify-between gap-3 border-t py-2 text-sm">
     <dt className="shrink-0 text-[13px] text-muted-foreground">{label}</dt>
     <dd className="min-w-0 text-right">{children}</dd>
   </div>
@@ -31,7 +31,9 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
   const projects = ds.projects.filter((p) => p.orgId === org.id)
   const visto = projects.find((p) => p.id === ver)
   return (
-    <Card className="p-4">
+    <div className="grid gap-4">
+    {/* Un rectángulo áureo: el alto es 1,618 veces el ancho. Si se despliegan los datos, crece. */}
+    <Card className="p-4 xl:flex xl:aspect-[1/1.618] xl:flex-col">
       <div className="mb-4 flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><Building2 size={19} aria-hidden /></span>
         <div className="min-w-0">
@@ -39,8 +41,8 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
           <Badge tone={ORG_KIND[org.kind].tone} className="mt-1.5">{ORG_KIND[org.kind].label}</Badge>
         </div>
       </div>
-      <dl>
-        <Fila label="Responsable"><Responsables ids={ownersOf(projects.find((p) => p.status !== 'terminado') ?? projects[0] ?? org)} de={org.name} className="-mr-1.5" onChange={(ids) => actions.assign([['org', org.id], ...ds.projects.filter((p) => p.orgId === org.id).map((p): ['project', string] => ['project', p.id]), ...ds.deals.filter((d) => d.orgId === org.id && !isClosed(d)).map((d): ['deal', string] => ['deal', d.id])], ids)} /></Fila>
+      <dl className="flex flex-1 flex-col">
+        <Fila label="Responsable"><Responsables ids={ownersOf(projects.find((p) => p.status !== 'terminado') ?? projects[0] ?? org)} de={org.name} className="-mr-1.5 max-w-[calc(100%+0.375rem)]" onChange={(ids) => actions.assign([['org', org.id], ...ds.projects.filter((p) => p.orgId === org.id).map((p): ['project', string] => ['project', p.id]), ...ds.deals.filter((d) => d.orgId === org.id && !isClosed(d)).map((d): ['deal', string] => ['deal', d.id])], ids)} /></Fila>
         <Fila label="CIF"><span className="tnum inline-flex items-center gap-1">{cif ? code : `•••••${code.slice(-3)}`}<Button variant="ghost" size="icon-sm" className="-mr-2" aria-label={cif ? 'Ocultar el CIF' : 'Ver el CIF'} onClick={() => setCif(!cif)}>{cif ? <EyeOff size={15} /> : <Eye size={15} />}</Button></span></Fila>
         <Fila label="Sector">{org.sector}</Fila>
         <Fila label="Ciudad">{org.city}</Fila>
@@ -54,9 +56,11 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
         </div>
       )}
       <Button variant="outline" size="sm" className="mt-3 w-full" aria-expanded={all} onClick={() => setAll(!all)}>{all ? 'Ver menos' : 'Ver todos los datos'}<ChevronDown size={14} className={cn('transition-transform', all && 'rotate-180')} aria-hidden /></Button>
+    </Card>
 
+    <Card className="grid gap-4 p-4">
       {projects.length > 0 && (
-        <div className="mt-4 border-t pt-3">
+        <div>
           <h3 className="mb-2 font-sans text-[13px] font-normal tracking-normal text-muted-foreground">{projects.length > 1 ? 'Proyectos' : 'Proyecto'}</h3>
           <ul className="grid gap-2">
             {projects.map((p) => (
@@ -73,7 +77,7 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
         </div>
       )}
 
-      <div className="mt-4 border-t pt-3">
+      <div className={cn(projects.length > 0 && 'border-t pt-3')}>
         <div className="mb-2 flex items-center justify-between"><h3 className="font-sans text-[13px] font-normal tracking-normal text-muted-foreground">Personas</h3><Button variant="ghost" size="icon-sm" className="-mr-2" aria-label="Añadir persona" title="Añadir persona" onClick={onAdd}><Plus size={16} /></Button></div>
         <ul className="grid gap-1">
           {people.map((p) => (
@@ -89,5 +93,6 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
       </div>
       {visto && <Dialog open onOpenChange={(o) => !o && setVer(null)} title={visto.name} text={visto.summary} className="sm:top-[6vh] sm:w-[min(72rem,calc(100vw-2rem))]"><Empieza p={visto} /></Dialog>}
     </Card>
+    </div>
   )
 }
