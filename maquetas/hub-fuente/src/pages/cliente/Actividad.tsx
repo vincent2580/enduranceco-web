@@ -62,7 +62,7 @@ function NotaFila({ r }: { r: Item }) {
   return (
     <li data-fila-nota className="relative flex gap-3 pb-4">
       <span aria-hidden className="absolute top-8 bottom-0 left-4 w-px bg-border" />
-      <span className="grid size-8 shrink-0 place-items-center rounded-full border border-nota-linea bg-nota text-nota-suave"><NotebookPen size={15} aria-hidden /></span>
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-nota-cabecera text-white"><NotebookPen size={15} aria-hidden /></span>
       <div className="min-w-0 flex-1 rounded-lg border border-nota-linea bg-nota px-3 py-2 text-nota-tinta">
         <p className="flex flex-wrap items-center gap-x-2.5 text-[13px] text-nota-suave"><time dateTime={r.at} className="tnum">{fmtTime(r.at)}</time><span className="font-medium">{r.antes ? 'Nota cambiada' : 'Nota'}</span><PersonChip id={r.byId!} size={16} /></p>
         <p className="text-sm break-words whitespace-pre-wrap">{r.title}</p>
@@ -254,7 +254,7 @@ export function Actividad({ org, people, onMail, onCall, tab, onTab }: { org: Or
   return (
     <Card>
       <Tabs value={tab} onValueChange={onTab}>
-        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1">{tabs.map((t) => <Tab key={t.id} value={t.id} className="lg:px-1.5 min-[1560px]:px-2.5">{t.label}{!!t.n && <span className="tnum ml-1.5 rounded-full bg-muted lg:max-[1559px]:hidden px-1.5 text-xs leading-[18px] font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
+        <TabsList aria-label="Apartados del cliente" className="px-2 pt-1 xl:max-[1659px]:gap-0">{tabs.map((t) => <Tab key={t.id} value={t.id} className="lg:px-1.5 xl:max-[1659px]:text-[13px] min-[1660px]:px-2.5">{t.label}{!!t.n && <span className="tnum ml-1.5 rounded-full bg-muted lg:max-[1659px]:hidden px-1.5 text-xs leading-[18px] font-medium text-soft">{t.n}</span>}</Tab>)}</TabsList>
         <div className="px-5 pb-5">
           <TabPanel value="actividad"><Historia org={org} items={items} onMail={onMail} onCall={onCall} /></TabPanel>
           <TabPanel value="tareas"><Tareas org={org} /></TabPanel>

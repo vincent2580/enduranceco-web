@@ -29,11 +29,12 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-muted: var(--sidebar-muted);
   --color-signal: var(--signal);
-  /* Notas: beige, como una hoja de libreta. */
-  --color-nota: #faf1d8;
-  --color-nota-linea: #e5d5a5;
-  --color-nota-tinta: #3b3218;
-  --color-nota-suave: #6d6038;
+  /* Notas: blancas, con una cabecera azul marino. */
+  --color-nota: #fff;
+  --color-nota-linea: #cfd9e6;
+  --color-nota-tinta: #0e1a33;
+  --color-nota-suave: #51607a;
+  --color-nota-cabecera: #0b2a4a;
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-boton: var(--boton);

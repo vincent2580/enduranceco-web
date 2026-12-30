@@ -8,7 +8,8 @@ import { fmtWhen } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
 
-const CAJA = 'rounded-xl border border-nota-linea bg-nota text-nota-tinta'
+const CAJA = 'overflow-hidden rounded-xl border border-nota-linea bg-nota text-nota-tinta'
+const Cabecera = ({ children }: { children: string }) => <h3 className="bg-nota-cabecera px-4 py-2.5 font-sans text-[13px] leading-5 font-semibold tracking-normal text-white">{children}</h3>
 const CAMPO = 'block border-nota-linea bg-card text-foreground max-lg:text-base'
 
 /** Nada se pierde: editar añade una nota que recuerda lo que decía la anterior, y las dos siguen en el timeline. */
@@ -35,7 +36,7 @@ function useNotas(org: Org, people: Contact[]) {
 
 function Una({ n, u, borrar, className }: { n: Note; u: ReturnType<typeof useNotas>; borrar?: boolean; className?: string }) {
   const [text, setText] = useState<string | null>(null)
-  const mine = n.byId === u.me.id, boton = 'text-nota-tinta hover:bg-nota-linea'
+  const mine = n.byId === u.me.id, boton = 'text-nota-tinta hover:bg-muted'
   return (
     <article data-nota={n.id} data-fijada={n.pinned || undefined} className={cn('min-w-0 px-4 py-3', className)}>
       <header className="flex min-h-8 flex-wrap items-center gap-x-2.5 text-[13px] text-nota-suave">
@@ -77,7 +78,8 @@ function Nueva({ u, id, className }: { u: ReturnType<typeof useNotas>; id?: stri
 export function NotasArriba({ org, people }: { org: Org; people: Contact[] }) {
   const u = useNotas(org, people), list = arribaDe(u.all)
   return (
-    <section aria-label="Notas" data-notas-arriba className={cn(CAJA, 'overflow-hidden')}>
+    <section aria-label="Notas" data-notas-arriba className={CAJA}>
+      <Cabecera>Notas</Cabecera>
       {list.map((n) => <Una key={n.id} n={n} u={u} className="border-b border-nota-linea" />)}
       <Nueva u={u} id="nota-nueva" className="px-4 py-3" />
     </section>
@@ -88,9 +90,11 @@ export function NotasArriba({ org, people }: { org: Org; people: Contact[] }) {
 export function NotasTab({ org, people }: { org: Org; people: Contact[] }) {
   const u = useNotas(org, people), list = [...vivas(u.all)].sort((a, b) => b.at.localeCompare(a.at))
   return (
-    <div className="grid gap-2">
-      {list.map((n) => <Una key={n.id} n={n} u={u} borrar className={CAJA} />)}
-      {!list.length && <p className="text-sm text-muted-foreground">Todavía no hay notas.</p>}
-    </div>
+    list.length ? (
+      <div className={CAJA}>
+        <Cabecera>Todas las notas</Cabecera>
+        {list.map((n) => <Una key={n.id} n={n} u={u} borrar className="border-nota-linea not-last:border-b" />)}
+      </div>
+    ) : <p className="text-sm text-muted-foreground">Todavía no hay notas.</p>
   )
 }
