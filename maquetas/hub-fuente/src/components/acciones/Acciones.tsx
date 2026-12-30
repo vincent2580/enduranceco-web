@@ -38,7 +38,7 @@ const REPEAT = [['0', 'No se repite'], ['1', 'Cada día'], ['5', 'De lunes a vie
 /** La próxima hora en punto. Si ya es tarde, mañana a las 9:00. */
 const soon = (): { day: Day; time: string } => { const h = new Date().getHours() + 1, t = toDay(new Date()); return h > 19 ? { day: addDay(t, 1), time: '09:00' } : { day: t, time: `${String(Math.max(9, h)).padStart(2, '0')}:00` } }
 const nextMonday = (): Day => { const t = toDay(new Date()); return addDay(t, (8 - new Date().getDay()) % 7 || 7) }
-const control = 'h-10 w-full min-w-0 rounded-lg border border-transparent bg-muted px-3 text-sm text-foreground focus:border-ring focus:bg-card'
+const control = 'h-10 w-full min-w-0 campo rounded-lg px-3 text-sm text-foreground'
 
 function Linea({ icon: I, children, top }: { icon: LucideIcon; children: ReactNode; top?: boolean }) {
   return <div className="grid grid-cols-[1.125rem_minmax(0,1fr)] gap-3"><I size={18} className={cn('text-muted-foreground', top ? 'mt-0.5' : 'mt-2.5')} aria-hidden /><div className="min-w-0">{children}</div></div>

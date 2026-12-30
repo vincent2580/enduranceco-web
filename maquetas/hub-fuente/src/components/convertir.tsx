@@ -39,7 +39,7 @@ export function ConvertirDialog({ org, deal, yaCliente, onClose }: { org: Org; d
         <Campo label="Nombre del proyecto" className="sm:col-span-2"><Input value={name} onChange={(e) => setName(e.target.value)} /></Campo>
         {puesta ? <p className="rounded-lg bg-primary-soft px-3 py-2 text-sm text-primary sm:col-span-2">Ya tiene reservado: {textoHueco({ from: puesta.day!, to: puesta.last ?? puesta.day! })}. Al convertirlo queda confirmado.</p> : <Fechas oferta={oferta} value={hueco} onChange={setHueco} className="sm:col-span-2" />}
         <Campo label="Primera reunión"><Input type="date" value={start} onChange={(e) => setStart(e.target.value)} /></Campo>
-        <div><span className="mb-1 block text-[13px] font-medium text-soft">Responsables</span><Responsables ids={ownerIds} onChange={setOwners} de={org.name} align="start" className="h-10 w-full border border-input bg-card px-2.5 [&>svg]:ml-auto" /></div>
+        <div><span className="mb-1 block text-[13px] font-medium text-soft">Responsables</span><Responsables ids={ownerIds} onChange={setOwners} de={org.name} align="start" className="h-10 w-full campo px-2.5 [&>svg]:ml-auto" /></div>
       </div>
       <div className="mt-5 flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button disabled={!name.trim() || !start} onClick={save}>{yaCliente ? 'Crear proyecto' : 'Convertir en cliente'}</Button></div>
     </Dialog>

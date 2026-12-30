@@ -57,10 +57,10 @@ export function Switch({ className, ...p }: ComponentProps<typeof SwitchP.Root>)
 }
 
 export const Input = ({ className, ...p }: ComponentProps<'input'>) => (
-  <input className={cn('h-10 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground', className)} {...p} />
+  <input className={cn('campo h-10 w-full rounded-lg px-3 text-sm text-foreground placeholder:text-muted-foreground', className)} {...p} />
 )
 export const Textarea = ({ className, ...p }: ComponentProps<'textarea'>) => (
-  <textarea className={cn('w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground', className)} {...p} />
+  <textarea className={cn('campo w-full rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground', className)} {...p} />
 )
 
 /** Pestañas. <Tabs value onValueChange><TabsList><Tab value>…</Tab></TabsList><TabPanel value>…</TabPanel></Tabs> */
