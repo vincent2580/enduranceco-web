@@ -57,7 +57,7 @@
       var dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now; T += dt; fr++;
       if (fr % 30 === 1) layoutGroups();
       draw(dt);
-      raf = vis && !D.hidden && !REDUCED ? requestAnimationFrame(frame) : 0;
+      raf = vis && !D.hidden && !REDUCED && !sec.classList.contains('con-cm') ? requestAnimationFrame(frame) : 0;
     }
     function draw(dt) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
@@ -124,9 +124,9 @@
       ctx.fillStyle = fg; ctx.fillRect(0, h * .72, w, h * .28);
       ctx.globalCompositeOperation = 'source-over';   /* (19 dic) la ola de puntos la pone fondo-ola.js en un lienzo fijo: sin arrastre al bajar */
     }
-    function go() { if (!raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
-    size(); draw(0);
-    W.addEventListener('resize', function () { size(); draw(0); });
+    function go() { if (!raf && vis && !sec.classList.contains('con-cm') && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
+    if (!sec.classList.contains('con-cm')) { size(); draw(0); }
+    W.addEventListener('resize', function () { if (sec.classList.contains('con-cm')) return; size(); draw(0); go(); });   // en móvil y tableta manda metodo-movil.js
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { layoutGroups(); });
     W.addEventListener('scroll', function () { if (REDUCED) draw(0); }, { passive: true });
     if ('IntersectionObserver' in W) { var seen = new Map(), io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.isIntersecting); }); vis = false; seen.forEach(function (v) { vis = vis || v; }); go(); }); io.observe(sec); } else { vis = true; go(); }
