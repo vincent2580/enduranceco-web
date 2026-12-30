@@ -3254,33 +3254,40 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 @keyframes fxJump { from { transform: translateY(7px); } to { transform: none; } }
 .fx-tl li.is-on b, .fx-tl li.is-on p, .fx-tl li.is-on .fx-sn { animation-duration: 1s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
 
-/* (30 dic) Portada · «De 0 a 100» en móvil y tableta: nueve recuadros, con el icono y su porcentaje a la izquierda y el texto a la derecha (assets/metodo-movil.js). Sin lienzo detrás: nada se arrastra al bajar */
+/* (30 dic) Portada · «De 0 a 100» en móvil y tableta: nueve recuadros. A la izquierda, el icono y su porcentaje, con el fondo lleno hasta ese nivel; a la derecha, el texto. El que pasa por el centro de la pantalla se selecciona y luego se suelta (assets/metodo-movil.js). Sin lienzo detrás: nada se arrastra al bajar */
 .metodo.con-cm .m-bg, .metodo.con-cm .mj-wrap { display: none; }
 .metodo:not(.con-cm) .cm { display: none; }
 .cm { --iz: 108px; margin-top: 6px; }
-.cm ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.cm li { position: relative; display: grid; grid-template-columns: var(--iz) minmax(0, 1fr); min-height: 148px; color: #fff; }
-.cm .iz { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 14px 0; }
+.cm ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.cm li { position: relative; display: grid; grid-template-columns: var(--iz) minmax(0, 1fr); min-height: 148px; color: #fff; background: #23365A; border-radius: 16px; transition: background-color .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.cm li::after { content: ""; position: absolute; inset: -3px; border: 3px solid var(--cyan); border-radius: 19px; opacity: 0; transform: scale(1.035, 1.09); transition: opacity .35s ease, transform .55s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.cm .iz { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 14px 0; background: #0E182B; border-radius: 16px 0 0 16px; overflow: hidden; } .cm .iz > * { position: relative; }
+.cm .iz::before { content: ""; position: absolute; inset: 0; background: #1467A8; transform: translateY(101%); transition: transform 1.3s cubic-bezier(.25, .1, .15, 1) .1s, background-color .45s ease; } .cm li.visto .iz::before { transform: translateY(calc(101% - var(--n) * 1.01%)); }
 .cm .ic { width: 62px; height: 62px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .cm .pc { font: 800 27px/1 var(--display); letter-spacing: -.02em; }
 .cm .tx { align-self: center; padding: 16px 18px; }
-.cm li b { display: block; font: 700 21px/1.16 var(--display); letter-spacing: -.01em; margin-bottom: 6px; } .cm li p { margin: 0; font-size: 16.5px; line-height: 1.42; }
-/* A · fichas claras: panel celeste y papel blanco */
-.cm-a li { background: #fff; color: var(--mid); border-radius: 16px; overflow: hidden; } .cm-a .iz { background: var(--cyan); } .cm-a li p { color: #3A465A; }
-/* B · el nivel: el panel se llena hasta su porcentaje */
-.cm-b li { background: #16223A; border-radius: 16px; overflow: hidden; } .cm-b .iz { background: #0E182B; overflow: hidden; } .cm-b .iz > * { position: relative; }
-.cm-b .iz::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 100%; background: #1467A8; transform: translateY(101%); transition: transform 1.3s cubic-bezier(.25, .1, .15, 1) .1s; } .cm-b li.visto .iz::before { transform: translateY(calc(101% - var(--n) * 1.01%)); }
-.cm-b li p { color: rgba(255, 255, 255, .84); }
-/* C · la ruta: recuadros de línea unidos entre sí; se enciende el que se está leyendo */
-.cm-c ol { gap: 26px; } .cm-c li { border: 2px solid rgba(255, 255, 255, .34); border-radius: 6px; background: #0B1220; transition: border-color .4s; } .cm-c li + li::before { content: ""; position: absolute; left: calc(var(--iz) / 2 - 1px); top: -28px; width: 2px; height: 26px; background: rgba(255, 255, 255, .34); transition: background-color .4s; }
-.cm-c .iz { transition: color .4s; } .cm-c .tx { position: relative; } .cm-c .tx::before { content: ""; position: absolute; left: 0; top: 50%; height: 84px; margin-top: -42px; width: 2px; background: rgba(255, 255, 255, .2); }
-.cm-c li p { color: rgba(255, 255, 255, .8); } .cm-c li.hecho { border-color: var(--cyan); } .cm-c li.hecho .iz { color: var(--cyan); } .cm-c li.hecho + li.hecho::before { background: var(--cyan); } .cm-c li.now .iz { background: var(--cyan); color: var(--mid); } .cm-c li.now .tx::before { opacity: 0; }
-/* D · el cuaderno: un solo recuadro con nueve filas; el color sube del azul marino al celeste */
-.cm-d ol { gap: 0; border-radius: 20px; overflow: hidden; background: #fff; } .cm-d li { color: var(--mid); min-height: 136px; } .cm-d li + li .tx::before { content: ""; position: absolute; left: var(--iz); right: 0; top: 0; height: 1px; background: #CBD5E1; }
-.cm-d .iz { background: var(--f); color: var(--c); } .cm-d li p { color: #3A465A; }
+.cm li b { display: block; font: 700 21px/1.16 var(--display); letter-spacing: -.01em; margin-bottom: 6px; } .cm li p { margin: 0; font-size: 16.5px; line-height: 1.42; color: rgba(255, 255, 255, .88); }
+.cm li.sel { background: #35507F; transform: scale(1.02); z-index: 1; } .cm li.sel::after { opacity: 1; transform: none; } .cm li.sel p { color: #fff; } .cm li.sel .iz::before { background: #1A7CC8; }
 @media (max-width: 350px) { .cm { --iz: 88px; } .cm .ic { width: 52px; height: 52px; } .cm .pc { font-size: 23px; } .cm .tx { padding: 14px; } .cm li b { font-size: 19px; } .cm li p { font-size: 16px; } }
 @media (min-width: 700px) { .cm { --iz: 150px; } .cm .ic { width: 78px; height: 78px; } .cm .pc { font-size: 34px; } .cm .tx { padding: 20px 28px; } .cm li b { font-size: 27px; } .cm li p { font-size: 19px; } }
-@media (prefers-reduced-motion: reduce) { .cm *, .cm *::before { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .cm *, .cm *::before, .cm *::after { transition: none !important; } .cm li.sel { transform: none; } }
+
+/* (30 dic) CRM · «Todo integrado, en un solo sitio»: líneas y botones comparten los mismos puntos (--x, --y), así cada línea acaba siempre en el centro de su botón */
+.ch-good .ch-vis .ch-red { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ch-red line { stroke: rgba(63, 208, 255, .6); stroke-width: 1.5; stroke-dasharray: 3 5; animation: redVa 1.1s linear infinite; } @keyframes redVa { from { stroke-dashoffset: 8; } to { stroke-dashoffset: 0; } }
+.ch-red circle { fill: none; stroke: rgba(63, 208, 255, .45); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: chPulse 2.4s ease-out infinite; }
+.ch-n { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; gap: 7px; height: 32px; white-space: nowrap; font: 600 13.5px/1 var(--body); color: #fff; }
+.ch-n svg { position: static !important; width: 17px !important; height: 17px !important; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ch-good .ch-core { left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); }
+/* A · línea fina */ .bt-a .ch-n { padding: 0 14px; border-radius: 16px; background: #10233B; border: 1.5px solid rgba(63, 208, 255, .6); } .bt-a .ch-n svg { display: none; }
+/* B · blancos con icono */ .bt-b .ch-n { padding: 0 12px 0 9px; border-radius: 9px; background: #fff; color: #0B1220; } .bt-b .ch-n svg { color: #0072A3; }
+/* C · nodo con icono y nombre fuera */ .bt-c .ch-n { width: 38px; height: 38px; border-radius: 11px; background: #15395B; border: 1.5px solid var(--cyan); color: var(--cyan); } .bt-c .ch-n svg { width: 20px !important; height: 20px !important; } .bt-c .ch-n b { position: absolute; top: 50%; transform: translateY(-50%); font: inherit; color: #fff; } .bt-c .ch-n.iz b { right: calc(100% + 9px); } .bt-c .ch-n.de b { left: calc(100% + 9px); } .bt-c .ch-n.iz { left: 33%; } .bt-c .ch-n.de { left: 67%; }
+/* D · se encienden por turnos */ .bt-d .ch-n { padding: 0 15px; border-radius: 16px; background: #1D3352; animation: redTurno 9s calc(var(--t) * 1.5s) infinite both; } .bt-d .ch-n svg { display: none; } @keyframes redTurno { 0%, 17%, 100% { background: #1D3352; color: #fff; } 3%, 13% { background: #3FD0FF; color: #0B1220; } }
+.ch-n b { font: inherit; }
+@media (max-width: 420px) { .ch-n { font-size: 13px; } .bt-b .ch-n { padding: 0 9px 0 7px; gap: 5px; } .bt-a .ch-n, .bt-d .ch-n { padding: 0 11px; }
+  .bt-c .ch-core { width: 42px; height: 42px; border-radius: 12px; } .bt-c .ch-core img { width: 23px; height: 23px; } .bt-c .ch-n { width: 32px; height: 32px; border-radius: 9px; font-size: 12.5px; } .bt-c .ch-n svg { width: 17px !important; height: 17px !important; } .bt-c .ch-n.iz { left: 36%; } .bt-c .ch-n.de { left: 64%; } .bt-c .ch-n.iz b { right: calc(100% + 6px); } .bt-c .ch-n.de b { left: calc(100% + 6px); } }
+@media (max-width: 370px) { .bt-b .ch-n svg { display: none; } .bt-b .ch-n { padding: 0 9px; } .bt-c .ch-n { font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .ch-red line, .ch-red circle, .bt-d .ch-n { animation: none; } }
 /* selector, solo para comparar en la vista previa */
 .cm-sel { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 999; display: flex; gap: 4px; padding: 5px; border-radius: 14px; background: #fff; box-shadow: 0 6px 24px rgba(4, 9, 20, .45); }
 .cm-sel a { width: 52px; height: 44px; display: grid; place-items: center; border-radius: 10px; font: 700 16px/1 var(--body); color: #0B1220; text-decoration: none; } .cm-sel a[aria-current] { background: #0B1220; color: #fff; }
