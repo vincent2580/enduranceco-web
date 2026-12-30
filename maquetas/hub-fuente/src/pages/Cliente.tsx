@@ -22,9 +22,9 @@ import { DatosLead } from './cliente/DatosLead'
 import { NotasArriba } from './cliente/Notas'
 import { Proceso } from './cliente/Proceso'
 
-function Aviso({ icon, children, action, tone = 'warn' }: { icon: ReactNode; children: ReactNode; action?: ReactNode; tone?: 'warn' | 'primary' }) {
+function Aviso({ icon, children, action, tone = 'primary' }: { icon: ReactNode; children: ReactNode; action?: ReactNode; tone?: 'primary' | 'ia' }) {
   return (
-    <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-2.5 text-sm', tone === 'warn' ? 'bg-warn-soft text-warn' : 'bg-primary-soft text-primary')}>
+    <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-2.5 text-sm', tone === 'ia' ? 'bg-ia-soft text-ia' : 'bg-primary-soft text-primary')}>
       <p className="flex min-w-0 flex-1 basis-72 items-start gap-2.5 [&_svg]:mt-0.5 [&_svg]:shrink-0">{icon}<span>{children}</span></p>
       {action}
     </div>
@@ -93,7 +93,7 @@ export function Ficha({ org }: { org: Org }) {
             {due.map((t) => {
               const I = KIND_ICON[t.kind]
               return (
-                <Aviso key={t.id} tone="primary" icon={<I size={16} aria-hidden />} action={
+                <Aviso key={t.id} icon={<I size={16} aria-hidden />} action={
                   <span className="flex gap-2">
                     {t.kind === 'llamada' ? <Button size="sm" onClick={() => setCallTo(t.id)}>Apuntar la llamada</Button> : <Button size="sm" variant="outline" onClick={() => abrir(t.id)}>Abrir</Button>}
                     <Button size="sm" variant="outline" onClick={() => a.toggle(t)}><Check size={14} aria-hidden />Hecha</Button>
@@ -124,7 +124,7 @@ export function Ficha({ org }: { org: Org }) {
               </Aviso>
             )}
             {proposals.length > 0 && (
-              <Aviso tone="primary" icon={<Sparkles size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" asChild><Link to={`/asistente?propuesta=${proposals[0].id}`}>Revisar</Link></Button>}>
+              <Aviso tone="ia" icon={<Sparkles size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" asChild><Link to={`/asistente?propuesta=${proposals[0].id}`}>Revisar</Link></Button>}>
                 <strong className="font-semibold">{IA.El} propone {plural(proposals.length, 'cambio')}.</strong> {proposals[0].title}
               </Aviso>
             )}

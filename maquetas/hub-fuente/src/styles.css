@@ -16,6 +16,9 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  /* Lo que propone el asistente. */
+  --color-ia: #5535a8;
+  --color-ia-soft: #e6ddfb;
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
