@@ -65,6 +65,7 @@
   --primary-soft: #c9e6f4;
   --muted: #e1e8f0;
   /* Relleno de los botones secundarios: se distingue de la tarjeta y del fondo sin necesitar línea. */
+  --campo: #e6ecf3;
   --boton: #d0deea;
   --boton-hover: #b9cede;
   --muted-foreground: #434f63;
@@ -131,6 +132,7 @@
   --primary-foreground: oklch(1 0 0);
   --primary-soft: oklch(0.95 0.018 272);
   --muted: oklch(0.956 0.003 270);
+  --campo: oklch(0.946 0.004 270);
   --boton: oklch(0.918 0.008 270);
   --boton-hover: oklch(0.872 0.012 270);
   --muted-foreground: oklch(0.49 0.012 270);
@@ -243,6 +245,12 @@
 /* Con una ventana abierta se quita la barra de desplazamiento: el fondo llega hasta el borde y nada se mueve. */
 html:has(body[data-scroll-locked]) { scrollbar-gutter: auto; }
 body[data-scroll-locked] .barra::after { content: ''; position: absolute; inset: 0 calc(-1 * var(--removed-body-scroll-bar-size, 0px)) -1px auto; width: var(--removed-body-scroll-bar-size, 0px); background: inherit; border-bottom: inherit; }
+/* ---------- Campos para escribir: relleno sin línea; al escribir, fondo blanco y línea azul. Cada uno conserva su forma ---------- */
+.campo, .tb-campo { background-color: var(--campo); transition: background-color 0.15s, box-shadow 0.15s; }
+.campo:hover, .tb-campo:hover { background-color: color-mix(in srgb, var(--campo) 90%, var(--boton-hover)); }
+:is(input, textarea, select):is(.campo, .tb-campo):focus, .campo:focus-within, button.campo:focus-visible { background-color: var(--card); box-shadow: inset 0 0 0 2px var(--primary); outline: none; }
+.campo :is(input, textarea, select):focus { outline: none; }
+button.campo:focus-within:not(:focus-visible) { background-color: var(--campo); box-shadow: none; }
 /* ---------- «Realizar tarea»: components/layout/Proxima.tsx. Mismos movimientos que en Broker ---------- */
 .px-entra { animation: px-entra 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .px-sigue { position: relative; overflow: hidden; isolation: isolate; animation: px-salta 0.6s ease-out; }
@@ -283,7 +291,7 @@ body[data-scroll-locked] .barra::after { content: ''; position: absolute; inset:
 .tb-panel details[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }
 .tb-panel summary i { width: 7px; height: 7px; border-radius: 50%; background: var(--tb-acento); }
 .tb-panel details > :not(summary) { margin: 0 4px 10px; }
-.tb-campo { box-sizing: border-box; width: 100%; min-width: 0; height: 34px; padding: 0 9px; border: 1px solid var(--tb-linea); border-radius: 8px; background: var(--tb-carta); color: inherit; font: inherit; }
+.tb-campo { box-sizing: border-box; width: 100%; min-width: 0; height: 34px; padding: 0 9px; border: 0; border-radius: 8px; background: var(--campo, var(--tb-carta)); color: inherit; font: inherit; }
 .tb-entre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .tb-entre span { display: block; margin-bottom: 3px; color: var(--tb-suave); font-size: 12px; }
 .tb-opciones { max-height: 230px; overflow-y: auto; }

@@ -33,7 +33,7 @@ function Personas({ label, value, options, onChange }: { label: string; value: s
   return (
     <div className="flex min-w-0 items-start gap-3">
       <span className="w-14 shrink-0 pt-2 text-[13px] text-muted-foreground">{label}</span>
-      <div className="flex min-h-10 min-w-0 flex-1 flex-wrap items-center gap-1.5 rounded-lg border border-input px-2 py-1">
+      <div className="flex min-h-10 min-w-0 flex-1 flex-wrap items-center gap-1.5 campo rounded-lg px-2 py-1">
         {value.map((v) => <span key={v} className="inline-flex items-center gap-1 rounded-md bg-primary-soft py-0.5 pr-1 pl-2 text-[13px] text-primary">{v}<button type="button" aria-label={`Quitar a ${v}`} onClick={() => onChange(value.filter((x) => x !== v))} className="rounded p-0.5 hover:bg-card"><X size={12} /></button></span>)}
         {faltan.length > 0 && <select aria-label={`Añadir en ${label}`} value="" onChange={(e) => e.target.value && onChange([...value, e.target.value])} className="h-7 min-w-24 flex-1 bg-transparent text-[13px] text-muted-foreground max-lg:h-9"><option value="">Añadir…</option>{faltan.map((o) => <option key={o}>{o}</option>)}</select>}
       </div>

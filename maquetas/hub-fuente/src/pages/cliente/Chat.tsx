@@ -136,7 +136,7 @@ function Conversacion({ org, people, person }: { org: Org; people: Contact[]; pe
         </div>
       )}
       <div className="shrink-0 border-t p-2">
-        <textarea ref={input} rows={text.length > 70 ? 3 : text.length > 34 ? 2 : 1} aria-label={`Mensaje para ${person.name}`} placeholder={`Escribe a ${f}`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={key} className="block w-full resize-none rounded-lg bg-background px-3 py-2 text-sm placeholder:text-muted-foreground max-lg:text-base" />
+        <textarea ref={input} rows={text.length > 70 ? 3 : text.length > 34 ? 2 : 1} aria-label={`Mensaje para ${person.name}`} placeholder={`Escribe a ${f}`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={key} className="campo block w-full resize-none rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground max-lg:text-base" />
         <div className="mt-1 flex items-center">
           <ActionMenu align="start" label="Emoji" trigger={<Button variant="ghost" size="icon-sm"><Smile size={17} /></Button>} items={EMOJI.map((x) => ({ label: x, onSelect: () => setText((v) => v + x) }))} />
           <Button variant="ghost" size="icon-sm" aria-label="Adjuntar" title="Adjuntar" onClick={() => file.current!.click()}><Paperclip size={17} /></Button>
