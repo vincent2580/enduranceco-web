@@ -42,11 +42,4 @@
     var O = $$('.offers > .offer', p); if (O[0]) O[0].classList.add('ve');  // en el móvil cada servicio se despliega al tocarlo
     O.forEach(function (o) { o.addEventListener('click', function (e) { if (!mq.matches || o.classList.contains('ve') && e.target.closest('.link')) return; e.preventDefault(); var y = o.classList.contains('ve'); O.forEach(function (z) { z.classList.remove('ve'); }); if (!y) o.classList.add('ve'); }); });
   });
-
-  /* ---- solo para comparar en la vista previa: ?d=1|2|3&c=color */
-  var u = new URL(location.href), d = u.searchParams.get('d'), k = u.searchParams.get('c'), ND = { 1: 'Cabecera de color', 2: 'Bloque entero', 3: 'Icono grande' }, NC = { bruma: ['Bruma', '#E6F7FE'], celeste: ['Celeste', '#C7EDFD'], cian: ['Cian', '#3FD0FF'], degradado: ['Degradado', 'linear-gradient(100deg,#E6F7FE,#3FD0FF)'] };
-  if (!ND[d]) d = '1'; if (!NC[k]) k = 'celeste';
-  var bar = D.createElement('div'); bar.className = 'qv-bar'; bar.innerHTML = '<div><span>Diseño</span>' + Object.keys(ND).map(function (n) { return '<button type="button" data-d="' + n + '" aria-label="' + n + ', ' + ND[n] + '">' + n + '<em>' + ND[n] + '</em></button>'; }).join('') + '</div><div><span>Color</span>' + Object.keys(NC).map(function (n) { return '<button type="button" data-c="' + n + '"><i style="background:' + NC[n][1] + '"></i>' + NC[n][0] + '</button>'; }).join('') + '</div>'; root.before(bar);
-  function pon() { sec.setAttribute('data-qd', d); sec.setAttribute('data-qc', k); $$('button', bar).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.d === d || b.dataset.c === k); }); }
-  bar.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.d) d = b.dataset.d; else k = b.dataset.c; if (!elegido()) cards[0].click(); pon(); u.searchParams.delete('q'); u.searchParams.set('d', d); u.searchParams.set('c', k); history.replaceState(null, '', u.href); }; pon();
 })();
