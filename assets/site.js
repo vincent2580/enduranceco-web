@@ -687,7 +687,7 @@
           if (opts.length) { sig.push({ a: c, b: opts[Math.floor(Math.random() * opts.length)], t: 0, hop: 0 }); pts[c].fire = 1; } nextSig = t + rnd(.25, .6); }
         for (i = sig.length - 1; i >= 0; i--) {
           var sg = sig[i]; sg.t += dt; var A = pts[sg.a], B = pts[sg.b], ks = sg.t / .7;
-          if (Math.abs(B.px - A.px) > 220 || Math.abs(B.py - A.py) > 220) { sig.splice(i, 1); continue; }
+          if (!A || !B || Math.abs(B.px - A.px) > 220 || Math.abs(B.py - A.py) > 220) { sig.splice(i, 1); continue; }
           if (ks >= 1) { B.fire = 1; var nx = (NB[sg.b] || []).filter(function (j) { return pts[j].px > B.px; });
             if (nx.length && sg.hop < 6 && Math.random() < .8) { sg.a = sg.b; sg.b = nx[Math.floor(Math.random() * nx.length)]; sg.t = 0; sg.hop++; } else sig.splice(i, 1); continue; }
           ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.5 * K * (1 - Math.abs(ks - .5))).toFixed(3) + ')'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(A.px, A.py); ctx.lineTo(A.px + (B.px - A.px) * ks, A.py + (B.py - A.py) * ks); ctx.stroke();
