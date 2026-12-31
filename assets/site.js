@@ -444,7 +444,7 @@
       if (clear > 0) {
         STARS.forEach(function (st) { ctx.globalAlpha = clear * .55 * (.55 + .45 * Math.sin(time * st[3] + st[2])); ctx.fillStyle = '#fff'; ctx.fillRect(st[0] * CW, st[1] * CH, 1.6, 1.6); });
         var mx = CW * .86, my = CH * .16, mr = Math.min(CW, CH) * .04, g = ctx.createRadialGradient(mx, my, mr * .2, mx, my, mr * 5);
-        g.addColorStop(0, 'rgba(190,235,255,' + (.35 * clear) + ')'); g.addColorStop(1, 'rgba(63,208,255,0)');
+        g.addColorStop(0, 'rgba(189, 235, 254,' + (.35 * clear) + ')'); g.addColorStop(1, 'rgba(63,208,255,0)');
         ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, my, mr * 5, 0, 6.283); ctx.fill();
         ctx.globalAlpha = .8 * clear; ctx.strokeStyle = '#E6F7FF'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.283); ctx.stroke();
       }
@@ -455,7 +455,7 @@
           ctx.globalAlpha = storm * .8;
           for (var b = 0; b < 4; b++) {
             var px = cx + cw * (b / 4), py = cy + Math.sin(b * 1.7 + c[3] * 6) * cw * .03, pr = cw * (.2 + .06 * Math.sin(b + c[3] * 4));
-            var cg = ctx.createRadialGradient(px, py, 0, px, py, pr); cg.addColorStop(0, 'rgba(46,62,92,.55)'); cg.addColorStop(1, 'rgba(46,62,92,0)');
+            var cg = ctx.createRadialGradient(px, py, 0, px, py, pr); cg.addColorStop(0, 'rgba(40, 64, 91,.55)'); cg.addColorStop(1, 'rgba(40, 64, 91,0)');
             ctx.fillStyle = cg; ctx.save(); ctx.translate(px, py); ctx.scale(1, .45); ctx.translate(-px, -py); ctx.beginPath(); ctx.arc(px, py, pr, 0, 6.283); ctx.fill(); ctx.restore();
           }
         });
@@ -472,7 +472,7 @@
         }
       }
       // horizonte
-      ctx.globalAlpha = .35 + .2 * clear; ctx.strokeStyle = 'rgba(160,215,255,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(CW, y0); ctx.stroke();
+      ctx.globalAlpha = .35 + .2 * clear; ctx.strokeStyle = 'rgba(149, 219, 247,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(CW, y0); ctx.stroke();
       // barco e iceberg: posición en el mar (tt = profundidad 0 lejos → 1 cerca)
       var dodge = sstep(4.35, 4.95, sv) * (1 - sstep(5.55, 6.3, sv));
       var shipTT = .34 + .2 * dodge, shipX = shipBaseX(sv) - CW * .05 * dodge;
