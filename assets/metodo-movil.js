@@ -23,7 +23,7 @@
     W.addEventListener('scroll', function () { if (!pend && mq.matches) { pend = true; requestAnimationFrame(mira); } }, { passive: true }); mira();
   }
   function mira() {                                            // una sola lectura de posiciones por fotograma; solo se tocan clases cuando cambia el recuadro
-    pend = false; var c = W.innerHeight * .52, k = -1;
+    pend = false; if (sec.hasAttribute('data-fx')) return; var c = W.innerHeight * .52, k = -1;
     lis.forEach(function (l, i) { var r = l.getBoundingClientRect(); if (r.top - 8 <= c && r.bottom + 8 > c) k = i; if (r.top < W.innerHeight * .82 && !l.v) { l.v = true; l.classList.add('visto'); } });
     if (k !== act) { if (lis[act]) lis[act].classList.remove('sel'); if (lis[k]) lis[k].classList.add('sel'); act = k; }
   }
