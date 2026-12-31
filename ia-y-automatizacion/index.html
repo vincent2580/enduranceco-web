@@ -22,7 +22,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229za">
 <link rel="stylesheet" href="/assets/site.css?v=20261231f">
-<link rel="stylesheet" href="/assets/franjas.css?v=11">
+<link rel="stylesheet" href="/assets/movil.css?v=20261231a">
 </head>
 <body class="p-ia hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -495,13 +495,13 @@
   })();
 </script>
 <!-- ============================================================ 50 · Cuatro ayudas (qué, no cómo) -->
-<section class="sec ec-sec" id="en-el-crm" aria-labelledby="ec-h">
+<section class="sec ec-sec" id="en-el-crm" data-fx="a" aria-labelledby="ec-h">
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h2" id="ec-h">Cuatro ayudas. Ninguna decide por ti.</h2></div>
       <p class="lead">La IA prepara; el comercial decide. Lo verás con tu propio proceso en la demo.</p>
     </div>
-    <div class="ecw-fit" data-fit="960"><div class="ecw" id="ecw">
+    <div class="ecw-fit"><div class="ecw" id="ecw">
       <div class="ecw-tabs" role="tablist" aria-label="Cuatro ayudas">
         <span class="ecw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <button class="ecw-tab" type="button" role="tab" id="ec-t-0" aria-controls="ec-p-0" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Sugerencias</span></button>
@@ -658,30 +658,14 @@
     </div></div>
   </div>
 </section>
-<script>
-  /* Móvil: las ventanas de ordenador se pintan a su tamaño de escritorio y se escalan al ancho de la pantalla */
-  (function () {
-    var F = [].slice.call(document.querySelectorAll('[data-fit]')); if (!F.length) return;
-    function fit() {
-      F.forEach(function (f) {
-        var el = f.firstElementChild, W0 = +f.getAttribute('data-fit') || 960, mob = window.innerWidth <= 640 && !f.hasAttribute('data-nofit');
-        f.classList.toggle('fit-on', mob);
-        if (!mob) { el.style.width = el.style.transform = ''; f.style.height = ''; return; }
-        var k = f.clientWidth / W0; el.style.width = W0 + 'px'; el.style.transform = 'scale(' + k + ')'; f.style.height = Math.ceil(el.offsetHeight * k) + 'px';
-      });
-    }
-    fit(); window.addEventListener('resize', fit);
-    if ('ResizeObserver' in window) F.forEach(function (f) { new ResizeObserver(fit).observe(f.firstElementChild); });
-  })();
-</script>
 
 
-<section class="sec dark cf-sec" id="como-funciona" aria-labelledby="j-title">
+<section class="sec dark cf-sec" id="como-funciona" data-fx="a" aria-labelledby="j-title">
   <div class="wrap">
     <div class="sec-head">
       <div>
       <h2 id="j-title" class="h2">De la primera señal al control de todo.</h2></div>
-      <p class="lead">La fuerza comercial pone el movimiento; la capa de datos lo convierte en un sistema. Baja despacio: cada paso añade una capa.</p>
+      <p class="lead corta">La fuerza comercial pone el movimiento; la capa de datos lo convierte en un sistema. Baja despacio: cada paso añade una capa.</p>
     </div>
     <div class="cfx" id="cfx" data-v="3">
       <ol class="cfx-steps">
@@ -776,7 +760,7 @@
 
 
 <!-- ============================================================ 100 · Hablamos: resumen + formulario corto -->
-<section class="sec ct-sec" id="hablamos" data-net-bg="light" aria-labelledby="h-h">
+<section class="sec ct-sec" id="hablamos" data-fx="b" data-net-bg="light" aria-labelledby="h-h">
   <div class="wrap">
     <div class="contact ct-box">
       <div class="contact-l dark">
@@ -809,7 +793,7 @@
   </div>
 </section>
 </main>
-<footer class="foot foot-ola" id="pie"><svg class="foot-mark" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg><div class="wrap">
+<footer data-fx="a" class="foot foot-ola" id="pie"><svg class="foot-mark" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg><div class="wrap">
   <div class="foot-in">
     <div><img loading="lazy" decoding="async" class="foot-logo" src="/shared/brand/proa-lockup-horizontal-light.svg?v=20261229" width="617" height="124" alt="Endurance &amp; Co · Build to Last"></div>
     <div><h4>Servicios</h4><ul><li><a href="/talleres/">Talleres y charla</a></li><li><a href="/talleres/#f-consultoria">Consultoría</a></li><li><a href="/crm-a-medida/">CRM a medida</a></li></ul></div>
@@ -1008,7 +992,7 @@
     panels[0].classList.add('in');
   })();
 </script>
-<script src="/assets/site.js?v=20261231f"></script>
+<script src="/assets/site.js?v=20261231g"></script>
 <script>
   /* Cabecera de IA: la forma de la IA (círculo → plastilina → estrella) en grande, con frases que se escriben debajo */
   (function () {
@@ -1044,6 +1028,6 @@
   })();
 </script>
 <script src="/assets/logo-tono.js?v=20261228a"></script>
-<script src="/assets/franjas.js?v=11"></script>
+<script src="/assets/movil.js?v=20261231a"></script>
 </body>
 </html>
