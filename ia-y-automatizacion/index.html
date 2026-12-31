@@ -22,6 +22,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229za">
 <link rel="stylesheet" href="/assets/site.css?v=20261231f">
+<link rel="stylesheet" href="/assets/franjas.css?v=11">
 </head>
 <body class="p-ia hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -663,7 +664,7 @@
     var F = [].slice.call(document.querySelectorAll('[data-fit]')); if (!F.length) return;
     function fit() {
       F.forEach(function (f) {
-        var el = f.firstElementChild, W0 = +f.getAttribute('data-fit') || 960, mob = window.innerWidth <= 640;
+        var el = f.firstElementChild, W0 = +f.getAttribute('data-fit') || 960, mob = window.innerWidth <= 640 && !f.hasAttribute('data-nofit');
         f.classList.toggle('fit-on', mob);
         if (!mob) { el.style.width = el.style.transform = ''; f.style.height = ''; return; }
         var k = f.clientWidth / W0; el.style.width = W0 + 'px'; el.style.transform = 'scale(' + k + ')'; f.style.height = Math.ceil(el.offsetHeight * k) + 'px';
@@ -1043,5 +1044,6 @@
   })();
 </script>
 <script src="/assets/logo-tono.js?v=20261228a"></script>
+<script src="/assets/franjas.js?v=11"></script>
 </body>
 </html>
