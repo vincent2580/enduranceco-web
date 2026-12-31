@@ -32,18 +32,18 @@
 #para-quien[data-q] .ow-btns .btn::before { content: ""; flex: none; width: 26px; height: 26px; background: var(--data); -webkit-mask: var(--oi) center / contain no-repeat; mask: var(--oi) center / contain no-repeat; }
 #para-quien .ow-btns .btn:nth-child(1) { --oi: url(../shared/icons/consultoria.svg); } #para-quien .ow-btns .btn:nth-child(2) { --oi: url(../shared/icons/taller.svg); } #para-quien .ow-btns .btn:nth-child(3) { --oi: url(../shared/icons/ebook.svg); } #para-quien .ow-btns .btn:nth-child(4) { --oi: url(../shared/icons/curso.svg); } #para-quien .ow-btns .btn:nth-child(5) { --oi: url(../shared/icons/charla.svg); } #para-quien .ow-btns .btn:nth-child(6) { --oi: url(../shared/icons/cierre.svg); }
 
-@media (min-width: 1200px) {
+@media (min-width: 1250px) {
   #para-quien[data-q] .offers .of-top .chip { font-size: 12px; padding: 5px 7px; }
   #para-quien[data-q] .offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto auto 1fr auto; gap: 0; }
   #para-quien[data-q] .offers > .offer { grid-row: span 6; grid-template-columns: 46px minmax(0, 1fr) auto; grid-template-rows: subgrid; grid-template-areas: "ico tit chip" "ico dur dur" "p p p" "k k k" "chips chips chips" "link link link"; column-gap: 12px; padding: 0 26px; } #para-quien[data-q] .offers > .offer:first-child { padding-left: 0; } #para-quien[data-q] .offers > .offer:last-child { padding-right: 0; } #para-quien[data-q] .offers > .offer + .offer { border-left: 1px solid var(--line); }
   #para-quien[data-q] .offers > .offer > p { margin: 16px 0 0; } #para-quien[data-q] .offers .of-k { margin: 20px 0 9px; } #para-quien[data-q] .offers .link { margin-top: 24px; } #para-quien[data-q] .qe-ph { padding-bottom: 20px; }
 }
-@media (min-width: 761px) and (max-width: 1199px) {
+@media (min-width: 761px) and (max-width: 1249px) {
   #para-quien[data-q] .offers { gap: 0; } #para-quien[data-q] .offers > .offer { grid-template-columns: 46px minmax(0, 1fr) auto; grid-template-areas: "ico tit chip" "ico dur dur" "p p p" "k k k" "chips chips chips" "link link link"; column-gap: 14px; padding: 22px 0; } #para-quien[data-q] .offers > .offer + .offer { border-top: 1px solid var(--line); } #para-quien[data-q] .offers > .offer:first-child { padding-top: 6px; } #para-quien[data-q] .offers > .offer:last-child { padding-bottom: 0; }
   #para-quien[data-q] .offers > .offer > p { margin: 12px 0 0; } #para-quien[data-q] .offers .of-k { margin: 14px 0 7px; } #para-quien[data-q] .offers .link { margin-top: 16px; }
 }
 @media (min-width: 761px) { #para-quien[data-q] .offer-wide { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 26px 40px; padding-top: 6px; } #para-quien[data-q] .offer-wide .ow-main, #para-quien[data-q] .offer-wide .ow-also { grid-area: auto; } }
-@media (min-width: 1200px) { #para-quien[data-q] .offer-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 1250px) { #para-quien[data-q] .offer-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 @media (min-width: 761px) {
   #para-quien[data-q] .qe { display: grid; gap: 0 14px; grid-template-rows: auto 1fr; } #para-quien[data-q="director"] .qe { grid-template-columns: minmax(0, 1fr) 92px 92px; } #para-quien[data-q="comercial"] .qe { grid-template-columns: 92px minmax(0, 1fr) 92px; } #para-quien[data-q="rrhh"] .qe { grid-template-columns: 92px 92px minmax(0, 1fr); }
@@ -71,3 +71,4 @@
   #para-quien[data-q] .offers > .offer::after { display: block; content: ""; grid-area: mas; align-self: center; width: 14px; height: 14px; background: linear-gradient(#0B1220, #0B1220) 50% 50% / 14px 2px no-repeat, linear-gradient(#0B1220, #0B1220) 50% 50% / 2px 14px no-repeat; transition: transform .25s; } #para-quien[data-q] .offers > .offer.ve::after { transform: rotate(45deg); }
   #para-quien[data-q] .offer-wide { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 22px; padding: 14px 0 8px; } #para-quien[data-q] .offer-wide .ow-main, #para-quien[data-q] .offer-wide .ow-also { grid-area: auto; } #para-quien[data-q] .ow-main > b { font-size: 25px; } #para-quien[data-q] .ow-main > p { font-size: 16px; } #para-quien[data-q] .ow-main .link { width: 100%; box-sizing: border-box; } #para-quien[data-q] .ow-btns { gap: 8px; } #para-quien[data-q] .ow-btns .btn { min-height: 52px; padding: 0 11px; font-size: 16px; gap: 9px; }
 }
+@media (max-width: 350px) { #para-quien[data-q] .ow-btns .btn { padding: 0 8px; gap: 7px; font-size: 15px; } #para-quien[data-q] .ow-btns .btn::before { width: 22px; height: 22px; } }
