@@ -28,13 +28,15 @@
     if (STILL) return; calma(); var b = foto(), m = mq.matches, k = cards.indexOf(elegido()), pn = pan.filter(function (x) { return !x.hidden; })[0];
     cards.forEach(function (c, i) {
       var p = a.c[i], q = b.c[i], cambia = p.on !== q.on || a.abierto !== b.abierto, fo = c.querySelector('.qe-fondo'), ic = c.querySelector('.qe-icon'), cp = c.querySelector('.qe-cap'), s = q.i.w ? p.i.w / q.i.w : 1, az = c.querySelector('.qe-3d:not(.qe-bl)'), bl = c.querySelector('.qe-bl');
-      an(fo, [{ left: p.f.x - q.f.x + 'px', top: p.f.y - q.f.y + 'px', width: p.f.w + 'px' }, { left: '0px', top: '0px', width: q.f.w + 'px' }]); an(fo, [{ height: p.f.h + 'px' }, { height: q.f.h + 'px' }], { d: cambia && q.on ? 260 : DUR });
+      an(fo, [{ left: p.f.x - q.f.x + 'px', top: p.f.y - q.f.y + 'px', width: p.f.w + 'px' }, { left: '0px', top: '0px', width: q.f.w + 'px' }]); an(fo, [{ height: p.f.h + 'px' }, { height: q.f.h + 'px' }], { d: a.abierto && cambia && q.on ? 260 : DUR });
       an(ic, [{ transformOrigin: '0 0', transform: 'translate(' + (p.i.x - q.i.x) + 'px,' + (p.i.y - q.i.y) + 'px) scale(' + s + ')' }, { transformOrigin: '0 0', transform: 'none' }]);
       if (p.on !== q.on) {                                               // el color cambia lo primero: es la señal de «elegido»
         an(fo, [{ backgroundColor: p.col }, { backgroundColor: q.col }], { d: 190, e: 'ease-out' }); an(bl, [{ opacity: p.bl }, { opacity: q.bl }], { d: 190, e: 'ease-out' }); an(az, [{ opacity: 1 - p.bl }, { opacity: 1 - q.bl }], { d: 190, e: 'ease-out' });
       } else if (a.abierto !== b.abierto) an(fo, [{ backgroundColor: p.col }, { backgroundColor: q.col }]);
       if (m) {                                                           // móvil: el nombre viaja con su fila y se aparta un instante mientras el icono cruza al otro lado
-        an(cp, [{ translate: (p.t.x - q.t.x) + 'px ' + (p.t.y - q.t.y) + 'px' }, { translate: '0px 0px' }]); if (p.on !== q.on) an(cp, [{ opacity: 1 }, { opacity: 0, offset: .16 }, { opacity: 0, offset: .4 }, { opacity: 1, offset: .75 }, { opacity: 1 }], { e: 'linear' });
+        an(cp, [{ translate: (p.t.x - q.t.x) + 'px ' + (p.t.y - q.t.y) + 'px' }, { translate: '0px 0px' }]); if (cambia && Math.abs(p.t.x - q.t.x) > 20) an(cp, [{ opacity: 1 }, { opacity: 0, offset: .16 }, { opacity: 0, offset: .4 }, { opacity: 1, offset: .75 }, { opacity: 1 }], { e: 'linear' });
+      } else if (a.abierto !== b.abierto && (p.on || q.on)) {             // ordenador, al abrir o cerrar: mismo tamaño en los dos sitios, así que el nombre viaja
+        an(cp, [{ translate: (p.t.x - q.t.x) + 'px ' + (p.t.y - q.t.y) + 'px' }, { translate: '0px 0px' }]);
       } else {                                                           // ordenador: va pegado al borde de su recuadro; al pasar de vertical a horizontal, aparece mientras se abre
         an(cp, [{ translate: (p.f.x - q.f.x) + 'px ' + (cambia ? p.f.y - q.f.y : p.t.y - q.t.y) + 'px' }, { translate: '0px 0px' }]); if (cambia) an(cp, [{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1, offset: .8 }, { opacity: 1 }], { e: 'linear' });
       }
