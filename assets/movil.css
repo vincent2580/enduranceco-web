@@ -293,3 +293,5 @@
   #con-ia[data-fx] .fj-mas, #formatos[data-fx] .fj-mas { margin: -14px auto 0; }
   .fj-by { margin: 0 0 14px; font-size: 16px; line-height: 1.45; }
 }
+/* CRM · «Cuatro verbos»: en el móvil, solo la ola de puntos; sin la red de líneas rectas */
+@media (max-width: 700px) { #consigue > .net-bg { display: none; } }
