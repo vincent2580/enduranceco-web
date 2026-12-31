@@ -3259,17 +3259,17 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .metodo:not(.con-cm) .cm { display: none; } .metodo.con-cm { clip-path: none; }      /* sin recorte, el cristal difumina también los puntos del fondo */
 .cm { --iz: 108px; margin-top: 6px; }
 .cm ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.cm li { position: relative; display: grid; grid-template-columns: var(--iz) minmax(0, 1fr); min-height: 148px; color: #fff; background: rgba(120, 160, 220, .07); border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .13); -webkit-backdrop-filter: saturate(1) blur(0); backdrop-filter: saturate(1) blur(0);
+.cm li { position: relative; display: grid; grid-template-columns: var(--iz) minmax(0, 1fr); min-height: 148px; color: #fff; background: rgba(26, 36, 57, .5); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--mid-line); -webkit-backdrop-filter: saturate(1) blur(0); backdrop-filter: saturate(1) blur(0);
   transition: background-color .35s, box-shadow .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s, transform .55s cubic-bezier(.2, .8, .2, 1); }      /* como el menú de arriba en ordenador: transparente en reposo y cristal esmerilado al activarse */
 .cm li::after { content: ""; position: absolute; inset: -3px; border: 3px solid var(--cyan); border-radius: 19px; opacity: 0; transform: scale(1.035, 1.09); transition: opacity .35s ease, transform .55s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
-.cm .iz { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 14px 0; background: rgba(5, 11, 24, .34); border-radius: 16px 0 0 16px; overflow: hidden; } .cm .iz > * { position: relative; }
-.cm .iz::before { content: ""; position: absolute; inset: 0; background: rgba(26, 124, 200, .38); transform: translateY(101%); transition: transform 1.3s cubic-bezier(.25, .1, .15, 1) .1s, background-color .35s; } .cm li.visto .iz::before { transform: translateY(calc(101% - var(--n) * 1.01%)); }
+.cm .iz { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; padding: 14px 0; background: rgba(11, 18, 32, .45); border-radius: 16px 0 0 16px; overflow: hidden; } .cm .iz > * { position: relative; }
+.cm .iz::before { content: ""; position: absolute; inset: 0; background: rgba(0, 114, 163, .42); transform: translateY(101%); transition: transform 1.3s cubic-bezier(.25, .1, .15, 1) .1s, background-color .35s; } .cm li.visto .iz::before { transform: translateY(calc(101% - var(--n) * 1.01%)); }
 .cm .ic { width: 62px; height: 62px; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .cm .pc { font: 800 27px/1 var(--display); letter-spacing: -.02em; }
 .cm .tx { align-self: center; padding: 16px 18px; }
 .cm li b { display: block; font: 700 21px/1.16 var(--display); letter-spacing: -.01em; margin-bottom: 6px; } .cm li p { margin: 0; font-size: 16.5px; line-height: 1.42; }
 .cm .iz > *, .cm .tx { opacity: .52; transition: opacity .35s; } .cm li.sel .iz > *, .cm li.sel .tx { opacity: 1; }      /* los que no están seleccionados, apagados */
-.cm li.sel { background: rgba(96, 142, 214, .46); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0), 0 18px 34px -20px rgba(0, 0, 0, .7); transform: scale(1.02); z-index: 1; } .cm li.sel::after { opacity: 1; transform: none; } .cm li.sel .iz::before { background: rgba(26, 132, 214, .92); }
+.cm li.sel { background: rgba(36, 77, 158, .72); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); box-shadow: inset 0 0 0 1px transparent, 0 18px 34px -20px rgba(11, 18, 32, .9); transform: scale(1.02); z-index: 1; } .cm li.sel::after { opacity: 1; transform: none; } .cm li.sel .iz::before { background: var(--data); }
 @media (max-width: 350px) { .cm { --iz: 88px; } .cm .ic { width: 52px; height: 52px; } .cm .pc { font-size: 23px; } .cm .tx { padding: 14px; } .cm li b { font-size: 19px; } .cm li p { font-size: 16px; } }
 @media (min-width: 700px) { .cm { --iz: 150px; } .cm .ic { width: 78px; height: 78px; } .cm .pc { font-size: 34px; } .cm .tx { padding: 20px 28px; } .cm li b { font-size: 27px; } .cm li p { font-size: 19px; } }
 @media (prefers-reduced-motion: reduce) { .cm *, .cm *::before, .cm *::after { transition: none !important; } .cm li.sel { transform: none; } }
@@ -3280,11 +3280,11 @@ button.mpick { width: 100%; cursor: pointer; text-align: left; }
 .ch-red circle { fill: none; stroke: rgba(63, 208, 255, .45); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: chPulse 2.4s ease-out infinite; }
 .ch-n { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; gap: 7px; height: 32px; white-space: nowrap; font: 600 13.5px/1 var(--body); color: #fff; }
 .ch-good .ch-core { left: 50%; top: 50%; margin: 0; transform: translate(-50%, -50%); }
-.ch-n { padding: 0 15px; border-radius: 16px; background: #14233B; color: #93A3BA; animation: redTurno 9s calc(var(--t) * 1.5s) infinite both; }      /* se encienden por turnos, en el sentido de las agujas del reloj */
-@keyframes redTurno { 0%, 18%, 100% { background: #14233B; color: #93A3BA; } 3.5%, 14% { background: #3FD0FF; color: #0B1220; } }
+.ch-n { padding: 0 15px; border-radius: 16px; background: #1A2439; color: #A3AFC2; animation: redTurno 9s calc(var(--t) * 1.5s) infinite both; }      /* se encienden por turnos, en el sentido de las agujas del reloj */
+@keyframes redTurno { 0%, 18%, 100% { background: #1A2439; color: #A3AFC2; } 3.5%, 14% { background: #3FD0FF; color: #0B1220; } }
 @media (max-width: 420px) { .ch-n { font-size: 13px; padding: 0 11px; } }
 @media (prefers-reduced-motion: reduce) { .ch-red line, .ch-red circle, .ch-n { animation: none; } .ch-n { color: #fff; } }
 
 /* (31 dic) CRM · «Datos sueltos…»: las líneas siguen cruzadas, pero cada una une dos botones de centro a centro y se mueve como las de «Todo integrado»; las cruces, donde chocan */
-.ch-lio line { stroke: #2F3D55; stroke-width: 1.6; animation-duration: 1.5s; } .ch-lio .lal { animation-direction: reverse; animation-duration: 1.1s; }
-.ch-x { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; } .ch-x::before, .ch-x::after { content: ""; position: absolute; left: -1px; top: 6.5px; width: 18px; height: 3px; border-radius: 2px; background: #C22B1C; transform: rotate(45deg); } .ch-x::after { transform: rotate(-45deg); }
+.ch-lio line { stroke: var(--ink2); stroke-width: 1.6; animation-duration: 1.5s; } .ch-lio .lal { animation-direction: reverse; animation-duration: 1.1s; }
+.ch-x { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; } .ch-x::before, .ch-x::after { content: ""; position: absolute; left: -1px; top: 6.5px; width: 18px; height: 3px; border-radius: 2px; background: #B8231A; transform: rotate(45deg); } .ch-x::after { transform: rotate(-45deg); }
