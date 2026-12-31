@@ -1,5 +1,5 @@
 /* Portada · «¿Quién eres?» (Alejandro, 31 dic): el perfil elegido se abre en su sitio y los otros dos se apartan sin cambiar de orden.
-   data-q = perfil elegido (lo pone quien.js). La selección va en azul oscuro, con el icono y el nombre en claro. */
+   data-q = perfil elegido (lo pone quien.js). La selección va en el azul 800 de la paleta («paneles sobre oscuro»), con el icono en su color y el nombre en blanco. */
 #para-quien { --qb: #C7EDFD; }
 #para-quien .qe { position: relative; }
 #para-quien .qe-icon, #para-quien .qe-card .qe-front { transition: none; }
@@ -10,8 +10,7 @@
 #para-quien[data-q] .qe-in { aspect-ratio: auto; width: 100%; height: 100%; min-height: 0; overflow: visible; }
 #para-quien[data-q] .qe-front { position: relative; inset: auto; width: 100%; height: 100%; min-height: 0; box-sizing: border-box; overflow: visible; border: 1px solid var(--line); background: #fff; box-shadow: none; }
 #para-quien[data-q] .qe-card .qe-icon, #para-quien[data-q] .qe-card .qe-cap { opacity: 1 !important; } #para-quien[data-q] .qe-sonar { display: none; } #para-quien[data-q] .qe-card .qe-cap b { color: var(--ink); }
-#para-quien[data-q] .qe-card[aria-selected="true"] .qe-front { border-color: var(--mid); border-bottom: 0; background: var(--mid); } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-cap b { color: #fff; } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-cap em { color: #C9D3E0; }
-#para-quien[data-q] .qe-card[aria-selected="true"] .qe-icon { filter: brightness(2.6) saturate(.7); }
+#para-quien[data-q] .qe-card[aria-selected="true"] .qe-front { border-color: var(--az-800); border-bottom: 0; background: var(--az-800); } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-cap b { color: #fff; } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-cap em { color: #C9D3E0; }
 #para-quien[data-q] .qe[data-chosen] .qe-panel { margin: 0; border: 1px solid var(--line); border-top: 0; background: #fff; box-shadow: 0 30px 50px -40px rgba(11, 18, 32, .45); }
 
 @media (min-width: 761px) {
