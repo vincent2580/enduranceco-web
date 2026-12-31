@@ -704,7 +704,7 @@
     if (REDUCED) { draw(9, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
+      if (W.__quieto > performance.now() || lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
       if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .1) : 0; lastT = now;
       draw((now - t0) / 1000 + 5, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
@@ -815,7 +815,7 @@
     if (REDUCED) { draw(0, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
+      if (W.__quieto > performance.now() || lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
       if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .1) : 0; lastT = now;
       draw((now - t0) / 1000, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
