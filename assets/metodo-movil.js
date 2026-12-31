@@ -1,5 +1,5 @@
 /* Portada · «De 0 a 100» en móvil y tableta (Alejandro, 30 dic): nueve recuadros con icono, porcentaje fijo y texto.
-   El fondo del icono se llena hasta su porcentaje al aparecer, y el recuadro que pasa por el centro de la pantalla se selecciona.
+   El fondo del icono se llena hasta su porcentaje al aparecer, y el recuadro que pasa por el centro de la pantalla se selecciona (hasta 700 px se deslizan de lado: movil.js).
    Los textos salen de la lista .mj de la página; en pantallas anchas se ve la línea de siempre. */
 (function () {
   'use strict';
@@ -23,7 +23,7 @@
     W.addEventListener('scroll', function () { if (!pend && mq.matches) { pend = true; requestAnimationFrame(mira); } }, { passive: true }); mira();
   }
   function mira() {                                            // una sola lectura de posiciones por fotograma; solo se tocan clases cuando cambia el recuadro
-    pend = false; var c = W.innerHeight * .52, k = -1;
+    pend = false; if (W.innerWidth <= 700) return; var c = W.innerHeight * .52, k = -1;
     lis.forEach(function (l, i) { var r = l.getBoundingClientRect(); if (r.top - 8 <= c && r.bottom + 8 > c) k = i; if (r.top < W.innerHeight * .82 && !l.v) { l.v = true; l.classList.add('visto'); } });
     if (k !== act) { if (lis[act]) lis[act].classList.remove('sel'); if (lis[k]) lis[k].classList.add('sel'); act = k; }
   }

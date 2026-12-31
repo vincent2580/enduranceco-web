@@ -23,6 +23,8 @@
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229za">
 <link rel="stylesheet" href="/assets/site.css?v=20261231f">
+<link rel="stylesheet" href="/assets/movil.css?v=20261231b">
+<link rel="stylesheet" href="/assets/quien.css?v=21">
 </head>
 <body class="p-index r3 hf">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -39,7 +41,7 @@
 </div></header>
 <main id="main">
 <!-- ============================================================ 00 · portada (ronda 3: subtítulo y párrafo de Alejandro; sin botón negro ni chips) -->
-<section class="hero hero-foto hero-red" id="inicio" data-net-focus="0.52,0.5" aria-labelledby="hero-t">
+<section class="hero hero-foto hero-red" id="inicio" data-fx="b" data-net-focus="0.52,0.5" aria-labelledby="hero-t">
   <!-- Fondo de la portada (16 dic): red de conexiones en oscuro con parallax (la dibuja site.js); a la derecha del texto, el velero (decorativo) -->
   <script>/* el barco espera bajo la franja hasta que está cargado (site.js · barcoEmerge); si algo falla, a los 6 s se ve sin más */
   (function (H) { if (/[?&]still=1/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return; H.classList.add('barco-espera'); setTimeout(function () { if (!window.barcoListo) H.classList.remove('barco-espera'); }, 6000); })(document.documentElement);</script>
@@ -90,11 +92,11 @@
 </section>
 
 <!-- ============================================================ 02 · Qué hacemos: Productos · Servicios · Infraestructura -->
-<section class="sec" id="servicios" aria-labelledby="srv-t">
+<section class="sec" id="servicios" data-fx="a" aria-labelledby="srv-t">
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h2" id="srv-t">¿Qué hacemos?</h2></div>
-      <p class="lead">Analizamos la estructura de tu empresa y tu proceso de ventas de principio a fin, detectamos errores y puntos de mejora, y te entregamos una hoja de ruta para escalar tu negocio sin estrés.</p>
+      <p class="lead corta">Analizamos la estructura de tu empresa y tu proceso de ventas de principio a fin, detectamos errores y puntos de mejora, y te entregamos una hoja de ruta para escalar tu negocio sin estrés.</p>
     </div>
     <!-- Qué hacemos (Alejandro, 16 dic): lista sin imágenes; al pasar el cursor se señala con el mismo gesto que «Todo el mundo participa» (sube, borde y sonar dentro de su fila). CRM destacado en violeta; Curso y Ebook (aún no disponibles) en beige. Variantes de diseño: ?lista=a|b|c. Imagen a la derecha que se transparenta hacia la izquierda; el botón pasa de translúcido a sólido al pasar el cursor -->
     <ul class="qh-list" data-qh-list>
@@ -112,7 +114,7 @@
 
 
 <!-- ============================================================ 04 · El método: ventana fija al bajar; la línea pasa de blanco a azul. Fondo (18 dic): la red de puntos rectos entra en «Mentalidad», cada etapa hace un destello de sonar y al llegar a 100 salen las ondas; encima, Presentación / Servicio / Cierre -->
-<section class="dark metodo" id="metodo" aria-labelledby="met-t" data-metodo>
+<section class="dark metodo" id="metodo" data-fx="a" aria-labelledby="met-t" data-metodo>
   <div class="m-track">
     <span class="m-anchor" id="metodo-objeciones" aria-hidden="true"></span>
     <div class="m-pin">
@@ -120,13 +122,13 @@
       <div class="wrap m-content">
         <div class="sec-head">
           <div><h2 class="h2" id="met-t">De 0 a 100: etapas de una venta.</h2></div>
-          <p class="lead">Lo que entrenamos en los talleres, etapa por etapa. ABC: que la venta sea el objetivo desde el primer momento.</p>
+          <p class="lead corta">Lo que entrenamos en los talleres, etapa por etapa. ABC: que la venta sea el objetivo desde el primer momento.</p>
         </div>
         <div class="mj-wrap">
         <div class="mj-groups" aria-hidden="true">
           <span class="mg" data-a="0" data-b="2" data-at="1" data-on="2"><svg><path/></svg><b>Presentación</b><u></u></span>
           <span class="mg" data-a="2" data-b="5" data-at="3.5" data-on="5"><svg><path/></svg><b>Servicio</b><u></u></span>
-          <span class="mg" data-a="5" data-b="7" data-at="6" data-on="7"><svg><path/></svg><b>Cierre</b><u></u></span>
+          <span class="mg" data-a="6" data-b="8" data-at="7" data-on="8"><svg><path/></svg><b>Cierre</b><u></u></span>
         </div>
         <ol class="mj" data-mj style="--fill:0">
           <li><span class="dot">0</span><b>Mentalidad</b><p>Las herramientas y la mentalidad para ser exitoso en tu sector.</p></li>
@@ -146,11 +148,11 @@
 </section>
 
 <!-- ============================================================ CRM a medida (mismo texto que la cabecera de /crm-a-medida/); a la derecha, la ficha del CRM (la misma del diagrama), alternando ordenador y móvil -->
-<section class="sec dark crm-ia" id="crm" aria-labelledby="crm-t">
+<section class="sec dark crm-ia" id="crm" data-fx="a" aria-labelledby="crm-t">
   <div class="wrap crm-ia-in">
     <div class="crm-ia-copy">
       <h2 class="h1" id="crm-t">Tu forma de vender, en un CRM.</h2>
-      <p class="lead">Un CRM para pymes y equipos comerciales, hecho con tus fases de venta, tus perfiles y tu manera de trabajar. El mismo método que entrenamos en los talleres, cada día.</p>
+      <p class="lead corta">Un CRM para pymes y equipos comerciales, hecho con tus fases de venta, tus perfiles y tu manera de trabajar. El mismo método que entrenamos en los talleres, cada día.</p>
       <div class="hero-cta"><a class="btn btn-primary shine" href="/contacto/?servicio=crm#formulario" target="_blank" rel="noopener">Agenda una demo <span class="arr">→</span></a><a class="btn btn-line" href="/crm-a-medida/#consigue">Qué consigue tu equipo</a></div>
       <ul class="chips"><li class="chip"><i></i>Venta a empresas</li><li class="chip"><i></i>Venta a particulares</li><li class="chip"><i></i>A tu medida</li><li class="chip"><i></i>Claro u oscuro</li></ul>
     </div>
@@ -163,7 +165,7 @@
 
 <div class="duo" id="duo">
 <!-- ============================================================ De la primera señal al control de todo: cinco fichas; fondo de conexiones en claro con parallax -->
-<section class="sec mist cv3" id="como" aria-labelledby="cf-h">
+<section class="sec mist cv3" id="como" data-fx="a" aria-labelledby="cf-h">
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h2" id="cf-h">De la primera señal al control de todo.</h2></div>
@@ -181,7 +183,7 @@
 
 
 <!-- ============================================================ 01 · ¿Quién eres? Tres fichas con ilustración; al pasar el cursor, en la ficha señalada la imagen sube y salen los servicios (FLIP_MODE en assets/site.js) -->
-<section class="sec mist" id="para-quien" aria-labelledby="aud-t">
+<section class="sec mist" id="para-quien" data-fx="a" aria-labelledby="aud-t">
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h2" id="aud-t">¿Quién eres?</h2></div>
@@ -192,7 +194,7 @@
         <button class="qe-card" type="button" role="tab" id="qe-t-director" aria-controls="qe-p-director" aria-selected="false" tabindex="0" data-k="director">
           <span class="qe-in">
             <span class="qe-face qe-front">
-              <span class="qe-icon"><img class="qe-3d" src="/shared/img/qe-timon-azul-480.webp" srcset="/shared/img/qe-timon-azul-200.webp 200w, /shared/img/qe-timon-azul-480.webp 480w" sizes="(max-width: 760px) 70px, 132px" width="480" height="480" loading="lazy" decoding="async" alt=""><span class="qe-sonar" aria-hidden="true"><i></i><i></i><i></i><b>Ver lo que tenemos</b></span></span>
+              <span class="qe-icon"><img class="qe-3d" src="/shared/img/qe-timon-azul-480.webp" srcset="/shared/img/qe-timon-azul-200.webp 200w, /shared/img/qe-timon-azul-480.webp 480w" sizes="(max-width: 760px) 70px, 132px" width="480" height="480" loading="lazy" decoding="async" alt=""><img class="qe-3d qe-bl" src="/shared/img/qe-timon-blanco-480.webp" srcset="/shared/img/qe-timon-blanco-200.webp 200w, /shared/img/qe-timon-blanco-480.webp 480w" sizes="(max-width: 760px) 124px, 214px" width="480" height="480" loading="lazy" decoding="async" alt=""><span class="qe-sonar" aria-hidden="true"><i></i><i></i><i></i><b>Ver lo que tenemos</b></span></span>
               <span class="qe-cap"><b>Director</b><em>Al timón del equipo</em></span>
             </span>
           </span>
@@ -200,7 +202,7 @@
         <button class="qe-card" type="button" role="tab" id="qe-t-comercial" aria-controls="qe-p-comercial" aria-selected="false" tabindex="-1" data-k="comercial">
           <span class="qe-in">
             <span class="qe-face qe-front">
-              <span class="qe-icon"><img class="qe-3d" src="/shared/img/qe-remos-azul-480.webp" srcset="/shared/img/qe-remos-azul-200.webp 200w, /shared/img/qe-remos-azul-480.webp 480w" sizes="(max-width: 760px) 70px, 132px" width="480" height="480" loading="lazy" decoding="async" alt=""><span class="qe-sonar" aria-hidden="true"><i></i><i></i><i></i><b>Ver lo que tenemos</b></span></span>
+              <span class="qe-icon"><img class="qe-3d" src="/shared/img/qe-remos-azul-480.webp" srcset="/shared/img/qe-remos-azul-200.webp 200w, /shared/img/qe-remos-azul-480.webp 480w" sizes="(max-width: 760px) 70px, 132px" width="480" height="480" loading="lazy" decoding="async" alt=""><img class="qe-3d qe-bl" src="/shared/img/qe-remos-blanco-480.webp" srcset="/shared/img/qe-remos-blanco-200.webp 200w, /shared/img/qe-remos-blanco-480.webp 480w" sizes="(max-width: 760px) 124px, 214px" width="480" height="480" loading="lazy" decoding="async" alt=""><span class="qe-sonar" aria-hidden="true"><i></i><i></i><i></i><b>Ver lo que tenemos</b></span></span>
               <span class="qe-cap"><b>Vendedor</b><em>Izando las velas</em></span>
             </span>
           </span>
@@ -208,7 +210,7 @@
         <button class="qe-card" type="button" role="tab" id="qe-t-rrhh" aria-controls="qe-p-rrhh" aria-selected="false" tabindex="-1" data-k="rrhh">
           <span class="qe-in">
             <span class="qe-face qe-front">
-              <span class="qe-icon"><img class="qe-3d" src="/shared/img/qe-prismaticos-v2-480.webp" srcset="/shared/img/qe-prismaticos-v2-200.webp 200w, /shared/img/qe-prismaticos-v2-480.webp 480w" sizes="(max-width: 760px) 70px, 132px" width="480" height="480" loading="lazy" decoding="async" alt=""><span class="qe-sonar" aria-hidden="true"><i></i><i></i><i></i><b>Ver lo que tenemos</b></span></span>
+              <span class="qe-icon"><img class="qe-3d" src="/shared/img/qe-catalejo-azul-480.webp" srcset="/shared/img/qe-catalejo-azul-200.webp 200w, /shared/img/qe-catalejo-azul-480.webp 480w" sizes="(max-width: 760px) 70px, 132px" width="480" height="480" loading="lazy" decoding="async" alt=""><img class="qe-3d qe-bl" src="/shared/img/qe-catalejo-blanco-480.webp" srcset="/shared/img/qe-catalejo-blanco-200.webp 200w, /shared/img/qe-catalejo-blanco-480.webp 480w" sizes="(max-width: 760px) 124px, 214px" width="480" height="480" loading="lazy" decoding="async" alt=""><span class="qe-sonar" aria-hidden="true"><i></i><i></i><i></i><b>Ver lo que tenemos</b></span></span>
               <span class="qe-cap"><b>Recursos humanos</b><em>El vigía del talento</em></span>
             </span>
           </span>
@@ -216,7 +218,7 @@
       </div>
 
       <div class="qe-panel" role="tabpanel" id="qe-p-director" aria-labelledby="qe-t-director" hidden>
-        <p class="qe-ph"><span><b>Director</b> · lo que te ofrecemos</span></p>
+        <p class="qe-ph"><span>Lo que te ofrecemos</span></p>
         <div class="offers">
           <a class="offer" href="/talleres/#f-consultoria"><span class="of-top"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/consultoria.svg)"></span></span><small>De 3 a 5 días</small></span><b>Consultoría</b><p>Analizamos tu proceso comercial para corregir errores, identificar debilidades y explotar los puntos fuertes, junto con tus vendedores.</p><span class="of-k">Te llevas</span><span class="of-chips"><span>Hoja de ruta</span><span>Speech personalizado</span><span>Argumentos para rebatir cada objeción</span><span>Oportunidades de venta</span></span><span class="link">Ver la consultoría →</span></a>
           <a class="offer" href="/talleres/#f-taller"><span class="of-top"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/taller.svg)"></span></span><small>De 1 a 2 días</small></span><b>Talleres</b><p>Nos reunimos contigo y con tu equipo y preparamos una charla de 3 horas que dé a tus comerciales las herramientas y la motivación para evolucionar y cerrar más clientes, y mejor.</p><span class="of-k">Incluye</span><span class="of-chips"><span>Personalizado</span><span>Respuestas para cada pregunta</span><span>El proceso comercial</span><span>Psicología de ventas</span></span><span class="link">Ver los talleres →</span></a>
@@ -224,7 +226,7 @@
         </div>
       </div>
       <div class="qe-panel" role="tabpanel" id="qe-p-comercial" aria-labelledby="qe-t-comercial" hidden>
-        <p class="qe-ph"><span><b>Vendedor</b> · lo que te ofrecemos</span></p>
+        <p class="qe-ph"><span>Lo que te ofrecemos</span></p>
         <div class="offers">
           <a class="offer" href="/contacto/#proximamente" target="_blank" rel="noopener"><span class="of-top"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/ebook.svg)"></span></span><small>Gratuito</small><span class="chip chip-soon">Próximamente</span></span><b>Ebook</b><p>Descarga nuestra idea de lo que es vender: aquí vas a encontrar nuestra mentalidad, lo que creemos que es importante y qué proceso deberías seguir para convertirte en el mejor de tu equipo y de tu empresa.</p><span class="link">Avísame cuando esté →</span></a>
           <a class="offer" href="/contacto/#proximamente" target="_blank" rel="noopener"><span class="of-top"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/curso.svg)"></span></span><small>5 horas de contenido</small><span class="chip chip-soon">Próximamente</span></span><b>Curso</b><p>Sabemos vender porque llevamos bastante tiempo haciéndolo bien. Tener éxito en este mundo es sencillo si tienes de tu lado a alguien que sabe hacerlo y te guía en cada parte del proceso.</p><span class="of-k">Módulos</span><span class="of-chips"><span>Prospección</span><span>Cualificación</span><span>Presentación</span><span>Negociación</span><span>Venta</span></span><span class="link">Avísame cuando esté →</span></a>
@@ -232,7 +234,7 @@
         </div>
       </div>
       <div class="qe-panel" role="tabpanel" id="qe-p-rrhh" aria-labelledby="qe-t-rrhh" hidden>
-        <p class="qe-ph"><span><b>Recursos humanos</b> · lo que te ofrecemos</span></p>
+        <p class="qe-ph"><span>Lo que te ofrecemos</span></p>
         <div class="offer offer-wide">
           <div class="ow-main">
             <span class="of-top"><span class="ico-ring"><span class="ico" style="--i:url(/shared/icons/bolsa-empleo.svg)"></span></span><small>Capacitados</small></span>
@@ -252,16 +254,16 @@
 </div>
 
 <!-- ============================================================ 05 · Quiénes somos (antes 06; «05 Talleres» sale de la portada, la página /talleres/ sigue) -->
-<section class="sec qs-sec qs-v2" id="quienes" data-ola="light" aria-labelledby="qs-t">
+<section class="sec qs-sec qs-v2" id="quienes" data-fx="a" data-ola="light" aria-labelledby="qs-t">
   <!-- Quiénes somos: las fotos son provisionales (se cambiarán por fotos de Vincent y Alejandro). -->
   <div class="wrap">
     <div class="sec-head">
       <div><h2 class="h2" id="qs-t">Perseverantes y trabajadores.</h2></div>
-      <p class="lead">No venimos a decir que somos los mejores vendedores. Somos perseverantes y trabajadores: constancia, oficio y muchas horas de calle y de teléfono.</p>
+      <p class="lead corta">No venimos a decir que somos los mejores vendedores. Somos perseverantes y trabajadores: constancia, oficio y muchas horas de calle y de teléfono.</p>
     </div>
     
     <div class="qs-team"><article class="qs-card qs-vincent" id="qs-c-vincent"><figure class="qs-ph"><img src="/shared/img/ponente-izq-1052.webp" srcset="/shared/img/ponente-izq-600.webp 189w, /shared/img/ponente-izq-1052.webp 331w" sizes="(max-width: 700px) 90vw, 420px" width="331" height="1052" alt="Foto de Vincent Guacaran" loading="lazy" decoding="async"><figcaption class="qs-tag"><b>Vincent Guacaran</b><span>Asesor financiero | Experto en ventas</span></figcaption></figure><div class="qs-body"><h3>Vincent Guacaran</h3><p class="role">Asesor financiero | Experto en ventas</p><p class="qs-bio">Economista y asesor financiero MiFID II. Vende inversión, hipotecas y renting de coches, y ha dirigido equipos comerciales en el sector de inversión.</p><ul class="qs-exp"><li><b>7 años</b><span>de venta por teléfono y en persona</span></li><li><b>2 equipos</b><span>comerciales dirigidos (unas 25 personas): selección y formación</span></li><li><b>9 personas</b><span>en el equipo de marketing que coordinó</span></li></ul></div></article><article class="qs-card qs-alejandro" id="qs-c-alejandro"><figure class="qs-ph"><img src="/shared/img/ponente-der-1052.webp" srcset="/shared/img/ponente-der-600.webp 163w, /shared/img/ponente-der-1052.webp 286w" sizes="(max-width: 700px) 90vw, 420px" width="286" height="1052" alt="Foto de Alejandro Mendoza" loading="lazy" decoding="async"><figcaption class="qs-tag"><b>Alejandro Mendoza</b><span>Experto en ventas | Marketing digital y diseño</span></figcaption></figure><div class="qs-body"><h3>Alejandro Mendoza</h3><p class="role">Experto en ventas | Marketing digital y diseño</p><p class="qs-bio">Experiencia comercial en inversión, hipotecas y coches. Lleva al taller lo que funciona en la calle y al teléfono, con ejemplos reales.</p><ul class="qs-exp"><li><b>5 años</b><span>vendiendo por teléfono y en persona</span></li><li><b>Coautor</b><span>del método «Vendedor de 0 a 100»</span></li><li><b>3 sectores</b><span>inversión, hipotecas y coches</span></li></ul></div></article></div>
-    <div class="qs-foot">
+    <div class="qs-foot" data-fx="a">
     <figure class="motto">
       <blockquote><p>«Nadie se queda atrás.»</p></blockquote>
       <figcaption>Como en la expedición de Shackleton (1914–1917): el Endurance quedó atrapado en el hielo y se hundió; los 28 hombres volvieron a casa.</figcaption>
@@ -277,7 +279,7 @@
 </section>
 
 <!-- ============================================================ CTA -->
-<section class="sec-tight cta-band cta-light" id="hablamos" data-ola="light" aria-labelledby="cta-t">
+<section class="sec-tight cta-band cta-light" id="hablamos" data-fx="a" data-ola="light" aria-labelledby="cta-t">
   <svg class="proa-bg" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg>
   <div class="wrap cta-in">
     <div><h2 class="h2" id="cta-t">¿Hablamos 15 minutos?</h2><p class="lead">Vamos a tu oficina en Madrid, con horario flexible. Escríbenos y te respondemos.</p></div>
@@ -285,7 +287,7 @@
   </div>
 </section>
 </main>
-<footer class="foot foot-ola" data-ola="light"><svg class="foot-mark" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg><div class="wrap">
+<footer data-fx="a" class="foot foot-ola" data-ola="light"><svg class="foot-mark" viewBox="0 0 512 512" aria-hidden="true"><path d="M64 116C192 79.04 292 105.08 464 32L399 136C261.65 171.52 137.70 146.56 64 232Z" /><path d="M64 254C177.92 226.72 266.92 245.94 420 192L360 288C238.64 318.34 129.12 297.02 64 370Z" /><path d="M64 392C186.88 367.36 282.88 384.72 448 336L378 448C242.98 475.84 164.48 465.92 64 480Z" /></svg><div class="wrap">
   <div class="foot-in">
     <div><img decoding="async" class="foot-logo" src="/shared/brand/proa-lockup-horizontal-light.svg?v=20261229" width="617" height="124" alt="Endurance &amp; Co · Build to Last" loading="lazy"></div>
     <div><h4>Servicios</h4><ul><li><a href="/talleres/">Talleres y charla</a></li><li><a href="/talleres/#f-consultoria">Consultoría</a></li><li><a href="/crm-a-medida/">CRM a medida</a></li></ul></div>
@@ -294,9 +296,11 @@
   </div>
   <div class="foot-base"><span><b>Build to last.</b> &nbsp;© 2026 Endurance &amp; Co</span></div>
 </div></footer>
-<script src="/assets/site.js?v=20261231f"></script>
+<script src="/assets/site.js?v=20261231g"></script>
 <script src="/assets/fondo-ola.js?v=20261231f"></script>
-<script src="/assets/metodo-movil.js?v=20261231f"></script>
+<script src="/assets/metodo-movil.js?v=20261231h"></script>
 <script src="/assets/metodo-fondo.js?v=20261231f"></script>
+<script src="/assets/movil.js?v=20261231a"></script>
+<script src="/assets/quien.js?v=21"></script>
 </body>
 </html>
