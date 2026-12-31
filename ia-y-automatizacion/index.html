@@ -21,8 +21,8 @@
 <link rel="preload" href="/assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css?v=20261229za">
-<link rel="stylesheet" href="/assets/site.css?v=20261231f">
-<link rel="stylesheet" href="/assets/movil.css?v=20261231b">
+<link rel="stylesheet" href="/assets/site.css?v=20261231r">
+<link rel="stylesheet" href="/assets/movil.css?v=20261231r">
 </head>
 <body class="p-ia hf ia-top">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -35,7 +35,7 @@
     <span class="lk-tono" aria-hidden="true"></span>
     <img decoding="async" class="lk-mark lk-d" src="/shared/brand/proa-mark-white.svg" width="512" height="512" alt="">
   </a>
-  <nav class="topnav" aria-label="Principal"><a href="/talleres/">Servicios</a><a href="/crm-a-medida/">CRM</a><a href="/ia-y-automatizacion/">IA</a><a href="/#quienes">Quiénes somos</a><a href="/contacto/" target="_blank" rel="noopener">Contacto</a></nav>
+  <nav class="topnav" aria-label="Principal"><a href="/talleres/">Servicios</a><a href="/crm-a-medida/">CRM</a><a href="/ia-y-automatizacion/" aria-current="page">IA</a><a href="/#quienes">Quiénes somos</a><a href="/contacto/" target="_blank" rel="noopener">Contacto</a></nav>
   <a class="btn btn-primary btn-sm" href="/contacto/" target="_blank" rel="noopener">¿Hablamos 15 minutos?</a>
   <details class="mnav"><summary class="menu-btn" aria-label="Menú"><span></span></summary><nav aria-label="Menú móvil"><a href="/talleres/">Servicios</a><a href="/crm-a-medida/">CRM</a><a href="/ia-y-automatizacion/">IA</a><a href="/#quienes">Quiénes somos</a><a href="/contacto/" target="_blank" rel="noopener">Contacto</a></nav></details>
 </div></header>
@@ -432,14 +432,16 @@
     var W = window, STILL = /[?&]still=1\b/.test(location.search) || (W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); box.insertBefore(cv, box.firstChild);
     var ctx = cv.getContext('2d'), dpr = 1, w = 0, h = 0, t0 = 0;
-    function size() { dpr = Math.min(W.devicePixelRatio || 1, 1.5); w = document.documentElement.clientWidth; h = W.innerHeight; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }   // (18 dic) lienzos fijos a pantalla completa, recortados por su franja: la ola no se arrastra al bajar
+    function size() { dpr = Math.min(W.devicePixelRatio || 1, W.matchMedia && W.matchMedia('(pointer: coarse)').matches ? 1 : 1.5); w = document.documentElement.clientWidth; h = W.innerHeight; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }   // (18 dic) lienzos fijos a pantalla completa, recortados por su franja: la ola no se arrastra al bajar
     function grid(c, cw, ch, off, T, rgb, k) {             // la misma ola en cualquier lienzo: off = dónde empieza dentro del conjunto
-      var g = 26, y0 = Math.floor(off / g) * g;
+      var g = 26, y0 = Math.floor(off / g) * g, N = 14, cubo = [], n; for (n = 0; n <= N; n++) cubo.push([]);
       for (var gx = -g; gx < cw + g; gx += g) for (var gy = y0 - g * 2; gy < off + ch + g * 2; gy += g) {
         var p1 = gx * .011 + T * .7, p2 = gy * .016 - T * .55, p3 = (gx + gy) * .006 + T * .4, zh = Math.sin(p1) + Math.sin(p2) + Math.sin(p3);
         var px = gx + Math.cos(p1) * 19 + Math.cos(p3) * 12, py = gy + Math.cos(p2) * 17 + Math.cos(p3) * 12 + zh * 5 - off, lift = (zh + 3) / 6;
-        c.fillStyle = 'rgba(' + rgb + ',' + (Math.min(.75, .05 + .42 * lift * lift) * k).toFixed(3) + ')'; c.beginPath(); c.arc(px, py, .5 + 1.5 * lift, 0, 6.283); c.fill();
+        if (py < -6 || py > ch + 6) continue; cubo[Math.round(lift * lift * N)].push(px, py, .5 + 1.5 * lift);
       }
+      // (31 dic) velocidad: los puntos se pintan en 15 tandas por transparencia, no de uno en uno
+      for (n = 0; n <= N; n++) { var q = cubo[n]; if (!q.length) continue; c.fillStyle = 'rgba(' + rgb + ',' + (Math.min(.75, .05 + .42 * n / N) * k).toFixed(3) + ')'; c.beginPath(); for (var i = 0; i < q.length; i += 3) { c.moveTo(q[i] + q[i + 2], q[i + 1]); c.arc(q[i], q[i + 1], q[i + 2], 0, 6.283); } c.fill(); }
     }
     var MODE = (location.search.match(/[?&]franja=([1-4])/) || [])[1] || 'd', LIGHT = MODE === '1' || MODE === '2', ls = null, lc = null, lx = null;
     function glassInit() { var g = document.getElementById('como-funciona'); if (g) g.classList.add('cf-glass', 'cf-v' + MODE); }
@@ -478,7 +480,8 @@
     }
     size(); W.addEventListener('resize', size);
     if (STILL) { draw(4); W.addEventListener('scroll', function () { draw(4); }, { passive: true }); return; }
-    (function f(now) { if (!t0) t0 = now; draw((now - t0) / 1000 + 4); requestAnimationFrame(f); })(performance.now());
+    var TOQUE = W.matchMedia && W.matchMedia('(pointer: coarse)').matches, ult = -99;   // (31 dic) velocidad: 30 imágenes por segundo (20 en táctil), como el fondo del resto de la web
+    (function f(now) { requestAnimationFrame(f); if (now - ult < (TOQUE ? 48 : 31)) return; ult = now; if (!t0) t0 = now; draw((now - t0) / 1000 + 4); })(performance.now());
   })();
 </script>
 <script>
@@ -992,7 +995,7 @@
     panels[0].classList.add('in');
   })();
 </script>
-<script src="/assets/site.js?v=20261231g"></script>
+<script src="/assets/site.js?v=20261231r"></script>
 <script>
   /* Cabecera de IA: la forma de la IA (círculo → plastilina → estrella) en grande, con frases que se escriben debajo */
   (function () {
@@ -1007,6 +1010,7 @@
       return (2.4 + 7.4 * Math.pow(Math.abs(Math.cos(2 * a)), 7)) * (1 + .06 * Math.sin(t * 4));
     }
     function frame(now) {
+      if (!STILL) { requestAnimationFrame(frame); var rr = root.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > innerHeight) return; }   // fuera de la pantalla no se dibuja
       var t = (now - t0) / 1000, c = t % 6, A, B, m;
       if (c < .9) { A = 0; B = 0; m = 0; } else if (c < 1.8) { A = 0; B = 1; m = sm((c - .9) / .9); }
       else if (c < 3.4) { A = 1; B = 1; m = 0; } else if (c < 4.1) { A = 1; B = 2; m = sm((c - 3.4) / .7); }
@@ -1015,7 +1019,6 @@
       var rot = turns * Math.PI / 2 + t * .25 + (A === 1 || B === 1 ? .35 * Math.sin(t * .7) : 0), d = '';
       for (var i = 0; i < NP; i++) { var a = i / NP * 6.2832, r = rad(A, a, t) * (1 - m) + rad(B, a, t) * m; d += (i ? 'L' : 'M') + (Math.cos(a + rot) * r).toFixed(2) + ' ' + (Math.sin(a + rot) * r).toFixed(2); }
       path.setAttribute('d', d + 'Z');
-      if (!STILL) requestAnimationFrame(frame);
     }
     if (STILL) { frame(t0 + 2600); return; }
     requestAnimationFrame(frame);

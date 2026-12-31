@@ -1483,7 +1483,8 @@
     if (SOLO) { seqStarted = seqDone = true; }
     if (!seqDone && !RUSH) {                 // ¿ya se ve el final del diagrama y la secuencia no ha acabado? → todo de golpe
       var nr = $('next').getBoundingClientRect(), yb = (inFrame ? view.top : 0) + nr.bottom, ym = (inFrame ? view.top : 0) + nr.top + nr.height * .5;
-      if (yb < view.vh * 1.04 || ym < view.vh * .5) { ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el) reveal(el); }); rush(); }
+      var falta = D.querySelector('.phase:not(.in)'), yf = falta ? (inFrame ? view.top : 0) + falta.getBoundingClientRect().top : 1e6;   // (31 dic) si se baja más deprisa que la secuencia, no queda la pantalla vacía
+      if (yb < view.vh * 1.04 || ym < view.vh * .5 || yf < view.vh * .34) { ['head', 'web', 'crm', 'ficha'].forEach(function (k) { var el = D.querySelector('[data-k="' + k + '"]'); if (el) reveal(el); }); rush(); }
     }
     var p1 = D.querySelector('.phase'); if (p1 && !seqStarted && (STILL || seen(p1))) { seqStarted = true; sequence(); }
     applyShown();
@@ -1513,7 +1514,7 @@
 
   /* ---------- bucle ---------- */
   var last = 0;
-  function loop(now) { var dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now; T += dt; drawWeb(dt); dotLoop(dt); if (!STILL) requestAnimationFrame(loop); }
+  function loop(now) { var dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now; if (inFrame && (view.top > view.vh + 80 || view.top + D.documentElement.scrollHeight < -80)) { requestAnimationFrame(loop); return; }   /* fuera de la pantalla no se dibuja */ T += dt; drawWeb(dt); dotLoop(dt); if (!STILL) requestAnimationFrame(loop); }
 
   /* ---------- arranque ---------- */
   setDevice(); buildChans(); buildPhases(); renderPanel();

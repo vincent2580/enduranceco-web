@@ -57,7 +57,7 @@
   #crm[data-fx] .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding-inline: 18px; scrollbar-width: none; }
   #crm[data-fx] .chip { flex: none; }
   [data-fx="a"] .crm-ia-dev { position: relative; display: block; height: 262px; margin: 0; }
-  [data-fx="a"] .crm-dv--pc { position: absolute; left: -14px; top: 0; width: 340px; margin: 0; }
+  [data-fx="a"] .crm-dv--pc { position: absolute; left: 0; top: 0; width: 91%; margin: 0; }
   [data-fx="a"] .crm-dv--mv { position: absolute; right: 0; bottom: 0; width: 112px; margin: 0; }
   #como[data-fx="a"] .verbs5 { display: block; }
   #como[data-fx="a"] .verb5 { display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; padding: 13px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .18); border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
@@ -90,8 +90,8 @@
   .qs-foot[data-fx="a"] .thought { background: var(--mid) !important; color: #fff !important; font-size: 20px; line-height: 1.32; }
   .qs-foot[data-fx="a"] .motto p { font-size: 30px; }
   .cta-band[data-fx] .cta-in { gap: 14px; }
-  .cta-band[data-fx] .cta-acts { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; }
-  .cta-band[data-fx] .cta-mail { font-size: 13px; }
+  .cta-band[data-fx] .cta-acts { display: grid; justify-items: start; gap: 4px; }
+  .cta-band[data-fx] .cta-mail { font-size: 14px; padding: 13px 0; white-space: nowrap; }
   .cta-band[data-fx] .cta-acts .btn { white-space: nowrap; }
   .foot[data-fx] .wrap { padding-top: 26px; padding-bottom: 22px; }
   .foot[data-fx] .foot-logo { width: 210px; height: auto; }
@@ -163,7 +163,7 @@
   #inicio.hero[data-fx="b"] .sub-slogan { max-width: 300px; }
   #servicios[data-fx] .qh-list { grid-auto-flow: row !important; grid-auto-columns: auto !important; }
   #servicios[data-fx="a"] .qh-list { grid-template-columns: minmax(0, 1fr) !important; }
-  [data-fx="a"] .crm-ia-dev .crm-dv--pc { width: 336px !important; max-width: none; transform: none; }
+  [data-fx="a"] .crm-ia-dev .crm-dv--pc { width: 91% !important; max-width: none; transform: none; }
   [data-fx="a"] .crm-ia-dev .crm-dv--mv { width: 108px !important; max-width: none; transform: none; left: auto; }
   [data-fx="a"] .crm-ia-dev { height: 232px !important; margin-top: 6px !important; }
   #crm[data-fx] .hero-cta { flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; }
@@ -292,6 +292,9 @@
   #en-el-crm[data-fx="a"] .ecp { min-height: 0; }
   #con-ia[data-fx] .fj-mas, #formatos[data-fx] .fj-mas { margin: -14px auto 0; }
   .fj-by { margin: 0 0 14px; font-size: 16px; line-height: 1.45; }
+  /* (31 dic) repaso de márgenes */
+  .fx-fmt[data-fx] .fx2 > :is(.fx2-pain, .fx2-cols) { margin-top: -14px !important; }
+  #en-el-crm[data-fx] .ecw { margin-inline: 0; }
 }
 /* CRM · «Cuatro verbos»: en el móvil, solo la ola de puntos; sin la red de líneas rectas */
 @media (max-width: 700px) { #consigue > .net-bg { display: none; } }
