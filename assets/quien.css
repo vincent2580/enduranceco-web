@@ -23,6 +23,8 @@
   #para-quien[data-q] .qe-card[aria-selected="false"] .qe-front { justify-content: flex-start; gap: 22px; padding: 26px 0; background: rgba(255, 255, 255, .78); } #para-quien[data-q] .qe-card[aria-selected="false"]:hover .qe-front { background: #E6F7FE; border-color: var(--qb); }
   #para-quien[data-q] .qe-card[aria-selected="false"] .qe-icon { width: 62px; height: 62px; } #para-quien[data-q] .qe-card[aria-selected="false"] .qe-cap { display: block; writing-mode: vertical-rl; transform: rotate(180deg); } #para-quien[data-q] .qe-card[aria-selected="false"] .qe-cap b { font-size: 22px; white-space: nowrap; } #para-quien[data-q] .qe-card[aria-selected="false"] .qe-cap em { display: none; }
   #para-quien[data-q] .qe-panel .offers > .offer { column-gap: 40px; }
+  /* el icono, grande a la derecha, sobresale del recuadro */
+  #para-quien[data-q] .qe { padding-top: 34px; } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-front { flex-direction: row-reverse; justify-content: space-between; min-height: 164px; padding: 0 34px; } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-icon { width: 214px; height: 214px; margin: -34px 0 -16px; } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-cap b { font-size: 50px; }
 }
 @media (max-width: 760px) {
   #para-quien[data-q] .qe { display: flex; flex-direction: column; gap: 8px; }
@@ -35,4 +37,5 @@
   #para-quien[data-q] .offers > .offer:not(.ve) { row-gap: 0; }
   #para-quien[data-q] .offer-wide::after { display: none; } #para-quien[data-q] .offers > .offer::after { content: ""; grid-area: mas; width: 13px; height: 13px; background: linear-gradient(currentColor, currentColor) 50% 50% / 13px 2px no-repeat, linear-gradient(currentColor, currentColor) 50% 50% / 2px 13px no-repeat; color: var(--ink) !important; align-self: center; justify-self: end; transition: transform .25s; } #para-quien[data-q] .offers > .offer.ve::after { transform: rotate(45deg); }
   #para-quien[data-q] .offers > .offer:not(.ve) > :is(p, .of-chips, .link) { display: none; } #para-quien[data-q] .offer-wide { margin: 0; padding: 14px 0 6px; }
+  #para-quien[data-q] .qe-card[aria-selected="true"] { margin-top: 20px; } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-front { flex-direction: row-reverse; justify-content: space-between !important; height: 96px; padding: 0 12px 0 18px; } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-icon { width: 124px; height: 124px; margin: -26px 0 -8px; } #para-quien[data-q] .qe-card[aria-selected="true"] .qe-cap b { font-size: 28px; line-height: 1.04; }
 }
