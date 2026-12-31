@@ -27,6 +27,7 @@
 /* (19 dic) Formación: números de marca de agua por servicio (01 talleres, 02 charla, 03 consultoría) */
 document.addEventListener('DOMContentLoaded',function(){[['dinamicas','01'],['charla','02'],['consultoria','03']].forEach(function(x){var e=document.getElementById(x[0]);if(e)e.insertAdjacentHTML('afterbegin','<span class="srv-num" aria-hidden="true">'+x[1]+'</span>')})});
 </script>
+<link rel="stylesheet" href="/assets/franjas.css?v=7">
 </head>
 <body class="p-formacion hf">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -322,5 +323,6 @@ document.addEventListener('DOMContentLoaded',function(){
 /* (19 dic) icono del título: tan alto como el título y su subtítulo juntos */
 (function(){function f(){document.querySelectorAll('.ttl-row').forEach(function(r){var t=r.lastElementChild;r.style.setProperty('--ih',t.offsetHeight+'px')})}addEventListener('resize',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f);addEventListener('load',f);f()})();
 </script>
+<script src="/assets/franjas.js?v=7"></script>
 </body>
 </html>
