@@ -25,7 +25,7 @@
     n.style.cssText = 'grid-area:auto;left:' + (p.c.x - r.x) + 'px;top:' + (p.c.y - r.y) + 'px;width:' + p.c.w + 'px;height:' + p.c.h + 'px'; root.append(n); an(n, [{ opacity: 1 }, { opacity: 0 }], { d: 180, e: 'ease-out', f: 'both' }).onfinish = function () { n.remove(); };
   }
   function mueve(a) {
-    if (STILL) return; calma(); var b = foto(), m = mq.matches, k = cards.indexOf(elegido()), pn = pan.filter(function (x) { return !x.hidden; })[0];
+    if (STILL) return; calma(); W.__quieto = performance.now() + 900; var b = foto(), m = mq.matches, k = cards.indexOf(elegido()), pn = pan.filter(function (x) { return !x.hidden; })[0];
     cards.forEach(function (c, i) {
       var p = a.c[i], q = b.c[i], cambia = p.on !== q.on || a.abierto !== b.abierto, fo = c.querySelector('.qe-fondo'), ic = c.querySelector('.qe-icon'), cp = c.querySelector('.qe-cap'), s = q.i.w ? p.i.w / q.i.w : 1, az = c.querySelector('.qe-3d:not(.qe-bl)'), bl = c.querySelector('.qe-bl');
       an(fo, [{ left: p.f.x - q.f.x + 'px', top: p.f.y - q.f.y + 'px', width: p.f.w + 'px' }, { left: '0px', top: '0px', width: q.f.w + 'px' }]); an(fo, [{ height: p.f.h + 'px' }, { height: q.f.h + 'px' }], { d: a.abierto && cambia && q.on ? 260 : DUR });
@@ -47,7 +47,7 @@
       an(pn, [{ clipPath: 'inset(0 -40px 100% -40px)' }, { clipPath: 'inset(0 -40px -70px -40px)' }], { d: 420, r: m ? 160 : 270 }); if (m) an(pn, [{ translate: '0px ' + (a.c[k].f.y - b.c[k].f.y) + 'px' }, { translate: '0px 0px' }]);
       $$('.offers > .offer, .ow-main, .ow-also', pn).forEach(function (o, n) { an(o, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { d: 320, r: (m ? 240 : 350) + n * 60, e: 'ease-out' }); });
     }
-    an(root, [{ marginBottom: b.mb + a.h - b.h + 'px' }, { marginBottom: b.mb + 'px' }]);   // lo de debajo baja o sube al mismo ritmo
+    var va = W.scrollY + W.innerHeight; if (Math.min(a.r.y + a.h, b.r.y + b.h) < va) an(root, [{ marginBottom: b.mb + a.h - b.h + 'px' }, { marginBottom: b.mb + 'px' }]);   // lo de debajo baja o sube al mismo ritmo
   }
   function coloca() { var c = elegido(); if (c) sec.setAttribute('data-q', c.getAttribute('data-k')); else sec.removeAttribute('data-q'); }
   function cierra() { cards.forEach(function (c, i) { c.setAttribute('aria-selected', 'false'); c.classList.remove('on'); c.tabIndex = i ? -1 : 0; }); pan.forEach(function (p) { p.hidden = true; }); root.removeAttribute('data-chosen'); }
