@@ -46,8 +46,8 @@ export function Chat({ org, people, person, onMail, onCall }: { org: Org; people
           </div>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <Button size="sm" className="bg-llamar text-white hover:bg-llamar/85" onClick={onCall}><Phone size={14} aria-hidden />Llamar</Button>
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary-hover" onClick={onMail}><Mail size={14} aria-hidden />Correo</Button>
+          <Button size="sm" className="bg-llamar-suave text-llamar-tinta hover:bg-llamar hover:text-white focus-visible:bg-llamar focus-visible:text-white" onClick={onCall}><Phone size={14} aria-hidden />Llamar</Button>
+          <Button size="sm" className="bg-primary-soft text-primary hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground" onClick={onMail}><Mail size={14} aria-hidden />Correo</Button>
         </div>
       </header>
       <Conversacion key={person.id} org={org} people={people} person={person} />
