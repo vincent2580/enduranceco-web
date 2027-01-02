@@ -265,7 +265,7 @@ button.campo:focus-within:not(:focus-visible) { background-color: var(--campo); 
 .filtros [aria-label='Filtrar la actividad'] > button[aria-pressed='false']:hover { background: var(--boton); }
 /* La esquina donde se juntan el menú y la barra de arriba, redondeada como las fichas. */
 @media (min-width: 1024px) {
-  [data-skin='endurance'] .barra::before { content: ''; position: absolute; top: 100%; left: 0; width: 16px; height: 16px; background: radial-gradient(circle at 100% 100%, transparent 15.5px, var(--sidebar) 16px); pointer-events: none; }
+  [data-skin='endurance'] .barra::before { content: ''; position: absolute; top: calc(100% + 1px); left: 0; width: 24px; height: 24px; border-top-left-radius: 24px; box-shadow: 0 0 0 24px var(--sidebar); clip-path: inset(0); pointer-events: none; }
   html:has([data-slack-lleno], [data-lleno]) { scrollbar-gutter: auto; }
   /* El panel de Slack, un punto más claro que el menú, para que no se fundan. */
   [data-slack-lleno] { --sidebar: color-mix(in srgb, #0b1220 91%, #6f9fe0); }
