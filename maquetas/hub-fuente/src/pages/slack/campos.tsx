@@ -17,7 +17,7 @@ export function Campo({ label, children, className }: { label: string; children:
 export function Select<T extends string>({ value, onChange, options, className, ...p }: Omit<ComponentProps<'select'>, 'value' | 'onChange'> & { value: T; onChange: (v: T) => void; options: { value: T; label: string }[] }) {
   return (
     <span className="relative block min-w-0">
-      <select value={value} onChange={(e) => onChange(e.target.value as T)} className={cn('h-10 w-full appearance-none truncate rounded-lg border border-input bg-card pr-8 pl-3 text-sm text-foreground hover:bg-muted', className)} {...p}>
+      <select value={value} onChange={(e) => onChange(e.target.value as T)} className={cn('h-10 w-full appearance-none truncate campo rounded-lg pr-8 pl-3 text-sm text-foreground', className)} {...p}>
         {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
       </select>
       <ChevronDown size={14} className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-muted-foreground" aria-hidden />

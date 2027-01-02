@@ -1,26 +1,56 @@
-import { ArrowRight, Check, ListTodo, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Check, Clock, ListTodo, Lock, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
-import { Button } from '@/components/ui'
-import { fmtMinutes } from '@/lib/format'
-import { focusTasks, projectOf } from '@/lib/selectors'
+import { Button, Input } from '@/components/ui'
+import { TODAY, toDay } from '@/data/build'
+import { fmtDate, fmtMinutes } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { isDueNow, useAcciones } from '@/state/acciones'
-import { useHub } from '@/state/hub'
-import { KIND_ICON, useAbrir } from '../acciones/Acciones'
+import { addDay } from '@/state/acciones'
+import { useProxima } from '@/state/proxima'
+import { useAbrir } from '../acciones/Acciones'
 
-interface Item { id: string; title: string; text: string; icon?: LucideIcon; go: () => void; goLabel: string; done: () => void }
+const BASE = 'inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap'
+const LLENO = 'bg-signal text-sidebar hover:brightness-95'
 
-/** Lo siguiente que toca, desde cualquier pantalla: primero lo creado que ya ha llegado, después las tareas de hoy. */
+/** Como en el CRM Broker: «Realizar tarea», después «Hecho» y «Posponer», y al terminar «Próxima tarea». `dark`: el móvil, solo con iconos. */
 export function Proxima({ dark }: { dark?: boolean }) {
-  const { ds, me, actions } = useHub()
-  const a = useAcciones()
-  const { abrir } = useAbrir()
-  const go = useNavigate()
-  const { pathname } = useLocation()
+  const t = useProxima()
+  // La tarea que toca se queda fija aunque se termine en otra pantalla: así se ve que ya se puede pasar a la siguiente.
+  const id = t.actual?.id
+  useEffect(() => { if (id && t.turno.ancla !== id) t.pon({ ancla: id }) }, [id, t.turno.ancla])
+  const cuenta = t.n > 0 && !t.acabada && <span className="tnum rounded-md bg-sidebar/15 px-1.5 text-xs leading-5" aria-label={`tarea ${t.k} de ${t.n}`}>{t.k}/{t.n}</span>
+  const forma = cn(BASE, LLENO, dark && 'w-10 px-0')
+
+  if (t.estado === 'dentro') return (
+    <div role="group" aria-label={`Tarea ${t.k} de ${t.n}: ${t.actual!.title}`} className="flex shrink-0 gap-1.5">
+      <button key="hecho" type="button" onClick={t.hecho} title={`Marcar como hecha: ${t.actual!.title}`} aria-label={dark ? 'Hecho' : undefined} className={cn(forma, 'px-entra')}><Check size={16} strokeWidth={2.6} aria-hidden />{!dark && <>Hecho{cuenta}</>}</button>
+      <Posponer dark={dark} onPick={t.posponer} />
+    </div>
+  )
+  if (t.estado !== 'libre') {
+    const texto = t.siguiente ? `Próxima tarea: ${t.siguiente.title}` : 'Todo hecho · Volver al inicio'
+    return (
+      <button key={t.estado} type="button" onClick={t.seguir} title={texto} aria-label={texto} className={cn(forma, 'px-sigue', !dark && 'max-w-[min(27rem,34vw)]')}>
+        {!dark && <span className="relative z-[1] min-w-0 truncate">{texto}</span>}
+        <span aria-hidden className="relative z-[1] grid size-[18px] shrink-0 place-items-center *:[grid-area:1/1]"><Lock size={15} className="px-candado" /><ArrowRight size={16} className="px-flecha" /></span>
+      </button>
+    )
+  }
+  const texto = t.acabada ? 'Todo hecho' : 'Realizar tarea'
+  return (
+    <button key="libre" type="button" onClick={t.realizar} title={t.actual ? `Ahora: ${t.actual.title}` : undefined} aria-label={dark ? `${texto}${t.actual ? `, ${t.k} de ${t.n}` : ''}` : undefined} className={cn(forma, t.turno.dentro && 'px-entra')}>
+      <Zap size={16} strokeWidth={2.4} aria-hidden />{!dark && <>{texto}{cuenta}</>}
+    </button>
+  )
+}
+
+const OPCIONES: [string, number][] = [['Mañana', 1], ['En 3 días', 3], ['La semana que viene', 7]]
+
+function Posponer({ dark, onPick }: { dark?: boolean; onPick: (day: string, time?: string) => void }) {
+  const hoy = toDay(TODAY)
   const [open, setOpen] = useState(false)
+  const [day, setDay] = useState(addDay(hoy, 1))
+  const [time, setTime] = useState('')
   const box = useRef<HTMLDivElement>(null)
-  useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     if (!open) return
     const out = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
@@ -29,44 +59,42 @@ export function Proxima({ dark }: { dark?: boolean }) {
     addEventListener('keydown', esc)
     return () => { removeEventListener('pointerdown', out); removeEventListener('keydown', esc) }
   }, [open])
-
-  const due: Item[] = a.items.filter((i) => i.from === 'propia' && i.kind !== 'reservado' && i.who.includes(me.id) && isDueNow(i)).map((i) => ({
-    id: i.id, title: i.title, text: [a.nameOf(i.orgId), i.time ?? 'hoy'].filter(Boolean).join(' · '), icon: i.kind === 'tarea' ? undefined : KIND_ICON[i.kind],
-    go: () => abrir(i.id), goLabel: 'Abrir', done: () => a.toggle(i),
-  }))
-  const items: Item[] = [...due, ...focusTasks(ds, me.id).filter((t) => t.status !== 'done').map((t) => ({
-    id: t.id, title: t.title, text: `${projectOf(ds, t.projectId)?.name ?? 'Sin proyecto'} · ${fmtMinutes(t.estimateMin)}`,
-    go: () => go(t.projectId ? `/proyectos/${t.projectId}` : '/hoy'), goLabel: t.projectId ? 'Abrir proyecto' : 'Ver en Hoy', done: () => actions.setTaskStatus(t.id, 'done'),
-  }))]
-  const [first, ...rest] = items
+  const pick = (d: string, h?: string) => { setOpen(false); onPick(d, h) }
   return (
-    <div ref={box} className="relative shrink-0">
-      <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={`Próxima tarea. Quedan ${items.length}`} onClick={() => setOpen(!open)} className={cn('relative inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium', dark ? 'size-10 hover:bg-white/10' : 'h-10 bg-signal px-4 font-semibold text-sidebar hover:brightness-95')}>
-        <ListTodo size={dark ? 19 : 16} aria-hidden />
-        {!dark && <><span>Próxima tarea</span>{items.length > 0 && <span className="tnum rounded-md bg-sidebar/15 px-1.5 text-xs leading-5">{items.length}</span>}</>}
-        {dark && items.length > 0 && <span className="tnum absolute top-1 right-0.5 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] leading-4 font-semibold text-primary-foreground">{items.length}</span>}
+    <div ref={box} className="relative">
+      <button type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={dark ? 'Posponer' : undefined} onClick={() => setOpen(!open)} className={cn(BASE, 'px-entra bg-signal/15 text-signal inset-ring inset-ring-signal/60 transition-colors hover:bg-signal/25 aria-expanded:bg-signal/25', dark && 'w-10 px-0')}>
+        <Clock size={15} aria-hidden />{!dark && 'Posponer'}
       </button>
       {open && (
-        <div role="dialog" aria-label="Próxima tarea" className="animate-rise absolute top-full right-0 z-[70] mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-xl border bg-popover p-4 text-foreground shadow-lg max-lg:fixed max-lg:top-14 max-lg:right-3">
-          {!first ? <p className="text-sm text-soft">Todo hecho por hoy.</p> : (
-            <>
-              <p className="text-[13px] text-muted-foreground">Ahora toca</p>
-              <p className="mt-0.5 flex items-start gap-2 font-medium">{first.icon && <first.icon size={16} className="mt-1 shrink-0 text-primary" aria-hidden />}{first.title}</p>
-              <p className="tnum mt-0.5 text-[13px] text-muted-foreground">{first.text}</p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
-                <Button size="sm" onClick={() => { setOpen(false); first.go() }}>{first.goLabel}<ArrowRight size={15} aria-hidden /></Button>
-                <Button size="sm" variant="outline" onClick={first.done}><Check size={15} aria-hidden />Hecha</Button>
-              </div>
-              {rest.length > 0 && (
-                <div className="mt-4 border-t pt-3">
-                  <p className="text-[13px] text-muted-foreground">Después</p>
-                  <ul className="mt-1 grid gap-1">{rest.slice(0, 3).map((t) => <li key={t.id} className="truncate text-sm">{t.title}</li>)}</ul>
-                </div>
-              )}
-            </>
-          )}
+        <div role="dialog" aria-label="Posponer" className="animate-rise absolute top-full right-0 z-[70] mt-2 w-[min(19rem,calc(100vw-1.5rem))] rounded-xl border bg-popover p-3 text-foreground shadow-lg max-lg:fixed max-lg:top-14 max-lg:right-3">
+          <p className="px-2 text-[13px] text-muted-foreground">Posponer hasta</p>
+          <div className="mt-1 grid">
+            {OPCIONES.map(([label, k]) => <button key={k} type="button" onClick={() => pick(addDay(hoy, k))} className="flex h-10 items-center justify-between gap-3 rounded-lg px-2 text-left text-sm font-medium hover:bg-primary-soft">{label}<span className="tnum text-[13px] font-normal text-muted-foreground">{fmtDate(addDay(hoy, k))}</span></button>)}
+          </div>
+          <form onSubmit={(e) => { e.preventDefault(); pick(day, time || undefined) }} className="mt-2 border-t px-2 pt-3">
+            <div className="grid grid-cols-[1.25fr_1fr] gap-2 text-[13px] text-muted-foreground">
+              <label className="min-w-0">Fecha<Input type="date" required min={hoy} value={day} onChange={(e) => setDay(e.target.value)} className="mt-1 px-2 text-foreground" /></label>
+              <label className="min-w-0">Hora (opcional)<Input type="time" step={900} value={time} onChange={(e) => setTime(e.target.value)} className="mt-1 px-2 text-foreground" /></label>
+            </div>
+            <Button type="submit" size="sm" className="mt-3 w-full">Posponer</Button>
+            <p className="mt-2 text-[13px] text-muted-foreground">Pasa al final de tu lista.</p>
+          </form>
         </div>
       )}
     </div>
+  )
+}
+
+/** Encima de la ficha, qué hay que hacer en ella. Lo que ya sale como aviso en la ficha del cliente no se repite. */
+export function EnCurso() {
+  const { estado, actual } = useProxima()
+  const { abrir } = useAbrir()
+  if (estado !== 'dentro' || !actual || (actual.from === 'propia' && actual.orgId)) return null
+  return (
+    <section aria-label="Tarea en curso" className="px-entra mb-4 flex items-center gap-2.5 rounded-xl bg-primary-soft py-2 pr-2 pl-4 text-sm text-primary">
+      <ListTodo size={16} className="shrink-0" aria-hidden />
+      <p className="min-w-0 flex-1"><strong className="font-semibold">{actual.title}</strong> <span className="tnum whitespace-nowrap">· {fmtMinutes(actual.min)}</span></p>
+      <Button size="sm" variant="outline" onClick={() => abrir(actual.id)}>Ver tarea</Button>
+    </section>
   )
 }

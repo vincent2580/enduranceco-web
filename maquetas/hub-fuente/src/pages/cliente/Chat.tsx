@@ -46,8 +46,8 @@ export function Chat({ org, people, person, onMail, onCall }: { org: Org; people
           </div>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <Button variant="outline" size="sm" onClick={onCall}><Phone size={14} aria-hidden />Llamar</Button>
-          <Button variant="outline" size="sm" onClick={onMail}><Mail size={14} aria-hidden />Correo</Button>
+          <Button size="sm" className="bg-llamar-suave text-llamar-tinta hover:bg-llamar hover:text-white focus-visible:bg-llamar focus-visible:text-white" onClick={onCall}><Phone size={14} aria-hidden />Llamar</Button>
+          <Button size="sm" className="bg-primary-soft text-primary hover:bg-primary hover:text-primary-foreground focus-visible:bg-primary focus-visible:text-primary-foreground" onClick={onMail}><Mail size={14} aria-hidden />Correo</Button>
         </div>
       </header>
       <Conversacion key={person.id} org={org} people={people} person={person} />
@@ -129,14 +129,14 @@ function Conversacion({ org, people, person }: { org: Org; people: Contact[]; pe
         })}
       </div>
       {suggestion && (
-        <div className="shrink-0 border-t border-primary/30 bg-primary-soft px-3 py-2.5">
-          <p className="flex items-center gap-2 text-[13px] font-medium text-primary"><Sparkles size={14} aria-hidden /><span className="flex-1">{IA.El} propone</span><button type="button" aria-label="Quitar la propuesta" onClick={() => setHidden(true)} className="rounded p-1 hover:bg-card"><X size={14} /></button></p>
+        <div className="shrink-0 border-t border-ia/30 bg-ia-soft px-3 py-2.5">
+          <p className="flex items-center gap-2 text-[13px] font-medium text-ia"><Sparkles size={14} aria-hidden /><span className="flex-1">{IA.El} propone</span><button type="button" aria-label="Quitar la propuesta" onClick={() => setHidden(true)} className="rounded p-1 hover:bg-card"><X size={14} /></button></p>
           <p className="my-1.5 text-sm">{suggestion}</p>
-          <div className="flex gap-2"><Button size="sm" onClick={() => send(suggestion)}><Send size={13} aria-hidden />Enviar</Button><Button size="sm" variant="outline" className="bg-card hover:bg-card/70" onClick={() => { setText(suggestion); setHidden(true); input.current!.focus() }}><Pencil size={13} aria-hidden />Editar</Button></div>
+          <div className="flex gap-2"><Button size="sm" className="bg-ia hover:bg-ia/85" onClick={() => send(suggestion)}><Send size={13} aria-hidden />Enviar</Button><Button size="sm" variant="outline" className="bg-card hover:bg-card/70" onClick={() => { setText(suggestion); setHidden(true); input.current!.focus() }}><Pencil size={13} aria-hidden />Editar</Button></div>
         </div>
       )}
       <div className="shrink-0 border-t p-2">
-        <textarea ref={input} rows={text.length > 70 ? 3 : text.length > 34 ? 2 : 1} aria-label={`Mensaje para ${person.name}`} placeholder={`Escribe a ${f}`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={key} className="block w-full resize-none rounded-lg bg-background px-3 py-2 text-sm placeholder:text-muted-foreground max-lg:text-base" />
+        <textarea ref={input} rows={text.length > 70 ? 3 : text.length > 34 ? 2 : 1} aria-label={`Mensaje para ${person.name}`} placeholder={`Escribe a ${f}`} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={key} className="campo block w-full resize-none rounded-lg px-3 py-2 text-sm placeholder:text-muted-foreground max-lg:text-base" />
         <div className="mt-1 flex items-center">
           <ActionMenu align="start" label="Emoji" trigger={<Button variant="ghost" size="icon-sm"><Smile size={17} /></Button>} items={EMOJI.map((x) => ({ label: x, onSelect: () => setText((v) => v + x) }))} />
           <Button variant="ghost" size="icon-sm" aria-label="Adjuntar" title="Adjuntar" onClick={() => file.current!.click()}><Paperclip size={17} /></Button>

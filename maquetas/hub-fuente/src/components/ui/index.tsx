@@ -50,17 +50,17 @@ export function Progress({ value, label, className }: { value: number; label: st
 
 export function Switch({ className, ...p }: ComponentProps<typeof SwitchP.Root>) {
   return (
-    <SwitchP.Root className={cn('relative h-6 w-11 shrink-0 rounded-full bg-input transition-colors data-[state=checked]:bg-primary', className)} {...p}>
+    <SwitchP.Root className={cn('relative h-6 w-11 shrink-0 rounded-full bg-input align-middle transition-colors data-[state=checked]:bg-primary', className)} {...p}>
       <SwitchP.Thumb className="block size-5 translate-x-0.5 rounded-full bg-white shadow-sm transition-transform data-[state=checked]:translate-x-[22px]" />
     </SwitchP.Root>
   )
 }
 
 export const Input = ({ className, ...p }: ComponentProps<'input'>) => (
-  <input className={cn('h-10 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground placeholder:text-muted-foreground', className)} {...p} />
+  <input className={cn('campo h-10 w-full rounded-lg px-3 text-sm text-foreground placeholder:text-muted-foreground', className)} {...p} />
 )
 export const Textarea = ({ className, ...p }: ComponentProps<'textarea'>) => (
-  <textarea className={cn('w-full rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground', className)} {...p} />
+  <textarea className={cn('campo w-full rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground', className)} {...p} />
 )
 
 /** Pestañas. <Tabs value onValueChange><TabsList><Tab value>…</Tab></TabsList><TabPanel value>…</TabPanel></Tabs> */

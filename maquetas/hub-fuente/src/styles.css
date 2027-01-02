@@ -16,6 +16,12 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  /* Lo que propone el asistente. */
+  --color-llamar: #0f7a52;
+  --color-llamar-suave: #cdeedd;
+  --color-llamar-tinta: #0a5c3c;
+  --color-ia: #5535a8;
+  --color-ia-soft: #e6ddfb;
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
@@ -26,11 +32,13 @@
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-muted: var(--sidebar-muted);
   --color-signal: var(--signal);
-  /* Notas: beige, como una hoja de libreta. */
-  --color-nota: #faf1d8;
-  --color-nota-linea: #e5d5a5;
-  --color-nota-tinta: #3b3218;
-  --color-nota-suave: #6d6038;
+  /* Notas: blancas, con una cabecera azul marino. */
+  --color-nota: #fff;
+  --color-nota-linea: #cfd9e6;
+  --color-nota-tinta: #0e1a33;
+  --color-nota-suave: #51607a;
+  --color-nota-cabecera: #0b2a4a;
+  --color-nota-pie: #f5f8fc;
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-boton: var(--boton);
@@ -61,6 +69,7 @@
   --primary-soft: #c9e6f4;
   --muted: #e1e8f0;
   /* Relleno de los botones secundarios: se distingue de la tarjeta y del fondo sin necesitar línea. */
+  --campo: #e6ecf3;
   --boton: #d0deea;
   --boton-hover: #b9cede;
   --muted-foreground: #434f63;
@@ -127,6 +136,7 @@
   --primary-foreground: oklch(1 0 0);
   --primary-soft: oklch(0.95 0.018 272);
   --muted: oklch(0.956 0.003 270);
+  --campo: oklch(0.946 0.004 270);
   --boton: oklch(0.918 0.008 270);
   --boton-hover: oklch(0.872 0.012 270);
   --muted-foreground: oklch(0.49 0.012 270);
@@ -159,7 +169,6 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
-    scrollbar-gutter: stable;
   }
   body {
     background: var(--background);
@@ -236,6 +245,40 @@
 /* Al pasar el cursor, lo mismo que «Convertir en cliente» al llevarle un lead: relleno suave y línea continua. */
 .nuevo { transition: background-color 0.15s, box-shadow 0.15s; }
 .nuevo:is(:hover, :focus-visible) { background-color: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+/* Con una ventana abierta se quita la barra de desplazamiento: el fondo llega hasta el borde y nada se mueve. */
+body[data-scroll-locked] .barra::after { content: ''; position: absolute; inset: 0 calc(-1 * var(--removed-body-scroll-bar-size, 0px)) -1px auto; width: var(--removed-body-scroll-bar-size, 0px); background: inherit; border-bottom: inherit; }
+/* ---------- Campos para escribir: relleno sin línea; al escribir, fondo blanco y línea azul. Cada uno conserva su forma ---------- */
+.campo, .tb-campo { background-color: var(--campo); transition: background-color 0.15s, box-shadow 0.15s; }
+.campo:hover, .tb-campo:hover { background-color: color-mix(in srgb, var(--campo) 90%, var(--boton-hover)); }
+:is(input, textarea, select):is(.campo, .tb-campo):focus, .campo:focus-within, button.campo:focus-visible { background-color: var(--card); box-shadow: inset 0 0 0 2px var(--primary); outline: none; }
+.campo :is(input, textarea, select):focus { outline: none; }
+button.campo:focus-within:not(:focus-visible) { background-color: var(--campo); box-shadow: none; }
+/* ---------- Apartados de la ficha: pestañas con línea, y debajo los filtros sobre un fondo suave ---------- */
+.franja { gap: 2px; padding: 4px 8px 0; }
+.franja > button { flex: 0 0 auto; padding: 0 10px; }
+@media (min-width: 1280px) and (max-width: 1719px) { .franja { gap: 0; } .franja > button { padding: 0 6px; font-size: 13px; } }
+@media (min-width: 1280px) and (max-width: 1365px) { .franja { padding-inline: 5px; } .franja > button { padding: 0 3px; font-size: 12.5px; } }
+.filtros { margin: -20px -20px 20px; padding: 12px 20px; background: #f1f5fa; border-bottom: 1px solid #e3eaf2; }
+.filtros [aria-label='Filtrar la actividad'] > button[aria-pressed='false'] { background: #fff; }
+.filtros [aria-label='Filtrar la actividad'] > button[aria-pressed='false']:hover { background: var(--boton); }
+/* La esquina donde se juntan el menú y la barra de arriba, redondeada como las fichas. */
+@media (min-width: 1024px) {
+  [data-skin='endurance'] .barra::before { content: ''; position: absolute; top: calc(100% - 2px); left: -3px; width: 27px; height: 27px; background: var(--sidebar); clip-path: path('M0 0H27V3A24 24 0 0 0 3 27H0Z'); pointer-events: none; }
+  /* El panel de Slack, un punto más claro que el menú, para que no se fundan. */
+  [data-slack-lleno] { --sidebar: color-mix(in srgb, #0b1220 91%, #6f9fe0); }
+  [data-skin='generico'] [data-slack-lleno] { --sidebar: #2b303c; }
+}
+/* ---------- «Realizar tarea»: components/layout/Proxima.tsx. Mismos movimientos que en Broker ---------- */
+.px-entra { animation: px-entra 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.px-sigue { position: relative; overflow: hidden; isolation: isolate; animation: px-salta 0.6s ease-out; }
+.px-sigue::after { content: ''; position: absolute; inset: -30% auto -30% 0; width: 38%; background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.62) 50%, transparent); transform: translate(-170%) skew(-20deg); pointer-events: none; animation: px-brilla 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) 0.5s infinite; }
+.px-candado { opacity: 0; animation: px-abre 0.6s ease-out; }
+.px-flecha { animation: px-flecha 0.6s ease-out; }
+@keyframes px-entra { from { opacity: 0.4; transform: translateX(8px) scale(0.96); } }
+@keyframes px-salta { 0% { box-shadow: 0 0 0 0 rgb(63 208 255 / 0.75); } 35% { transform: scale(1.05); } 70% { box-shadow: 0 0 0 12px rgb(63 208 255 / 0); transform: none; } }
+@keyframes px-brilla { 50%, to { transform: translate(360%) skew(-20deg); } }
+@keyframes px-abre { 0%, 45% { opacity: 1; } to { opacity: 0; transform: scale(0.4) rotate(-25deg); } }
+@keyframes px-flecha { 0%, 40% { opacity: 0; transform: translateX(-8px) scale(0.6); } }
 /* ---------- tableros: components/tablero.tsx. Copia en la Bitácora (tools/crm_tableros/tablero.css) ---------- */
 .tb-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; color: var(--tb-tinta); }
 .tb-barra button, .tb-panel button, .tb-tabla th button, .tb-vacio button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -265,7 +308,7 @@
 .tb-panel details[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }
 .tb-panel summary i { width: 7px; height: 7px; border-radius: 50%; background: var(--tb-acento); }
 .tb-panel details > :not(summary) { margin: 0 4px 10px; }
-.tb-campo { box-sizing: border-box; width: 100%; min-width: 0; height: 34px; padding: 0 9px; border: 1px solid var(--tb-linea); border-radius: 8px; background: var(--tb-carta); color: inherit; font: inherit; }
+.tb-campo { box-sizing: border-box; width: 100%; min-width: 0; height: 34px; padding: 0 9px; border: 0; border-radius: 8px; background: var(--campo, var(--tb-carta)); color: inherit; font: inherit; }
 .tb-entre { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 .tb-entre span { display: block; margin-bottom: 3px; color: var(--tb-suave); font-size: 12px; }
 .tb-opciones { max-height: 230px; overflow-y: auto; }
@@ -323,6 +366,7 @@
   .tb-barra .tb-seg svg { display: none; }
   .tb-barra .tb-seg { padding: 0 2px; }
   .tb-caja { overflow: visible; border: 0; background: none; }
+  .tb-n { display: none; }
   .tb-tabla, .tb-tabla tbody, .tb-tabla tfoot { display: block; }
   .tb-tabla thead { display: none; }
   .tb-tabla tr { display: block; margin-bottom: 10px; padding: 8px 14px; border: 1px solid var(--tb-linea); border-radius: calc(var(--tb-radio) + 2px); background: var(--tb-carta); }

@@ -44,7 +44,7 @@ export function OfertaNueva({ onClose }: { onClose: (id?: string) => void }) {
         <Campo label="Qué es, en una frase" className="sm:col-span-2"><Input value={o.summary} onChange={(e) => set({ summary: e.target.value })} /></Campo>
         {info ? <Campo label="Horas de contenido"><Input type="number" min={0} step={0.5} value={o.horas ?? ''} onChange={(e) => set({ horas: Number(e.target.value) || undefined })} className="tnum" /></Campo> : <div><span className="mb-1 block text-[13px] font-medium text-soft">Cuántos días dura</span><Dias value={o.dias} onChange={(dias) => set({ dias })} /></div>}
         <Campo label="Precio (opcional)"><Input type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} className="tnum" /></Campo>
-        <div><span className="mb-1 block text-[13px] font-medium text-soft">{info ? 'Quién lo lleva' : 'Quién lo da'}</span><Responsables ids={o.who} onChange={(who) => set({ who })} de="la oferta" align="start" className="h-10 w-full border border-input bg-card px-2.5 [&>svg]:ml-auto" /></div>
+        <div><span className="mb-1 block text-[13px] font-medium text-soft">{info ? 'Quién lo lleva' : 'Quién lo da'}</span><Responsables ids={o.who} onChange={(who) => set({ who })} de="la oferta" align="start" className="h-10 w-full campo px-2.5 [&>svg]:ml-auto" /></div>
         <Campo label="Página"><Select value={landing} onChange={setLanding} options={[{ value: '', label: 'Una para ella sola' }, ...t.landings.map((l) => ({ value: l.id, label: `La de ${l.name}` }))]} /></Campo>
         <Campo label="Qué incluye (una cosa por línea)" className="sm:col-span-2"><Textarea rows={3} value={o.includes.join('\n')} onChange={(e) => set({ includes: e.target.value.split('\n') })} /></Campo>
       </div>

@@ -1,6 +1,6 @@
 import { IA } from '@/nombre-asistente'
 import { Ban, Bell, CalendarClock, Check, Sparkles } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { KIND_ICON, useAbrir } from '@/components/acciones/Acciones'
 import { EmptyState, PageHeader } from '@/components/shared'
@@ -22,9 +22,9 @@ import { DatosLead } from './cliente/DatosLead'
 import { NotasArriba } from './cliente/Notas'
 import { Proceso } from './cliente/Proceso'
 
-function Aviso({ icon, children, action, tone = 'warn' }: { icon: ReactNode; children: ReactNode; action?: ReactNode; tone?: 'warn' | 'primary' }) {
+function Aviso({ icon, children, action, tone = 'primary' }: { icon: ReactNode; children: ReactNode; action?: ReactNode; tone?: 'primary' | 'ia' }) {
   return (
-    <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-2.5 text-sm', tone === 'warn' ? 'bg-warn-soft text-warn' : 'bg-primary-soft text-primary')}>
+    <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-2.5 text-sm', tone === 'ia' ? 'bg-ia-soft text-ia' : 'bg-primary-soft text-primary')}>
       <p className="flex min-w-0 flex-1 basis-72 items-start gap-2.5 [&_svg]:mt-0.5 [&_svg]:shrink-0">{icon}<span>{children}</span></p>
       {action}
     </div>
@@ -80,6 +80,14 @@ export function Ficha({ org }: { org: Org }) {
   const a = useAcciones()
   const { abrir } = useAbrir()
   const due = a.items.filter((i) => i.orgId === org.id && i.from === 'propia' && isDueNow(i))
+  // La columna de datos se queda fija al bajar: arriba si cabe entera; si es más alta que la pantalla, cuando se llega a su final.
+  const datos = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const d = datos.current!
+    const o = new ResizeObserver(() => d.style.setProperty('--alto', `${d.offsetHeight}px`))
+    o.observe(d)
+    return () => o.disconnect()
+  }, [])
   const callItem = a.find(callTo)
   const callPerson = callItem && (people.find((p) => callItem.title.includes(firstName(p.name))) ?? person)
 
@@ -93,7 +101,7 @@ export function Ficha({ org }: { org: Org }) {
             {due.map((t) => {
               const I = KIND_ICON[t.kind]
               return (
-                <Aviso key={t.id} tone="primary" icon={<I size={16} aria-hidden />} action={
+                <Aviso key={t.id} icon={<I size={16} aria-hidden />} action={
                   <span className="flex gap-2">
                     {t.kind === 'llamada' ? <Button size="sm" onClick={() => setCallTo(t.id)}>Apuntar la llamada</Button> : <Button size="sm" variant="outline" onClick={() => abrir(t.id)}>Abrir</Button>}
                     <Button size="sm" variant="outline" onClick={() => a.toggle(t)}><Check size={14} aria-hidden />Hecha</Button>
@@ -109,8 +117,8 @@ export function Ficha({ org }: { org: Org }) {
           {ZONES.map((z) => <button key={z.id} type="button" aria-pressed={zone === z.id} onClick={() => setZone(z.id)} className={cn('h-10 rounded-lg text-sm font-medium', zone === z.id ? 'bg-primary text-primary-foreground' : 'text-soft')}>{lead && z.id === 'cliente' ? 'Datos' : z.label}{z.id === 'chat' && waiting.size > 0 && <span className="tnum"> · {waiting.size}</span>}</button>)}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[14rem_minmax(0,1fr)_clamp(340px,35vw-108px,460px)] 2xl:grid-cols-[15rem_minmax(0,1fr)_clamp(340px,35vw-108px,460px)]">
-          <div className={cn('min-w-0', show('cliente'))}>{lead ? <DatosLead org={org} lead={lead} /> : <Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} />}</div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[16.5rem_minmax(0,1fr)_300px] min-[1366px]:grid-cols-[16.5rem_minmax(0,1fr)_340px] min-[1440px]:grid-cols-[16.5rem_minmax(0,1fr)_clamp(340px,35vw-108px,430px)] 2xl:grid-cols-[17.5rem_minmax(0,1fr)_clamp(340px,35vw-108px,430px)]">
+          <div ref={datos} className={cn('min-w-0 xl:sticky xl:top-[min(5rem,calc(100dvh-var(--alto,0px)-1rem))]', show('cliente'))}>{lead ? <DatosLead org={org} lead={lead} /> : <Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} />}</div>
           <div className={cn('grid min-w-0 grid-cols-1 gap-4 max-xl:lg:col-start-1', show('actividad'))}>
             {lead && !lead.consent && <Aviso icon={<Ban size={16} aria-hidden />}><strong className="font-semibold">No ha dado permiso para recibir ofertas.</strong> Contéstale si escribe, pero no le mandes publicidad.</Aviso>}
             {isDue(org) && (
@@ -124,12 +132,12 @@ export function Ficha({ org }: { org: Org }) {
               </Aviso>
             )}
             {proposals.length > 0 && (
-              <Aviso tone="primary" icon={<Sparkles size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" asChild><Link to={`/asistente?propuesta=${proposals[0].id}`}>Revisar</Link></Button>}>
+              <Aviso tone="ia" icon={<Sparkles size={16} aria-hidden />} action={<Button size="sm" variant="outline" className="bg-card hover:bg-card/70" asChild><Link to={`/asistente?propuesta=${proposals[0].id}`}>Revisar</Link></Button>}>
                 <strong className="font-semibold">{IA.El} propone {plural(proposals.length, 'cambio')}.</strong> {proposals[0].title}
               </Aviso>
             )}
             <NotasArriba org={org} people={people} />
-            <Actividad org={org} people={people} onMail={(hilo, modo, msg) => setMail({ hilo, modo, msg })} onCall={() => setCall(true)} tab={tab} onTab={setTab} />
+            <Actividad org={org} people={people} onMail={(hilo, modo, msg) => setMail({ hilo, modo, msg })} tab={tab} onTab={setTab} />
           </div>
           <div className={cn('min-w-0 lg:sticky lg:top-20 max-xl:lg:col-start-2 max-xl:lg:row-span-2 max-xl:lg:row-start-1', show('chat'))}>
             <Chat org={org} people={people} person={person} onMail={() => setMail({})} onCall={() => setCall(true)} />

@@ -3,7 +3,6 @@ import { type MouseEvent as Clic, type PointerEvent as Puntero, useRef, useState
 import { useSearchParams } from 'react-router'
 import { useAbrir } from '@/components/acciones/Acciones'
 import type { Sitio } from '@/components/acciones/Ventana'
-import { PageHeader } from '@/components/shared'
 import { Button, Card } from '@/components/ui'
 import type { Day } from '@/data/types'
 import { capital } from '@/lib/format'
@@ -120,8 +119,8 @@ export default function Calendario() {
   const common = { evs, day, people: ui.people, showHoliday: !ui.off.includes('festivo'), ghost, open }
   return (
     <>
-      <PageHeader title="Calendario" />
-      <Card className="flex flex-col overflow-hidden lg:h-[calc(100dvh-11rem)] lg:min-h-[34rem] lg:flex-row" data-calendario>
+      <h1 className="sr-only">Calendario</h1>
+      <Card className="-mx-4 -mt-6 flex flex-col overflow-hidden rounded-none border-0 shadow-none lg:-mx-6 lg:-mb-16 lg:h-[calc(100dvh-4rem-1px)] lg:min-h-[34rem] lg:flex-row" data-calendario data-lleno>
         {ui.panel && <Panel day={day} week={view === 'semana'} evs={evs} people={ui.people} setPeople={(people) => setUi({ ...ui, people })} off={ui.off} setOff={(off) => setUi({ ...ui, off })} go={(d) => nav({ dia: d })} create={createNow} />}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2.5">

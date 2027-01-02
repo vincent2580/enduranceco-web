@@ -462,6 +462,8 @@ export interface Dataset {
   tasks: Task[]
   /** Los 3 de hoy de cada persona: ids de tarea, en orden. */
   focus: Record<string, string[]>
+  /** Tareas pospuestas: hasta cuándo y en qué orden. */
+  luego?: Record<string, { at: string; seq: number }>
   asks: Ask[]
   calendar: CalendarItem[]
   /** Tareas y acciones en una sola lista, y con qué mensaje de Slack se creó cada una. Lo calcula overlay.ts. */

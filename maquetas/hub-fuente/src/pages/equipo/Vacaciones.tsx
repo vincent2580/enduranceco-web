@@ -41,7 +41,7 @@ export function Vacaciones({ y, m }: { y: number; m: number }) {
             {next.map((a) => { const p = personOf(ds, a.personId)!, now = a.from <= hoy; return (
               <li key={a.id} className="flex items-center gap-3 px-5 py-3 text-sm">
                 <Avatar person={p} size={28} />
-                <span className="min-w-0 flex-1"><span className="block font-medium">{p.name}</span><span className={cn('block text-[13px]', now ? 'font-medium text-primary' : 'text-muted-foreground')}>{KIND[a.kind].label}{now ? `, hasta el ${say(a.to)}` : a.from === a.to ? `, el ${say(a.from)}` : `, del ${say(a.from)} al ${say(a.to)}`}</span></span>
+                <span className="min-w-0 flex-1"><span className="block font-medium">{p.name}</span><span className={cn('block text-[13px]', now ? 'font-medium text-primary' : 'text-muted-foreground')}>{KIND[a.kind].label}{now ? `, hasta el ${say(a.to)}` : a.from === a.to ? `, el ${say(a.from)}` : `, del ${a.from.slice(0, 7) === a.to.slice(0, 7) ? Number(a.from.slice(8)) : say(a.from)} al ${say(a.to)}`}</span></span>
                 <Button size="icon-sm" variant="ghost" aria-label={`Quitar la ausencia de ${p.name}`} title="Quitar" onClick={() => remove(a.id)}><Trash2 size={15} /></Button>
               </li>
             ) })}

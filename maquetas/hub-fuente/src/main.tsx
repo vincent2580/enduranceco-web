@@ -14,3 +14,13 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 )
+
+// Solo en la vista previa: la barra para cambiar entre diseños, señalar cambios y copiarlos (maquetas/opciones/).
+if (/^(preview\.|localhost$|127\.)/.test(location.hostname) && !navigator.webdriver) {
+  for (const f of ['hub.js', 'barra.js']) {
+    const s = document.createElement('script')
+    s.src = `/maquetas/opciones/${f}?v=${Date.now()}`
+    s.async = false
+    document.body.append(s)
+  }
+}

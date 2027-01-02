@@ -17,7 +17,7 @@ export function PageHeader({ title, text, actions, eyebrow }: { title: ReactNode
       <div className="min-w-0 flex-1 basis-72">
         {eyebrow && <div className="mb-1 text-[13px] text-muted-foreground">{eyebrow}</div>}
         <h1 className="text-2xl sm:text-[28px]">{title}</h1>
-        {text && <p className="mt-1.5 max-w-[68ch] text-soft">{text}</p>}
+        {text && <p className="mt-1.5 max-w-[112ch] text-pretty text-soft">{text}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>

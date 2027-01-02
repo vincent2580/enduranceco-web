@@ -48,7 +48,7 @@ export function TurnoDialog({ personId, onClose }: { personId: string; onClose: 
   const [week, setWeek] = useState<Shift[]>(() => ds.shifts[personId].map((s) => s?.map((t) => [...t] as [string, string]) ?? null))
   const put = (i: number, s: Shift) => setWeek(week.map((x, k) => (k === i ? s : x)))
   const ok = week.every((s) => !s || s.every(([a, b], k) => a && b && a < b && (k === 0 || s[k - 1][1] <= a)))
-  const time = (i: number, k: number, e: 0 | 1) => <input type="time" aria-label={`${WEEKDAYS[i]}, ${k ? 'tarde' : 'mañana'}, ${e ? 'hasta' : 'desde'}`} value={week[i]![k][e]} onChange={(ev) => put(i, week[i]!.map((t, n) => (n === k ? ((e ? [t[0], ev.target.value] : [ev.target.value, t[1]]) as [string, string]) : t)))} className="tnum h-9 w-[5.6rem] rounded-lg border border-input bg-card px-1.5 text-sm" />
+  const time = (i: number, k: number, e: 0 | 1) => <input type="time" aria-label={`${WEEKDAYS[i]}, ${k ? 'tarde' : 'mañana'}, ${e ? 'hasta' : 'desde'}`} value={week[i]![k][e]} onChange={(ev) => put(i, week[i]!.map((t, n) => (n === k ? ((e ? [t[0], ev.target.value] : [ev.target.value, t[1]]) as [string, string]) : t)))} className="tnum h-9 w-[5.6rem] campo rounded-lg px-1.5 text-sm" />
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()} title={`Horario de ${p.name}`} text="Vale para todas las semanas." className="sm:w-[min(40rem,calc(100vw-2rem))]">
       <ul className="divide-y border-y">

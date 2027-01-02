@@ -45,7 +45,7 @@ export function Horas({ onPick }: { onPick: (iso: string) => void }) {
   return (
     <div className="grid gap-0.5">
       {rows.map(([l, f]) => <button key={l} type="button" onClick={() => onPick(f())} className="rounded-lg px-2.5 py-1.5 text-left hover:bg-muted">{l}</button>)}
-      <label className="mt-1 border-t px-2.5 pt-2 text-[13px] text-muted-foreground">Otro momento<input type="datetime-local" value={own} onChange={(e) => setOwn(e.target.value)} className="mt-1 h-9 w-full rounded-lg border border-input bg-card px-2 text-sm text-foreground" /></label>
+      <label className="mt-1 border-t px-2.5 pt-2 text-[13px] text-muted-foreground">Otro momento<input type="datetime-local" value={own} onChange={(e) => setOwn(e.target.value)} className="mt-1 h-9 w-full campo rounded-lg px-2 text-sm text-foreground" /></label>
       <button type="button" disabled={!own || new Date(own).getTime() <= Date.now()} onClick={() => onPick(new Date(own).toISOString())} className="mt-1.5 h-9 rounded-lg bg-primary text-sm font-medium text-primary-foreground disabled:opacity-50">Elegir</button>
     </div>
   )

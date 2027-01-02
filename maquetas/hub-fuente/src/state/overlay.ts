@@ -57,6 +57,8 @@ export interface Overlay {
   /** Ausencias tal como quedan tras añadir o quitar alguna, y horarios cambiados. */
   absences?: Absence[]
   shifts?: Record<string, Shift[]>
+  /** Tareas pospuestas desde «Realizar tarea»: hasta cuándo y en qué orden. Van al final de la lista. */
+  luego?: Record<string, { at: string; seq: number }>
   readAt: Record<string, Record<string, string>>
   log: LogEntry[]
 }
@@ -102,6 +104,8 @@ export function applyOverlay(base: Dataset, o: Overlay): Dataset {
   const absences = o.absences ?? base.absences
   return {
     ...base,
+    luego: o.luego,
+    focus: o.luego ? Object.fromEntries(Object.entries(base.focus).map(([who, ids]) => [who, [...ids.filter((id) => !o.luego![id]), ...ids.filter((id) => o.luego![id])]])) : base.focus,
     tasks,
     invoices,
     expenses: [...(o.expenses ?? []), ...base.expenses],
