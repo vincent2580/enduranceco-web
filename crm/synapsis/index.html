@@ -20,7 +20,7 @@ button{margin-top:14px;height:44px;width:100%;border:0;border-radius:10px;backgr
   var F = document.forms[0], N = 'vista-crm-k';
   function abre(k, mal) {
     var b = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
-    return Promise.all([fetch('datos.bin?v=myed4fv4').then(function (r) { return r.arrayBuffer(); }), crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['decrypt'])]).then(function (x) {
+    return Promise.all([fetch('datos.bin?v=myedb492').then(function (r) { return r.arrayBuffer(); }), crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['decrypt'])]).then(function (x) {
       return crypto.subtle.decrypt({ name: 'AES-GCM', iv: x[0].slice(0, 12) }, x[1], x[0].slice(12));
     }).then(function (z) { return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }).then(function (h) {
       try { sessionStorage.setItem(N, k); } catch (e) { /* sin memoria */ }
