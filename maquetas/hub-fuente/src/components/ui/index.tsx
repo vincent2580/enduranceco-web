@@ -50,7 +50,7 @@ export function Progress({ value, label, className }: { value: number; label: st
 
 export function Switch({ className, ...p }: ComponentProps<typeof SwitchP.Root>) {
   return (
-    <SwitchP.Root className={cn('relative h-6 w-11 shrink-0 rounded-full bg-input transition-colors data-[state=checked]:bg-primary', className)} {...p}>
+    <SwitchP.Root className={cn('relative h-6 w-11 shrink-0 rounded-full bg-input align-middle transition-colors data-[state=checked]:bg-primary', className)} {...p}>
       <SwitchP.Thumb className="block size-5 translate-x-0.5 rounded-full bg-white shadow-sm transition-transform data-[state=checked]:translate-x-[22px]" />
     </SwitchP.Root>
   )

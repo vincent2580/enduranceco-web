@@ -31,7 +31,7 @@ export function Anuncios() {
     { id: 'clics', label: 'Clics', tipo: 'num', valor: (c) => c.s.visits, ver: (c) => fmtNum(c.s.visits), suma: fmtNum },
     { id: 'leads', label: 'Leads', tipo: 'num', valor: (c) => c.s.leads, ver: (c) => <b className="font-semibold">{c.s.leads}</b>, suma: fmtNum },
     { id: 'cpl', label: 'Coste por lead', tipo: 'num', unidad: '€', valor: (c) => entre(c.s.spend, c.s.leads), ver: (c) => euro(entre(c.s.spend, c.s.leads)) },
-    { id: 'accion', label: 'Acciones', tipo: 'num', acciones: true, valor: () => null, ver: (c) => (c.status === 'terminada' ? null : <Button size="sm" variant="outline" onClick={() => alternar(c)}>{c.status === 'activa' ? <><Pause size={14} aria-hidden />Pausar</> : <><Play size={14} aria-hidden />Activar</>}</Button>) },
+    { id: 'accion', label: 'Acciones', tipo: 'num', acciones: true, valor: () => null, ver: (c) => (c.status === 'terminada' ? null : <Button size="sm" variant="outline" title={c.status === 'activa' ? 'Pausar' : 'Activar'} className="lg:max-[1360px]:size-8 lg:max-[1360px]:p-0" onClick={() => alternar(c)}>{c.status === 'activa' ? <Pause size={14} aria-hidden /> : <Play size={14} aria-hidden />}<span className="lg:max-[1360px]:sr-only">{c.status === 'activa' ? 'Pausar' : 'Activar'}</span></Button>) },
   ]
   const alternar = (c: Campana) => t.setCampaign(c.id, c.status === 'activa' ? { status: 'pausa' } : { status: 'activa', hasta: undefined }, { text: c.status === 'activa' ? 'Campaña en pausa (simulado)' : 'Campaña en marcha (simulado)', detail: c.name })
   const tb = useTablero({ id: 'anuncios', filas, cols, soloLista: true })

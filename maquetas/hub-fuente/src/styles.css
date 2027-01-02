@@ -169,7 +169,6 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
-    scrollbar-gutter: stable;
   }
   body {
     background: var(--background);
@@ -247,7 +246,6 @@
 .nuevo { transition: background-color 0.15s, box-shadow 0.15s; }
 .nuevo:is(:hover, :focus-visible) { background-color: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
 /* Con una ventana abierta se quita la barra de desplazamiento: el fondo llega hasta el borde y nada se mueve. */
-html:has(body[data-scroll-locked]) { scrollbar-gutter: auto; }
 body[data-scroll-locked] .barra::after { content: ''; position: absolute; inset: 0 calc(-1 * var(--removed-body-scroll-bar-size, 0px)) -1px auto; width: var(--removed-body-scroll-bar-size, 0px); background: inherit; border-bottom: inherit; }
 /* ---------- Campos para escribir: relleno sin línea; al escribir, fondo blanco y línea azul. Cada uno conserva su forma ---------- */
 .campo, .tb-campo { background-color: var(--campo); transition: background-color 0.15s, box-shadow 0.15s; }
@@ -265,8 +263,7 @@ button.campo:focus-within:not(:focus-visible) { background-color: var(--campo); 
 .filtros [aria-label='Filtrar la actividad'] > button[aria-pressed='false']:hover { background: var(--boton); }
 /* La esquina donde se juntan el menú y la barra de arriba, redondeada como las fichas. */
 @media (min-width: 1024px) {
-  [data-skin='endurance'] .barra::before { content: ''; position: absolute; top: calc(100% + 1px); left: 0; width: 24px; height: 24px; border-top-left-radius: 24px; box-shadow: 0 0 0 24px var(--sidebar); clip-path: inset(0); pointer-events: none; }
-  html:has([data-slack-lleno], [data-lleno]) { scrollbar-gutter: auto; }
+  [data-skin='endurance'] .barra::before { content: ''; position: absolute; top: calc(100% - 2px); left: -3px; width: 27px; height: 27px; background: var(--sidebar); clip-path: path('M0 0H27V3A24 24 0 0 0 3 27H0Z'); pointer-events: none; }
   /* El panel de Slack, un punto más claro que el menú, para que no se fundan. */
   [data-slack-lleno] { --sidebar: color-mix(in srgb, #0b1220 91%, #6f9fe0); }
   [data-skin='generico'] [data-slack-lleno] { --sidebar: #2b303c; }
@@ -369,6 +366,7 @@ button.campo:focus-within:not(:focus-visible) { background-color: var(--campo); 
   .tb-barra .tb-seg svg { display: none; }
   .tb-barra .tb-seg { padding: 0 2px; }
   .tb-caja { overflow: visible; border: 0; background: none; }
+  .tb-n { display: none; }
   .tb-tabla, .tb-tabla tbody, .tb-tabla tfoot { display: block; }
   .tb-tabla thead { display: none; }
   .tb-tabla tr { display: block; margin-bottom: 10px; padding: 8px 14px; border: 1px solid var(--tb-linea); border-radius: calc(var(--tb-radio) + 2px); background: var(--tb-carta); }

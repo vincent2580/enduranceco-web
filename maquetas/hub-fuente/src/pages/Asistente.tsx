@@ -73,9 +73,9 @@ export default function Asistente() {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-start">
         <section aria-label="Propuestas para revisar" className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center gap-3">
-            <div role="group" aria-label="Mostrar" className="inline-flex rounded-lg border bg-card p-0.5">
+            <div role="group" aria-label="Mostrar" className="inline-flex rounded-lg bg-boton p-[3px]">
               {[{ on: false, label: 'Todas', n: pending.size }, { on: true, label: 'Para mí', n: own }].map((f) => (
-                <button key={f.label} type="button" aria-pressed={mine === f.on} onClick={() => setMine(f.on)} className={cn('h-8 rounded-md px-3 text-sm font-medium', mine === f.on ? 'bg-primary-soft text-primary' : 'text-muted-foreground hover:text-foreground')}>
+                <button key={f.label} type="button" aria-pressed={mine === f.on} onClick={() => setMine(f.on)} className={cn('h-8 rounded-md px-3 text-sm font-medium', mine === f.on ? 'bg-card text-primary shadow-sm' : 'text-soft')}>
                   {f.label} <span className="tnum font-normal">{f.n}</span>
                 </button>
               ))}

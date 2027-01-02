@@ -1,6 +1,6 @@
 import { IA } from '@/nombre-asistente'
 import { Ban, Bell, CalendarClock, Check, Sparkles } from 'lucide-react'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import { KIND_ICON, useAbrir } from '@/components/acciones/Acciones'
 import { EmptyState, PageHeader } from '@/components/shared'
@@ -80,6 +80,14 @@ export function Ficha({ org }: { org: Org }) {
   const a = useAcciones()
   const { abrir } = useAbrir()
   const due = a.items.filter((i) => i.orgId === org.id && i.from === 'propia' && isDueNow(i))
+  // La columna de datos se queda fija al bajar: arriba si cabe entera; si es más alta que la pantalla, cuando se llega a su final.
+  const datos = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const d = datos.current!
+    const o = new ResizeObserver(() => d.style.setProperty('--alto', `${d.offsetHeight}px`))
+    o.observe(d)
+    return () => o.disconnect()
+  }, [])
   const callItem = a.find(callTo)
   const callPerson = callItem && (people.find((p) => callItem.title.includes(firstName(p.name))) ?? person)
 
@@ -109,8 +117,8 @@ export function Ficha({ org }: { org: Org }) {
           {ZONES.map((z) => <button key={z.id} type="button" aria-pressed={zone === z.id} onClick={() => setZone(z.id)} className={cn('h-10 rounded-lg text-sm font-medium', zone === z.id ? 'bg-primary text-primary-foreground' : 'text-soft')}>{lead && z.id === 'cliente' ? 'Datos' : z.label}{z.id === 'chat' && waiting.size > 0 && <span className="tnum"> · {waiting.size}</span>}</button>)}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[16.5rem_minmax(0,1fr)_300px] min-[1366px]:grid-cols-[16.5rem_minmax(0,1fr)_340px] min-[1440px]:grid-cols-[16.5rem_minmax(0,1fr)_clamp(340px,35vw-108px,460px)] 2xl:grid-cols-[17.5rem_minmax(0,1fr)_clamp(340px,35vw-108px,460px)]">
-          <div className={cn('min-w-0', show('cliente'))}>{lead ? <DatosLead org={org} lead={lead} /> : <Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} />}</div>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start xl:grid-cols-[16.5rem_minmax(0,1fr)_300px] min-[1366px]:grid-cols-[16.5rem_minmax(0,1fr)_340px] min-[1440px]:grid-cols-[16.5rem_minmax(0,1fr)_clamp(340px,35vw-108px,430px)] 2xl:grid-cols-[17.5rem_minmax(0,1fr)_clamp(340px,35vw-108px,430px)]">
+          <div ref={datos} className={cn('min-w-0 xl:sticky xl:top-[min(5rem,calc(100dvh-var(--alto,0px)-1rem))]', show('cliente'))}>{lead ? <DatosLead org={org} lead={lead} /> : <Datos org={org} people={people} personId={person.id} waiting={waiting} onPick={pick} onAdd={() => setAdd(true)} />}</div>
           <div className={cn('grid min-w-0 grid-cols-1 gap-4 max-xl:lg:col-start-1', show('actividad'))}>
             {lead && !lead.consent && <Aviso icon={<Ban size={16} aria-hidden />}><strong className="font-semibold">No ha dado permiso para recibir ofertas.</strong> Contéstale si escribe, pero no le mandes publicidad.</Aviso>}
             {isDue(org) && (

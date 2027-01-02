@@ -209,7 +209,7 @@ export function AppLayout() {
           <NavLink key={e.to} to={e.to} className={({ isActive }) => cn('relative flex h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium -outline-offset-2', isActive ? 'text-primary' : 'text-muted-foreground')}>
             <span className="relative">
               <e.icon size={20} aria-hidden />
-              {!!counts[e.to] && <span className="tnum absolute -top-1.5 left-3 min-w-4 rounded-full bg-primary px-1 text-center text-[10px] leading-4 text-primary-foreground">{counts[e.to]}</span>}
+              {!!counts[e.to] && <span className="tnum absolute -top-1.5 left-3 min-w-4 rounded-full bg-primary px-1 text-center text-[11px] leading-4 text-primary-foreground">{counts[e.to]}</span>}
             </span>
             {e.short}
           </NavLink>

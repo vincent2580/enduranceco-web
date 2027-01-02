@@ -37,7 +37,7 @@ export function Ideas({ t, open }: { t: Trafico; open: (id: string) => void }) {
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-start">
       <div className="grid min-w-0 grid-cols-1 gap-4">
         <form onSubmit={submit} className="flex gap-2">
-          <Input value={text} onChange={(e) => setText(e.target.value)} aria-label="Apunta una idea" placeholder="Apunta una idea: algo que os haya pasado hoy vendiendo" className="h-11" />
+          <Input value={text} onChange={(e) => setText(e.target.value)} aria-label="Apunta una idea" placeholder="Apunta una idea: algo que os haya pasado hoy vendiendo" className="h-11 [--campo:var(--card)]" />
           <Button type="submit" variant="outline" className="h-11" disabled={!text.trim()}><Plus size={16} aria-hidden />Apuntar</Button>
         </form>
         {!t.ideas.length && <EmptyState title="No quedan ideas" text={`${IA.El} traerá más mañana. También puedes apuntar una tuya.`} />}

@@ -26,7 +26,7 @@ const HECHO: [number, number, Servicio, number][][] = [
   [[4, 0, 'taller', 4200], [13, 1, 'consultoria', 6800], [21, 5, 'curso', 1740]],
   [[7, 3, 'taller', 4600], [14, 2, 'crm', 6900], [22, 4, 'charla', 900], [27, 5, 'curso', 1160]],
   [[6, 1, 'taller', 5200], [18, 0, 'charla', 900], [24, 5, 'curso', 870]],
-  [[3, 4, 'charla', 900], [10, 2, 'crm', 2400], [17, 5, 'curso', 1160]],
+  [[1, 5, 'curso', 870], [2, 1, 'consultoria', 6800], [3, 4, 'charla', 900], [10, 2, 'crm', 2400], [17, 5, 'curso', 1160]],
 ]
 const CLIENTES: Record<SkinId, string[]> = {
   endurance: ['Asesoría Puente Largo', 'Grupo Textil Arenal', 'Talleres Umbría', 'Farmacias Alba Clara', 'Residencias Monte Sereno', 'Alumnos del curso'],
