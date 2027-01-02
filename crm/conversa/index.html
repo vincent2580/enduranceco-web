@@ -14,25 +14,24 @@ button{margin-top:14px;height:44px;width:100%;border:0;border-radius:10px;backgr
 </style>
 </head>
 <body>
-<form hidden><h1>CRM Conversa, vista previa</h1><p>Solo se abre con el enlace completo. Si lo tienes, pégalo aquí.</p><label for="k">Enlace completo</label><input id="k" autocomplete="off" required><button>Abrir</button><p id="mal" role="alert" hidden>Ese enlace no abre este CRM. Cópialo entero, hasta el final.</p></form>
+<form hidden><h1>CRM Conversa, vista previa</h1><p>Escribe la clave para entrar.</p><label for="k">Clave</label><input id="k" type="password" autocomplete="current-password" autofocus required><button>Abrir</button><p id="mal" role="alert" hidden>Esa clave no abre este CRM. Revísala y vuelve a probar.</p></form>
 <script>
 (function () {
-  var F = document.forms[0], N = 'vista-crm-k';
+  var F = document.forms[0], N = 'vista-crm-conversa', B = F.querySelector('button');
   function abre(k, mal) {
-    var b = Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
-    return Promise.all([fetch('datos.bin?v=myed4gaj').then(function (r) { return r.arrayBuffer(); }), crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['decrypt'])]).then(function (x) {
-      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: x[0].slice(0, 12) }, x[1], x[0].slice(12));
+    return Promise.all([fetch('datos.bin?v=myedf8o2').then(function (r) { return r.arrayBuffer(); }), crypto.subtle.importKey('raw', new TextEncoder().encode(k.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey'])]).then(function (x) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: x[0].slice(0, 16), iterations: 1000000 }, x[1], { name: 'AES-GCM', length: 256 }, false, ['decrypt']).then(function (c) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: x[0].slice(16, 28) }, c, x[0].slice(28)); });
     }).then(function (z) { return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }).then(function (h) {
       try { sessionStorage.setItem(N, k); } catch (e) { /* sin memoria */ }
       if (/^#k=/.test(location.hash)) history.replaceState(null, '', location.pathname + '#/');
       document.open(); document.write(h); document.close();
     });
   }
-  var falla = function (e) { F.hidden = false; document.getElementById('mal').hidden = !e; };
+  var falla = function (e) { F.hidden = false; B.disabled = false; B.textContent = 'Abrir'; document.getElementById('mal').hidden = !e; };
   var m = location.hash.match(/^#k=([\w-]+)/), g = null; try { g = sessionStorage.getItem(N); } catch (e) { /* sin memoria */ }
   var k = m ? m[1] : g;
-  F.addEventListener('submit', function (e) { e.preventDefault(); var v = F.k.value.trim().replace(/^.*#k=/, ''); Promise.resolve().then(function () { return abre(v); }).catch(falla); });
-  if (k) Promise.resolve().then(function () { return abre(k); }).catch(falla); else falla();
+  F.addEventListener('submit', function (e) { e.preventDefault(); var v = F.k.value; B.disabled = true; B.textContent = 'Abriendo…'; Promise.resolve().then(function () { return abre(v); }).catch(function () { falla(1); F.k.select(); }); });
+  if (k) Promise.resolve().then(function () { return abre(k); }).catch(function () { falla(); }); else falla();
 })();
 </script>
 </body>
