@@ -31,9 +31,9 @@ export function Datos({ org, people, personId, waiting, onPick, onAdd }: { org: 
   const projects = ds.projects.filter((p) => p.orgId === org.id)
   const visto = projects.find((p) => p.id === ver)
   return (
-    <div className="grid gap-4">
-    {/* Un rectángulo áureo: el alto es 1,618 veces el ancho. Si se despliegan los datos, crece. */}
-    <Card className="p-4 xl:flex xl:aspect-[1/1.618] xl:flex-col">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+    {/* Un rectángulo áureo: el alto es 1,618 veces el ancho. Al desplegar los datos crece solo a lo alto. */}
+    <Card className={cn('p-4 xl:flex xl:flex-col', !all && 'xl:aspect-[1/1.618]')}>
       <div className="mb-4 flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"><Building2 size={19} aria-hidden /></span>
         <div className="min-w-0">

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
-import { EmptyState, PageHeader } from '@/components/shared'
+import { EmptyState } from '@/components/shared'
 import { channelOf, myChannels } from '@/lib/selectors'
 import { useHub } from '@/state/hub'
 import { SlackScope } from '@/state/slack'
@@ -35,14 +35,12 @@ function Pantalla() {
         {view}
       </div>
     )
-  if (!wide) return <><PageHeader title="Slack" /><Lateral current={null} q={q} /></>
+  if (!wide) return <div className="-mx-4 -mt-6 *:rounded-none"><h1 className="sr-only">Slack</h1><Lateral current={null} q={q} /></div>
   return (
-    <div className="-mb-10 flex h-[calc(100dvh-6.5rem)] lg:h-[calc(100dvh-7rem)] min-h-[34rem] flex-col">
-      <h1 className="mb-4 text-2xl">Slack</h1>
-      <div className="grid min-h-0 flex-1 grid-cols-[15.5rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-xl border shadow-card">
-        <Lateral current={vista ?? channelId} q={q} />
-        {view}
-      </div>
+    <div data-slack-lleno className="-mx-6 -mt-6 -mb-16 grid h-[calc(100dvh-4rem-1px)] min-h-[34rem] grid-cols-[15.5rem_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden">
+      <h1 className="sr-only">Slack</h1>
+      <Lateral current={vista ?? channelId} q={q} />
+      {view}
     </div>
   )
 }
