@@ -1,20 +1,20 @@
-import { ArrowRight, Compass, Palmtree } from 'lucide-react'
-import { Link } from 'react-router'
+import { Palmtree } from 'lucide-react'
 import { Lista } from '@/components/acciones/Lista'
 import { PageHeader } from '@/components/shared'
 import { Card, CardBody, CardHeader } from '@/components/ui'
 import { NOW, TODAY, toDay, WORKDAY } from '@/data/build'
 import { capital, fmtLong, plural } from '@/lib/format'
+import { useOpcion } from '@/lib/opcion'
 import { asksFor, focusTasks, todayMeetings } from '@/lib/selectors'
 import { isDueNow, useAcciones } from '@/state/acciones'
 import { useHub } from '@/state/hub'
-import { Agenda } from './hoy/Agenda'
+import { Decidir } from './hoy/Decidir'
 import { EsperaDeMi } from './hoy/EsperaDeMi'
-import { LineaDia } from './hoy/LineaDia'
 import { Menciones } from './hoy/Menciones'
 import { MisTres } from './hoy/MisTres'
 import { Preparado } from './hoy/Preparado'
 import { Pulso } from './hoy/Pulso'
+import { TuDia } from './hoy/TuDia'
 
 const greeting = () => {
   const h = NOW.getHours()
@@ -23,6 +23,9 @@ const greeting = () => {
 const list = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} y ${parts.at(-1)}`)
 
 export default function Hoy() {
+  const sitio = useOpcion('hoy', '1')
+  const dia = useOpcion('dia', '1')
+  const decidir = useOpcion('decidir', '1')
   const { ds, me, isDirector, modules } = useHub()
   const focus = focusTasks(ds, me.id)
   const open = focus.filter((t) => t.status !== 'done')
@@ -41,6 +44,7 @@ export default function Hoy() {
   ])
   return (
     <>
+      {isDirector && modules.direccion && <Decidir contestar={decidir === '1'} />}
       <PageHeader
         eyebrow={weekend ? `${capital(fmtLong(TODAY.toISOString()))}. Se muestra el ${fmtLong(WORKDAY.toISOString())}.` : capital(fmtLong(TODAY.toISOString()))}
         title={`${greeting()}, ${me.name.split(' ')[0]}`}
@@ -54,28 +58,15 @@ export default function Hoy() {
         </p>
       )}
 
-      {!away && meetings.length > 0 && <LineaDia items={meetings} />}
-
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:items-start">
-        <div className="grid min-w-0 grid-cols-1 gap-5">
+      <div className="hoy" data-sitio={away ? 'fuera' : sitio}>
+        {!away && <div className="hoy-dia"><TuDia items={meetings} estilo={dia === '2' ? 'lista' : 'escala'} /></div>}
+        <div className="hoy-hacer">
           <MisTres tasks={focus} />
           {extra.length > 0 && <Card><CardHeader title="También para hoy" /><CardBody className="pb-2"><Lista rows={extra} empty="" /></CardBody></Card>}
-          {isDirector && modules.direccion && ds.decisions.length > 0 && (
-            <Link to="/direccion" className="group on-dark flex items-center gap-4 rounded-xl bg-sidebar px-5 py-4 text-sidebar-foreground">
-              <Compass size={22} className="shrink-0 text-signal" aria-hidden />
-              <span className="min-w-0 flex-1">
-                <span className="block font-medium">{plural(ds.decisions.length, 'decisión espera', 'decisiones esperan')} tu GO o NO</span>
-                <span className="block truncate text-sm text-sidebar-muted">{ds.decisions[0].code}: {ds.decisions[0].question}</span>
-              </span>
-              <span className="hidden items-center gap-1.5 text-sm font-medium sm:flex">Abrir Dirección</span>
-              <ArrowRight size={17} className="shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden />
-            </Link>
-          )}
           <EsperaDeMi asks={asks} />
           {modules.asistente && <Preparado />}
         </div>
-        <div className="grid min-w-0 grid-cols-1 gap-5">
-          <Agenda meetings={meetings} weekend={weekend} />
+        <div className="hoy-llega">
           {modules.trafico && <Pulso />}
           {modules.slack && <Menciones />}
         </div>

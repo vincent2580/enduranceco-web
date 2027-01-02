@@ -3,13 +3,13 @@ import { ArrowDown, ArrowRight, ArrowUp, CalendarClock, CircleAlert, HandCoins, 
 import { type ReactNode, useState } from 'react'
 import { Link } from 'react-router'
 import { Embudo } from '@/components/graficas'
-import { HealthBadge, PageHeader } from '@/components/shared'
+import { HealthBadge } from '@/components/shared'
 import { Button, Card, CardHeader, Dialog, Switch } from '@/components/ui'
 import { TODAY, toDay } from '@/data/build'
 import { LEAD_STAGES } from '@/data/leads'
 import { colorDe, SERVICIOS } from '@/data/servicios'
 import { porMes, resumen, suma, totalOf, vencidas } from '@/lib/dinero'
-import { capital, fmtDate, fmtLong, fmtMoney, plural } from '@/lib/format'
+import { fmtDate, fmtMoney, plural } from '@/lib/format'
 import { contractsEndingSoon, isClient, orgOf, ownersOf, personOf, realProjects, team } from '@/lib/selectors'
 import { cn } from '@/lib/utils'
 import { useHub } from '@/state/hub'
@@ -86,12 +86,15 @@ export default function Dashboard() {
   }
   return (
     <>
-      <PageHeader eyebrow={capital(fmtLong(TODAY.toISOString()))} title="Dashboard" text="Cómo va el negocio hoy." actions={<Button variant="outline" onClick={() => setAjustar(true)}><SlidersHorizontal size={15} aria-hidden />Personalizar</Button>} />
-      <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <h1 className="sr-only">Dashboard</h1>
+      <div className="mb-5 flex gap-3 max-sm:flex-col">
+      <div className="grid min-w-0 flex-1 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Dato to="/leads" label="Leads abiertos" value={String(cuantos(open))} note={`${fmtMoney(suma(open, (l) => l.value))} en juego`} />
         <Dato to="/proyectos" label="Clientes" value={String(clientes)} note={`${plural(marcha.length, 'proyecto')} en marcha`} />
         <Dato to="/facturacion" label="Facturado este mes" value={fmtMoney(m.facturado)} note={`Margen: ${fmtMoney(m.margen)}`} />
         <Dato to="/facturacion/cobros" label="Por cobrar" value={fmtMoney(suma(debe, totalOf))} note={`${plural(debe.length, 'factura')}, con IVA`} />
+      </div>
+      <button type="button" aria-label="Personalizar el Dashboard" title="Personalizar" onClick={() => setAjustar(true)} className="flex w-11 shrink-0 items-center justify-center gap-2 rounded-xl text-sm font-medium bg-boton text-soft transition-colors hover:bg-boton-hover max-sm:h-11 max-sm:w-full"><SlidersHorizontal size={17} aria-hidden /><span className="sm:hidden">Personalizar</span></button>
       </div>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 xl:grid-cols-3">
         {orden.filter((id) => !quitados.includes(id)).map((id) => <div key={id} data-bloque={id} className={cn('flex min-w-0 [&>section]:w-full', id === 'dinero' && 'lg:col-span-2', id === 'comparar' && 'lg:col-span-2 xl:col-span-3')}>{bloques[id]}</div>)}

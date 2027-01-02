@@ -268,6 +268,24 @@ button.campo:focus-within:not(:focus-visible) { background-color: var(--campo); 
   [data-slack-lleno] { --sidebar: color-mix(in srgb, #0b1220 91%, #6f9fe0); }
   [data-skin='generico'] [data-slack-lleno] { --sidebar: #2b303c; }
 }
+/* ---------- «Hoy»: el día, lo que hay que hacer y lo que llega. En el móvil, uno debajo de otro ---------- */
+.hoy, .hoy-hacer, .hoy-llega { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; min-width: 0; }
+.hoy-dia { min-width: 0; }
+@media (min-width: 1024px) {
+  .hoy-dia { grid-area: dia; } .hoy-hacer { grid-area: hacer; } .hoy-llega { grid-area: llega; }
+  .hoy { grid-template-rows: auto 1fr; }
+  /* 1: tres columnas; con menos ancho, lo que llega pasa debajo del día */
+  .hoy[data-sitio='1'] { grid-template-columns: 19rem minmax(0, 1fr); grid-template-areas: 'dia hacer' 'llega hacer'; }
+  /* 2: el día a la izquierda, lo demás a la derecha */
+  .hoy[data-sitio='2'] { grid-template-columns: 21rem minmax(0, 1fr); grid-template-areas: 'dia hacer' 'dia llega'; }
+  /* 3: el trabajo a la izquierda, el día a la derecha */
+  .hoy[data-sitio='3'] { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-areas: 'hacer dia' 'hacer llega'; }
+  .hoy[data-sitio='fuera'] { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); grid-template-areas: 'hacer llega'; grid-template-rows: auto; }
+}
+@media (min-width: 1280px) { .hoy[data-sitio='2'] .hoy-llega { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1400px) { .hoy[data-sitio='1'] { grid-template-columns: 19rem minmax(0, 1fr) 19rem; grid-template-areas: 'dia hacer llega'; grid-template-rows: auto; } }
+@media (min-width: 1400px) and (max-width: 1699px) { .hoy[data-sitio='1'] .hoy-hacer li:has(> button) > div { flex-basis: 18rem; } .hoy[data-sitio='1'] .hoy-hacer li > div ~ button { margin-left: 44px; } }
+@media (min-width: 1700px) { .hoy[data-sitio='1'] { grid-template-columns: 22rem minmax(0, 1fr) 22rem; } }
 /* ---------- «Realizar tarea»: components/layout/Proxima.tsx. Mismos movimientos que en Broker ---------- */
 .px-entra { animation: px-entra 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .px-sigue { position: relative; overflow: hidden; isolation: isolate; animation: px-salta 0.6s ease-out; }
