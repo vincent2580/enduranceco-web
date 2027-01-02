@@ -22,7 +22,7 @@ export function Bell({ dark }: { dark?: boolean }) {
     <Menu.Root modal={false}>
       <Menu.Trigger aria-label={`Avisos: ${items.length}`} className={cn('relative inline-flex size-10 shrink-0 items-center justify-center rounded-lg', dark ? 'hover:bg-white/10' : 'text-soft hover:bg-muted')}>
         <BellIcon size={19} />
-        {items.length > 0 && <span className="tnum absolute top-1 right-0.5 min-w-4 rounded-full bg-bad px-1 text-center text-[10px] leading-4 font-semibold text-white">{items.length}</span>}
+        {items.length > 0 && <span className="tnum absolute top-1 right-0.5 min-w-4 rounded-full bg-bad px-1 text-center text-[11px] leading-4 font-semibold text-white">{items.length}</span>}
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Content align="end" sideOffset={6} collisionPadding={12} className="animate-rise z-[70] max-h-[70dvh] w-[min(24rem,calc(100vw-1.5rem))] overflow-y-auto rounded-xl border bg-popover p-1 text-foreground shadow-lg">

@@ -19,10 +19,10 @@ export function Impuestos() {
   return (
     <>
       <Cabecera title="Impuestos" text="Calculados con vuestras facturas y gastos. Es una orientación: la cifra final la da la gestoría." />
-      <div className="mb-4 inline-flex items-center rounded-lg border bg-card">
-        <button type="button" aria-label="Trimestre anterior" disabled={back >= 3} onClick={() => setBack(back + 1)} className="grid size-9 place-items-center rounded-lg text-soft hover:bg-muted disabled:opacity-40"><ChevronLeft size={16} aria-hidden /></button>
+      <div className="mb-4 inline-flex h-[38px] items-center rounded-lg bg-boton">
+        <button type="button" aria-label="Trimestre anterior" disabled={back >= 3} onClick={() => setBack(back + 1)} className="grid size-9 place-items-center rounded-lg text-soft hover:bg-boton-hover disabled:opacity-40"><ChevronLeft size={16} aria-hidden /></button>
         <span aria-live="polite" className="tnum min-w-44 text-center text-sm font-medium">{t.q}.º trimestre {t.year}{back === 0 && ', en curso'}</span>
-        <button type="button" aria-label="Trimestre siguiente" disabled={back === 0} onClick={() => setBack(back - 1)} className="grid size-9 place-items-center rounded-lg text-soft hover:bg-muted disabled:opacity-40"><ChevronRight size={16} aria-hidden /></button>
+        <button type="button" aria-label="Trimestre siguiente" disabled={back === 0} onClick={() => setBack(back - 1)} className="grid size-9 place-items-center rounded-lg text-soft hover:bg-boton-hover disabled:opacity-40"><ChevronRight size={16} aria-hidden /></button>
       </div>
       <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Cifra label={back ? 'Pagado en el trimestre' : 'A pagar, con lo que lleváis'} value={euros(total)} note={back ? undefined : 'Cambia con cada factura y cada gasto'} />
@@ -37,7 +37,7 @@ export function Impuestos() {
             </div>
             <dl className="tnum mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 text-sm">
               {m.lines.map(([l, v]) => <div key={l} className="contents"><dt className="text-soft">{l}</dt><dd className="text-right">{euros(v)}</dd></div>)}
-              <div className="contents font-semibold [&>*]:border-t [&>*]:pt-2"><dt>{m.result < 0 ? 'A vuestro favor' : 'A pagar'}</dt><dd className="text-right">{euros(Math.abs(m.result))}</dd></div>
+              <div className="col-span-2 flex justify-between gap-4 border-t pt-2 font-semibold"><dt>{m.result < 0 ? 'A vuestro favor' : 'A pagar'}</dt><dd className="text-right">{euros(Math.abs(m.result))}</dd></div>
             </dl>
             <div className="mt-auto flex items-center justify-between gap-3 pt-4 text-[13px] text-muted-foreground">
               <span>Hasta el {fmtDate(m.due)}</span>
