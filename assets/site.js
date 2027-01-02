@@ -444,7 +444,7 @@
       if (clear > 0) {
         STARS.forEach(function (st) { ctx.globalAlpha = clear * .55 * (.55 + .45 * Math.sin(time * st[3] + st[2])); ctx.fillStyle = '#fff'; ctx.fillRect(st[0] * CW, st[1] * CH, 1.6, 1.6); });
         var mx = CW * .86, my = CH * .16, mr = Math.min(CW, CH) * .04, g = ctx.createRadialGradient(mx, my, mr * .2, mx, my, mr * 5);
-        g.addColorStop(0, 'rgba(190,235,255,' + (.35 * clear) + ')'); g.addColorStop(1, 'rgba(63,208,255,0)');
+        g.addColorStop(0, 'rgba(189, 235, 254,' + (.35 * clear) + ')'); g.addColorStop(1, 'rgba(63,208,255,0)');
         ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, my, mr * 5, 0, 6.283); ctx.fill();
         ctx.globalAlpha = .8 * clear; ctx.strokeStyle = '#E6F7FF'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.283); ctx.stroke();
       }
@@ -455,7 +455,7 @@
           ctx.globalAlpha = storm * .8;
           for (var b = 0; b < 4; b++) {
             var px = cx + cw * (b / 4), py = cy + Math.sin(b * 1.7 + c[3] * 6) * cw * .03, pr = cw * (.2 + .06 * Math.sin(b + c[3] * 4));
-            var cg = ctx.createRadialGradient(px, py, 0, px, py, pr); cg.addColorStop(0, 'rgba(46,62,92,.55)'); cg.addColorStop(1, 'rgba(46,62,92,0)');
+            var cg = ctx.createRadialGradient(px, py, 0, px, py, pr); cg.addColorStop(0, 'rgba(40, 64, 91,.55)'); cg.addColorStop(1, 'rgba(40, 64, 91,0)');
             ctx.fillStyle = cg; ctx.save(); ctx.translate(px, py); ctx.scale(1, .45); ctx.translate(-px, -py); ctx.beginPath(); ctx.arc(px, py, pr, 0, 6.283); ctx.fill(); ctx.restore();
           }
         });
@@ -472,7 +472,7 @@
         }
       }
       // horizonte
-      ctx.globalAlpha = .35 + .2 * clear; ctx.strokeStyle = 'rgba(160,215,255,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(CW, y0); ctx.stroke();
+      ctx.globalAlpha = .35 + .2 * clear; ctx.strokeStyle = 'rgba(149, 219, 247,.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(CW, y0); ctx.stroke();
       // barco e iceberg: posición en el mar (tt = profundidad 0 lejos → 1 cerca)
       var dodge = sstep(4.35, 4.95, sv) * (1 - sstep(5.55, 6.3, sv));
       var shipTT = .34 + .2 * dodge, shipX = shipBaseX(sv) - CW * .05 * dodge;
@@ -685,7 +685,7 @@
           if (opts.length) { sig.push({ a: c, b: opts[Math.floor(Math.random() * opts.length)], t: 0, hop: 0 }); pts[c].fire = 1; } nextSig = t + rnd(.25, .6); }
         for (i = sig.length - 1; i >= 0; i--) {
           var sg = sig[i]; sg.t += dt; var A = pts[sg.a], B = pts[sg.b], ks = sg.t / .7;
-          if (Math.abs(B.px - A.px) > 220 || Math.abs(B.py - A.py) > 220) { sig.splice(i, 1); continue; }
+          if (!A || !B || Math.abs(B.px - A.px) > 220 || Math.abs(B.py - A.py) > 220) { sig.splice(i, 1); continue; }
           if (ks >= 1) { B.fire = 1; var nx = (NB[sg.b] || []).filter(function (j) { return pts[j].px > B.px; });
             if (nx.length && sg.hop < 6 && Math.random() < .8) { sg.a = sg.b; sg.b = nx[Math.floor(Math.random() * nx.length)]; sg.t = 0; sg.hop++; } else sig.splice(i, 1); continue; }
           ctx.strokeStyle = 'rgba(' + GLOW + ',' + (.5 * K * (1 - Math.abs(ks - .5))).toFixed(3) + ')'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(A.px, A.py); ctx.lineTo(A.px + (B.px - A.px) * ks, A.py + (B.py - A.py) * ks); ctx.stroke();
@@ -704,7 +704,7 @@
     if (REDUCED) { draw(9, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
+      if (W.__quieto > performance.now() || lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
       if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .1) : 0; lastT = now;
       draw((now - t0) / 1000 + 5, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
@@ -815,7 +815,7 @@
     if (REDUCED) { draw(0, 0); return; }
     var vis = false, raf = 0, lastT = 0, t0 = 0;
     function frame(now) {
-      if (lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
+      if (W.__quieto > performance.now() || lastT && now - lastT < (TOQUE ? 48 : 31)) { raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0; return; }   // (29 dic) 30 por segundo, 20 en táctil
       if (!t0) t0 = now; var dt = lastT ? Math.min((now - lastT) / 1000, .1) : 0; lastT = now;
       draw((now - t0) / 1000, dt);
       raf = vis && !D.hidden ? requestAnimationFrame(frame) : 0;
