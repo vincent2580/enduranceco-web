@@ -17,6 +17,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
   /* Lo que propone el asistente. */
+  --color-llamar: #0f7a52;
   --color-ia: #5535a8;
   --color-ia-soft: #e6ddfb;
   --color-muted: var(--muted);
@@ -252,6 +253,22 @@ body[data-scroll-locked] .barra::after { content: ''; position: absolute; inset:
 :is(input, textarea, select):is(.campo, .tb-campo):focus, .campo:focus-within, button.campo:focus-visible { background-color: var(--card); box-shadow: inset 0 0 0 2px var(--primary); outline: none; }
 .campo :is(input, textarea, select):focus { outline: none; }
 button.campo:focus-within:not(:focus-visible) { background-color: var(--campo); box-shadow: none; }
+/* ---------- Apartados de la ficha: una franja de color con la pestaña abierta en blanco, unida a su contenido ---------- */
+.franja { gap: 2px; padding: 7px 8px 0; border: 0; border-radius: 11px 11px 0 0; background: var(--boton); }
+.franja > button { flex: 1 0 auto; justify-content: center; height: 40px; margin: 0; padding: 0 6px; border: 0; border-radius: 9px 9px 0 0; color: var(--soft); transition: background-color 0.15s, color 0.15s; }
+.franja > button:hover { background: rgb(255 255 255 / 0.45); color: var(--foreground); }
+.franja > button[data-state='active'] { background: var(--card); color: var(--primary); font-weight: 600; }
+@media (min-width: 1280px) and (max-width: 1719px) { .franja > button { padding: 0 5px; font-size: 13px; } }
+@media (min-width: 1720px) { .franja > button { padding: 0 10px; } }
+@media (min-width: 1280px) and (max-width: 1365px) { .franja { padding-inline: 5px; } .franja > button { padding: 0 2px; font-size: 12.5px; } }
+/* La esquina donde se juntan el menú y la barra de arriba, redondeada como las fichas. */
+@media (min-width: 1024px) {
+  [data-skin='endurance'] .barra::before { content: ''; position: absolute; top: 100%; left: 0; width: 16px; height: 16px; background: radial-gradient(circle at 100% 100%, transparent 15.5px, var(--sidebar) 16px); pointer-events: none; }
+  html:has([data-slack-lleno]) { scrollbar-gutter: auto; }
+  /* El panel de Slack, un punto más claro que el menú, para que no se fundan. */
+  [data-slack-lleno] { --sidebar: color-mix(in srgb, #0b1220 91%, #6f9fe0); }
+  [data-skin='generico'] [data-slack-lleno] { --sidebar: #2b303c; }
+}
 /* ---------- «Realizar tarea»: components/layout/Proxima.tsx. Mismos movimientos que en Broker ---------- */
 .px-entra { animation: px-entra 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .px-sigue { position: relative; overflow: hidden; isolation: isolate; animation: px-salta 0.6s ease-out; }

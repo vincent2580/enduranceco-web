@@ -55,7 +55,7 @@ export function Lateral({ current, q }: { current: string | null; q: string }) {
     )
   }
   return (
-    <nav aria-label="Canales de Slack" className="on-dark flex min-h-0 min-w-0 flex-col max-lg:overflow-hidden bg-sidebar text-sidebar-foreground max-lg:rounded-xl">
+    <nav aria-label="Canales de Slack" className="on-dark flex min-h-0 min-w-0 flex-col max-lg:overflow-hidden bg-sidebar text-sidebar-foreground">
       <div className="flex items-center gap-1.5 p-2.5 pb-1.5">
         <form role="search" className="min-w-0 flex-1" onSubmit={(e: FormEvent) => { e.preventDefault(); if (find.trim()) go(`/slack?vista=buscar&q=${encodeURIComponent(find.trim())}`) }}>
           <label className="flex h-9 items-center gap-2 rounded-lg bg-white/10 px-2.5 text-sidebar-muted focus-within:ring-2 focus-within:ring-signal"><Search size={15} aria-hidden /><input type="search" value={find} onChange={(e) => setFind(e.target.value)} aria-label="Buscar en Slack" placeholder="Buscar" className="w-full min-w-0 bg-transparent text-sm text-sidebar-foreground outline-none placeholder:text-sidebar-muted max-lg:text-base" /></label>

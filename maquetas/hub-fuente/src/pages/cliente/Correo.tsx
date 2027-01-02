@@ -1,5 +1,5 @@
 import { IA } from '@/nombre-asistente'
-import { ChevronDown, ChevronRight, FileText, Forward, Mail, Maximize2, Paperclip, Plus, Reply, ReplyAll, Send, Sparkles, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, FileText, Forward, Mail, Maximize2, Paperclip, Reply, ReplyAll, Send, Sparkles, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useDocumento } from '@/components/documento'
 import { EmptyState } from '@/components/shared'
@@ -141,13 +141,13 @@ export function CorreoVentana({ org, hilo, modo, msg, contract, asistente, onClo
 const Respuestas = ({ onModo, className }: { onModo: (k: Modo) => void; className?: string }) => <div className={cn('flex flex-wrap gap-1.5', className)}>{(Object.keys(MODO) as Modo[]).map((k) => { const I = MODO[k].icon; return <Button key={k} variant="outline" size="sm" onClick={() => onModo(k)}><I size={14} aria-hidden />{MODO[k].label}</Button> })}</div>
 
 /** Los correos por conversación. Plegada, una tarjeta con las respuestas al último a mano; abierta, sin recuadro y con el más reciente arriba. */
-export function Conversaciones({ org, onOpen, onNew }: { org: Org; onOpen: AbreCorreo; onNew: () => void }) {
+export function Conversaciones({ org, onOpen }: { org: Org; onOpen: AbreCorreo }) {
   const { ds, me } = useHub()
   const hilos: Hilo[] = hilosDe(ds, org)
   const [abiertas, setAbiertas] = useState<string[]>([])
   return (
     <>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-soft">{plural(hilos.length, 'conversación', 'conversaciones')}, {plural(hilos.reduce((n, h) => n + h.msgs.length, 0), 'correo')}</p><Button variant="outline" size="sm" onClick={onNew}><Plus size={14} aria-hidden />Correo nuevo</Button></div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-soft">{plural(hilos.length, 'conversación', 'conversaciones')}, {plural(hilos.reduce((n, h) => n + h.msgs.length, 0), 'correo')}</p></div>
       {!hilos.length && <EmptyState title="Sin correos todavía" />}
       <ul className="grid grid-cols-1 gap-2">
         {hilos.map((h) => { const m = h.msgs.at(-1)!, on = abiertas.includes(h.id); return (

@@ -57,7 +57,7 @@
       var dt = last ? Math.min((now - last) / 1000, .05) : 0; last = now; T += dt; fr++;
       if (fr % 30 === 1) layoutGroups();
       draw(dt);
-      raf = vis && !D.hidden && !REDUCED ? requestAnimationFrame(frame) : 0;
+      raf = vis && !D.hidden && !REDUCED && !sec.classList.contains('con-cm') ? requestAnimationFrame(frame) : 0;
     }
     function draw(dt) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
@@ -77,10 +77,10 @@
       }
       ctx.lineWidth = 1;
       for (i = 0; i < P.length; i++) { p = P[i]; for (j = i + 1; j < P.length; j++) { q = P[j]; var ex = p.x - q.x, ey = p.y - q.y, e2 = ex * ex + ey * ey; if (e2 < 8100) {
-        ctx.strokeStyle = 'rgba(80,190,240,' + ((1 - Math.sqrt(e2) / 90) * .32 * Math.min(p.a, q.a)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } } }
+        ctx.strokeStyle = 'rgba(74, 191, 237,' + ((1 - Math.sqrt(e2) / 90) * .32 * Math.min(p.a, q.a)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); } } }
       for (i = 0; i < P.length; i++) { p = P[i];
-        if (p.d < 170) { ctx.strokeStyle = 'rgba(80,190,240,' + ((1 - p.d / 170) * .45 * p.a).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(P0.x, P0.y); ctx.stroke(); }
-        ctx.fillStyle = 'rgba(110,210,250,' + (.85 * p.a).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+        if (p.d < 170) { ctx.strokeStyle = 'rgba(74, 191, 237,' + ((1 - p.d / 170) * .45 * p.a).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(P0.x, P0.y); ctx.stroke(); }
+        ctx.fillStyle = 'rgba(108, 211, 248,' + (.85 * p.a).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
       // foco en «Mentalidad»
       var gl = ctx.createRadialGradient(P0.x, P0.y, 0, P0.x, P0.y, 60); gl.addColorStop(0, 'rgba(63,208,255,.35)'); gl.addColorStop(1, 'rgba(63,208,255,0)');
       ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(P0.x, P0.y, 60, 0, 6.283); ctx.fill();
@@ -91,7 +91,7 @@
         var c = dpos(r.i);
         for (var k = 0; k < 3; k++) { var a = (T - r.t - k * .22) / (r.big ? 1.8 : 1.3); if (a <= 0 || a >= 1) continue;
           ctx.strokeStyle = 'rgba(63,208,255,' + (.85 * (1 - a)).toFixed(3) + ')'; ctx.lineWidth = 1.6 - a; ctx.beginPath(); ctx.arc(c.x, c.y, 16 + a * (r.big ? 110 : 64), 0, 6.283); ctx.stroke(); }
-        var fl = Math.max(0, 1 - (T - r.t) / .5); if (fl) { var g2 = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 46); g2.addColorStop(0, 'rgba(160,235,255,' + (.55 * fl).toFixed(3) + ')'); g2.addColorStop(1, 'rgba(63,208,255,0)'); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(c.x, c.y, 46, 0, 6.283); ctx.fill(); }
+        var fl = Math.max(0, 1 - (T - r.t) / .5); if (fl) { var g2 = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, 46); g2.addColorStop(0, 'rgba(174, 232, 255,' + (.55 * fl).toFixed(3) + ')'); g2.addColorStop(1, 'rgba(63,208,255,0)'); ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(c.x, c.y, 46, 0, 6.283); ctx.fill(); }
       });
       ctx.lineWidth = 1;
       // 3 · al llegar a 100: las ondas, en orden, como en la portada
@@ -105,7 +105,7 @@
         function at(si, u) { var o = wv(si, u); return vert ? [PN.x + o, PN.y + u] : [PN.x + u, PN.y + o]; }
         ctx.lineWidth = 1.1;
         for (var s = 0; s < S; s++) {
-          ctx.strokeStyle = 'rgba(80,190,240,' + (.26 * Math.min(1, waveK * 3)).toFixed(3) + ')'; ctx.beginPath();
+          ctx.strokeStyle = 'rgba(74, 191, 237,' + (.26 * Math.min(1, waveK * 3)).toFixed(3) + ')'; ctx.beginPath();
           for (var u = 0; u <= reach; u += 6) { var pt = at(s, u); if (u === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); }
           ctx.stroke();
           var R = SEED[s] || (SEED[s] = (function () { var a = []; for (var q = 0; q < 5; q++) a.push({ ph: Math.random(), v: 24 + Math.random() * 60, r: 1.4 + Math.random() * 1.2 }); return a; })());
@@ -113,7 +113,7 @@
             var dd = R[q], uu = (T * dd.v + dd.ph * span) % span; if (uu > reach) continue;
             var pp = at(s, uu), fa = Math.min(1, uu / 30) * Math.min(1, (span - uu) / 60) * waveK;
             if (fa > .02) { var gg = ctx.createRadialGradient(pp[0], pp[1], 0, pp[0], pp[1], 6); gg.addColorStop(0, 'rgba(63,208,255,' + (.35 * fa).toFixed(3) + ')'); gg.addColorStop(1, 'rgba(63,208,255,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(pp[0], pp[1], 6, 0, 6.283); ctx.fill();
-              ctx.fillStyle = 'rgba(140,222,255,' + fa.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(pp[0], pp[1], dd.r, 0, 6.283); ctx.fill(); }
+              ctx.fillStyle = 'rgba(139, 222, 254,' + fa.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(pp[0], pp[1], dd.r, 0, 6.283); ctx.fill(); }
           }
         }
         ctx.lineWidth = 1;
@@ -124,9 +124,9 @@
       ctx.fillStyle = fg; ctx.fillRect(0, h * .72, w, h * .28);
       ctx.globalCompositeOperation = 'source-over';   /* (19 dic) la ola de puntos la pone fondo-ola.js en un lienzo fijo: sin arrastre al bajar */
     }
-    function go() { if (!raf && vis && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
-    size(); draw(0);
-    W.addEventListener('resize', function () { size(); draw(0); });
+    function go() { if (!raf && vis && !sec.classList.contains('con-cm') && !D.hidden && !REDUCED) { last = 0; raf = requestAnimationFrame(frame); } }
+    if (!sec.classList.contains('con-cm')) { size(); draw(0); }
+    W.addEventListener('resize', function () { if (sec.classList.contains('con-cm')) return; size(); draw(0); go(); });   // en móvil y tableta manda metodo-movil.js
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { layoutGroups(); });
     W.addEventListener('scroll', function () { if (REDUCED) draw(0); }, { passive: true });
     if ('IntersectionObserver' in W) { var seen = new Map(), io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen.set(e.target, e.isIntersecting); }); vis = false; seen.forEach(function (v) { vis = vis || v; }); go(); }); io.observe(sec); } else { vis = true; go(); }

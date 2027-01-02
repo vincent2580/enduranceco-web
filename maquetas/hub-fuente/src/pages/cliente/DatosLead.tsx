@@ -23,7 +23,7 @@ export function DatosLead({ org, lead }: { org: Org; lead: Lead }) {
   const t = useTrafico()
   const piece = t.pieces.find((p) => p.id === lead.pieceId)
   return (
-    <div className="grid gap-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
     {/* Un rectángulo áureo, como el del cliente. */}
     <Card className="p-4 xl:flex xl:aspect-[1/1.618] xl:flex-col">
       <div className="mb-4 flex items-start gap-3">
