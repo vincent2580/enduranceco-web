@@ -18,6 +18,8 @@
   --color-primary-soft: var(--primary-soft);
   /* Lo que propone el asistente. */
   --color-llamar: #0f7a52;
+  --color-llamar-suave: #cdeedd;
+  --color-llamar-tinta: #0a5c3c;
   --color-ia: #5535a8;
   --color-ia-soft: #e6ddfb;
   --color-muted: var(--muted);
@@ -253,14 +255,14 @@ body[data-scroll-locked] .barra::after { content: ''; position: absolute; inset:
 :is(input, textarea, select):is(.campo, .tb-campo):focus, .campo:focus-within, button.campo:focus-visible { background-color: var(--card); box-shadow: inset 0 0 0 2px var(--primary); outline: none; }
 .campo :is(input, textarea, select):focus { outline: none; }
 button.campo:focus-within:not(:focus-visible) { background-color: var(--campo); box-shadow: none; }
-/* ---------- Apartados de la ficha: una franja de color con la pestaña abierta en blanco, unida a su contenido ---------- */
-.franja { gap: 2px; padding: 7px 8px 0; border: 0; border-radius: 11px 11px 0 0; background: var(--boton); }
-.franja > button { flex: 1 0 auto; justify-content: center; height: 40px; margin: 0; padding: 0 6px; border: 0; border-radius: 9px 9px 0 0; color: var(--soft); transition: background-color 0.15s, color 0.15s; }
-.franja > button:hover { background: rgb(255 255 255 / 0.45); color: var(--foreground); }
-.franja > button[data-state='active'] { background: var(--card); color: var(--primary); font-weight: 600; }
-@media (min-width: 1280px) and (max-width: 1719px) { .franja > button { padding: 0 5px; font-size: 13px; } }
-@media (min-width: 1720px) { .franja > button { padding: 0 10px; } }
-@media (min-width: 1280px) and (max-width: 1365px) { .franja { padding-inline: 5px; } .franja > button { padding: 0 2px; font-size: 12.5px; } }
+/* ---------- Apartados de la ficha: pestañas con línea, y debajo los filtros sobre un fondo suave ---------- */
+.franja { gap: 2px; padding: 4px 8px 0; }
+.franja > button { flex: 0 0 auto; padding: 0 10px; }
+@media (min-width: 1280px) and (max-width: 1719px) { .franja { gap: 0; } .franja > button { padding: 0 6px; font-size: 13px; } }
+@media (min-width: 1280px) and (max-width: 1365px) { .franja { padding-inline: 5px; } .franja > button { padding: 0 3px; font-size: 12.5px; } }
+.filtros { margin: -20px -20px 20px; padding: 12px 20px; background: #f1f5fa; border-bottom: 1px solid #e3eaf2; }
+.filtros [aria-label='Filtrar la actividad'] > button[aria-pressed='false'] { background: #fff; }
+.filtros [aria-label='Filtrar la actividad'] > button[aria-pressed='false']:hover { background: var(--boton); }
 /* La esquina donde se juntan el menú y la barra de arriba, redondeada como las fichas. */
 @media (min-width: 1024px) {
   [data-skin='endurance'] .barra::before { content: ''; position: absolute; top: 100%; left: 0; width: 16px; height: 16px; background: radial-gradient(circle at 100% 100%, transparent 15.5px, var(--sidebar) 16px); pointer-events: none; }
