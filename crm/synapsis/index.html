@@ -19,7 +19,7 @@ button{margin-top:14px;height:44px;width:100%;border:0;border-radius:10px;backgr
 (function () {
   var F = document.forms[0], N = 'vista-crm-synapsis', B = F.querySelector('button');
   function abre(k, mal) {
-    return Promise.all([fetch('datos.bin?v=myedf87z').then(function (r) { return r.arrayBuffer(); }), crypto.subtle.importKey('raw', new TextEncoder().encode(k.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey'])]).then(function (x) {
+    return Promise.all([fetch('datos.bin?v=myee4igu').then(function (r) { return r.arrayBuffer(); }), crypto.subtle.importKey('raw', new TextEncoder().encode(k.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey'])]).then(function (x) {
       return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: x[0].slice(0, 16), iterations: 1000000 }, x[1], { name: 'AES-GCM', length: 256 }, false, ['decrypt']).then(function (c) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: x[0].slice(16, 28) }, c, x[0].slice(28)); });
     }).then(function (z) { return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text(); }).then(function (h) {
       try { sessionStorage.setItem(N, k); } catch (e) { /* sin memoria */ }
